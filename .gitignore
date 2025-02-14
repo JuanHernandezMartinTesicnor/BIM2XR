@@ -1,7 +1,9 @@
-# This .gitignore file should be placed at the root of your Unity project directory
-#
-# Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
-#
+
+
+# -----------------------------------------------------------------
+# UNITY HOLOLENS PROYECT
+#------------------------------------------------------------------
+
 BIM2XRHololens/[Ll]ibrary/
 BIM2XRHololens/[Tt]emp/
 BIM2XRHololens/[Oo]bj/
@@ -71,3 +73,416 @@ BIM2XRHololens/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 # Temporary auto-generated Android Assets
 BIM2XRHololens/[Aa]ssets/[Ss]treamingAssets/aa.meta
 BIM2XRHololens/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+
+
+
+# -----------------------------------------------------------------
+# ROOM SEPARATION PROYECT
+#------------------------------------------------------------------
+
+# Ignore dependencies contents
+SeparadorDeSalas/dependencies/*/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Mono auto generated files
+SeparadorDeSalas/mono_crash.*
+
+# Build results
+SeparadorDeSalas/[Dd]ebug/
+SeparadorDeSalas/[Dd]ebugPublic/
+SeparadorDeSalas/[Rr]elease/
+SeparadorDeSalas/[Rr]eleases/
+SeparadorDeSalas/x64/
+SeparadorDeSalas/x86/
+SeparadorDeSalas/[Ww][Ii][Nn]32/
+SeparadorDeSalas/[Aa][Rr][Mm]/
+SeparadorDeSalas/[Aa][Rr][Mm]64/
+SeparadorDeSalas/bld/
+SeparadorDeSalas/[Bb]in/
+SeparadorDeSalas/[Oo]bj/
+SeparadorDeSalas/[Ll]og/
+SeparadorDeSalas/[Ll]ogs/
+
+# Visual Studio 2015/2017 cache/options directory
+SeparadorDeSalas/.vs/
+# Uncomment if you have tasks that create the project's static files in wwwroot
+#wwwroot/
+
+# Visual Studio 2017 auto generated files
+SeparadorDeSalas/Generated\ Files/
+
+# MSTest test Results
+SeparadorDeSalas/[Tt]est[Rr]esult*/
+SeparadorDeSalas/[Bb]uild[Ll]og.*
+
+# NUnit
+*.VisualState.xml
+SeparadorDeSalas/TestResult.xml
+SeparadorDeSalas/nunit-*.xml
+
+# Build Results of an ATL Project
+SeparadorDeSalas/[Dd]ebugPS/
+SeparadorDeSalas/[Rr]eleasePS/
+SeparadorDeSalas/dlldata.c
+
+# Benchmark Results
+SeparadorDeSalas/BenchmarkDotNet.Artifacts/
+
+# .NET Core
+SeparadorDeSalas/project.lock.json
+SeparadorDeSalas/project.fragment.lock.json
+SeparadorDeSalas/artifacts/
+
+# ASP.NET Scaffolding
+SeparadorDeSalas/ScaffoldingReadMe.txt
+
+# StyleCop
+SeparadorDeSalas/StyleCopReport.xml
+
+# Files built by Visual Studio
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+
+# but not Directory.Build.rsp, as it configures directory-level build defaults
+!Directory.Build.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.tlog
+*.vspscc
+*.vssscc
+SeparadorDeSalas/builds
+*.pidb
+*.svclog
+*.scc
+
+# Chutzpah Test files
+SeparadorDeSalas/_Chutzpah*
+
+# Visual C++ cache files
+SeparadorDeSalas/ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Visual Studio Trace Files
+*.e2e
+
+# TFS 2012 Local Workspace
+$tf/
+
+# Guidance Automation Toolkit
+*.gpState
+
+# ReSharper is a .NET coding add-in
+SeparadorDeSalas/_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# TeamCity is a build add-in
+SeparadorDeSalas/_TeamCity*
+
+# DotCover is a Code Coverage Tool
+*.dotCover
+
+# AxoCover is a Code Coverage Tool
+SeparadorDeSalas/axoCover/*
+!SeparadorDeSalas/axoCover/settings.json
+
+# Coverlet is a free, cross platform Code Coverage Tool
+SeparadorDeSalas/coverage*.json
+SeparadorDeSalas/coverage*.xml
+SeparadorDeSalas/coverage*.info
+
+# Visual Studio code coverage results
+*.coverage
+*.coveragexml
+
+# NCrunch
+SeparadorDeSalas/_NCrunch_*
+SeparadorDeSalas/*crunch*.local.xml
+SeparadorDeSalas/nCrunchTemp_*
+
+# MightyMoose
+*.mm.*
+SeparadorDeSalas/AutoTest.Net/
+
+# Web workbench (sass)
+SeparadorDeSalas/sass-cache/
+
+# Installshield output folder
+SeparadorDeSalas/[Ee]xpress/
+
+# DocProject is a documentation generator add-in
+SeparadorDeSalas/DocProject/buildhelp/
+SeparadorDeSalas/DocProject/Help/*.HxT
+SeparadorDeSalas/DocProject/Help/*.HxC
+SeparadorDeSalas/DocProject/Help/*.hhc
+SeparadorDeSalas/DocProject/Help/*.hhk
+SeparadorDeSalas/DocProject/Help/*.hhp
+SeparadorDeSalas/DocProject/Help/Html2
+SeparadorDeSalas/DocProject/Help/html
+
+# Click-Once directory
+SeparadorDeSalas/publish/
+
+# Publish Web Output
+*.[Pp]ublish.xml
+*.azurePubxml
+# Note: Comment the next line if you want to checkin your web deploy settings,
+# but database connection strings (with potential passwords) will be unencrypted
+*.pubxml
+*.publishproj
+
+# Microsoft Azure Web App publish settings. Comment the next line if you want to
+# checkin your Azure Web App publish settings, but sensitive information contained
+# in these scripts will be unencrypted
+SeparadorDeSalas/PublishScripts/
+
+# NuGet Packages
+*.nupkg
+# NuGet Symbol Packages
+*.snupkg
+# The packages folder can be ignored because of Package Restore
+**/[Pp]ackages/*
+# except build/, which is used as an MSBuild target.
+!**/[Pp]ackages/build/
+# Uncomment if necessary however generally it will be regenerated when needed
+#!**/[Pp]ackages/repositories.config
+# NuGet v3's project.json files produces more ignorable files
+*.nuget.props
+*.nuget.targets
+
+# Microsoft Azure Build Output
+SeparadorDeSalas/csx/
+*.build.csdef
+
+# Microsoft Azure Emulator
+SeparadorDeSalas/ecf/
+SeparadorDeSalas/rcf/
+
+# Windows Store app package directories and files
+SeparadorDeSalas/AppPackages/
+SeparadorDeSalas/BundleArtifacts/
+SeparadorDeSalas/Package.StoreAssociation.xml
+SeparadorDeSalas/_pkginfo.txt
+*.appx
+*.appxbundle
+*.appxupload
+
+# Visual Studio cache files
+# files ending in .cache can be ignored
+*.[Cc]ache
+# but keep track of directories ending in .cache
+!?*.[Cc]ache/
+
+# Others
+SeparadorDeSalas/ClientBin/
+~$*
+*~
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+SeparadorDeSalas/orleans.codegen.cs
+
+# Including strong name files can present a security risk
+# (https://github.com/github/gitignore/pull/2483#issue-259490424)
+#*.snk
+
+# Since there are multiple workflows, uncomment next line to ignore bower_components
+# (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
+#bower_components/
+
+# RIA/Silverlight projects
+SeparadorDeSalas/Generated_Code/
+
+# Backup & report files from converting an old project file
+# to a newer Visual Studio version. Backup files are not needed,
+# because we have git ;-)
+SeparadorDeSalas/_UpgradeReport_Files/
+SeparadorDeSalas/Backup*/
+SeparadorDeSalas/UpgradeLog*.XML
+SeparadorDeSalas/UpgradeLog*.htm
+SeparadorDeSalas/ServiceFabricBackup/
+*.rptproj.bak
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# Business Intelligence projects
+*.rdl.data
+*.bim.layout
+*.bim_*.settings
+*.rptproj.rsuser
+*- [Bb]ackup.rdl
+*- [Bb]ackup ([0-9]).rdl
+*- [Bb]ackup ([0-9][0-9]).rdl
+
+# Microsoft Fakes
+SeparadorDeSalas/FakesAssemblies/
+
+# GhostDoc plugin setting file
+*.GhostDoc.xml
+
+# Node.js Tools for Visual Studio
+SeparadorDeSalas/ntvs_analysis.dat
+SeparadorDeSalas/node_modules/
+
+# Visual Studio 6 workspace options file
+*.opt
+
+# Visual Studio 6 auto-generated workspace file (contains which files were open etc.)
+*.vbw
+
+# Visual Studio 6 auto-generated project file (contains which files were open etc.)
+*.vbp
+
+# Visual Studio 6 workspace and project file (working project files containing files to include in project)
+*.dsw
+*.dsp
+
+# Visual Studio 6 technical files
+*.ncb
+*.aps
+
+# Visual Studio LightSwitch build output
+**/*.HTMLClient/GeneratedArtifacts
+**/*.DesktopClient/GeneratedArtifacts
+**/*.DesktopClient/ModelManifest.xml
+**/*.Server/GeneratedArtifacts
+**/*.Server/ModelManifest.xml
+SeparadorDeSalas/_Pvt_Extensions
+
+# Paket dependency manager
+SeparadorDeSalas/paket/paket.exe
+SeparadorDeSalas/paket-files/
+
+# FAKE - F# Make
+SeparadorDeSalas/fake/
+
+# CodeRush personal settings
+SeparadorDeSalas/cr/personal
+
+# Python Tools for Visual Studio (PTVS)
+SeparadorDeSalas/__pycache__/
+*.pyc
+
+# Cake - Uncomment if you are using it
+# tools/**
+# !tools/packages.config
+
+# Tabs Studio
+*.tss
+
+# Telerik's JustMock configuration file
+*.jmconfig
+
+# BizTalk build output
+*.btp.cs
+*.btm.cs
+*.odx.cs
+*.xsd.cs
+
+# OpenCover UI analysis results
+SeparadorDeSalas/OpenCover/
+
+# Azure Stream Analytics local run output
+SeparadorDeSalas/ASALocalRun/
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# NVidia Nsight GPU debugger configuration file
+*.nvuser
+
+# MFractors (Xamarin productivity tool) working folder
+SeparadorDeSalas/mfractor/
+
+# Local History for Visual Studio
+SeparadorDeSalas/localhistory/
+
+# Visual Studio History (VSHistory) files
+SeparadorDeSalas/vshistory/
+
+# BeatPulse healthcheck temp database
+SeparadorDeSalas/healthchecksdb
+
+# Backup folder for Package Reference Convert tool in Visual Studio 2017
+SeparadorDeSalas/MigrationBackup/
+
+# Ionide (cross platform F# VS Code tools) working folder
+SeparadorDeSalas/ionide/
+
+# Fody - auto-generated XML schema
+SeparadorDeSalas/FodyWeavers.xsd
+
+# VS Code files for those working on multiple tools
+SeparadorDeSalas/vscode/*
+!SeparadorDeSalas/vscode/settings.json
+!SeparadorDeSalas/vscode/tasks.json
+!SeparadorDeSalas/vscode/launch.json
+!SeparadorDeSalas/vscode/extensions.json
+*.code-workspace
+
+# Local History for Visual Studio Code
+SeparadorDeSalas/history/
+
+# Windows Installer files from build outputs
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# JetBrains Rider
+*.sln.iml
+
+#compilation files
+*idb
+
+
+
+
+
+
