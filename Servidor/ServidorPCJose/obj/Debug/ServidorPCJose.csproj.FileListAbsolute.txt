@@ -1,0 +1,6 @@
+C:\Users\jhmartin\Desktop\mis cosas\servidor-BIM2XR\ServidorPCJose\bin\Debug\ServidorPCJose.exe
+C:\Users\jhmartin\Desktop\mis cosas\servidor-BIM2XR\ServidorPCJose\bin\Debug\ServidorPCJose.pdb
+C:\Users\jhmartin\Desktop\mis cosas\servidor-BIM2XR\ServidorPCJose\obj\Debug\ServidorPCJose.csproj.AssemblyReference.cache
+C:\Users\jhmartin\Desktop\mis cosas\servidor-BIM2XR\ServidorPCJose\obj\Debug\ServidorPCJose.csproj.CoreCompileInputs.cache
+C:\Users\jhmartin\Desktop\mis cosas\servidor-BIM2XR\ServidorPCJose\obj\Debug\ServidorPCJose.exe
+C:\Users\jhmartin\Desktop\mis cosas\servidor-BIM2XR\ServidorPCJose\obj\Debug\ServidorPCJose.pdb

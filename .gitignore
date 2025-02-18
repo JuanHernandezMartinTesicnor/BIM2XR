@@ -83,6 +83,7 @@ BIM2XRHololens/[Aa]ssets/[Ss]treamingAssets/aa/*
 
 # Ignore dependencies contents
 SeparadorDeSalas/dependencies/*/
+Servidor/dependencies/*/
 
 # User-specific files
 *.rsuser
@@ -96,6 +97,8 @@ SeparadorDeSalas/dependencies/*/
 
 # Mono auto generated files
 SeparadorDeSalas/mono_crash.*
+Servidor/mono_crash.*
+
 
 # Build results
 SeparadorDeSalas/[Dd]ebug/
@@ -113,41 +116,71 @@ SeparadorDeSalas/[Oo]bj/
 SeparadorDeSalas/[Ll]og/
 SeparadorDeSalas/[Ll]ogs/
 
+Servidor/[Dd]ebug/
+Servidor/[Dd]ebugPublic/
+Servidor/[Rr]elease/
+Servidor/[Rr]eleases/
+Servidor/x64/
+Servidor/x86/
+Servidor/[Ww][Ii][Nn]32/
+Servidor/[Aa][Rr][Mm]/
+Servidor/[Aa][Rr][Mm]64/
+Servidor/bld/
+Servidor/[Bb]in/
+Servidor/[Oo]bj/
+Servidor/[Ll]og/
+Servidor/[Ll]ogs/
+
 # Visual Studio 2015/2017 cache/options directory
 SeparadorDeSalas/.vs/
+Servidor/.vs/
 # Uncomment if you have tasks that create the project's static files in wwwroot
 #wwwroot/
 
 # Visual Studio 2017 auto generated files
 SeparadorDeSalas/Generated\ Files/
+Servidor/Generated\ Files/
 
 # MSTest test Results
 SeparadorDeSalas/[Tt]est[Rr]esult*/
 SeparadorDeSalas/[Bb]uild[Ll]og.*
+Servidor/[Tt]est[Rr]esult*/
+Servidor/[Bb]uild[Ll]og.*
 
 # NUnit
 *.VisualState.xml
 SeparadorDeSalas/TestResult.xml
 SeparadorDeSalas/nunit-*.xml
+Servidor/TestResult.xml
+Servidor/nunit-*.xml
 
 # Build Results of an ATL Project
 SeparadorDeSalas/[Dd]ebugPS/
 SeparadorDeSalas/[Rr]eleasePS/
 SeparadorDeSalas/dlldata.c
+Servidor/[Dd]ebugPS/
+Servidor/[Rr]eleasePS/
+Servidor/dlldata.c
 
 # Benchmark Results
 SeparadorDeSalas/BenchmarkDotNet.Artifacts/
+Servidor/BenchmarkDotNet.Artifacts/
 
 # .NET Core
 SeparadorDeSalas/project.lock.json
 SeparadorDeSalas/project.fragment.lock.json
 SeparadorDeSalas/artifacts/
+Servidor/project.lock.json
+Servidor/project.fragment.lock.json
+Servidor/artifacts/
 
 # ASP.NET Scaffolding
 SeparadorDeSalas/ScaffoldingReadMe.txt
+Servidor/ScaffoldingReadMe.txt
 
 # StyleCop
 SeparadorDeSalas/StyleCopReport.xml
+Servidor/StyleCopReport.xml
 
 # Files built by Visual Studio
 *_i.c
@@ -178,15 +211,18 @@ SeparadorDeSalas/StyleCopReport.xml
 *.vspscc
 *.vssscc
 SeparadorDeSalas/builds
+Servidor/builds
 *.pidb
 *.svclog
 *.scc
 
 # Chutzpah Test files
 SeparadorDeSalas/_Chutzpah*
+Servidor/_Chutzpah*
 
 # Visual C++ cache files
 SeparadorDeSalas/ipch/
+Servidor/ipch/
 *.aps
 *.ncb
 *.opendb
@@ -213,11 +249,13 @@ $tf/
 
 # ReSharper is a .NET coding add-in
 SeparadorDeSalas/_ReSharper*/
+Servidor/_ReSharper*/
 *.[Rr]e[Ss]harper
 *.DotSettings.user
 
 # TeamCity is a build add-in
 SeparadorDeSalas/_TeamCity*
+Servidor/_TeamCity*
 
 # DotCover is a Code Coverage Tool
 *.dotCover
@@ -225,11 +263,16 @@ SeparadorDeSalas/_TeamCity*
 # AxoCover is a Code Coverage Tool
 SeparadorDeSalas/axoCover/*
 !SeparadorDeSalas/axoCover/settings.json
+Servidor/axoCover/*
+Servidor/axoCover/settings.json
 
 # Coverlet is a free, cross platform Code Coverage Tool
 SeparadorDeSalas/coverage*.json
 SeparadorDeSalas/coverage*.xml
 SeparadorDeSalas/coverage*.info
+Servidor/coverage*.json
+Servidor/coverage*.xml
+Servidor/coverage*.info
 
 # Visual Studio code coverage results
 *.coverage
@@ -239,16 +282,22 @@ SeparadorDeSalas/coverage*.info
 SeparadorDeSalas/_NCrunch_*
 SeparadorDeSalas/*crunch*.local.xml
 SeparadorDeSalas/nCrunchTemp_*
+Servidor/_NCrunch_*
+Servidor/*crunch*.local.xml
+Servidor/nCrunchTemp_*
 
 # MightyMoose
 *.mm.*
 SeparadorDeSalas/AutoTest.Net/
+Servidor/AutoTest.Net/
 
 # Web workbench (sass)
 SeparadorDeSalas/sass-cache/
+Servidor/sass-cache/
 
 # Installshield output folder
 SeparadorDeSalas/[Ee]xpress/
+Servidor/[Ee]xpress/
 
 # DocProject is a documentation generator add-in
 SeparadorDeSalas/DocProject/buildhelp/
@@ -260,8 +309,18 @@ SeparadorDeSalas/DocProject/Help/*.hhp
 SeparadorDeSalas/DocProject/Help/Html2
 SeparadorDeSalas/DocProject/Help/html
 
+Servidor/DocProject/buildhelp/
+Servidor/DocProject/Help/*.HxT
+Servidor/DocProject/Help/*.HxC
+Servidor/DocProject/Help/*.hhc
+Servidor/DocProject/Help/*.hhk
+Servidor/DocProject/Help/*.hhp
+Servidor/DocProject/Help/Html2
+Servidor/DocProject/Help/html
+
 # Click-Once directory
 SeparadorDeSalas/publish/
+Servidor/publish/
 
 # Publish Web Output
 *.[Pp]ublish.xml
@@ -275,6 +334,7 @@ SeparadorDeSalas/publish/
 # checkin your Azure Web App publish settings, but sensitive information contained
 # in these scripts will be unencrypted
 SeparadorDeSalas/PublishScripts/
+Servidor/PublishScripts/
 
 # NuGet Packages
 *.nupkg
@@ -292,17 +352,24 @@ SeparadorDeSalas/PublishScripts/
 
 # Microsoft Azure Build Output
 SeparadorDeSalas/csx/
+Servidor/csx/
 *.build.csdef
 
 # Microsoft Azure Emulator
 SeparadorDeSalas/ecf/
 SeparadorDeSalas/rcf/
+Servidor/ecf/
+Servidor/rcf/
 
 # Windows Store app package directories and files
 SeparadorDeSalas/AppPackages/
 SeparadorDeSalas/BundleArtifacts/
 SeparadorDeSalas/Package.StoreAssociation.xml
 SeparadorDeSalas/_pkginfo.txt
+Servidor/AppPackages/
+Servidor/BundleArtifacts/
+Servidor/Package.StoreAssociation.xml
+Servidor/_pkginfo.txt
 *.appx
 *.appxbundle
 *.appxupload
@@ -315,6 +382,7 @@ SeparadorDeSalas/_pkginfo.txt
 
 # Others
 SeparadorDeSalas/ClientBin/
+Servidor/ClientBin/
 ~$*
 *~
 *.dbmdl
@@ -323,6 +391,7 @@ SeparadorDeSalas/ClientBin/
 *.pfx
 *.publishsettings
 SeparadorDeSalas/orleans.codegen.cs
+Servidor/orleans.codegen.cs
 
 # Including strong name files can present a security risk
 # (https://github.com/github/gitignore/pull/2483#issue-259490424)
@@ -334,6 +403,7 @@ SeparadorDeSalas/orleans.codegen.cs
 
 # RIA/Silverlight projects
 SeparadorDeSalas/Generated_Code/
+Servidor/Generated_Code/
 
 # Backup & report files from converting an old project file
 # to a newer Visual Studio version. Backup files are not needed,
@@ -343,6 +413,11 @@ SeparadorDeSalas/Backup*/
 SeparadorDeSalas/UpgradeLog*.XML
 SeparadorDeSalas/UpgradeLog*.htm
 SeparadorDeSalas/ServiceFabricBackup/
+Servidor/_UpgradeReport_Files/
+Servidor/Backup*/
+Servidor/UpgradeLog*.XML
+Servidor/UpgradeLog*.htm
+Servidor/ServiceFabricBackup/
 *.rptproj.bak
 
 # SQL Server files
@@ -361,6 +436,7 @@ SeparadorDeSalas/ServiceFabricBackup/
 
 # Microsoft Fakes
 SeparadorDeSalas/FakesAssemblies/
+Servidor/FakesAssemblies/
 
 # GhostDoc plugin setting file
 *.GhostDoc.xml
@@ -368,6 +444,8 @@ SeparadorDeSalas/FakesAssemblies/
 # Node.js Tools for Visual Studio
 SeparadorDeSalas/ntvs_analysis.dat
 SeparadorDeSalas/node_modules/
+Servidor/ntvs_analysis.dat
+Servidor/node_modules/
 
 # Visual Studio 6 workspace options file
 *.opt
@@ -393,19 +471,25 @@ SeparadorDeSalas/node_modules/
 **/*.Server/GeneratedArtifacts
 **/*.Server/ModelManifest.xml
 SeparadorDeSalas/_Pvt_Extensions
+Servidor/_Pvt_Extensions
 
 # Paket dependency manager
 SeparadorDeSalas/paket/paket.exe
 SeparadorDeSalas/paket-files/
+Servidor/paket/paket.exe
+Servidor/paket-files/
 
 # FAKE - F# Make
 SeparadorDeSalas/fake/
+Servidor/fake/
 
 # CodeRush personal settings
 SeparadorDeSalas/cr/personal
+Servidor/cr/personal
 
 # Python Tools for Visual Studio (PTVS)
 SeparadorDeSalas/__pycache__/
+Servidor/__pycache__/
 *.pyc
 
 # Cake - Uncomment if you are using it
@@ -426,9 +510,11 @@ SeparadorDeSalas/__pycache__/
 
 # OpenCover UI analysis results
 SeparadorDeSalas/OpenCover/
+Servidor/OpenCover/
 
 # Azure Stream Analytics local run output
 SeparadorDeSalas/ASALocalRun/
+Servidor/ASALocalRun/
 
 # MSBuild Binary and Structured Log
 *.binlog
@@ -438,21 +524,27 @@ SeparadorDeSalas/ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder
 SeparadorDeSalas/mfractor/
+Servidor/mfractor/
 
 # Local History for Visual Studio
 SeparadorDeSalas/localhistory/
+Servidor/localhistory/
 
 # Visual Studio History (VSHistory) files
 SeparadorDeSalas/vshistory/
+Servidor/vshistory/
 
 # BeatPulse healthcheck temp database
 SeparadorDeSalas/healthchecksdb
+Servidor/healthchecksdb
 
 # Backup folder for Package Reference Convert tool in Visual Studio 2017
 SeparadorDeSalas/MigrationBackup/
+Servidor/MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 SeparadorDeSalas/ionide/
+Servidor/ionide/
 
 # Fody - auto-generated XML schema
 SeparadorDeSalas/FodyWeavers.xsd
@@ -463,10 +555,18 @@ SeparadorDeSalas/vscode/*
 !SeparadorDeSalas/vscode/tasks.json
 !SeparadorDeSalas/vscode/launch.json
 !SeparadorDeSalas/vscode/extensions.json
+
+Servidor/vscode/*
+Servidor/vscode/settings.json
+Servidor/vscode/tasks.json
+Servidor/vscode/launch.json
+Servidor/vscode/extensions.json
+
 *.code-workspace
 
 # Local History for Visual Studio Code
 SeparadorDeSalas/history/
+Servidor/history/
 
 # Windows Installer files from build outputs
 *.cab
