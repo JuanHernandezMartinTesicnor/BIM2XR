@@ -5,18 +5,18 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/QR.unity
-    guid: b08b40b48b152be4992ddcebc687a0cf
-  - enabled: 1
-    path: Assets/Scenes/Intermedio.unity
-    guid: 76f17ef8f76695940a32961616c6b7c9
   - enabled: 0
-    path: Assets/Scenes/HologramOffice.unity
-    guid: 3b19768904c754d46ad849efc3ee5c77
-  - enabled: 1
-    path: Assets/Scenes/OfficeRotation.unity
-    guid: bbaf58949a14a57499b2bc308a5cd6ab
+    path: 
+    guid: 00000000000000000000000000000000
+  - enabled: 0
+    path: 
+    guid: 00000000000000000000000000000000
+  - enabled: 0
+    path: 
+    guid: 00000000000000000000000000000000
+  - enabled: 0
+    path: 
+    guid: 00000000000000000000000000000000
   m_configObjects:
-    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 981144ce40e028c40a6a61c79cbee49e, type: 2}
-    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 48af62a49763c5847977f405ac3eaa55, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 223591efa5df2d74fb7495d898e54ea8, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: c4226cebb78aa6b4aaef0b1fce469678, type: 2}
