@@ -551,17 +551,17 @@ Servidor/ionide/
 SeparadorDeSalas/FodyWeavers.xsd
 
 # VS Code files for those working on multiple tools
-SeparadorDeSalas/vscode/*
-!SeparadorDeSalas/vscode/settings.json
-!SeparadorDeSalas/vscode/tasks.json
-!SeparadorDeSalas/vscode/launch.json
-!SeparadorDeSalas/vscode/extensions.json
+SeparadorDeSalas/.vscode/*
+!SeparadorDeSalas/.vscode/settings.json
+!SeparadorDeSalas/.vscode/tasks.json
+!SeparadorDeSalas/.vscode/launch.json
+!SeparadorDeSalas/.vscode/extensions.json
 
-Servidor/vscode/*
-Servidor/vscode/settings.json
-Servidor/vscode/tasks.json
-Servidor/vscode/launch.json
-Servidor/vscode/extensions.json
+Servidor/.vscode/*
+Servidor/.vscode/settings.json
+Servidor/.vscode/tasks.json
+Servidor/.vscode/launch.json
+Servidor/.vscode/extensions.json
 
 *.code-workspace
 
