@@ -43,4 +43,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4a291f094cf974ea4fa63439d305e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pointCloudElem: {fileID: 7191539165773102402, guid: 60314b478ac1d3c439590341ada8c7b7, type: 3}
+  pointCloudElem: {fileID: 1210344669148676142, guid: 60314b478ac1d3c439590341ada8c7b7, type: 3}

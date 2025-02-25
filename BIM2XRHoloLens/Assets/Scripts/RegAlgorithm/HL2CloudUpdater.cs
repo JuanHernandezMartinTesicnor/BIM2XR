@@ -104,7 +104,7 @@ public class HL2CloudUpdater : MonoBehaviour
             }
 
             registrationManager.AppendToTarget(ref pointCloudVector3);
-            //debugConsole.Println("Point cloud updated with " + pointCloudLength.ToString() + " points");
+            debugConsole.Println("Point cloud updated with " + pointCloudLength.ToString() + " points");
         }
         else
         {

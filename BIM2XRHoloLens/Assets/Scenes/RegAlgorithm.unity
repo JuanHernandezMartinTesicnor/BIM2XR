@@ -686,9 +686,9 @@ MonoBehaviour:
   ButtonPressed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 68750460}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnHandPressTriggered
+      - m_Target: {fileID: 716815403}
+        m_TargetAssemblyTypeName: StateManagerTest, Assembly-CSharp
+        m_MethodName: ToggleDebug
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2400,6 +2400,7 @@ MonoBehaviour:
   showCloud: 0
   captureCloud: 0
   debug: 0
+  buttonTextSize: 0.04
   registrationTitle: Registro
   showCloudEnabledTitle: Ocultar nube
   showCloudDisabledTitle: Mostrar nube
@@ -2483,7 +2484,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3e4e27bb975d06346b3b78fb65426c88, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 5.99
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3e4e27bb975d06346b3b78fb65426c88, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2521,6 +2522,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3e4e27bb975d06346b3b78fb65426c88, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 7a6d254abff8ced43bc9a3a9fe89a19a, type: 2}
     - target: {fileID: 919132149155446097, guid: 3e4e27bb975d06346b3b78fb65426c88, type: 3}
       propertyPath: m_Name
       value: Room-Marcos
@@ -3358,9 +3363,9 @@ MonoBehaviour:
   ButtonPressed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 953307621}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnHandPressTriggered
+      - m_Target: {fileID: 716815404}
+        m_TargetAssemblyTypeName: RegManagerTest, Assembly-CSharp
+        m_MethodName: ExportRegistrationResult
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3440,7 +3445,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1d6d3284b93cc2f4499f4208f69d2377, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: -9.57
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1d6d3284b93cc2f4499f4208f69d2377, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3478,6 +3483,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1d6d3284b93cc2f4499f4208f69d2377, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0705b84a39a4cd249996ddf13c1ac552, type: 2}
     - target: {fileID: 919132149155446097, guid: 1d6d3284b93cc2f4499f4208f69d2377, type: 3}
       propertyPath: m_Name
       value: bedroom
@@ -5287,9 +5296,9 @@ MonoBehaviour:
   ButtonPressed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1535058142}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnHandPressTriggered
+      - m_Target: {fileID: 716815404}
+        m_TargetAssemblyTypeName: RegManagerTest, Assembly-CSharp
+        m_MethodName: Registration
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6733,6 +6742,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f2e565cee29d92d4c80e8f5b6ee79b61, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 3fed12d76bb97ac48a66e87dd7a56a48, type: 2}
     - target: {fileID: 919132149155446097, guid: f2e565cee29d92d4c80e8f5b6ee79b61, type: 3}
       propertyPath: m_Name
       value: badroom
@@ -6892,6 +6905,18 @@ PrefabInstance:
       propertyPath: maxViewHorizontalDegrees
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 7718559881949184995, guid: 555248528a3114048863ed4e70648304, type: 3}
+      propertyPath: ButtonPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 716815403}
+    - target: {fileID: 7718559881949184995, guid: 555248528a3114048863ed4e70648304, type: 3}
+      propertyPath: ButtonPressed.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleShowCloud
+      objectReference: {fileID: 0}
+    - target: {fileID: 7718559881949184995, guid: 555248528a3114048863ed4e70648304, type: 3}
+      propertyPath: ButtonPressed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: StateManagerTest, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 7718559881949185002, guid: 555248528a3114048863ed4e70648304, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6947,6 +6972,18 @@ PrefabInstance:
     - target: {fileID: 8470066889998449342, guid: 555248528a3114048863ed4e70648304, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621844941118582656, guid: 555248528a3114048863ed4e70648304, type: 3}
+      propertyPath: ButtonPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 716815403}
+    - target: {fileID: 8621844941118582656, guid: 555248528a3114048863ed4e70648304, type: 3}
+      propertyPath: ButtonPressed.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleCaptureCloud
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621844941118582656, guid: 555248528a3114048863ed4e70648304, type: 3}
+      propertyPath: ButtonPressed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: StateManagerTest, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8687432464057624505, guid: 555248528a3114048863ed4e70648304, type: 3}
       propertyPath: m_IsActive

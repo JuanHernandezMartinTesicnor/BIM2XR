@@ -27,6 +27,12 @@
         "com.unity.textmeshpro": "2.1.4"
       }
     },
+    "com.microsoft.spatialaudio.spatializer.unity": {
+      "version": "file:MixedReality/com.microsoft.spatialaudio.spatializer.unity-2.0.47.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {}
+    },
     "com.ptc.vuforia.engine": {
       "version": "git+https://git-packages.developer.vuforia.com#9.8.13",
       "depth": 0,
