@@ -1,0 +1,184 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net.Sockets;
+using System.Net;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.IO;
+
+
+internal class HololensConection
+{
+    static bool stopBroadcasting = false;
+
+    //Envía el mensaje de difusión por el puerto 8889 con la dirección IP de la red en bucle cada dos segundos.
+    public static void SendBroadcast()
+    {
+        try
+        {
+            UdpClient udpClient = new UdpClient();
+            udpClient.EnableBroadcast = true;
+            IPEndPoint endPoint = new IPEndPoint(IPAddress.Broadcast, 8889);
+            string message = "SERVER_IP:" + GetLocalIPAddress();
+            byte[] buffer = Encoding.UTF8.GetBytes(message);
+
+            while (true)
+            {
+                if (stopBroadcasting)
+                {
+                    Console.WriteLine("Difusión detenida.");
+                    break;
+                }
+
+                udpClient.Send(buffer, buffer.Length, endPoint);
+                Console.WriteLine("Mensaje de difusión enviado: " + message);
+                Thread.Sleep(2000); // Enviar mensaje cada 2 segundos
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error al enviar el mensaje de difusión: " + ex.Message);
+        }
+    }
+
+    //Envía los archivos GLB a través del servidor.
+    public static void SendGLBFile(TcpClient client, string filePath)
+    {
+        try
+        {
+            // Leer el archivo GLB en bytes
+            byte[] fileData = File.ReadAllBytes(filePath);
+
+            if (fileData.Length == 0)
+            {
+                Console.WriteLine($"El archivo GLB ({Path.GetFileName(filePath)}) está vacío o no se pudo leer.");
+                return;
+            }
+
+            // Enviar el archivo al cliente
+            NetworkStream stream = client.GetStream();
+            stream.Write(fileData, 0, fileData.Length);
+            Console.WriteLine($"Datos del archivo GLB ({Path.GetFileName(filePath)}) enviados al cliente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error al enviar el archivo GLB: " + ex.Message);
+        }
+    }
+
+    //Obtiene la dirección IP de la red a la que está conectado el PC.
+    public static string GetLocalIPAddress()
+    {
+        var host = Dns.GetHostEntry(Dns.GetHostName());
+        foreach (var ip in host.AddressList)
+        {
+            if (ip.AddressFamily == AddressFamily.InterNetwork)
+            {
+                return ip.ToString();
+            }
+        }
+        throw new Exception("No network adapters with an IPv4 address in the system!");
+    }
+
+    //Envía la posición y rotación a través del servidor.
+    public static void SendPositionAndRotationData(TcpClient client, string fbxPath, string modelStudyPath)
+    {
+        try
+        {
+            // Leer el archivo ModeloDeEstudio.txt para obtener el nombre del archivo de coordenadas y rotaciones
+            if (!File.Exists(modelStudyPath))
+            {
+                Console.WriteLine("El archivo ModeloDeEstudio.txt no se encuentra en la ruta especificada: " + modelStudyPath);
+                return;
+            }
+
+            string coordinatesFileName = File.ReadAllLines(modelStudyPath)[0].Trim();
+            string coordinatesFilePath = Path.Combine(fbxPath, "QR_Coordenadas", coordinatesFileName);
+
+            if (!File.Exists(coordinatesFilePath))
+            {
+                Console.WriteLine("El archivo de coordenadas no se encuentra en la ruta especificada: " + coordinatesFilePath);
+                return;
+            }
+
+            // Leer las posiciones y rotaciones desde el archivo
+            string[] coordinatesAndRotations = File.ReadAllLines(coordinatesFilePath);
+            if (coordinatesAndRotations.Length < 6)
+            {
+                Console.WriteLine("El archivo de coordenadas no tiene el formato esperado.");
+                return;
+            }
+
+            string positionData = $"{coordinatesAndRotations[0].Trim()},{coordinatesAndRotations[1].Trim()},{coordinatesAndRotations[2].Trim()}";
+            string rotationData = $"{coordinatesAndRotations[3].Trim()},{coordinatesAndRotations[4].Trim()},{coordinatesAndRotations[5].Trim()}";
+            string combinedData = $"{positionData};{rotationData}";
+
+            // Enviar los datos de posición y rotación
+            NetworkStream stream = client.GetStream();
+            StreamWriter writer = new StreamWriter(stream);
+            writer.WriteLine(combinedData);
+            writer.Flush();
+            Console.WriteLine("Datos de posición y rotación enviados al cliente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error al enviar los datos de posición y rotación: " + ex.Message);
+        }
+    }
+
+    public static void AcceptConexionAndSendData(TcpListener server, string phase1FilePath, string phase2FilePath, string fbxPath, string modelStudyPath )
+    {
+        bool positionAndRotationSent = false;
+        bool glbPhase1Sent = false;
+        bool glbPhase2Sent = false;
+        while (true)
+        {
+            try
+            {
+                if (!glbPhase1Sent || !glbPhase2Sent || !positionAndRotationSent)
+                {
+                    // Aceptar conexión entrante
+                    TcpClient client = server.AcceptTcpClient();
+                    Console.WriteLine("Cliente conectado.");
+
+                    if (!glbPhase1Sent)
+                    {
+                        SendGLBFile(client, phase1FilePath);
+                        glbPhase1Sent = true;
+                    }
+                    else if (!glbPhase2Sent)
+                    {
+                        SendGLBFile(client, phase2FilePath);
+                        glbPhase2Sent = true;
+                    }
+                    else if (!positionAndRotationSent)
+                    {
+                        SendPositionAndRotationData(client, fbxPath, modelStudyPath);
+                        positionAndRotationSent = true;
+                    }
+
+                    client.Close();
+
+                    // Detener la difusión si toda la información ha sido enviada
+                    if (glbPhase1Sent && glbPhase2Sent && positionAndRotationSent)
+                    {
+                        stopBroadcasting = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+
+
+            Thread.Sleep(500); // Esperar 0.5 segundos antes de aceptar la siguiente conexión
+        }
+    }
+}
+
+
+
+
