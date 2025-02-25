@@ -135,9 +135,7 @@ PlayerSettings:
     16:9: 1
     Others: 1
   bundleVersion: 0.1
-  preloadedAssets:
-  - {fileID: -1363387573715418395, guid: 223591efa5df2d74fb7495d898e54ea8, type: 2}
-  - {fileID: -4103944085325309240, guid: c4226cebb78aa6b4aaef0b1fce469678, type: 2}
+  preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1

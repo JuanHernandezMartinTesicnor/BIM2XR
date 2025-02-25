@@ -286,18 +286,19 @@ public class RegManagerTest : MonoBehaviour
         // Execute ICP to improve registration result
         float fitnessICP = 0.0f;
 #if ENABLE_WINMD_SUPPORT
-        fitnessICP = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 1.0, 30);
+        //fitnessICP = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 1.0, 30);
 #endif
 
         Matrix4x4 transformMat = new Matrix4x4();
         Matrix4x4 transformMatICP = new Matrix4x4();
+        transformMatICP = Matrix4x4.identity;
 
         for (int i = 0; i < 4; i++)
         {
             for (int j = 0; j < 4; j++)
             {
                 transformMat[j, i] = (float)initICP[j + i * 4];
-                transformMatICP[j, i] = (float)transformICP[4 * i + j];
+                //transformMatICP[j, i] = (float)transformICP[4 * i + j];
             }
         }
         transformMatrix = transformMat * transformMatICP;
