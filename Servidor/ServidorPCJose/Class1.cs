@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -27,6 +28,10 @@ class Program
         Console.WriteLine("Ruta Fase 1 GLB: " + phase1FilePath);
         Console.WriteLine("Ruta Fase 2 GLB: " + phase2FilePath);
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
+
+        // Genera la nube de puntos
+        GeneratePointCloud(phase1FilePath);
+        GeneratePointCloud(phase2FilePath);
 
         // Configura la difusión UDP
         Thread udpBroadcastThread = new Thread(() => SendBroadcast());
@@ -191,6 +196,29 @@ class Program
             }
         }
         throw new Exception("No network adapters with an IPv4 address in the system!");
+    }
+
+    static void GeneratePointCloud(string glbFilePath)
+    {
+        try
+        {
+            string basePath = AppDomain.CurrentDomain.BaseDirectory;
+            string executablePath = Path.GetFullPath(Path.Combine(basePath, @"..\..\..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"));
+            Process process = new Process();
+            process.StartInfo.FileName = executablePath;
+            //Console.WriteLine($"\"..\\..\\..\\..\\testMeshes\\{Path.GetFileName(glbFilePath)}\"");
+            process.StartInfo.Arguments = $"\"..\\..\\..\\..\\testMeshes\\{Path.GetFileName(glbFilePath)}\"";
+            process.StartInfo.UseShellExecute = false;
+            process.StartInfo.RedirectStandardOutput = true;
+            process.StartInfo.RedirectStandardError = true;
+            process.Start();
+            process.WaitForExit();
+            Console.WriteLine("Generación de nube de puntos completada.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error al generar la nube de puntos: " + ex.Message);
+        }
     }
 }
 
