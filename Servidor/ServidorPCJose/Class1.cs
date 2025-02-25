@@ -16,7 +16,7 @@ class Program
     {
         // Obtiene el directorio de la carpeta BIMV.2
         string basePath = AppDomain.CurrentDomain.BaseDirectory;
-        string fbxPath = Path.GetFullPath(Path.Combine(basePath, @"..\..\..\..\"));
+        string fbxPath = Path.GetFullPath(Path.Combine(basePath, @"..\..\..\..\testMeshes\"));
 
         // Rutas de los archivos GLB de las fases
         string phase1FilePath = Path.Combine(fbxPath, "Fase 1.glb");
