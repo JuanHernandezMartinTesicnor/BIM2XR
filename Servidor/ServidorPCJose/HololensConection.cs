@@ -128,52 +128,43 @@ internal class HololensConection
         }
     }
 
-    public static void AcceptConexionAndSendData(TcpListener server, string phase1FilePath, string phase2FilePath, string fbxPath, string modelStudyPath )
+    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string modelStudyPath)
     {
         bool positionAndRotationSent = false;
-        bool glbPhase1Sent = false;
-        bool glbPhase2Sent = false;
-        while (true)
+        int glbFilesRemaining = fbxFiles.Count;
+
+        while (!stopBroadcasting)
         {
             try
             {
-                if (!glbPhase1Sent || !glbPhase2Sent || !positionAndRotationSent)
+                // Aceptar conexión entrante
+                TcpClient client = server.AcceptTcpClient();
+                Console.WriteLine("Cliente conectado.");
+
+                if (glbFilesRemaining > 0)
                 {
-                    // Aceptar conexión entrante
-                    TcpClient client = server.AcceptTcpClient();
-                    Console.WriteLine("Cliente conectado.");
-
-                    if (!glbPhase1Sent)
-                    {
-                        SendGLBFile(client, phase1FilePath);
-                        glbPhase1Sent = true;
-                    }
-                    else if (!glbPhase2Sent)
-                    {
-                        SendGLBFile(client, phase2FilePath);
-                        glbPhase2Sent = true;
-                    }
-                    else if (!positionAndRotationSent)
-                    {
-                        SendPositionAndRotationData(client, fbxPath, modelStudyPath);
-                        positionAndRotationSent = true;
-                    }
-
-                    client.Close();
-
-                    // Detener la difusión si toda la información ha sido enviada
-                    if (glbPhase1Sent && glbPhase2Sent && positionAndRotationSent)
-                    {
-                        stopBroadcasting = true;
-                    }
+                    int nextGLBFileIndex = fbxFiles.Count - glbFilesRemaining;
+                    SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
                 }
+                else
+                {
+                    SendPositionAndRotationData(client, fbxPath, modelStudyPath);
+                    positionAndRotationSent = true;
+                }
+                client.Close();
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Error: " + ex.Message);
             }
 
+            // Detener la difusión si toda la información ha sido enviada
+            if (glbFilesRemaining == 0 && positionAndRotationSent)
+            {
+                stopBroadcasting = true;
+            }
 
+            glbFilesRemaining--;
             Thread.Sleep(500); // Esperar 0.5 segundos antes de aceptar la siguiente conexión
         }
     }

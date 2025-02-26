@@ -9,7 +9,7 @@ using System.Threading;
 
 class Program
 {
-    static string fbxPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\testMeshes\"));
+    static string fbxPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\GLBFiles\"));
     static string pointsPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\pointsGenerated\"));
     static string QRDataPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\QRdata\"));
     static string executablePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"));
@@ -20,25 +20,25 @@ class Program
     static void Main(string[] args)
     {
         // Rutas de los archivos GLB de las fases
-        string phase1FilePath = Path.Combine(fbxPath, "Fase 1.glb");
-        string phase2FilePath = Path.Combine(fbxPath, "Fase 2.glb");
+        fbxFiles = GetAllFilesInFolder(fbxPath);
         string modelStudyPath = Path.Combine(QRDataPath, "ModeloDeEstudio.txt");
 
         // Muestra las rutas para verificar
-        Console.WriteLine("Ruta Fase 1 GLB: " + phase1FilePath);
-        Console.WriteLine("Ruta Fase 2 GLB: " + phase2FilePath);
+        for (int i = 0; i < fbxFiles.Count; i++)
+        {
+            Console.WriteLine("Ruta Fase " + (i+1) + " GLB: " + fbxFiles[i]);
+        }
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
 
-
-
         // Genera la nube de puntos
-        GeneratePointCloud(phase1FilePath);
-        GeneratePointCloud(phase2FilePath);
+        for (int i = 0; i < fbxFiles.Count; i++)
+        {
+            GeneratePointCloud(fbxFiles[i]);
+        }
 
         Console.Write("Press <Enter> to exit... ");
         while (Console.ReadKey().Key != ConsoleKey.Enter) { }
 
-        
         // Configura la difusión UDP
         Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
         udpBroadcastThread.Start();
@@ -49,7 +49,8 @@ class Program
         Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...");
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
-        HololensConection.AcceptConexionAndSendData(server, phase1FilePath, phase2FilePath, fbxPath, modelStudyPath);
+        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath);
+        
     }
 
     static void GeneratePointCloud(string glbFilePath)
@@ -84,14 +85,16 @@ class Program
 
     static List<string> GetAllFilesInFolder(string folder)
     {
-        List<string> relativePaths = new List<string>();
+        List<string> filesInFolder = new List<string>();
 
         if (Directory.Exists(folder))
         {
             string[] files = Directory.GetFiles(folder, "*");
             foreach (string file in files)
             {
-                relativePaths.Add(file.Replace(folder, "").TrimStart(Path.DirectorySeparatorChar));
+                string newFilePath = file.Replace(folder, "").TrimStart(Path.DirectorySeparatorChar);
+                newFilePath = Path.Combine(fbxPath, newFilePath);
+                filesInFolder.Add(newFilePath);
             }
         }
         else
@@ -99,7 +102,7 @@ class Program
             Console.WriteLine("The folder does not exist.");
         }
 
-        return relativePaths;
+        return filesInFolder;
     }
 }
 
