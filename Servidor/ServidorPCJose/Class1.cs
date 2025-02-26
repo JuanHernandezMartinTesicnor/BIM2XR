@@ -29,7 +29,7 @@ class Program
         Console.WriteLine("Ruta Fase 2 GLB: " + phase2FilePath);
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
 
-        
+
 
         // Genera la nube de puntos
         GeneratePointCloud(phase1FilePath);
@@ -57,13 +57,21 @@ class Program
     {
         try
         {
-            Console.WriteLine(executablePath+" \""+glbFilePath+"\" \""+pointsPath+"\"");
+            string glbFileName = Path.GetFileName(glbFilePath);
+            glbFileName = glbFileName.Substring(0, glbFileName.Length - 4);
+            glbFileName = glbFileName.Replace(" ", "");
+            Console.WriteLine(glbFileName);
+
+            if (!Directory.Exists(pointsPath + glbFileName))
+            {
+                Directory.CreateDirectory(pointsPath + glbFileName);
+            }
 
             System.Diagnostics.Process process = new System.Diagnostics.Process();
             System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
             startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
             startInfo.FileName = "powershell.exe";
-            startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath}'\"";
+            startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath + glbFileName + "\\"}'\"";
             process.StartInfo = startInfo;
             process.Start();
             process.WaitForExit();
