@@ -9,29 +9,36 @@ using System.Threading;
 
 class Program
 {
-    static string fbxPath = @"..\..\..\..\testMeshes\";
-    static string pointsPath = @"..\..\..\..\pointsGenerated\";
+    static string fbxPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\testMeshes\"));
+    static string pointsPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\pointsGenerated\"));
+    static string QRDataPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\QRdata\"));
+    static string executablePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"));
+
+    static List<string> fbxFiles = new List<string>();
+    static List<string> points = new List<string>();
 
     static void Main(string[] args)
     {
-        // Obtiene el directorio de la carpeta BIMV.2
-        string basePath = AppDomain.CurrentDomain.BaseDirectory;
-        //string fbxPath = Path.GetFullPath(Path.Combine(basePath, @"..\..\..\..\testMeshes\"));
-
         // Rutas de los archivos GLB de las fases
         string phase1FilePath = Path.Combine(fbxPath, "Fase 1.glb");
         string phase2FilePath = Path.Combine(fbxPath, "Fase 2.glb");
-        string modelStudyPath = Path.Combine(fbxPath, "QR_Coordenadas", "ModeloDeEstudio.txt");
+        string modelStudyPath = Path.Combine(QRDataPath, "ModeloDeEstudio.txt");
 
         // Muestra las rutas para verificar
         Console.WriteLine("Ruta Fase 1 GLB: " + phase1FilePath);
         Console.WriteLine("Ruta Fase 2 GLB: " + phase2FilePath);
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
 
+        
+
         // Genera la nube de puntos
         GeneratePointCloud(phase1FilePath);
         GeneratePointCloud(phase2FilePath);
 
+        Console.Write("Press <Enter> to exit... ");
+        while (Console.ReadKey().Key != ConsoleKey.Enter) { }
+
+        /*
         // Configura la difusión UDP
         Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
         udpBroadcastThread.Start();
@@ -43,25 +50,21 @@ class Program
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
         HololensConection.AcceptConexionAndSendData(server, phase1FilePath, phase2FilePath, fbxPath, modelStudyPath);
+        */
     }
 
     static void GeneratePointCloud(string glbFilePath)
     {
         try
         {
-            string basePath = AppDomain.CurrentDomain.BaseDirectory;
-            string executablePath = Path.GetFullPath(Path.Combine(basePath, @"..\..\..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"));
-            Process process = new Process();
-            process.StartInfo.FileName = executablePath;
-            
-            Console.WriteLine($"\"..\\..\\..\\..\\testMeshes\\{Path.GetFileName(glbFilePath)}\"");
-            string GLBRelativePath = $"\"..\\..\\..\\..\\testMeshes\\{Path.GetFileName(glbFilePath)}\"";
-            string PointCloudRelPath = $"\"..\\..\\..\\..\\pointsGenerated\\{Path.GetFileName(glbFilePath)}";
+            Console.WriteLine(executablePath+" \""+glbFilePath+"\" \""+pointsPath+"\"");
 
-            process.StartInfo.Arguments = $"\"..\\..\\..\\..\\testMeshes\\{Path.GetFileName(glbFilePath)}\" " + PointCloudRelPath;
-            process.StartInfo.UseShellExecute = false;
-            process.StartInfo.RedirectStandardOutput = true;
-            process.StartInfo.RedirectStandardError = true;
+            System.Diagnostics.Process process = new System.Diagnostics.Process();
+            System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
+            startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
+            startInfo.FileName = "powershell.exe";
+            startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath}'\"";
+            process.StartInfo = startInfo;
             process.Start();
             process.WaitForExit();
             Console.WriteLine("Generación de nube de puntos completada.");
