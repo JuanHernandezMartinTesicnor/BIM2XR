@@ -38,7 +38,7 @@ class Program
         Console.Write("Press <Enter> to exit... ");
         while (Console.ReadKey().Key != ConsoleKey.Enter) { }
 
-        /*
+        
         // Configura la difusión UDP
         Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
         udpBroadcastThread.Start();
@@ -50,7 +50,6 @@ class Program
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
         HololensConection.AcceptConexionAndSendData(server, phase1FilePath, phase2FilePath, fbxPath, modelStudyPath);
-        */
     }
 
     static void GeneratePointCloud(string glbFilePath)
