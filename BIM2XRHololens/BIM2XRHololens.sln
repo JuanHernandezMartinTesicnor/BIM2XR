@@ -1,67 +1,69 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 11.00
-# Visual Studio 2010
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{d5b1ddeb-a8c0-1721-a7f4-931109814871}"
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35728.132 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{34E318F4-605D-4ABB-3172-617CACD12D50}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Examples", "Microsoft.MixedReality.Toolkit.Examples.csproj", "{52b0b3ef-ebac-548a-d781-bff84b3876e3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Examples", "Microsoft.MixedReality.Toolkit.Examples.csproj", "{CA32257D-797C-CBBF-35C7-8808EA726E5D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.UX.Interactables", "Microsoft.MixedReality.Toolkit.Demos.UX.Interactables.csproj", "{a880a9a8-49ee-ac3a-0566-4fbbcebc1912}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.UX.Interactables", "Microsoft.MixedReality.Toolkit.Demos.UX.Interactables.csproj", "{D73B07E9-DBD0-8C35-AF61-21BF30E6F1D6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.Audio", "Microsoft.MixedReality.Toolkit.Demos.Audio.csproj", "{9a19cea0-e278-4c3f-7157-685dc6faab3c}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.Audio", "Microsoft.MixedReality.Toolkit.Demos.Audio.csproj", "{1BB337F2-F23C-8742-F976-2D2AAA4F3166}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.Gltf", "Microsoft.MixedReality.Toolkit.Demos.Gltf.csproj", "{da83d6ef-4aad-9aee-0f2c-df84dda69c14}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.Gltf", "Microsoft.MixedReality.Toolkit.Demos.Gltf.csproj", "{654BB8E3-8CC1-80E3-1AE5-930736E46992}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Tools.Runtime", "Microsoft.MixedReality.Toolkit.Tools.Runtime.csproj", "{ac340205-9f6c-234f-bafb-c94ee8f10244}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Tools.Runtime", "Microsoft.MixedReality.Toolkit.Tools.Runtime.csproj", "{98DDCD52-E42D-7E8E-78BE-AD116BF9204F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.InspectorFields", "Microsoft.MixedReality.Toolkit.Demos.InspectorFields.csproj", "{1be63c97-46d5-1794-a14c-0f10d50fddfd}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.InspectorFields", "Microsoft.MixedReality.Toolkit.Demos.InspectorFields.csproj", "{93AF7E7F-F19F-39AB-C7CA-DEF2B1468913}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{f08d6d71-5957-57d9-0799-3e464a4dbb45}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{26194B6E-8C1D-A50B-888F-3BFF7B134EFE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.MSBuild", "Microsoft.MixedReality.Toolkit.MSBuild.csproj", "{489f6128-7e49-b394-9f79-64dfdd56ca1c}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.MSBuild", "Microsoft.MixedReality.Toolkit.MSBuild.csproj", "{9A41A853-18A9-C5FD-F67E-C88D9A169698}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Tools", "Microsoft.MixedReality.Toolkit.Tools.csproj", "{0f835f8c-6a6a-88d6-c26d-109776567195}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Tools", "Microsoft.MixedReality.Toolkit.Tools.csproj", "{C6272C22-01B2-011C-CC70-9236E64B5D8B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.StandardShader.Inspectors", "Microsoft.MixedReality.Toolkit.Demos.StandardShader.Inspectors.csproj", "{4c8f719f-f937-1de7-7160-4022980fc146}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.StandardShader.Inspectors", "Microsoft.MixedReality.Toolkit.Demos.StandardShader.Inspectors.csproj", "{E7692457-446A-9FAD-2932-19BB2571159A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EditorMigrationScripts", "EditorMigrationScripts.csproj", "{261ebe1e-50a7-f798-be8e-c964be9cc501}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EditorMigrationScripts", "EditorMigrationScripts.csproj", "{982EECF4-E12A-74F6-769E-658CE5ED1CA2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.InspectorFields.Inspectors", "Microsoft.MixedReality.Toolkit.Demos.InspectorFields.Inspectors.csproj", "{5570dde0-49ad-7258-2138-791882ed64ac}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.InspectorFields.Inspectors", "Microsoft.MixedReality.Toolkit.Demos.InspectorFields.Inspectors.csproj", "{5D477BDF-FF80-4349-60EB-70E841DAA9A4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.Gltf.Inspectors", "Microsoft.MixedReality.Toolkit.Demos.Gltf.Inspectors.csproj", "{148c138b-675e-3ef7-1b24-3e5dac26bc9e}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Microsoft.MixedReality.Toolkit.Demos.Gltf.Inspectors", "Microsoft.MixedReality.Toolkit.Demos.Gltf.Inspectors.csproj", "{2B4BB427-A64A-07B4-4EBE-450008787D53}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{d5b1ddeb-a8c0-1721-a7f4-931109814871}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{d5b1ddeb-a8c0-1721-a7f4-931109814871}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{52b0b3ef-ebac-548a-d781-bff84b3876e3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{52b0b3ef-ebac-548a-d781-bff84b3876e3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{a880a9a8-49ee-ac3a-0566-4fbbcebc1912}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{a880a9a8-49ee-ac3a-0566-4fbbcebc1912}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9a19cea0-e278-4c3f-7157-685dc6faab3c}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9a19cea0-e278-4c3f-7157-685dc6faab3c}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{da83d6ef-4aad-9aee-0f2c-df84dda69c14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{da83d6ef-4aad-9aee-0f2c-df84dda69c14}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{ac340205-9f6c-234f-bafb-c94ee8f10244}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{ac340205-9f6c-234f-bafb-c94ee8f10244}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1be63c97-46d5-1794-a14c-0f10d50fddfd}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1be63c97-46d5-1794-a14c-0f10d50fddfd}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{f08d6d71-5957-57d9-0799-3e464a4dbb45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{f08d6d71-5957-57d9-0799-3e464a4dbb45}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{489f6128-7e49-b394-9f79-64dfdd56ca1c}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{489f6128-7e49-b394-9f79-64dfdd56ca1c}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0f835f8c-6a6a-88d6-c26d-109776567195}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0f835f8c-6a6a-88d6-c26d-109776567195}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4c8f719f-f937-1de7-7160-4022980fc146}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4c8f719f-f937-1de7-7160-4022980fc146}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{261ebe1e-50a7-f798-be8e-c964be9cc501}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{261ebe1e-50a7-f798-be8e-c964be9cc501}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5570dde0-49ad-7258-2138-791882ed64ac}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5570dde0-49ad-7258-2138-791882ed64ac}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{148c138b-675e-3ef7-1b24-3e5dac26bc9e}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{148c138b-675e-3ef7-1b24-3e5dac26bc9e}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34E318F4-605D-4ABB-3172-617CACD12D50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34E318F4-605D-4ABB-3172-617CACD12D50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA32257D-797C-CBBF-35C7-8808EA726E5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA32257D-797C-CBBF-35C7-8808EA726E5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D73B07E9-DBD0-8C35-AF61-21BF30E6F1D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D73B07E9-DBD0-8C35-AF61-21BF30E6F1D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1BB337F2-F23C-8742-F976-2D2AAA4F3166}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1BB337F2-F23C-8742-F976-2D2AAA4F3166}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{654BB8E3-8CC1-80E3-1AE5-930736E46992}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{654BB8E3-8CC1-80E3-1AE5-930736E46992}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98DDCD52-E42D-7E8E-78BE-AD116BF9204F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98DDCD52-E42D-7E8E-78BE-AD116BF9204F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93AF7E7F-F19F-39AB-C7CA-DEF2B1468913}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93AF7E7F-F19F-39AB-C7CA-DEF2B1468913}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26194B6E-8C1D-A50B-888F-3BFF7B134EFE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26194B6E-8C1D-A50B-888F-3BFF7B134EFE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A41A853-18A9-C5FD-F67E-C88D9A169698}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A41A853-18A9-C5FD-F67E-C88D9A169698}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6272C22-01B2-011C-CC70-9236E64B5D8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6272C22-01B2-011C-CC70-9236E64B5D8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7692457-446A-9FAD-2932-19BB2571159A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7692457-446A-9FAD-2932-19BB2571159A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{982EECF4-E12A-74F6-769E-658CE5ED1CA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{982EECF4-E12A-74F6-769E-658CE5ED1CA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D477BDF-FF80-4349-60EB-70E841DAA9A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D477BDF-FF80-4349-60EB-70E841DAA9A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B4BB427-A64A-07B4-4EBE-450008787D53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B4BB427-A64A-07B4-4EBE-450008787D53}.Debug|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

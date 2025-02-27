@@ -1,3 +1,4 @@
+using Microsoft.MixedReality.Toolkit;
 using Microsoft.MixedReality.Toolkit.UI;
 using TMPro;
 using UnityEngine;
@@ -37,16 +38,32 @@ public class StateManagerTest : MonoBehaviour
     [SerializeField]
     private TMP_Text _exportText;
     [SerializeField]
+    private GameObject _meshesParent;
+    private Vector3 _initMeshesPos;
+    private Quaternion _initMeshesRot;
     private RegManagerTest _registrationManager;
+    private HL2CloudUpdater _cloudUpdater;
+    // For test
+    [SerializeField]
+    private CandidateSimulator _candidateSimulator;
     // Debug
     [SerializeField]
-    private DebugConsole _console;
-    [SerializeField]
     private Transform _cameraTransform;
+    private ExportResults _exportResults;
 
+    private void Awake()
+    {
+        _cloudUpdater = new HL2CloudUpdater();
+        _registrationManager = new RegManagerTest();
+        _exportResults = new ExportResults();
+
+        _registrationManager.Init();
+        _cloudUpdater.Init();
+    }
 
     private void Start()
     {
+        // GUI
         _pointCloud.SetActive(showCloud);
         _debugConsole.SetActive(debug);
         _exportButton.SetActive(debug);
@@ -55,7 +72,34 @@ public class StateManagerTest : MonoBehaviour
         UpdateButtonText(ref _captureCloudText, captureCloudDisabledTitle, "Iniciar captura de la nube de puntos con las Hololens 2");
         UpdateButtonText(ref _debugText, "Debug", "Mostrar consola de debug");
         UpdateButtonText(ref _exportText, "Exportar PLY", "Exporta las nubes de puntos obtenidas por el registro");
+
+        // PCD generation
+        _candidateSimulator.CreateCandidatesPCDs();
+        _candidateSimulator.UploadPCDs(ref _registrationManager);
+
+        // Store inital position and rotation of the candidate meshes
+        _initMeshesPos = _meshesParent.transform.position;
+        _initMeshesRot = _meshesParent.transform.rotation;
     }
+
+    private void LateUpdate()
+    {
+        if (!captureCloud) return;
+
+        Vector3[] newPoints = _cloudUpdater.GetNewPoints();
+
+        if (newPoints.Length == 0) return;
+        
+        Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);
+
+        if (showCloud)
+        {
+            _pointCloud.GetComponent<PointCloudRenderer>().AddPoints(ref cleanPoints);
+        }
+        
+    }
+
+    #region Button Callbacks
 
     public void ToggleShowCloud()
     {
@@ -65,13 +109,14 @@ public class StateManagerTest : MonoBehaviour
         if (showCloud)
         {
             UpdateButtonText(ref _showCloudText, showCloudEnabledTitle, "Ocultar nube de puntos capturada");
-            //_registrationManager.CleanTargetPointCloud(1);
+
             Vector3[] pcd = _registrationManager.GetTargetPCD();
-            _pointCloud.GetComponent<PointCloudRenderer>().AddPoints(ref pcd, Color.gray);
+            _pointCloud.GetComponent<PointCloudRenderer>().AddPoints(ref pcd);
         }
         else
         {
             UpdateButtonText(ref _showCloudText, showCloudDisabledTitle, "Visualizar nube de puntos capturada");
+            _pointCloud.GetComponent<PointCloudRenderer>().Clear();
         }
     }
 
@@ -95,7 +140,7 @@ public class StateManagerTest : MonoBehaviour
         _exportButton.SetActive(debug);
         if (debug)
         {
-            _console.Println(_cameraTransform.position.ToString());
+            Debug.Log(_cameraTransform.position.ToString());
             UpdateButtonText(ref _debugText, "Debug", "Ocultar consola de debug");
         }
         else
@@ -104,29 +149,28 @@ public class StateManagerTest : MonoBehaviour
         }
     }
 
-    public void RegistrationStateTrue()
+    public void StartRegistration()
     {
-        registrationState = true;
-        _registrationButton.enabled = false;
+        // Compute transform matrix
+        Matrix4x4 transformMatrix = _registrationManager.Registration();
 
-        UpdateButtonText(ref _registrationText, registrationTitle, "Registrando...");
-    }
+        // Apply computed transform to the meshes parent.
+        _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);
+        _meshesParent.transform.rotation = transformMatrix.rotation * _initMeshesRot;
 
-    public void RegistrationStateFalse()
-    {
-        registrationState = false;
-        _registrationButton.enabled = true;
-
-        UpdateButtonText(ref _registrationText, registrationTitle, "Registrar la nube capturada con las distintas salas");
+        // Make meshes visible
+        _meshesParent.SetChildrenActive(true);
     }
 
     public void ExportPLY()
     {
-        _registrationManager.ExportRegistrationResult();
+        _exportResults.ExportRegistrationResult(ref _registrationManager);
     }
 
     private void UpdateButtonText(ref TMP_Text text, string title, string subtitle = "")
     {
         text.text = title;
     }
+
+    #endregion
 }

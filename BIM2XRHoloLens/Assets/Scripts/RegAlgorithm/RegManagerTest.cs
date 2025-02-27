@@ -12,59 +12,78 @@ using BIM2XRUnityPlugin;
 
 public class RegManagerTest : MonoBehaviour
 {
-    public int maxPointsCount = 5000;
-    public int regularGridSize = 100;
-
+    private int regularGridSize = 100;
     private List<Vector3> _targetPCD;
-    private List<Vector3[]> _candidatePCDs;
-    [SerializeField]
-    private List<GameObject> _candidateMeshes;
-    private List<Vector3> _candidateInitPos;
-    private List<Quaternion> _candidateInitRot;
-    [SerializeField]
-    private StateManagerTest _stateManager;
-    [SerializeField]
-    private DebugConsole debugConsole;
     private int _selectedCandidate = -1;
     private Matrix4x4 transformMatrix;
     private int[] _regularGrid;
-    [SerializeField]
-    private PointCloudRenderer _pointCloudRenderer;
+    private int _candidateCount = 0;
 #if ENABLE_WINMD_SUPPORT
     private PCDRegistration pcdRegistration;
 #endif
 
-    private void Awake()
+    public void Init()
     {
         _targetPCD = new List<Vector3>();
-        _candidatePCDs = new List<Vector3[]>();
-        //_candidateMeshes = new List<GameObject>();
-        _candidateInitPos = new List<Vector3>();
-        _candidateInitRot = new List<Quaternion>();
         _regularGrid = new int[regularGridSize * regularGridSize * regularGridSize];
         for (int i = 0; i < _regularGrid.Length; i++)
             _regularGrid[i] = -1;
-    }
-    private void Start()
-    {
+
 #if ENABLE_WINMD_SUPPORT
         pcdRegistration = new PCDRegistration();
 #endif
-        // Test function
-        CreateCandidatesPCDs();
-
-        // Only for this test. Should be called when candidate pcd have been uploaded.
-        UpdateCandidatePCDs();
-
-        for (int i = 0; i < _candidateMeshes.Count; i++)
-        {
-            _candidateMeshes[i].SetActive(false);
-        }
     }
 
-    public Vector3[] AppendCleanToTarget(ref Vector3[] points)
+    #region Getters & Setters
+
+    public Vector3[] GetTargetPCD()
     {
-        debugConsole.Println("Cleaning a " + _targetPCD.Count + " point cloud");
+        return _targetPCD.ToArray();
+    }
+
+    public Vector3[] GetCandidatePCD(int index)
+    {
+        float[] points = new float[0];
+
+#if ENABLE_WINMD_SUPPORT
+        points = pcdRegistration.GetCandidatePCD(index);
+#endif
+        if (points.Length == 0)
+            return new Vector3[0];
+
+        Vector3[] candidate = new Vector3[points.Length / 3];
+
+        for (int i = 0; i < candidate.Length; i++)
+        {
+            candidate[i] = new Vector3(points[i + 0], points[i + 1], points[i + 2]);
+        }
+
+        return candidate;
+    }
+
+    public int GetSelectedCandidate()
+    {
+        return _selectedCandidate;
+    }
+
+    public Matrix4x4 GetTransformMatrix()
+    {
+        return transformMatrix;
+    }
+
+    public void SetCandidate(ref Double[] points)
+    {
+#if ENABLE_WINMD_SUPPORT
+        pcdRegistration.AddCandidatePCD(points);
+        _candidateCount++;
+#endif
+    }
+
+    #endregion
+
+    public Vector3[] AppendToTarget(ref Vector3[] points)
+    {
+        Debug.Log("Cleaning a " + _targetPCD.Count + " point cloud");
 
         List<Vector3> cleanPoints = new List<Vector3>();
 
@@ -87,92 +106,12 @@ public class RegManagerTest : MonoBehaviour
 
         _targetPCD.AddRange(cleanPoints.ToArray());
 
-        debugConsole.Println("New point cloud has " + _targetPCD.Count + " points");
+        Debug.Log("New point cloud has " + _targetPCD.Count + " points");
 
         return cleanPoints.ToArray();
     }
 
-    public void AppendToTarget(ref Vector3[] points)
-    {
-        Vector3[] vector3s = AppendCleanToTarget(ref points);
-        _pointCloudRenderer.AddPoints(ref vector3s, Color.gray);
-    }
-
-    public Vector3[] GetTargetPCD()
-    {
-        return _targetPCD.ToArray();
-    }
-
-    public void CreateCandidatesPCDs()
-    {
-        for (int i = 0; i < _candidateMeshes.Count; ++i)
-        {
-            var transform = _candidateMeshes[i].transform;
-            var triangles = _candidateMeshes[i].GetComponent<MeshFilter>().mesh.triangles;
-            var vertices = _candidateMeshes[i].GetComponent<MeshFilter>().mesh.vertices;
-
-            _candidateInitPos.Add(transform.position);
-            _candidateInitRot.Add(transform.rotation);
-            _candidatePCDs.Add(new Vector3[maxPointsCount]);
-
-            float invTotalArea = 0.0f;
-            float[] areas = new float[triangles.Length / 3];
-
-            // Compute every triangle and total mesh surface area
-            for (int j = 0; j < triangles.Length; j += 3)
-            {
-                Vector3 a = transform.TransformPoint(vertices[triangles[j + 0]]);
-                Vector3 b = transform.TransformPoint(vertices[triangles[j + 1]]);
-                Vector3 c = transform.TransformPoint(vertices[triangles[j + 2]]);
-
-                Vector3 ab = b - a;
-                Vector3 ac = c - a;
-
-                areas[j / 3] = Vector3.Cross(ab, ac).magnitude * 0.5f;
-                invTotalArea += areas[j / 3];
-            }
-
-            invTotalArea = 1.0f / invTotalArea;
-
-            // Compute point cloud from triangle mesh
-            float error = 0.0f;
-            int pointsCount = 0;
-            for (int j = 0; j < areas.Length; j++)
-            {
-                float fWallPoints = areas[j] * invTotalArea * (float)maxPointsCount;
-                float rWallPoints = Mathf.Round(fWallPoints + error);
-                error += fWallPoints - rWallPoints;
-
-                Vector3 a = transform.TransformPoint(vertices[triangles[3 * j + 0]]);
-                Vector3 b = transform.TransformPoint(vertices[triangles[3 * j + 1]]);
-                Vector3 c = transform.TransformPoint(vertices[triangles[3 * j + 2]]);
-
-                Vector3 ab = b - a;
-                Vector3 ac = c - a;
-
-                for (int k = 0; k < (int)rWallPoints; k++)
-                {
-                    float u = UnityEngine.Random.Range(0.0f, 1.0f);
-                    float v = UnityEngine.Random.Range(0.0f, 1.0f);
-
-                    if (u + v > 1.0f)
-                    {
-                        u = 1.0f - u;
-                        v = 1.0f - v;
-                    }
-
-                    float w = 1.0f - u - v;
-
-                    _candidatePCDs[i][k + pointsCount] = a * u + b * v + c * w;
-                    //normals[j + pointsCount] = Vector3.Cross(ab, ac).normalized;
-                }
-
-                pointsCount += (int)rWallPoints;
-            }
-        }
-    }
-
-    public void UpdateTargetPCD()
+    private void UpdateTargetPCD()
     {
         double[] pluginPoints = new double[_targetPCD.Count * 3];
 
@@ -188,25 +127,8 @@ public class RegManagerTest : MonoBehaviour
 #endif
     }
 
-    public void UpdateCandidatePCDs()
-    {
-        foreach (var pcd in _candidatePCDs)
-        {
-            double[] pluginPoints = new double[pcd.Length * 3];
-
-            for (int i = 0; i < pcd.Length; i++)
-            {
-                pluginPoints[3 * i + 0] = pcd[i].x;
-                pluginPoints[3 * i + 1] = pcd[i].y;
-                pluginPoints[3 * i + 2] = pcd[i].z;
-            }
-
-#if ENABLE_WINMD_SUPPORT
-            pcdRegistration.AddCandidatePCD(pluginPoints);
-#endif
-        }
-    }
-
+    // Esto debe controlarlo otro script
+    /*
     private void UpdateCandidateTransforms(ref Matrix4x4 transform)
     {
         for (int i = 0; i < _candidateMeshes.Count; i++)
@@ -216,41 +138,16 @@ public class RegManagerTest : MonoBehaviour
             _candidateMeshes[i].SetActive(true);
         }
     }
+    */
 
-    public async void RegistrationAsync()
+    public Matrix4x4 Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9)
     {
-        _stateManager.RegistrationStateTrue();
-        try
-        {
-            await Task.Run(() => Registration(0.15, 0.9));
-        }
-        catch
-        {
-            //Debug.Log("Error");
-        }
-        _stateManager.RegistrationStateFalse();
-    }
-
-    public void Registration()
-    {
-        try
-        {
-            Registration(0.15, 0.9);
-        }
-        catch
-        {
-            debugConsole.Println("Error runnig registration");
-        }
-    }
-
-    public void Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9)
-    {
-        debugConsole.Println("Starting registration");
+        Debug.Log("Starting registration");
 
         // Update target pcd in the plugin side
         UpdateTargetPCD();
 
-        double[] transform = new double[16 * _candidatePCDs.Count];
+        double[] transform = new double[16 * _candidateCount];
         float[] fitness;
 #if ENABLE_WINMD_SUPPORT
         fitness = pcdRegistration.RANSAC(transform, voxelSize, correspondenceEdgeLength);
@@ -262,7 +159,7 @@ public class RegManagerTest : MonoBehaviour
 
         for (int i = 0; i < fitness.Length; i++)
         {
-            debugConsole.Println(_candidateMeshes[i].name + " result: " + fitness[i]);
+            Debug.Log(i + " result: " + fitness[i]);
             if (fitness[i] > bestFit)
             {
                 bestFit = fitness[i];
@@ -303,71 +200,11 @@ public class RegManagerTest : MonoBehaviour
         }
         transformMatrix = transformMat * transformMatICP;
 
-        //debugText.text += "Matrix4x4:\n" + transformMat.ToString() + "\n";
-        //debugText.text += "Fitness: " + fitness[0].ToString() + "\n";
+        Debug.Log("Registration done");
+        Debug.Log("\n" + transformMatrix.ToString());
+        Debug.Log("Fitness: " + bestFit);
+        Debug.Log("Fitness ICP: " + fitnessICP);
 
-        UpdateCandidateTransforms(ref transformMatrix);
-        _stateManager.RegistrationStateFalse();
-
-        debugConsole.Println("Registration done");
-        debugConsole.Println("\n" + transformMatrix.ToString());
-        debugConsole.Println("Fitness: " + bestFit);
-        debugConsole.Println("Fitness ICP: " + fitnessICP);
-    }
-
-    public void ExportRegistrationResult()
-    {
-        if (_selectedCandidate == -1)
-        {
-            debugConsole.Println("ERROR: ¡No hay ningún resultado que exportar!");
-            return;
-        }
-
-        string date = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
-        string targetPath = Application.persistentDataPath + "/target-" + date + ".ply";
-        string candidatePath = Application.persistentDataPath + "/candidate-" + date + ".ply";
-
-        StreamWriter writer = new StreamWriter(targetPath);
-
-        WritePLYHeader(ref writer, _targetPCD.Count);
-
-        for (int i = 0; i < _targetPCD.Count; i++)
-        {
-            writer.WriteLine(_targetPCD[i].x + " " + _targetPCD[i].y + " " + _targetPCD[i].z);
-        }
-
-        writer.Close();
-
-        writer = new StreamWriter(candidatePath);
-
-        WritePLYHeader(ref writer, _candidatePCDs[_selectedCandidate].Length);
-
-        for (int i = 0; i < _candidatePCDs[_selectedCandidate].Length; i++)
-        {
-            Vector3 point = transformMatrix.MultiplyPoint(_candidatePCDs[_selectedCandidate][i]);
-            writer.WriteLine(point.x + " " + point.y + " " + point.z);
-        }
-
-        writer.Close();
-
-        debugConsole.Println("Results exported successfully");
-    }
-
-    void WritePLYHeader(ref StreamWriter writer, int pointsCount)
-    {
-        // Magic number
-        writer.WriteLine("ply");
-        // Format
-        writer.WriteLine("format ascii 1.0");
-        // Comment
-        writer.WriteLine("comment Created in BIM2XR Unity App");
-        // Add element
-        writer.WriteLine("element vertex " + pointsCount);
-        // Add properties
-        writer.WriteLine("property float x");
-        writer.WriteLine("property float y");
-        writer.WriteLine("property float z");
-        // End header
-        writer.WriteLine("end_header");
+        return transformMatrix;
     }
 }

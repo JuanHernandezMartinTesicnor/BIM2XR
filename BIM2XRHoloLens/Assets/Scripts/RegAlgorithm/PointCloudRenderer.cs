@@ -6,7 +6,7 @@ public class PointCloudRenderer : MonoBehaviour
     public GameObject chunckElem;
     List<GameObject> chuncks = new List<GameObject>();
 
-    public void AddPoints(ref Vector3[] arrVertices, Color pointColor)
+    public void AddPoints(ref Vector3[] arrVertices)
     {
         GameObject chunck = Instantiate(chunckElem, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, this.gameObject.transform);
         chunck.transform.parent = transform;
@@ -15,7 +15,7 @@ public class PointCloudRenderer : MonoBehaviour
         chunck.transform.localScale = Vector3.one;
         chuncks.Add(chunck);
 
-        chunck.GetComponent<PCDElemRenderer>().AddPoints(ref arrVertices, pointColor);
+        chunck.GetComponent<PCDElemRenderer>().AddPoints(ref arrVertices);
     }
 
     public void Clear()
