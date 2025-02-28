@@ -163,7 +163,7 @@ internal class HololensConection
             }
 
             // Detener la difusión si toda la información ha sido enviada
-            if (glbFilesRemaining == 0 && positionAndRotationSent && pointDataSent)
+            if (glbFilesRemaining <= 0 && positionAndRotationSent && pointDataSent)
             {
                 stopBroadcasting = true;
             }

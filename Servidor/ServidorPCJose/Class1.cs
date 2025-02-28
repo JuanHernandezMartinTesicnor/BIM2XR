@@ -33,9 +33,6 @@ class Program
         // Genera la nube de puntos
         GeneratePointCloud(fbxFiles[0]);
 
-        //Console.Write("Press <Enter> to exit... ");
-        //while (Console.ReadKey().Key != ConsoleKey.Enter) { }
-
         // Configura la difusión UDP
         Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
         udpBroadcastThread.Start();
@@ -47,6 +44,9 @@ class Program
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
         HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath, pointsPath);
+
+        Console.Write("Press <Enter> to exit... ");
+        while (Console.ReadKey().Key != ConsoleKey.Enter) { }
 
     }
 
