@@ -19,12 +19,14 @@ class Program
     {
         // Rutas de los archivos GLB de las fases
         fbxFiles = GetAllFilesInFolder(fbxPath);
-        string modelStudyPath = Path.Combine(QRDataPath, "ModeloDeEstudio.txt");
+
+        List<string> QRDataFiles = GetAllFilesInFolder(fbxPath);
+        string modelStudyPath = QRDataFiles[0];	
 
         // Muestra las rutas para verificar
         for (int i = 0; i < fbxFiles.Count; i++)
         {
-            Console.WriteLine("Ruta Fase " + (i+1) + " GLB: " + fbxFiles[i]);
+            Console.WriteLine("Ruta Fase " + (i + 1) + " GLB: " + fbxFiles[i]);
         }
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
 
@@ -45,7 +47,7 @@ class Program
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
         HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath, pointsPath);
-        
+
     }
 
     static void GeneratePointCloud(string glbFilePath)
@@ -68,9 +70,10 @@ class Program
         }
     }
 
-    static List<string> GetAllFilesInFolder(string folder)
+    public static List<string> GetAllFilesInFolder(string folder)
     {
         List<string> filesInFolder = new List<string>();
+
 
         if (Directory.Exists(folder))
         {

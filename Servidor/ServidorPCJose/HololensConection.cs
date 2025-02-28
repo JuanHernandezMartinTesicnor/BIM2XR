@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.IO;
+using System.Security.Cryptography.X509Certificates;
 
 
 internal class HololensConection
@@ -94,17 +95,8 @@ internal class HololensConection
                 return;
             }
 
-            string coordinatesFileName = File.ReadAllLines(modelStudyPath)[0].Trim();
-            string coordinatesFilePath = Path.Combine(fbxPath, "QR_Coordenadas", coordinatesFileName);
-
-            if (!File.Exists(coordinatesFilePath))
-            {
-                Console.WriteLine("El archivo de coordenadas no se encuentra en la ruta especificada: " + coordinatesFilePath);
-                return;
-            }
-
             // Leer las posiciones y rotaciones desde el archivo
-            string[] coordinatesAndRotations = File.ReadAllLines(coordinatesFilePath);
+            string[] coordinatesAndRotations = File.ReadAllLines(modelStudyPath);
             if (coordinatesAndRotations.Length < 6)
             {
                 Console.WriteLine("El archivo de coordenadas no tiene el formato esperado.");
@@ -131,6 +123,7 @@ internal class HololensConection
     public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string modelStudyPath, string pointsPath)
     {
         bool positionAndRotationSent = false;
+        bool pointDataSent = false;
         int glbFilesRemaining = fbxFiles.Count;
 
         while (!stopBroadcasting)
@@ -145,15 +138,23 @@ internal class HololensConection
                 {
                     int nextGLBFileIndex = fbxFiles.Count - glbFilesRemaining;
                     SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
-
+                    Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
 
                     //enviar nube de puntos para cada GLB
                 }
-                else
+                else if(!positionAndRotationSent)
                 {
                     SendPositionAndRotationData(client, fbxPath, modelStudyPath);
                     positionAndRotationSent = true;
+                    Console.WriteLine("posicion y rotacion enviado");
                 }
+                else if(!pointDataSent)
+                {
+                    sendPointData(server, pointsPath);
+                    pointDataSent = true;
+                    Console.WriteLine("puntos enviados");
+                }
+
                 client.Close();
             }
             catch (Exception ex)
@@ -162,13 +163,24 @@ internal class HololensConection
             }
 
             // Detener la difusión si toda la información ha sido enviada
-            if (glbFilesRemaining == 0 && positionAndRotationSent)
+            if (glbFilesRemaining == 0 && positionAndRotationSent && pointDataSent)
             {
                 stopBroadcasting = true;
             }
 
             glbFilesRemaining--;
             Thread.Sleep(500); // Esperar 0.5 segundos antes de aceptar la siguiente conexión
+        }
+    }
+
+
+    public static void sendPointData(TcpListener server, string pointsPath)
+    {
+        List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
+
+        for (int i = 0; i < pointFiles.Count; i++)
+        {
+            Console.WriteLine(pointFiles[i]);
         }
     }
 }
