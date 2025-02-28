@@ -128,7 +128,7 @@ internal class HololensConection
         }
     }
 
-    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string modelStudyPath)
+    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string modelStudyPath, string pointsPath)
     {
         bool positionAndRotationSent = false;
         int glbFilesRemaining = fbxFiles.Count;
@@ -145,6 +145,9 @@ internal class HololensConection
                 {
                     int nextGLBFileIndex = fbxFiles.Count - glbFilesRemaining;
                     SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
+
+
+                    //enviar nube de puntos para cada GLB
                 }
                 else
                 {

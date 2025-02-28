@@ -13,9 +13,7 @@ class Program
     static string pointsPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\pointsGenerated\"));
     static string QRDataPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\QRdata\"));
     static string executablePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"));
-
     static List<string> fbxFiles = new List<string>();
-    static List<string> points = new List<string>();
 
     static void Main(string[] args)
     {
@@ -31,13 +29,10 @@ class Program
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
 
         // Genera la nube de puntos
-        for (int i = 0; i < fbxFiles.Count; i++)
-        {
-            GeneratePointCloud(fbxFiles[i]);
-        }
+        GeneratePointCloud(fbxFiles[0]);
 
-        Console.Write("Press <Enter> to exit... ");
-        while (Console.ReadKey().Key != ConsoleKey.Enter) { }
+        //Console.Write("Press <Enter> to exit... ");
+        //while (Console.ReadKey().Key != ConsoleKey.Enter) { }
 
         // Configura la difusión UDP
         Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
@@ -49,7 +44,7 @@ class Program
         Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...");
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
-        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath);
+        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath, pointsPath);
         
     }
 
@@ -57,21 +52,11 @@ class Program
     {
         try
         {
-            string glbFileName = Path.GetFileName(glbFilePath);
-            glbFileName = glbFileName.Substring(0, glbFileName.Length - 4);
-            glbFileName = glbFileName.Replace(" ", "");
-            Console.WriteLine(glbFileName);
-
-            if (!Directory.Exists(pointsPath + glbFileName))
-            {
-                Directory.CreateDirectory(pointsPath + glbFileName);
-            }
-
             System.Diagnostics.Process process = new System.Diagnostics.Process();
             System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
             startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
             startInfo.FileName = "powershell.exe";
-            startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath + glbFileName + "\\"}'\"";
+            startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath}'\"";
             process.StartInfo = startInfo;
             process.Start();
             process.WaitForExit();
