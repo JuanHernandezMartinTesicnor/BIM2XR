@@ -44,6 +44,7 @@ class Program
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
         HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath, pointsPath);
+        //HololensConection.sendPointData(server, pointsPath);
 
         Console.Write("Press <Enter> to exit... ");
         while (Console.ReadKey().Key != ConsoleKey.Enter) { }
@@ -81,7 +82,7 @@ class Program
             foreach (string file in files)
             {
                 string newFilePath = file.Replace(folder, "").TrimStart(Path.DirectorySeparatorChar);
-                newFilePath = Path.Combine(fbxPath, newFilePath);
+                newFilePath = Path.Combine(folder, newFilePath);
                 filesInFolder.Add(newFilePath);
             }
         }

@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;
+using System.Globalization;
 
 
 internal class HololensConection
@@ -139,8 +140,6 @@ internal class HololensConection
                     int nextGLBFileIndex = fbxFiles.Count - glbFilesRemaining;
                     SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
                     Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
-
-                    //enviar nube de puntos para cada GLB
                 }
                 else if(!positionAndRotationSent)
                 {
@@ -177,14 +176,78 @@ internal class HololensConection
     public static void sendPointData(TcpListener server, string pointsPath)
     {
         List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
+        List<List<double>> allPoints = new List<List<double>>();
 
-        for (int i = 0; i < pointFiles.Count; i++)
+        foreach (var filePath in pointFiles)
         {
-            Console.WriteLine(pointFiles[i]);
+            Console.WriteLine(filePath);
+            ReadBinaryPlyFile(filePath, allPoints);
+        }
+
+        PrintPointsSummary(allPoints);
+    }
+
+    private static void ReadBinaryPlyFile(string filePath, List<List<double>> allPoints)
+    {
+        using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
+        using (var reader = new BinaryReader(stream))
+        {
+            bool headerEnded = false;
+            int vertexCount = 0;
+
+            while (!headerEnded)
+            {
+                string line = ReadAsciiLine(reader);
+                if (line.StartsWith("element vertex"))
+                {
+                    var parts = line.Split(' ');
+                    vertexCount = int.Parse(parts[2]);
+                }
+                else if (line.Trim() == "end_header")
+                {
+                    headerEnded = true;
+                }
+            }
+
+            for (int i = 0; i < vertexCount; i++)
+            {
+                double x = reader.ReadDouble();
+                double y = reader.ReadDouble();
+                double z = reader.ReadDouble();
+
+                reader.ReadDouble(); // nx
+                reader.ReadDouble(); // ny
+                reader.ReadDouble(); // nz
+
+                reader.ReadByte(); // red
+                reader.ReadByte(); // green
+                reader.ReadByte(); // blue
+
+                allPoints.Add(new List<double> { x, y, z });
+            }
+        }
+    }
+
+    private static string ReadAsciiLine(BinaryReader reader)
+    {
+        List<byte> bytes = new List<byte>();
+        byte b;
+        while ((b = reader.ReadByte()) != '\n')
+        {
+            bytes.Add(b);
+        }
+        return System.Text.Encoding.ASCII.GetString(bytes.ToArray());
+    }
+
+    public static void PrintPointsSummary(List<List<double>> points)
+    {
+        Console.WriteLine($"Total points: {points.Count}");
+        if (points.Count > 0)
+        {
+            var first = points[0];
+            Console.WriteLine($"First point: x={first[0]}, y={first[1]}, z={first[2]}");
         }
     }
 }
-
-
 
 
