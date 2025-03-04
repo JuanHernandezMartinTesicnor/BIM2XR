@@ -87,6 +87,7 @@ public class DataReceiver : MonoBehaviour
         }
 
         yield return ReceivePositionAndRotationData();
+        yield return ReceivePointsData();
 
         if (models.Count > 0)
         {
@@ -159,6 +160,8 @@ public class DataReceiver : MonoBehaviour
         UnityEngine.Debug.Log($"Modelo GLB {phaseName} recibido y cargado con éxito.");
     }
 
+    
+
     private IEnumerator ReceivePositionAndRotationData()
     {
         TcpClient client = null;
@@ -202,6 +205,11 @@ public class DataReceiver : MonoBehaviour
             if (client != null) client.Close();
         }
 
+        yield return null;
+    }
+
+    private IEnumerator ReceivePointsData()
+    {
         yield return null;
     }
 

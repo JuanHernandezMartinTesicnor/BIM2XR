@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;
 using System.Globalization;
+using System.Reflection;
 
 
 internal class HololensConection
@@ -141,15 +142,15 @@ internal class HololensConection
                     SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
                     Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
                 }
-                else if(!positionAndRotationSent)
+                else if (!positionAndRotationSent)
                 {
                     SendPositionAndRotationData(client, fbxPath, modelStudyPath);
                     positionAndRotationSent = true;
                     Console.WriteLine("posicion y rotacion enviado");
                 }
-                else if(!pointDataSent)
+                else if (!pointDataSent)
                 {
-                    sendPointData(server, pointsPath);
+                    sendPointData(client, pointsPath);
                     pointDataSent = true;
                     Console.WriteLine("puntos enviados");
                 }
@@ -173,10 +174,11 @@ internal class HololensConection
     }
 
 
-    public static void sendPointData(TcpListener server, string pointsPath)
+    public static void sendPointData(TcpClient client, string pointsPath)
     {
         List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
         List<List<double>> allPoints = new List<List<double>>();
+
 
         foreach (var filePath in pointFiles)
         {
@@ -184,7 +186,16 @@ internal class HololensConection
             ReadBinaryPlyFile(filePath, allPoints);
         }
 
-        PrintPointsSummary(allPoints);
+
+        string pointData = CompressPointsToString(allPoints);
+
+        NetworkStream stream = client.GetStream();
+        StreamWriter writer = new StreamWriter(stream);
+        writer.WriteLine(pointData);
+        writer.Flush();
+
+
+        Console.WriteLine($"Total points: {allPoints.Count}");
     }
 
     private static void ReadBinaryPlyFile(string filePath, List<List<double>> allPoints)
@@ -239,14 +250,14 @@ internal class HololensConection
         return System.Text.Encoding.ASCII.GetString(bytes.ToArray());
     }
 
-    public static void PrintPointsSummary(List<List<double>> points)
+    public static string CompressPointsToString(List<List<double>> points)
     {
-        Console.WriteLine($"Total points: {points.Count}");
-        if (points.Count > 0)
+        StringBuilder sb = new StringBuilder(points.Count * 24); // Estimación ligera
+        foreach (var point in points)
         {
-            var first = points[0];
-            Console.WriteLine($"First point: x={first[0]}, y={first[1]}, z={first[2]}");
+            sb.AppendFormat(CultureInfo.InvariantCulture, "{0},{1},{2};", point[0], point[1], point[2]);
         }
+        return sb.ToString();
     }
 }
 
