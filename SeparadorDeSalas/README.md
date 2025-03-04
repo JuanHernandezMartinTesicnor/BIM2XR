@@ -50,14 +50,5 @@ dependencies
     └───lib
 ```
   
-- Editar el archivo *dependencies/open3d/include/Open3D.h* y añadir la definición ```#ifndef OPEN3D_NO_GRAPHICS ... #endif```. Es necesario recoger todos los ```#includes "open3d/visualization/..."```.
-  Ejemplo:
-  ```
-  #ifndef OPEN3D_NO_GRAPHICS
-  #include "open3d/visualization/gui/Application.h"
-  #include "open3d/visualization/gui/Button.h"
-  ...
-  #endif // !OPEN3D_NO_GRAPHICS
-  ```
 
 Es posible que se puedan usar versiones distintas a las requeridas pero no se garantiza que estas funcionen.
