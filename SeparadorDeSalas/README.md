@@ -22,8 +22,34 @@ Para poder trabajar en este proyecto hay que seguir los siguientes pasos para po
 
 - Clonar este repositorio ```git clone https://github.com/JuanHernandezMartinTesicnor/Separador-de-salas.git```
 - Descargar [Embree 4.3.1](https://github.com/RenderKit/embree/releases) y añadir el contenido del archivo comprimido dentro de *dependencies/embree*.
-- Descargar [Open3D 0.18.0](https://github.com/isl-org/Open3D/releases) y añadir el contenido del archivo comprimido dentro de *dependencies/open3d*.
-- Descargar [Eigen 3.4.0](https://gitlab.com/libeigen/eigen/-/releases) y añadir la carpeta *Eigen*, que se encuentra en el archivo comprimido, dendro de *dependencies/eigen*.
+- Descargar [Open3D 0.18.0](https://github.com/isl-org/Open3D/releases) y añadir el contenido de la carpeta "*open3d-devel-windows-amd64-0.18.0*" (o similar) del archivo comprimido dentro de *dependencies/open3d*.
+- Descargar [Eigen 3.4.0](https://gitlab.com/libeigen/eigen/-/releases) y añadir la carpeta "*Eigen*", que se encuentra dentro de la carpeta "*eigen-3.4.0*" en el archivo comprimido, dendro de *dependencies/eigen*.
+
+La estructura del directorio "*dependencies*" tiene que verse de la siguiente manera:
+```
+dependencies
+├───eigen
+│   └───Eigen
+│       └───...
+├───embree
+│   ├───bin
+│   │   └───...
+│   ├───doc
+│   ├───include
+│   │   └───...
+│   ├───lib
+│   │   └───...
+│   └───src
+│       └───...
+└───open3d
+    ├───bin
+    │   └───...
+    ├───CMake
+    ├───include
+    │   └───...
+    └───lib
+```
+  
 - Editar el archivo *dependencies/open3d/include/Open3D.h* y añadir la definición ```#ifndef OPEN3D_NO_GRAPHICS ... #endif```. Es necesario recoger todos los ```#includes "open3d/visualization/..."```.
   Ejemplo:
   ```
