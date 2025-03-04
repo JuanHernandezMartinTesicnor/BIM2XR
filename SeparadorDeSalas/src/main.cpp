@@ -1,10 +1,4 @@
 
-/*
-* Open3D.h has been modified to add a "no graphics" mode. 
-* Define OPEN3D_NO_GRAPHICS to avoid including OpenGL dependencies.
-* OPEN3D_NO_GRAPHICS is defined in the properties menu for "RoomDivision" solution.
-*/
-
 #include <iostream>
 #include <filesystem>
 #include <regex>

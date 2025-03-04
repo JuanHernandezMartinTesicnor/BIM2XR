@@ -1,6 +1,7 @@
 #include "mesh_Open3D.h"
 
-#include "open3d/Open3D.h"
+#include "open3d/geometry/TriangleMesh.h"
+#include "open3d/io/TriangleMeshIO.h"
 #include "triangle.h"
 
 using namespace Geometry;

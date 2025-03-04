@@ -1,6 +1,7 @@
 #include "pcd_Open3D.h"
 
-#include "open3d/Open3D.h"
+#include "open3d/geometry/PointCloud.h"
+#include "open3d/io/PointCloudIO.h"
 #include "utils.h"
 
 Geometry::PCDOpen3D::PCDOpen3D(const std::string& path)
