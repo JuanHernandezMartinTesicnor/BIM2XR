@@ -8,54 +8,88 @@
 #include "utils.h"
 #include "raytrace.h"
 #include "mesh_Open3D.h"
+#include "boundingBox.h"
 
+bool IsInBBs(const std::vector<BoundingBox>& BBs, Eigen::Vector3f point)
+{
+    for (const BoundingBox& bb : BBs)
+    {
+        if (bb.Contains(point)) return true;
+    }
+
+    return false;
+}
 
 std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, float probeStep, uint32_t numRaysPerProbe)
 {
-    // 1. Compute AABB. Get min and max coordinate.
-    Eigen::Vector3f minCoord(INFINITY, INFINITY, INFINITY);
-    Eigen::Vector3f maxCoord(-minCoord);
+    // 1. Compute main AABB.
+    BoundingBox mainBB = BoundingBox();
 
     for (int i = 0; i < mesh.GetVertices().size(); i++)
     {
-        Eigen::Vector3f vert = mesh.GetVertices()[i];
-
-        if (vert[0] < minCoord[0]) minCoord[0] = vert[0];
-        else if (vert[0] > maxCoord[0]) maxCoord[0] = vert[0];
-
-        if (vert[1] < minCoord[1]) minCoord[1] = vert[1];
-        else if (vert[1] > maxCoord[1]) maxCoord[1] = vert[1];
-
-        if (vert[2] < minCoord[2]) minCoord[2] = vert[2];
-        else if (vert[2] > maxCoord[2]) maxCoord[2] = vert[2];
+        mainBB.AddPoint(mesh.GetVertices()[i]);
     }
 
-    std::cout << "Min coord: " << minCoord[0] << " " << minCoord[1] << " " << minCoord[2] << "\n";
-    std::cout << "Max coord: " << maxCoord[0] << " " << maxCoord[1] << " " << maxCoord[2] << "\n";
+    // 2. Subdivide main BB into smaller BBs and discard the empty ones
+    float stepDistance = 5.0f;  // Distance in meters
+    uint32_t xDiv = (uint32_t)std::floor((mainBB.GetMaxCoord()[0] - mainBB.GetMinCoord()[0]) / stepDistance);
+    uint32_t yDiv = (uint32_t)std::floor((mainBB.GetMaxCoord()[1] - mainBB.GetMinCoord()[1]) / stepDistance);
+    uint32_t zDiv = (uint32_t)std::floor((mainBB.GetMaxCoord()[2] - mainBB.GetMinCoord()[2]) / stepDistance);
+    std::vector<BoundingBox> subBBs = mainBB.Subdivide(xDiv, yDiv, zDiv);
 
-    // 2. Compute number of probes given a certain step.
-    int numProbesX = std::floor((maxCoord[0] - minCoord[0]) / probeStep);
-    int numProbesY = std::floor((maxCoord[1] - minCoord[1]) / probeStep);
-    int numProbesZ = std::floor((maxCoord[2] - minCoord[2]) / probeStep);
+    std::vector<BoundingBox> finalBBs;
+    finalBBs.reserve(subBBs.size());
 
-    std::cout << "Step: " << probeStep << "\n";
-    std::cout << "Total visibility probes: " << numProbesX * numProbesY * numProbesZ << "\n";
+    #pragma omp parallel for
+    for (int bbIndex = 0; bbIndex < subBBs.size(); bbIndex++)
+    {
+        BoundingBox& bb = subBBs[bbIndex];
+        bool notEmpty = false;
+        for (int i = 0; (i < mesh.GetVertices().size()) && !notEmpty; i++)
+        {
+            if (bb.Contains(mesh.GetVertices()[i]))
+            {
+                #pragma omp critical
+                {
+                    finalBBs.push_back(bb);
+                    notEmpty = true;
+                }
+            }
+        }
+    }
 
-    std::vector<Eigen::Vector3f> probes(numProbesX * numProbesY * numProbesZ);
+    finalBBs.shrink_to_fit();
+
+    std::cout << "Initial BBs: " << subBBs.size() << "\n";
+    std::cout << "Final BBs: " << finalBBs.size() << "\n";
+
+    // 3. Compute number of probes given a certain step and the final bounding boxes
+    int numProbesX = std::floor((mainBB.GetMaxCoord()[0] - mainBB.GetMinCoord()[0]) / probeStep);
+    int numProbesY = std::floor((mainBB.GetMaxCoord()[1] - mainBB.GetMinCoord()[1]) / probeStep);
+    int numProbesZ = std::floor((mainBB.GetMaxCoord()[2] - mainBB.GetMinCoord()[2]) / probeStep);
+
+    std::vector<Eigen::Vector3f> probes;
+    probes.reserve(numProbesX * numProbesY * numProbesZ);
+
     float x, y, z;
-    x = minCoord[0] + probeStep;
+    x = mainBB.GetMinCoord()[0] + probeStep;
 
     // 3. Compute probes position.
     for (int i = 0; i < numProbesX; i++)
     {
-        y = minCoord[1] + probeStep;
+        y = mainBB.GetMinCoord()[1] + probeStep;
         for (int j = 0; j < numProbesY; j++)
         {
-            z = minCoord[2] + probeStep;
+            z = mainBB.GetMinCoord()[2] + probeStep;
             for (int k = 0; k < numProbesZ; k++)
             {
-                int index = k + j * numProbesZ + i * numProbesY * numProbesZ;
-                probes[index] = Eigen::Vector3f(x, y, z);
+                Eigen::Vector3f probe = Eigen::Vector3f(x, y, z);
+
+                if (IsInBBs(finalBBs, probe))
+                {
+                    probes.push_back(probe);
+                }
+
                 z += probeStep;
             }
             y += probeStep;
@@ -63,47 +97,15 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
         x += probeStep;
     }
 
-    // 4. Raytrace from every probe and store which triangles are intersected. (NOT USED RIGHT NOW)
-    Raytracer rt;
-    rt.LoadData(mesh);
-    /*
-    std::vector<std::unordered_set<uint32_t>> probesTriangles(probes.size(), std::unordered_set<uint32_t>());
+    probes.shrink_to_fit();
 
-    // Initialize random seed
-    srand(time(0));
-
-#pragma omp parallel for
-    for (int i = 0; i < probes.size(); i++)
-    {
-        for (int j = 0; j < numRaysPerProbe; j++)
-        {
-            float sampleX = rand() * dInvRandMax;
-            float sampleY = rand() * dInvRandMax;
-
-            // Sample the uniform sphere
-            float theta = PI * sampleX;
-            float phi = 2.0f * PI * sampleY;
-
-            Eigen::Vector3f direction;
-            direction[0] = sin(theta) * cos(phi);
-            direction[1] = sin(theta) * sin(phi);
-            direction[2] = cos(theta);
-
-            // Throw ray
-            Ray ray(probes[i], direction);
-            Intersection res;
-            rt.RayIntersect(ray, res);
-            
-            if (res.hit)
-            {
-                if (ray.dir.dot(mesh.GetTriangles()[res.primID].GetNormal()) < EPSILON)
-                    probesTriangles[i].insert(res.primID);
-            }
-        }
-    }
-    */
+    std::cout << "Step: " << probeStep << "\n";
+    std::cout << "Total visibility probes: " << probes.size() << "\n";
 
     // 5. Visibility. Cluster probes together given their visibility. 
+    Raytracer rt;
+    rt.LoadData(mesh);
+
     std::unordered_map<uint32_t, uint32_t> clusters;
     std::vector<std::vector<Eigen::Vector3f>> clusterProbes;
     clusterProbes.reserve(10);
@@ -133,18 +135,25 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
         uint32_t numVisible = 0;
 
         // Check probes visibitily for checkerID probe
+        std::vector<Intersection> results(probes.size());
+        #pragma omp parallel for
+        for (int i = 0; i < probes.size(); i++)
+        {
+            if (checkerID != (uint32_t)i && clusters.find(i) == clusters.end())
+            {
+                Ray ray(probes[checkerID], (probes[i] - probes[checkerID]).normalized());
+
+                rt.RayIntersect(ray, results[i]);
+            }
+        }
+
         for (int i = 0; i < probes.size(); i++)
         {
             if (checkerID != (uint32_t)i && clusters.find(i) == clusters.end())
             {
                 float probesDist = PointDistance(probes[checkerID], probes[i]);
-
-                Ray ray(probes[checkerID], (probes[i] - probes[checkerID]).normalized());
-                Intersection res;
-
-                rt.RayIntersect(ray, res);
-
-                if (res.dist > probesDist)
+                
+                if (results[i].dist > probesDist)
                 {
                     clusters[i] = clusters[checkerID];
                     queue.push(i);

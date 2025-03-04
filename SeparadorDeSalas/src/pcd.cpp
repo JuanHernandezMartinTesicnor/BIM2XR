@@ -21,7 +21,7 @@ namespace Geometry
 
 		std::cout << "Raytracing rooms...\n";
 
-#pragma omp parallel for
+		#pragma omp parallel for
 		for (int i = 0; i < probes.size(); i++)
 		{
 			std::vector<Eigen::Vector3f> points;
@@ -57,7 +57,7 @@ namespace Geometry
 
 			pcds[i] = std::shared_ptr<PCD>(new PCD(points));
 			pcds[i]->PaintUniform(Eigen::Vector3f(rand() * fInvRandMax, rand() * fInvRandMax, rand() * fInvRandMax));
-#pragma omp critical
+			#pragma omp critical
 			std::cout << "\tRoom " << i << " has been raytraced\n";
 		}
 
