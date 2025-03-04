@@ -20,7 +20,7 @@ class Program
         // Rutas de los archivos GLB de las fases
         fbxFiles = GetAllFilesInFolder(fbxPath);
 
-        List<string> QRDataFiles = GetAllFilesInFolder(fbxPath);
+        List<string> QRDataFiles = GetAllFilesInFolder(QRDataPath);
         string modelStudyPath = QRDataFiles[0];	
 
         // Muestra las rutas para verificar

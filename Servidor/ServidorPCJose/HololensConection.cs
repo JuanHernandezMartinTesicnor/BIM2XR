@@ -113,7 +113,7 @@ internal class HololensConection
             StreamWriter writer = new StreamWriter(stream);
             writer.WriteLine(combinedData);
             writer.Flush();
-            Console.WriteLine("Datos de posición y rotación enviados al cliente.");
+            Console.WriteLine("Datos de posición y rotación enviados al cliente." + combinedData);
         }
         catch (Exception ex)
         {
