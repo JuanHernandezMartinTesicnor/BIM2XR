@@ -40,7 +40,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1571154117761477536}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af4a291f094cf974ea4fa63439d305e7, type: 3}
+  m_Script: {fileID: 11500000, guid: a19cffaa383c998438befa55f72abf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pointCloudElem: {fileID: 1210344669148676142, guid: 60314b478ac1d3c439590341ada8c7b7, type: 3}
+  pointCloudElem: {fileID: 1210344669148676142, guid: 76999e9cddf389845b37fd89e02f44a1, type: 3}

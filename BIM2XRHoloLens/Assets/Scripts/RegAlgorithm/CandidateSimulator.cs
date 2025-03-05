@@ -87,7 +87,7 @@ public class CandidateSimulator : MonoBehaviour
         }
     }
 
-    public void UploadPCDs(ref RegManagerTest manager)
+    public void UploadPCDs(ref RegistrationManager manager)
     {
         foreach (var pcd in _PCDs)
         {

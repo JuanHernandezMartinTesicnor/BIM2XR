@@ -9,5 +9,5 @@ EditorBuildSettings:
     path: Assets/Scenes/RegAlgorithm.unity
     guid: b47fe066be5cd2b4f853544d14cc9223
   m_configObjects:
-    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 981144ce40e028c40a6a61c79cbee49e, type: 2}
-    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 48af62a49763c5847977f405ac3eaa55, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: aa5aef8cffcad964b803169cdae3d084, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 0cfdc9351c2ac49469baae8959f0de5e, type: 2}

@@ -41,7 +41,7 @@ public class StateManagerTest : MonoBehaviour
     private GameObject _meshesParent;
     private Vector3 _initMeshesPos;
     private Quaternion _initMeshesRot;
-    private RegManagerTest _registrationManager;
+    private RegistrationManager _registrationManager;
     private HL2CloudUpdater _cloudUpdater;
     // For test
     [SerializeField]
@@ -54,7 +54,7 @@ public class StateManagerTest : MonoBehaviour
     private void Awake()
     {
         _cloudUpdater = new HL2CloudUpdater();
-        _registrationManager = new RegManagerTest();
+        _registrationManager = new RegistrationManager();
         _exportResults = new ExportResults();
 
         _registrationManager.Init();

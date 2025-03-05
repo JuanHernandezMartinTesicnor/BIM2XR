@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-public class ExportResults : MonoBehaviour
+public class ExportResults : ScriptableObject
 {
-    public void ExportRegistrationResult(ref RegManagerTest regManager)
+    public void ExportRegistrationResult(ref RegistrationManager regManager)
     {
         int selectedCandidate = regManager.GetSelectedCandidate();
         if (selectedCandidate == -1)
