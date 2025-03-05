@@ -35,34 +35,34 @@ BIM2XRHoloLens/gradle/
 BIM2XRHoloLens/ExportedObj/
 BIM2XRHoloLens/consulo/
 BIM2XRHoloLens/*.csproj
-*.unityproj
-#*.sln
-*.suo
-*.tmp
-*.user
-*.userprefs
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
+BIM2XRHoloLens/*.unityproj
+BIM2XRHoloLens/*.sln
+BIM2XRHoloLens/*.suo
+BIM2XRHoloLens/*.tmp
+BIM2XRHoloLens/*.user
+BIM2XRHoloLens/*.userprefs
+BIM2XRHoloLens/*.pidb
+BIM2XRHoloLens/*.booproj
+BIM2XRHoloLens/*.svd
+BIM2XRHoloLens/*.pdb
+BIM2XRHoloLens/*.mdb
+BIM2XRHoloLens/*.opendb
+BIM2XRHoloLens/*.VC.db
 
 # Unity3D generated meta files
-*.pidb.meta
-*.pdb.meta
-*.mdb.meta
+BIM2XRHoloLens/*.pidb.meta
+BIM2XRHoloLens/*.pdb.meta
+BIM2XRHoloLens/*.mdb.meta
 
 # Unity3D generated file on crash reports
 BIM2XRHoloLens/sysinfo.txt
 
 # Builds
-*.apk
-*.aab
-*.unitypackage
-*.unitypackage.meta
-*.app
+BIM2XRHoloLens/*.apk
+BIM2XRHoloLens/*.aab
+BIM2XRHoloLens/*.unitypackage
+BIM2XRHoloLens/*.unitypackage.meta
+BIM2XRHoloLens/*.app
 
 # Crashlytics generated file
 BIM2XRHoloLens/crashlytics-build.properties
