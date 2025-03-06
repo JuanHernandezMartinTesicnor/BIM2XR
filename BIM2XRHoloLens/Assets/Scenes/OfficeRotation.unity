@@ -7354,8 +7354,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 601790089}
-  - component: {fileID: 601790099}
-  - component: {fileID: 601790100}
   - component: {fileID: 601790098}
   - component: {fileID: 601790097}
   - component: {fileID: 601790096}
@@ -7366,6 +7364,8 @@ GameObject:
   - component: {fileID: 601790091}
   - component: {fileID: 601790090}
   - component: {fileID: 601790088}
+  - component: {fileID: 601790100}
+  - component: {fileID: 601790099}
   m_Layer: 0
   m_Name: ButtonsObject
   m_TagString: Untagged
@@ -7582,7 +7582,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 601790087}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0508679c61ebaf948aac8c8062d1afb3, type: 3}
+  m_Script: {fileID: 11500000, guid: 95ca7176452739f48ad4fc9bec7fafe8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonsToShow:
+  - {fileID: 1322473422}
+  - {fileID: 260496585}
+  buttonsToHide:
+  - {fileID: 1322473422}
+  - {fileID: 260496585}
+  materialsToChange: []
+--- !u!114 &601790100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 601790087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff05f7618fb094547b320274e0aa4f9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   materialsToChange:
@@ -7598,33 +7617,6 @@ MonoBehaviour:
   - {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
   - {fileID: 2100000, guid: acf353d618512554d8619d331199d60c, type: 2}
   alphaDecrement: 30
---- !u!114 &601790100
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 601790087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fca3f47b594c8f842885add614934aef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonsToShow:
-  - {fileID: 1322473422}
-  - {fileID: 260496585}
-  buttonsToHide:
-  - {fileID: 1322473422}
-  - {fileID: 260496585}
-  materialsToChange:
-  - {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
-  - {fileID: 2100000, guid: a96bac180cbf903439853c14890aabbc, type: 2}
-  - {fileID: 2100000, guid: acf353d618512554d8619d331199d60c, type: 2}
-  - {fileID: 2100000, guid: 725b5c092f1890b41bc18afa2c5eec62, type: 2}
-  - {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
-  - {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-  - {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
-  - {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
 --- !u!1 &613543409
 GameObject:
   m_ObjectHideFlags: 0
@@ -14717,7 +14709,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83d9acc7968244a8886f3af591305bcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  activeProfile: {fileID: 11400000, guid: 4b444e12c22cde74b93ac32d9405218a, type: 2}
+  activeProfile: {fileID: 11400000, guid: c8493af39511247438bb1cde705feb1c, type: 2}
 --- !u!4 &1216402733
 Transform:
   m_ObjectHideFlags: 0
@@ -22250,7 +22242,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 601790100}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VisualizacionButton, Assembly-CSharp
         m_MethodName: Mostrar
         m_Mode: 1
@@ -24190,6 +24182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3430dade01ac7a43a23d02c012d3a73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serverIP: 
   serverPort: 8888
   materialMuroFase1: {fileID: 2100000, guid: 5c428b81e14dced4bb49d7c9aa91efcc, type: 2}
   materialSueloFase1: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
@@ -24205,6 +24198,8 @@ MonoBehaviour:
   materialTechoFase2: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
   materialCristalFase2: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
   materialBarandillaFase2: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
+  fase1Model: {fileID: 0}
+  fase2Model: {fileID: 0}
 --- !u!4 &2001616941
 Transform:
   m_ObjectHideFlags: 0
