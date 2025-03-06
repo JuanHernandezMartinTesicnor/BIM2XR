@@ -14,7 +14,7 @@ public:
 
 	void AddPoint(const Eigen::Vector3f& point);
 	inline bool Contains(const Eigen::Vector3f& point) const;
-	std::vector<BoundingBox> Subdivide(const uint32_t xDiv, const uint32_t yDiv, const uint32_t zDiv) const ;
+	std::vector<BoundingBox> Subdivide(uint32_t xDiv, uint32_t yDiv, uint32_t zDiv) const ;
 	std::string ToString();
 
 	inline const Eigen::Vector3f& GetMinCoord() const { return minCoord; }
@@ -57,8 +57,13 @@ inline bool BoundingBox::Contains(const Eigen::Vector3f& point) const
 			(minCoord.z() <= point.z() && point.z() <= maxCoord.z());
 }
 
-std::vector<BoundingBox> BoundingBox::Subdivide(const uint32_t xDiv, const uint32_t yDiv, const uint32_t zDiv) const
+std::vector<BoundingBox> BoundingBox::Subdivide(uint32_t xDiv, uint32_t yDiv, uint32_t zDiv) const
 {
+	// Check divisions size
+	xDiv = std::max(1u, xDiv);
+	yDiv = std::max(1u, yDiv);
+	zDiv = std::max(1u, zDiv);
+
 	std::vector<BoundingBox> bbs;
 	bbs.reserve(xDiv * yDiv * zDiv);
 
