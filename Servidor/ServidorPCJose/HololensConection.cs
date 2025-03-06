@@ -150,7 +150,7 @@ internal class HololensConection
                 }
                 else if (!pointDataSent)
                 {
-                    sendPointDataAsString(client, pointsPath);
+                    sendPointDataAsArray(client, pointsPath);
                     pointDataSent = true;
                     Console.WriteLine("puntos enviados");
                 }
@@ -206,7 +206,7 @@ internal class HololensConection
         }
     }
 
-    private static void sendPointDataAsString(TcpClient client, string pointsPath)
+    private static void sendPointDataAsArray(TcpClient client, string pointsPath)
     {
         List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
         List<List<double>> allPoints = new List<List<double>>();
@@ -219,9 +219,42 @@ internal class HololensConection
         double[][] pointsArray = null;
         pointsArray = ConvertPointListToArray(allPoints, pointsArray);
 
-        PrintPointsSummary(allPoints);
-        Console.WriteLine(pointsArray[0][0].ToString() + " " + pointsArray[0][1].ToString() + " " + pointsArray[0][2].ToString() + " ");
+        try
+        {
+            NetworkStream stream = client.GetStream();
 
+            int rows = pointsArray.Length;
+            int cols = (rows > 0) ? pointsArray[0].Length : 0;
+
+            // Enviar filas y columnas primero (cada uno como un int = 4 bytes)
+            byte[] sizeBuffer = new byte[8]; // 2 int32 = 8 bytes
+            Buffer.BlockCopy(BitConverter.GetBytes(rows), 0, sizeBuffer, 0, 4);
+            Buffer.BlockCopy(BitConverter.GetBytes(cols), 0, sizeBuffer, 4, 4);
+            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
+
+            // Enviar el contenido del array (double = 8 bytes cada uno)
+            byte[] dataBuffer = new byte[rows * cols * sizeof(double)];
+
+            int offset = 0;
+            for (int i = 0; i < rows; i++)
+            {
+                for (int j = 0; j < cols; j++)
+                {
+                    byte[] doubleBytes = BitConverter.GetBytes(pointsArray[i][j]);
+                    Buffer.BlockCopy(doubleBytes, 0, dataBuffer, offset, sizeof(double));
+                    offset += sizeof(double);
+                }
+            }
+
+            stream.Write(dataBuffer, 0, dataBuffer.Length);
+            stream.Flush();
+
+            Console.WriteLine($"Enviado array de {rows}x{cols} al cliente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
+        }
     }
 
     private static string CompressPointsToString(List<List<double>> points)

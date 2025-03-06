@@ -8,6 +8,7 @@ using System.IO;
 using UniGLTF;
 using System.Globalization;
 using System.Linq;
+using System;
 
 /// <summary>
 /// Clase GLBReceiver que recibe modelos GLB y datos de posición y rotación desde un servidor a través de UDP y TCP,
@@ -19,6 +20,7 @@ public class DataReceiver : MonoBehaviour
     private IPEndPoint endPoint;
     private string serverIP;
     public int serverPort = 8888;
+    public double[][] points = null;
 
     [System.Serializable]
     public class PhaseMaterials
@@ -171,32 +173,55 @@ public class DataReceiver : MonoBehaviour
         {
             client = new TcpClient(serverIP, serverPort);
             stream = client.GetStream();
-            ms = new MemoryStream();
 
-            byte[] buffer = new byte[4096];
-            int bytesRead;
-            while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0)
+            // Leer las dimensiones del array primero (suponiendo que son 2 enteros: filas y columnas)
+            byte[] sizeBuffer = new byte[8]; // 2 int32 = 8 bytes
+            stream.Read(sizeBuffer, 0, sizeBuffer.Length);
+
+            int rows = BitConverter.ToInt32(sizeBuffer, 0);
+            int cols = BitConverter.ToInt32(sizeBuffer, 4);
+
+            // Ahora leer todos los datos de puntos (rows * cols * 8 bytes cada uno)
+            int totalDoubles = rows * cols;
+            int totalBytes = totalDoubles * sizeof(double); // Cada double son 8 bytes
+
+            fileData = new byte[totalBytes];
+
+            int totalRead = 0;
+            while (totalRead < totalBytes)
             {
-                ms.Write(buffer, 0, bytesRead);
+                int bytesRead = stream.Read(fileData, totalRead, totalBytes - totalRead);
+                if (bytesRead <= 0) throw new System.Exception("Conexión cerrada prematuramente.");
+                totalRead += bytesRead;
             }
 
-            fileData = ms.ToArray();
+            // Convertir el array de bytes en un array bidimensional de doubles
+            points = new double[rows][];
+            for (int i = 0; i < rows; i++)
+            {
+                for (int j = 0; j < cols; j++)
+                {
+                    points[i] = new double[cols];
+                    int byteIndex = (i * cols + j) * sizeof(double);
+                    points[i][j] = BitConverter.ToDouble(fileData, byteIndex);
+                }
+            }
+
+            // Aquí podrías hacer algo con `receivedPoints`, como almacenarlo o procesarlo
+            Debug.Log($"Recibido array de {rows}x{cols} doubles correctamente.");
         }
         catch (System.Exception ex)
         {
-            UnityEngine.Debug.LogError($"Error al recibir el archivo PLY: {ex.Message}");
+            UnityEngine.Debug.LogError($"Error al recibir el array de puntos: {ex.Message}");
         }
         finally
         {
-            if (stream != null) stream.Close();
-            if (client != null) client.Close();
-            if (ms != null) ms.Close();
+            stream?.Close();
+            client?.Close();
+            ms?.Close();
         }
 
-        if (fileData != null)
-        {
-            yield return ProcessPLYData(fileData);
-        }
+        yield return null;
     }
 
     private IEnumerator ProcessPLYData(byte[] fileData)
