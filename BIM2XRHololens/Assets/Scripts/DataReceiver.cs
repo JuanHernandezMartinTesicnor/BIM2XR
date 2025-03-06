@@ -87,6 +87,7 @@ public class DataReceiver : MonoBehaviour
         }
 
         yield return ReceivePositionAndRotationData();
+        yield return ReceivePointsData();
 
         if (models.Count > 0)
         {
@@ -157,6 +158,52 @@ public class DataReceiver : MonoBehaviour
         }
 
         UnityEngine.Debug.Log($"Modelo GLB {phaseName} recibido y cargado con éxito.");
+    }
+
+    private IEnumerator ReceivePointsData()
+    {
+        TcpClient client = null;
+        NetworkStream stream = null;
+        MemoryStream ms = null;
+        byte[] fileData = null;
+
+        try
+        {
+            client = new TcpClient(serverIP, serverPort);
+            stream = client.GetStream();
+            ms = new MemoryStream();
+
+            byte[] buffer = new byte[4096];
+            int bytesRead;
+            while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                ms.Write(buffer, 0, bytesRead);
+            }
+
+            fileData = ms.ToArray();
+        }
+        catch (System.Exception ex)
+        {
+            UnityEngine.Debug.LogError($"Error al recibir el archivo PLY: {ex.Message}");
+        }
+        finally
+        {
+            if (stream != null) stream.Close();
+            if (client != null) client.Close();
+            if (ms != null) ms.Close();
+        }
+
+        if (fileData != null)
+        {
+            yield return ProcessPLYData(fileData);
+        }
+    }
+
+    private IEnumerator ProcessPLYData(byte[] fileData)
+    {
+        string s = System.Convert.ToBase64String(fileData);
+        print("DATOS DE PUNTOS: " + s);
+        yield return null;
     }
 
     private IEnumerator ReceivePositionAndRotationData()

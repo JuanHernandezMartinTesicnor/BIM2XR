@@ -150,7 +150,7 @@ internal class HololensConection
                 }
                 else if (!pointDataSent)
                 {
-                    sendPointData(client, pointsPath);
+                    sendPointDataAsString(client, pointsPath);
                     pointDataSent = true;
                     Console.WriteLine("puntos enviados");
                 }
@@ -174,7 +174,7 @@ internal class HololensConection
     }
 
 
-    public static void sendPointData(TcpClient client, string pointsPath)
+    private static void sendPointData(TcpClient client, string pointsPath)
     {
         List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
         List<List<double>> allPoints = new List<List<double>>();
@@ -190,24 +190,41 @@ internal class HololensConection
 
                 if (fileData.Length == 0)
                 {
-                    Console.WriteLine($"El archivo GLB ({Path.GetFileName(filePath)}) está vacío o no se pudo leer.");
+                    Console.WriteLine($"El archivo PLY ({Path.GetFileName(filePath)}) está vacío o no se pudo leer.");
                     return;
                 }
 
                 // Enviar el archivo al cliente
                 NetworkStream stream = client.GetStream();
                 stream.Write(fileData, 0, fileData.Length);
-                Console.WriteLine($"Datos del archivo GLB ({Path.GetFileName(filePath)}) enviados al cliente.");
+                Console.WriteLine($"Datos del archivo PLY ({Path.GetFileName(filePath)}) enviados al cliente.");
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine("Error al enviar el archivo GLB: " + ex.Message);
+            Console.WriteLine("Error al enviar el archivo PLY: " + ex.Message);
         }
     }
 
+    private static void sendPointDataAsString(TcpClient client, string pointsPath)
+    {
+        List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
+        List<List<double>> allPoints = new List<List<double>>();
 
-    public static string CompressPointsToString(List<List<double>> points)
+        foreach (var filePath in pointFiles)
+        {
+            ReadBinaryPlyFile(filePath, allPoints);
+        }
+
+        double[][] pointsArray = null;
+        pointsArray = ConvertPointListToArray(allPoints, pointsArray);
+
+        PrintPointsSummary(allPoints);
+        Console.WriteLine(pointsArray[0][0].ToString() + " " + pointsArray[0][1].ToString() + " " + pointsArray[0][2].ToString() + " ");
+
+    }
+
+    private static string CompressPointsToString(List<List<double>> points)
     {
         StringBuilder sb = new StringBuilder(points.Count * 24); // Estimación ligera
         foreach (var point in points)
@@ -215,6 +232,81 @@ internal class HololensConection
             sb.AppendFormat(CultureInfo.InvariantCulture, "{0},{1},{2};", point[0], point[1], point[2]);
         }
         return sb.ToString();
+    }
+
+    private static string ReadAsciiLine(BinaryReader reader)
+    {
+        List<byte> bytes = new List<byte>();
+        byte b;
+        while ((b = reader.ReadByte()) != '\n')
+        {
+            bytes.Add(b);
+        }
+        return System.Text.Encoding.ASCII.GetString(bytes.ToArray());
+    }
+
+    private static void PrintPointsSummary(List<List<double>> points)
+    {
+        Console.WriteLine($"Total points: {points.Count}");
+        if (points.Count > 0)
+        {
+            var first = points[0];
+            Console.WriteLine($"First point: x={first[0]}, y={first[1]}, z={first[2]}");
+        }
+    }
+
+    private static void ReadBinaryPlyFile(string filePath, List<List<double>> allPoints)
+    {
+        using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
+        using (var reader = new BinaryReader(stream))
+        {
+            bool headerEnded = false;
+            int vertexCount = 0;
+
+            while (!headerEnded)
+            {
+                string line = ReadAsciiLine(reader);
+                if (line.StartsWith("element vertex"))
+                {
+                    var parts = line.Split(' ');
+                    vertexCount = int.Parse(parts[2]);
+                }
+                else if (line.Trim() == "end_header")
+                {
+                    headerEnded = true;
+                }
+            }
+
+            for (int i = 0; i < vertexCount; i++)
+            {
+                double x = reader.ReadDouble();
+                double y = reader.ReadDouble();
+                double z = reader.ReadDouble();
+
+                reader.ReadDouble(); // nx
+                reader.ReadDouble(); // ny
+                reader.ReadDouble(); // nz
+
+                reader.ReadByte(); // red
+                reader.ReadByte(); // green
+                reader.ReadByte(); // blue
+
+                allPoints.Add(new List<double> { x, y, z });
+            }
+        }
+    }
+
+    
+    private static double[][] ConvertPointListToArray(List<List<double>> list, double[][] pointsArray)
+    {
+        int rows = list.Count;
+        pointsArray = new double[rows][];
+        for (int i = 0; i < rows; i++)
+        {
+            pointsArray[i] = list[i].ToArray();
+        }
+
+        return pointsArray;
     }
 }
 
