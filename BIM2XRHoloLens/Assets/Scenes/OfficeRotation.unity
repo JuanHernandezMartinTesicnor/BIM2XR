@@ -24159,10 +24159,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2001616941}
-  - component: {fileID: 2001616940}
-  - component: {fileID: 2001616943}
   - component: {fileID: 2001616944}
   - component: {fileID: 2001616942}
+  - component: {fileID: 2001616940}
+  - component: {fileID: 2001616943}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -24177,29 +24177,11 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2001616939}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3430dade01ac7a43a23d02c012d3a73, type: 3}
+  m_Script: {fileID: 11500000, guid: ece9a3727dc200c4387f3375f1d9c9f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serverIP: 
-  serverPort: 8888
-  materialMuroFase1: {fileID: 2100000, guid: 5c428b81e14dced4bb49d7c9aa91efcc, type: 2}
-  materialSueloFase1: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
-  materialVentanaFase1: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-  materialPuertaFase1: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
-  materialTechoFase1: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
-  materialCristalFase1: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-  materialBarandillaFase1: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
-  materialMuroFase2: {fileID: 2100000, guid: 725b5c092f1890b41bc18afa2c5eec62, type: 2}
-  materialSueloFase2: {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
-  materialVentanaFase2: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-  materialPuertaFase2: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
-  materialTechoFase2: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
-  materialCristalFase2: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-  materialBarandillaFase2: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
-  fase1Model: {fileID: 0}
-  fase2Model: {fileID: 0}
 --- !u!4 &2001616941
 Transform:
   m_ObjectHideFlags: 0
@@ -24233,11 +24215,26 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2001616939}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eafe481fe853a44fbc06b7b03c2879c, type: 3}
+  m_Script: {fileID: 11500000, guid: 096505085c91ac94da72e3b818f5bc88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serverPort: 8888
+  materialMuroFase1: {fileID: 2100000, guid: 5c428b81e14dced4bb49d7c9aa91efcc, type: 2}
+  materialSueloFase1: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
+  materialVentanaFase1: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
+  materialPuertaFase1: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
+  materialTechoFase1: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
+  materialCristalFase1: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
+  materialBarandillaFase1: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
+  materialMuroFase2: {fileID: 2100000, guid: 725b5c092f1890b41bc18afa2c5eec62, type: 2}
+  materialSueloFase2: {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
+  materialVentanaFase2: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
+  materialPuertaFase2: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
+  materialTechoFase2: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
+  materialCristalFase2: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
+  materialBarandillaFase2: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
 --- !u!114 &2001616944
 MonoBehaviour:
   m_ObjectHideFlags: 0
