@@ -10,7 +10,7 @@ using System.IO;
 using BIM2XRUnityPlugin;
 #endif
 
-public class RegistrationManager : ScriptableObject
+public class RegistrationManager
 {
     private int regularGridSize = 100;
     private List<Vector3> _targetPCD;

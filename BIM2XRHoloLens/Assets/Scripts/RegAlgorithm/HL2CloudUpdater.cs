@@ -12,7 +12,7 @@ using Windows.Perception.Spatial.Preview;
 using Microsoft.MixedReality.OpenXR;
 #endif
 
-public class HL2CloudUpdater : ScriptableObject
+public class HL2CloudUpdater
 {
 #if ENABLE_WINMD_SUPPORT
     HL2ResearchMode researchMode;

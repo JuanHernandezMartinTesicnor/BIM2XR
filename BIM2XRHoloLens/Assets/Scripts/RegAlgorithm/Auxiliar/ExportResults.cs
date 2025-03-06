@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-public class ExportResults : ScriptableObject
+public class ExportResults
 {
     public void ExportRegistrationResult(ref RegistrationManager regManager)
     {
