@@ -179,76 +179,33 @@ internal class HololensConection
         List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
         List<List<double>> allPoints = new List<List<double>>();
 
-
-        foreach (var filePath in pointFiles)
+        try
         {
-            Console.WriteLine(filePath);
-            ReadBinaryPlyFile(filePath, allPoints);
-        }
-
-
-        string pointData = CompressPointsToString(allPoints);
-
-        NetworkStream stream = client.GetStream();
-        StreamWriter writer = new StreamWriter(stream);
-        writer.WriteLine(pointData);
-        writer.Flush();
-
-
-        Console.WriteLine($"Total points: {allPoints.Count}");
-    }
-
-    private static void ReadBinaryPlyFile(string filePath, List<List<double>> allPoints)
-    {
-        using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
-        using (var reader = new BinaryReader(stream))
-        {
-            bool headerEnded = false;
-            int vertexCount = 0;
-
-            while (!headerEnded)
+            foreach (var filePath in pointFiles)
             {
-                string line = ReadAsciiLine(reader);
-                if (line.StartsWith("element vertex"))
+                Console.WriteLine(filePath);
+
+                // Leer el archivo GLB en bytes
+                byte[] fileData = File.ReadAllBytes(filePath);
+
+                if (fileData.Length == 0)
                 {
-                    var parts = line.Split(' ');
-                    vertexCount = int.Parse(parts[2]);
+                    Console.WriteLine($"El archivo GLB ({Path.GetFileName(filePath)}) está vacío o no se pudo leer.");
+                    return;
                 }
-                else if (line.Trim() == "end_header")
-                {
-                    headerEnded = true;
-                }
-            }
 
-            for (int i = 0; i < vertexCount; i++)
-            {
-                double x = reader.ReadDouble();
-                double y = reader.ReadDouble();
-                double z = reader.ReadDouble();
-
-                reader.ReadDouble(); // nx
-                reader.ReadDouble(); // ny
-                reader.ReadDouble(); // nz
-
-                reader.ReadByte(); // red
-                reader.ReadByte(); // green
-                reader.ReadByte(); // blue
-
-                allPoints.Add(new List<double> { x, y, z });
+                // Enviar el archivo al cliente
+                NetworkStream stream = client.GetStream();
+                stream.Write(fileData, 0, fileData.Length);
+                Console.WriteLine($"Datos del archivo GLB ({Path.GetFileName(filePath)}) enviados al cliente.");
             }
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error al enviar el archivo GLB: " + ex.Message);
+        }
     }
 
-    private static string ReadAsciiLine(BinaryReader reader)
-    {
-        List<byte> bytes = new List<byte>();
-        byte b;
-        while ((b = reader.ReadByte()) != '\n')
-        {
-            bytes.Add(b);
-        }
-        return System.Text.Encoding.ASCII.GetString(bytes.ToArray());
-    }
 
     public static string CompressPointsToString(List<List<double>> points)
     {
