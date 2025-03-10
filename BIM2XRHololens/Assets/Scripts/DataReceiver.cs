@@ -175,7 +175,6 @@ public class DataReceiver : MonoBehaviour
         TcpClient client = null;
         NetworkStream stream = null;
         MemoryStream ms = null;
-        byte[] fileData = null;
 
         try
         {
