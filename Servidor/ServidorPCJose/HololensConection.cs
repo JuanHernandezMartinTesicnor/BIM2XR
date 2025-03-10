@@ -124,6 +124,7 @@ internal class HololensConection
 
     public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string modelStudyPath, string pointsPath)
     {
+        bool numberOfModelsSent = false;
         bool positionAndRotationSent = false;
         bool pointDataSent = false;
         int glbFilesRemaining = fbxFiles.Count;
@@ -136,11 +137,19 @@ internal class HololensConection
                 TcpClient client = server.AcceptTcpClient();
                 Console.WriteLine("Cliente conectado.");
 
-                if (glbFilesRemaining > 0)
+
+                if (!numberOfModelsSent)
+                {
+                    sendNumberOfModels(client, fbxFiles.Count);
+                    numberOfModelsSent = true;
+                    Console.WriteLine("numero de puntos enviado");
+                }
+                else if (glbFilesRemaining > 0)
                 {
                     int nextGLBFileIndex = fbxFiles.Count - glbFilesRemaining;
                     SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
                     Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
+                    glbFilesRemaining--;
                 }
                 else if (!positionAndRotationSent)
                 {
@@ -155,6 +164,7 @@ internal class HololensConection
                     Console.WriteLine("puntos enviados");
                 }
 
+                
                 client.Close();
             }
             catch (Exception ex)
@@ -163,12 +173,11 @@ internal class HololensConection
             }
 
             // Detener la difusión si toda la información ha sido enviada
-            if (glbFilesRemaining <= 0 && positionAndRotationSent && pointDataSent)
+            if (pointDataSent)
             {
                 stopBroadcasting = true;
             }
 
-            glbFilesRemaining--;
             Thread.Sleep(500); // Esperar 0.5 segundos antes de aceptar la siguiente conexión
         }
     }
@@ -203,6 +212,26 @@ internal class HololensConection
         catch (Exception ex)
         {
             Console.WriteLine("Error al enviar el archivo PLY: " + ex.Message);
+        }
+    }
+
+    private static void sendNumberOfModels(TcpClient client, int numberOfModels)
+    {
+        try
+        {
+            NetworkStream stream = client.GetStream();
+
+            // Enviar numberOfModels (int = 4 bytes)
+            byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
+            Buffer.BlockCopy(BitConverter.GetBytes(numberOfModels), 0, sizeBuffer, 0, 4);
+            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
+            stream.Flush();
+
+            Console.WriteLine($"Enviado numero de modelos: {numberOfModels} al cliente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
         }
     }
 
@@ -329,7 +358,7 @@ internal class HololensConection
         }
     }
 
-    
+
     private static double[][] ConvertPointListToArray(List<List<double>> list, double[][] pointsArray)
     {
         int rows = list.Count;

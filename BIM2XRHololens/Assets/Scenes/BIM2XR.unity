@@ -21795,9 +21795,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1808832580}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 287155defbbf6dc46a15fa5889985f18, type: 3}
+  m_Script: {fileID: 11500000, guid: 35dd86024a048714187c3f0fb1f5f676, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  arCamera: {fileID: 963194225}
+  relativePosition: {x: -0.1438, y: -0.1684, z: 0.5}
 --- !u!1 &1816259243
 GameObject:
   m_ObjectHideFlags: 0
@@ -24183,17 +24185,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serverPort: 8888
+  numberOfModels: 0
   phaseMaterialsList:
-  - phaseName: Fase 1
-    materialMuro: {fileID: 2100000, guid: 5c428b81e14dced4bb49d7c9aa91efcc, type: 2}
+  - materialMuro: {fileID: 2100000, guid: 5c428b81e14dced4bb49d7c9aa91efcc, type: 2}
     materialSuelo: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
     materialVentana: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
     materialPuerta: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
     materialTecho: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
     materialCristal: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
     materialBarandilla: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
-  - phaseName: Fase 2
-    materialMuro: {fileID: 2100000, guid: 725b5c092f1890b41bc18afa2c5eec62, type: 2}
+  - materialMuro: {fileID: 2100000, guid: 725b5c092f1890b41bc18afa2c5eec62, type: 2}
     materialSuelo: {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
     materialVentana: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
     materialPuerta: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}

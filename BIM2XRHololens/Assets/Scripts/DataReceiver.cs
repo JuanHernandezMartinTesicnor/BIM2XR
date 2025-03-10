@@ -16,16 +16,19 @@ using System;
 /// </summary>
 public class DataReceiver : MonoBehaviour
 {
+    public int serverPort = 8888;
+    public double[][] points = null;
+    [HideInInspector]
+    public int numberOfModels = 0;
+
     private UdpClient udpClient;
     private IPEndPoint endPoint;
     private string serverIP;
-    public int serverPort = 8888;
-    public double[][] points = null;
+    
 
     [System.Serializable]
     public class PhaseMaterials
     {
-        public string phaseName;
         public Material materialMuro;
         public Material materialSuelo;
         public Material materialVentana;
@@ -36,7 +39,6 @@ public class DataReceiver : MonoBehaviour
     }
 
     public List<PhaseMaterials> phaseMaterialsList;
-
     private List<GameObject> models = new List<GameObject>();
 
     private void Start()
@@ -55,12 +57,15 @@ public class DataReceiver : MonoBehaviour
 
     private IEnumerator ListenForBroadcast()
     {
-        while (true)
+        bool mesajeSended = false;
+
+        while (!mesajeSended)
         {
             try
             {
                 if (udpClient.Available > 0)
                 {
+                    mesajeSended = true;
                     byte[] buffer = udpClient.Receive(ref endPoint);
                     string message = Encoding.UTF8.GetString(buffer);
                     UnityEngine.Debug.Log($"Mensaje recibido: {message}");
@@ -83,9 +88,10 @@ public class DataReceiver : MonoBehaviour
 
     private IEnumerator ReceiveGLBModels()
     {
-        foreach (var phase in phaseMaterialsList)
+        yield return ReceiveNumberOfModels();
+        for(int i = 0; i < numberOfModels; i++)
         {
-            yield return ReceiveAndProcessModel(phase.phaseName);
+            yield return ReceiveAndProcessModel(i);
         }
 
         yield return ReceivePositionAndRotationData();
@@ -101,8 +107,9 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    private IEnumerator ReceiveAndProcessModel(string phaseName)
+    private IEnumerator ReceiveAndProcessModel(int phaseIndex)
     {
+        string phaseName = "Fase " + (phaseIndex+1);
         TcpClient client = null;
         NetworkStream stream = null;
         MemoryStream ms = null;
@@ -136,12 +143,13 @@ public class DataReceiver : MonoBehaviour
 
         if (fileData != null)
         {
-            yield return ProcessGLBModel(fileData, phaseName);
+            yield return ProcessGLBModel(fileData, phaseIndex);
         }
     }
 
-    private IEnumerator ProcessGLBModel(byte[] fileData, string phaseName)
+    private IEnumerator ProcessGLBModel(byte[] fileData, int phaseIndex )
     {
+        string phaseName = "Fase " + (phaseIndex+1);
         var context = new ImporterContext();
         context.ParseGlb(fileData);
 
@@ -153,13 +161,45 @@ public class DataReceiver : MonoBehaviour
         if (context.Root != null)
         {
             context.Root.transform.SetParent(this.transform, false);
-            AssignMaterialsToModel(context.Root, phaseName);
+            AssignMaterialsToModel(context.Root, phaseIndex);
 
             context.Root.name = phaseName;
             models.Add(context.Root);
         }
 
         UnityEngine.Debug.Log($"Modelo GLB {phaseName} recibido y cargado con éxito.");
+    }
+
+    private IEnumerator ReceiveNumberOfModels()
+    {
+        TcpClient client = null;
+        NetworkStream stream = null;
+        MemoryStream ms = null;
+        byte[] fileData = null;
+
+        try
+        {
+            client = new TcpClient(serverIP, serverPort);
+            stream = client.GetStream();
+
+            byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
+            stream.Read(sizeBuffer, 0, sizeBuffer.Length);
+
+            numberOfModels = BitConverter.ToInt32(sizeBuffer, 0);
+            Debug.Log($"Numero de Modelos: {numberOfModels}");
+        }
+        catch (System.Exception ex)
+        {
+            UnityEngine.Debug.LogError($"Error al recibir el numero de modelos: {ex.Message}");
+        }
+        finally
+        {
+            stream?.Close();
+            client?.Close();
+            ms?.Close();
+        }
+
+        yield return null;
     }
 
     private IEnumerator ReceivePointsData()
@@ -221,13 +261,6 @@ public class DataReceiver : MonoBehaviour
             ms?.Close();
         }
 
-        yield return null;
-    }
-
-    private IEnumerator ProcessPLYData(byte[] fileData)
-    {
-        string s = System.Convert.ToBase64String(fileData);
-        print("DATOS DE PUNTOS: " + s);
         yield return null;
     }
 
@@ -338,10 +371,11 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    private void AssignMaterialsToModel(GameObject model, string phaseName)
+    private void AssignMaterialsToModel(GameObject model, int phaseIndex )
     {
+        string phaseName = "Fase " + (phaseIndex+1);
         Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
-        var phaseMaterials = phaseMaterialsList.FirstOrDefault(pm => pm.phaseName == phaseName);
+        var phaseMaterials = phaseMaterialsList[phaseIndex];
 
         if (phaseMaterials == null)
         {
