@@ -16,6 +16,7 @@ using System;
 /// </summary>
 public class DataReceiver : MonoBehaviour
 {
+    public LayerButtons layerButtons;
     public int serverPort = 8888;
     public double[][] points = null;
     [HideInInspector]
@@ -44,6 +45,7 @@ public class DataReceiver : MonoBehaviour
     private void Start()
     {
         StartListening();
+        layerButtons.models = models;
     }
 
     void StartListening()

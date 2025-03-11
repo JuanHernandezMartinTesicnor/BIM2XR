@@ -5,24 +5,31 @@ using Microsoft.MixedReality.Toolkit.UI;
 
 public class LayerButtons : MonoBehaviour
 {
+    public Transform modelParent;
     public GameObject layerButtonPrefab;
-    private List<GameObject> models;
-    private List<GameObject> layerButtons;
+    [HideInInspector]
+    public List<GameObject> models = new List<GameObject>();
+    public List<GameObject> layerButtons;
     public float buttonOffset = 0.05f;
 
-    public void CreatePhaseButtons( List<GameObject> modelsIn )
-    {
-        layerButtons = new List<GameObject>();
-        models = modelsIn;
+    private bool buttonsCreated = false;
 
-        Vector3 position = transform.position;
-
-        // Crear botones para cada fase
-        for (int i = 0; i <= models.Count; i++)
-        {
-            Vector3 buttonPos = position + new Vector3(i * buttonOffset, 0, 0);
-            CreatePhaseButton( models[i], position );	
+    public void CreatePhaseButtons()
+    {   
+        if (buttonsCreated)
+        {   
+            ToggleButtons();
+            return;
         }
+
+        Vector3 position = modelParent.position;
+        // Crear botones para cada fase
+        for (int i = 0; i < models.Count; i++)
+        {
+            Vector3 buttonPos = position + new Vector3(i * buttonOffset, 0.05f, 0);
+            CreatePhaseButton( models[i], buttonPos );	
+        }
+        buttonsCreated = true;
     }
 
 
@@ -30,6 +37,7 @@ public class LayerButtons : MonoBehaviour
     {
         // Crear un nuevo boton
         GameObject layerButton = Instantiate(layerButtonPrefab, position, transform.rotation);
+        layerButton.transform.SetParent(transform);
 
         // Cambiar el nombre del boton
         layerButton.name = model.name + "Button";
@@ -56,5 +64,13 @@ public class LayerButtons : MonoBehaviour
 
         // Mostrar el modelo seleccionado
         model.SetActive(true);
+    }
+
+    public void ToggleButtons()
+    {
+        foreach (GameObject button in layerButtons)
+        {
+            button.SetActive(!button.activeSelf);
+        }
     }
 }
