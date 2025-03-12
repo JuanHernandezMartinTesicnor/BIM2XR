@@ -18,14 +18,14 @@ public class DataReceiver : MonoBehaviour
 {
     public LayerButtons layerButtons;
     public int serverPort = 8888;
-    public double[][] points = null;
+    public double[][][] points = null;
     [HideInInspector]
     public int numberOfModels = 0;
 
     private UdpClient udpClient;
     private IPEndPoint endPoint;
     private string serverIP;
-    
+
 
     [System.Serializable]
     public class PhaseMaterials
@@ -91,7 +91,7 @@ public class DataReceiver : MonoBehaviour
     private IEnumerator ReceiveGLBModels()
     {
         yield return ReceiveNumberOfModels();
-        for(int i = 0; i < numberOfModels; i++)
+        for (int i = 0; i < numberOfModels; i++)
         {
             yield return ReceiveAndProcessModel(i);
         }
@@ -111,7 +111,7 @@ public class DataReceiver : MonoBehaviour
 
     private IEnumerator ReceiveAndProcessModel(int phaseIndex)
     {
-        string phaseName = "Fase " + (phaseIndex+1);
+        string phaseName = "Fase " + (phaseIndex + 1);
         TcpClient client = null;
         NetworkStream stream = null;
         MemoryStream ms = null;
@@ -149,9 +149,9 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    private IEnumerator ProcessGLBModel(byte[] fileData, int phaseIndex )
+    private IEnumerator ProcessGLBModel(byte[] fileData, int phaseIndex)
     {
-        string phaseName = "Fase " + (phaseIndex+1);
+        string phaseName = "Fase " + (phaseIndex + 1);
         var context = new ImporterContext();
         context.ParseGlb(fileData);
 
@@ -216,14 +216,15 @@ public class DataReceiver : MonoBehaviour
             stream = client.GetStream();
 
             // Leer las dimensiones del array primero (suponiendo que son 2 enteros: filas y columnas)
-            byte[] sizeBuffer = new byte[8]; // 2 int32 = 8 bytes
+            byte[] sizeBuffer = new byte[12]; // 3 int32 = 12 bytes
             stream.Read(sizeBuffer, 0, sizeBuffer.Length);
 
-            int rows = BitConverter.ToInt32(sizeBuffer, 0);
-            int cols = BitConverter.ToInt32(sizeBuffer, 4);
+            int numRooms = BitConverter.ToInt32(sizeBuffer, 0);
+            int numPoints = BitConverter.ToInt32(sizeBuffer, 4);
+            int numDimensions = BitConverter.ToInt32(sizeBuffer, 8);
 
             // Ahora leer todos los datos de puntos (rows * cols * 8 bytes cada uno)
-            int totalDoubles = rows * cols;
+            int totalDoubles = numRooms * numPoints * numDimensions;
             int totalBytes = totalDoubles * sizeof(double); // Cada double son 8 bytes
 
             fileData = new byte[totalBytes];
@@ -237,19 +238,23 @@ public class DataReceiver : MonoBehaviour
             }
 
             // Convertir el array de bytes en un array bidimensional de doubles
-            points = new double[rows][];
-            for (int i = 0; i < rows; i++)
+            points = new double[numRooms][][];
+            for (int roomIndex = 0; roomIndex < numRooms; roomIndex++)
             {
-                for (int j = 0; j < cols; j++)
+                points[roomIndex] = new double[numPoints][];
+
+                for (int pointIndex = 0; pointIndex < numPoints; pointIndex++)
                 {
-                    points[i] = new double[cols];
-                    int byteIndex = (i * cols + j) * sizeof(double);
-                    points[i][j] = BitConverter.ToDouble(fileData, byteIndex);
+                    points[roomIndex][pointIndex] = new double[numDimensions];
+                    for (int j = 0; j < numDimensions; j++)
+                    {
+                        int byteIndex = (roomIndex * numRooms * numDimensions + pointIndex * numDimensions + j) * sizeof(double);
+                        points[roomIndex][pointIndex][j] = BitConverter.ToDouble(fileData, byteIndex);
+                    }
                 }
             }
-
-            // Aquí podrías hacer algo con `receivedPoints`, como almacenarlo o procesarlo
-            Debug.Log($"Recibido array de {rows}x{cols} doubles correctamente.");
+            
+            print("numRooms: " + numRooms + " numPoints: " + numPoints + " numDimensions: " + numDimensions);
         }
         catch (System.Exception ex)
         {
@@ -372,9 +377,9 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    private void AssignMaterialsToModel(GameObject model, int phaseIndex )
+    private void AssignMaterialsToModel(GameObject model, int phaseIndex)
     {
-        string phaseName = "Fase " + (phaseIndex+1);
+        string phaseName = "Fase " + (phaseIndex + 1);
         Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
         var phaseMaterials = phaseMaterialsList[phaseIndex];
 
