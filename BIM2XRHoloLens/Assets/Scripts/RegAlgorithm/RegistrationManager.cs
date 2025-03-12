@@ -176,14 +176,14 @@ public class RegistrationManager
         {
             for (int j = 0; j < 4; j++)
             {
-                initICP[j + i * 4] = transform[(16 * _selectedCandidate) + (4 * i + j)];
+                initICP[4 * i + j] = transform[(16 * _selectedCandidate) + (4 * i + j)];
             }
         }
 
         // Execute ICP to improve registration result
         float fitnessICP = 0.0f;
 #if ENABLE_WINMD_SUPPORT
-        //fitnessICP = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 1.0, 30);
+        fitnessICP = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 0.5, 30);
 #endif
 
         Matrix4x4 transformMat = new Matrix4x4();
@@ -194,11 +194,11 @@ public class RegistrationManager
         {
             for (int j = 0; j < 4; j++)
             {
-                transformMat[j, i] = (float)initICP[j + i * 4];
-                //transformMatICP[j, i] = (float)transformICP[4 * i + j];
+                transformMat[j, i] = (float)initICP[4 * i + j];
+                transformMatICP[j, i] = (float)transformICP[4 * i + j];
             }
         }
-        transformMatrix = transformMat * transformMatICP;
+        transformMatrix = transformMatICP;
 
         Debug.Log("Registration done");
         Debug.Log("\n" + transformMatrix.ToString());
