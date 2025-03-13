@@ -14,6 +14,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private HL2CloudUpdater _cloudUpdater;
 
     private bool _isRegistrationStarted = false;
+    private bool _isRegistrationFinished = false;
 
     public void InitRegistration()
     {
@@ -33,6 +34,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private void LateUpdate()
     {
         if(!_isRegistrationStarted) return;
+        if(_isRegistrationFinished) return;
 
         Vector3[] newPoints = _cloudUpdater.GetNewPoints();
         if (newPoints.Length == 0) return;
@@ -50,6 +52,8 @@ public class RegAlgorithmStateManager : MonoBehaviour
 
         // Make meshes visible
         _meshesParent.SetChildrenActive(true);
+
+        _isRegistrationFinished = true;
     }
 
     private void UpdateButtonText(ref TMP_Text text, string title, string subtitle = "")
