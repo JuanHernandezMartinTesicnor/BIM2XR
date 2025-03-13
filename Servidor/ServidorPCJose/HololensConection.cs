@@ -164,7 +164,7 @@ internal class HololensConection
                     Console.WriteLine("puntos enviados");
                 }
 
-                
+
                 client.Close();
             }
             catch (Exception ex)
@@ -240,56 +240,20 @@ internal class HololensConection
         List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
         List<List<List<double>>> allPoints = new List<List<List<double>>>();
 
-        for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++ )
+        for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
         {
             ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, pointFileIndex);
             Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
         }
 
-        double[][][] pointsArray = null;
-        pointsArray = ConvertPointListToArray(allPoints, pointsArray);
-        Console.WriteLine("puntos convertidos a array tamanio: " + pointsArray.Length + " " + pointsArray[0].Length + " " + pointsArray[0][0].Length);
+        List<double[][]> pointsArrays = ConvertPointListToArray(allPoints);
 
-        try
+        Console.WriteLine("puntos convertidos a array tamanio: " + pointsArrays.Count + " " + pointsArrays[0].Length + " " + pointsArrays[0][0].Length);
+
+        SendNumRooms(client, pointsArrays.Count);
+        for (int currRoom = 0; currRoom < pointsArrays.Count; currRoom++)
         {
-            NetworkStream stream = client.GetStream();
-
-            int numRooms = pointsArray.Length;
-            int numPoints = (numRooms > 0) ? pointsArray[0].Length : 0;
-            int pointDimensions = (numPoints > 0) ? pointsArray[0][0].Length : 0;
-
-            // Enviar filas y columnas primero (cada uno como un int = 4 bytes)
-            byte[] sizeBuffer = new byte[12]; // 3 int32 = 12 bytes
-            Buffer.BlockCopy(BitConverter.GetBytes(numRooms), 0, sizeBuffer, 0, 4);
-            Buffer.BlockCopy(BitConverter.GetBytes(numPoints), 0, sizeBuffer, 4, 4);
-            Buffer.BlockCopy(BitConverter.GetBytes(pointDimensions), 0, sizeBuffer, 8, 4);
-            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
-
-            // Enviar el contenido del array (double = 8 bytes cada uno)
-            byte[] dataBuffer = new byte[numRooms * numPoints * pointDimensions * sizeof(double)];
-
-            int offset = 0;
-            for (int i = 0; i < numRooms; i++)
-            {
-                for (int j = 0; j < numPoints; j++)
-                {
-                    for (int k = 0; k < pointDimensions; k++)
-                    {
-                        byte[] doubleBytes = BitConverter.GetBytes(pointsArray[i][j][k]);
-                        Buffer.BlockCopy(doubleBytes, 0, dataBuffer, offset, sizeof(double));
-                        offset += sizeof(double);
-                    }
-                }
-            }
-
-            stream.Write(dataBuffer, 0, dataBuffer.Length);
-            stream.Flush();
-
-            Console.WriteLine($"Enviado array de {numRooms}x{numPoints}x{pointDimensions} al cliente.");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error al enviar datos: {ex.Message}");
+            SendRoomData(client, pointsArrays[currRoom]);
         }
     }
 
@@ -304,7 +268,7 @@ internal class HololensConection
         return System.Text.Encoding.ASCII.GetString(bytes.ToArray());
     }
 
-    private static void ReadBinaryPlyFile(string filePath, List<List<List<double>>> allPoints, int pointFileIndex )
+    private static void ReadBinaryPlyFile(string filePath, List<List<List<double>>> allPoints, int pointFileIndex)
     {
         allPoints.Add(new List<List<double>>());
         using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
@@ -347,22 +311,84 @@ internal class HololensConection
     }
 
 
-    private static double[][][] ConvertPointListToArray(List<List<List<double>>> list, double[][][] pointsArray)
+    private static List<double[][]> ConvertPointListToArray(List<List<List<double>>> list)
     {
+        List<double[][]> pointsArrays = new List<double[][]>();
         int numRooms = list.Count;
-        int numPoints = (numRooms > 0) ? list[0].Count : 0;
-        pointsArray = new double[numRooms][][];
+        pointsArrays = new List<double[][]>();
 
         for (int currRoom = 0; currRoom < numRooms; currRoom++)
         {
-            pointsArray[currRoom] = new double[numPoints][];
+            int numPoints = list[currRoom].Count;
+            pointsArrays.Add(new double[numPoints][]);
+            Console.WriteLine("room: " + currRoom + " numpoints: " + numPoints);
             for (int currPoint = 0; currPoint < numPoints; currPoint++)
             {
-                pointsArray[currRoom][currPoint] = list[currRoom][currPoint].ToArray();
+                pointsArrays[currRoom][currPoint] = list[currRoom][currPoint].ToArray();
             }
         }
 
-        return pointsArray;
+        return pointsArrays;
+    }
+
+    private static void SendNumRooms(TcpClient client, int numRooms)
+    {
+        try
+        {
+            NetworkStream stream = client.GetStream();
+
+            // Enviar filas y columnas primero (cada uno como un int = 4 bytes)
+            byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
+            Buffer.BlockCopy(BitConverter.GetBytes(numRooms), 0, sizeBuffer, 0, 4);
+            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
+            stream.Flush();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
+        }
+    }
+
+    private static void SendRoomData(TcpClient client, double[][] roomPoints)
+    {
+        try
+        {
+            NetworkStream stream = client.GetStream();
+
+            int numPoints = roomPoints.Length;
+            int pointDimensions = (numPoints > 0) ? roomPoints[0].Length : 0;
+
+            // Enviar filas y columnas primero (cada uno como un int = 4 bytes)
+            byte[] sizeBuffer = new byte[8]; // 2 int32 = 8 bytes
+            Buffer.BlockCopy(BitConverter.GetBytes(numPoints), 0, sizeBuffer, 0, 4);
+            Buffer.BlockCopy(BitConverter.GetBytes(pointDimensions), 0, sizeBuffer, 4, 4);
+            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
+
+            // Enviar el contenido del array (double = 8 bytes cada uno)
+            byte[] dataBuffer = new byte[numPoints * pointDimensions * sizeof(double)];
+
+            int offset = 0;
+
+            for (int i = 0; i < numPoints; i++)
+            {
+                for (int j = 0; j < pointDimensions; j++)
+                {
+                    byte[] doubleBytes = BitConverter.GetBytes(roomPoints[i][j]);
+                    Buffer.BlockCopy(doubleBytes, 0, dataBuffer, offset, sizeof(double));
+                    offset += sizeof(double);
+                }
+            }
+
+
+            stream.Write(dataBuffer, 0, dataBuffer.Length);
+            stream.Flush();
+
+            Console.WriteLine($"Enviado array de {numPoints}x{pointDimensions} al cliente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
+        }
     }
 }
 

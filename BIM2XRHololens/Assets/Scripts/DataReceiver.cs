@@ -14,18 +14,39 @@ using System;
 /// Clase GLBReceiver que recibe modelos GLB y datos de posición y rotación desde un servidor a través de UDP y TCP,
 /// asigna materiales específicos según la fase, y aplica la posición y rotación en la escena.
 /// </summary>
+/// 
+
+[Serializable]
+public class Room
+{
+    public double[][] points;
+    public int numPoints;
+
+    public void CalculateNumPoints()
+    {
+        numPoints = points.Length;
+    }
+}
+
+[Serializable]
+public class PointCloud
+{
+    public List<Room> rooms;
+}
+
+
+
 public class DataReceiver : MonoBehaviour
 {
     public LayerButtons layerButtons;
     public int serverPort = 8888;
-    public double[][][] points = null;
     [HideInInspector]
     public int numberOfModels = 0;
 
     private UdpClient udpClient;
     private IPEndPoint endPoint;
     private string serverIP;
-
+    public PointCloud pointCloud;
 
     [System.Serializable]
     public class PhaseMaterials
@@ -42,7 +63,7 @@ public class DataReceiver : MonoBehaviour
     public List<PhaseMaterials> phaseMaterialsList;
     private List<GameObject> models = new List<GameObject>();
 
-    private void Start()
+    public void Start()
     {
         StartListening();
         layerButtons.models = models;
@@ -208,53 +229,21 @@ public class DataReceiver : MonoBehaviour
         TcpClient client = null;
         NetworkStream stream = null;
         MemoryStream ms = null;
-        byte[] fileData = null;
+        pointCloud.rooms = new List<Room>();
 
         try
         {
             client = new TcpClient(serverIP, serverPort);
             stream = client.GetStream();
 
-            // Leer las dimensiones del array primero (suponiendo que son 2 enteros: filas y columnas)
-            byte[] sizeBuffer = new byte[12]; // 3 int32 = 12 bytes
-            stream.Read(sizeBuffer, 0, sizeBuffer.Length);
+            int numRooms = ReadNumRooms(stream);
+            print("Rooms: " + numRooms);
 
-            int numRooms = BitConverter.ToInt32(sizeBuffer, 0);
-            int numPoints = BitConverter.ToInt32(sizeBuffer, 4);
-            int numDimensions = BitConverter.ToInt32(sizeBuffer, 8);
-
-            // Ahora leer todos los datos de puntos (rows * cols * 8 bytes cada uno)
-            int totalDoubles = numRooms * numPoints * numDimensions;
-            int totalBytes = totalDoubles * sizeof(double); // Cada double son 8 bytes
-
-            fileData = new byte[totalBytes];
-
-            int totalRead = 0;
-            while (totalRead < totalBytes)
+            for (int i = 0; i < numRooms; i++)
             {
-                int bytesRead = stream.Read(fileData, totalRead, totalBytes - totalRead);
-                if (bytesRead <= 0) throw new System.Exception("Conexión cerrada prematuramente.");
-                totalRead += bytesRead;
+                Room room = new Room();
+                pointCloud.rooms.Add(ReadRoomPoints(stream, room));
             }
-
-            // Convertir el array de bytes en un array bidimensional de doubles
-            points = new double[numRooms][][];
-            for (int roomIndex = 0; roomIndex < numRooms; roomIndex++)
-            {
-                points[roomIndex] = new double[numPoints][];
-
-                for (int pointIndex = 0; pointIndex < numPoints; pointIndex++)
-                {
-                    points[roomIndex][pointIndex] = new double[numDimensions];
-                    for (int j = 0; j < numDimensions; j++)
-                    {
-                        int byteIndex = (roomIndex * numRooms * numDimensions + pointIndex * numDimensions + j) * sizeof(double);
-                        points[roomIndex][pointIndex][j] = BitConverter.ToDouble(fileData, byteIndex);
-                    }
-                }
-            }
-            
-            print("numRooms: " + numRooms + " numPoints: " + numPoints + " numDimensions: " + numDimensions);
         }
         catch (System.Exception ex)
         {
@@ -422,5 +411,51 @@ public class DataReceiver : MonoBehaviour
                 renderer.material = phaseMaterials.materialBarandilla;
             }
         }
+    }
+
+
+    private int ReadNumRooms(NetworkStream stream)
+    {
+        byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
+        stream.Read(sizeBuffer, 0, sizeBuffer.Length);
+        return BitConverter.ToInt32(sizeBuffer, 0);
+    }
+
+    private Room ReadRoomPoints(NetworkStream stream, Room room)
+    {
+        // Leer las dimensiones del array primero (suponiendo que son 2 enteros: filas y columnas)
+        byte[] sizeBuffer = new byte[8]; // 2 int32 = 12 bytes
+        stream.Read(sizeBuffer, 0, sizeBuffer.Length);
+        int numPoints = BitConverter.ToInt32(sizeBuffer, 0);
+        int numDimensions = BitConverter.ToInt32(sizeBuffer, 4);
+
+        // Ahora leer todos los datos de puntos (rows * cols * 8 bytes cada uno)
+        int totalDoubles = numPoints * numDimensions;
+        int totalBytes = totalDoubles * sizeof(double); // Cada double son 8 bytes
+
+        byte[] fileData = new byte[totalBytes];
+
+        int totalRead = 0;
+        while (totalRead < totalBytes)
+        {
+            int bytesRead = stream.Read(fileData, totalRead, totalBytes - totalRead);
+            if (bytesRead <= 0) throw new System.Exception("Conexión cerrada prematuramente.");
+            totalRead += bytesRead;
+        }
+
+        // Convertir el array de bytes en un array bidimensional de doubles
+        room.points = new double[numPoints][];
+        for (int pointIndex = 0; pointIndex < numPoints; pointIndex++)
+        {
+            room.points[pointIndex] = new double[numDimensions];
+            for (int j = 0; j < numDimensions; j++)
+            {
+                int byteIndex = (pointIndex * numDimensions + j) * sizeof(double);
+                room.points[pointIndex][j] = BitConverter.ToDouble(fileData, byteIndex);
+            }
+        }
+        
+        room.CalculateNumPoints();
+        return room;
     }
 }
