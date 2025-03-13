@@ -19,8 +19,9 @@ public class RegAlgorithmStateManager : MonoBehaviour
     [SerializeField]
     private Transform _cameraTransform;
     private ExportResults _exportResults;
+    private bool _isRegistrationStarted = false;
 
-    private void Awake()
+    public void InitRegistration()
     {
         _cloudUpdater = new HL2CloudUpdater();
         _registrationManager = new RegistrationManager();
@@ -28,10 +29,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
 
         _registrationManager.Init();
         _cloudUpdater.Init();
-    }
 
-    private void Start()
-    {
         // PCD generation
         _candidateSimulator.CreateCandidatesPCDs();
         _candidateSimulator.UploadPCDs(ref _registrationManager);
@@ -39,16 +37,18 @@ public class RegAlgorithmStateManager : MonoBehaviour
         // Store inital position and rotation of the candidate meshes
         _initMeshesPos = _meshesParent.transform.position;
         _initMeshesRot = _meshesParent.transform.rotation;
+
+        _isRegistrationStarted = true;
     }
 
     private void LateUpdate()
     {
+        if(!_isRegistrationStarted) return;
+
         Vector3[] newPoints = _cloudUpdater.GetNewPoints();
         if (newPoints.Length == 0) return;
         Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);   
     }
-
-    #region Button Callbacks
 
     public void StartRegistration()
     {
@@ -72,6 +72,4 @@ public class RegAlgorithmStateManager : MonoBehaviour
     {
         text.text = title;
     }
-
-    #endregion
 }
