@@ -78,13 +78,13 @@ BIM2XRHoloLens/[Aa]ssets/[Ss]treamingAssets/aa/*
 
 
 # -----------------------------------------------------------------
-# ROOM SEPARATION PROYECT
+# VISUAL STUDIO PROYECTS
 #------------------------------------------------------------------
 
 # Ignore dependencies contents
 SeparadorDeSalas/dependencies/*/
 Servidor/dependencies/*/
-
+ComplementoRevit/dependencies/*/
 # User-specific files
 *.rsuser
 *.suo
@@ -98,9 +98,9 @@ Servidor/dependencies/*/
 # Mono auto generated files
 SeparadorDeSalas/mono_crash.*
 Servidor/mono_crash.*
+ComplementoRevit/mono_crash.*
 
-
-# Build results
+# Build results0
 SeparadorDeSalas/[Dd]ebug/
 SeparadorDeSalas/[Dd]ebugPublic/
 SeparadorDeSalas/[Rr]elease/
@@ -115,6 +115,21 @@ SeparadorDeSalas/[Bb]in/
 SeparadorDeSalas/[Oo]bj/
 SeparadorDeSalas/[Ll]og/
 SeparadorDeSalas/[Ll]ogs/
+
+ComplementoRevit/[Dd]ebug/
+ComplementoRevit/[Dd]ebugPublic/
+ComplementoRevit/[Rr]elease/
+ComplementoRevit/[Rr]eleases/
+ComplementoRevit/x64/
+ComplementoRevit/x86/
+ComplementoRevit/[Ww][Ii][Nn]32/
+ComplementoRevit/[Aa][Rr][Mm]/
+ComplementoRevit/[Aa][Rr][Mm]64/
+ComplementoRevit/bld/
+ComplementoRevit/[Bb]in/
+ComplementoRevit/[Oo]bj/
+ComplementoRevit/[Ll]og/
+ComplementoRevit/[Ll]ogs/
 
 Servidor/[Dd]ebug/
 Servidor/[Dd]ebugPublic/
@@ -134,18 +149,22 @@ Servidor/[Ll]ogs/
 # Visual Studio 2015/2017 cache/options directory
 SeparadorDeSalas/.vs/
 Servidor/.vs/
+ComplementoRevit/.vs/
 # Uncomment if you have tasks that create the project's static files in wwwroot
 #wwwroot/
 
 # Visual Studio 2017 auto generated files
 SeparadorDeSalas/Generated\ Files/
 Servidor/Generated\ Files/
+ComplementoRevit/Generated\ Files/
 
 # MSTest test Results
 SeparadorDeSalas/[Tt]est[Rr]esult*/
 SeparadorDeSalas/[Bb]uild[Ll]og.*
 Servidor/[Tt]est[Rr]esult*/
 Servidor/[Bb]uild[Ll]og.*
+ComplementoRevit/[Tt]est[Rr]esult*/
+ComplementoRevit/[Bb]uild[Ll]og.*
 
 # NUnit
 *.VisualState.xml
@@ -153,6 +172,8 @@ SeparadorDeSalas/TestResult.xml
 SeparadorDeSalas/nunit-*.xml
 Servidor/TestResult.xml
 Servidor/nunit-*.xml
+ComplementoRevit/TestResult.xml
+ComplementoRevit/nunit-*.xml
 
 # Build Results of an ATL Project
 SeparadorDeSalas/[Dd]ebugPS/
@@ -161,10 +182,14 @@ SeparadorDeSalas/dlldata.c
 Servidor/[Dd]ebugPS/
 Servidor/[Rr]eleasePS/
 Servidor/dlldata.c
+ComplementoRevit/[Dd]ebugPS/
+ComplementoRevit/[Rr]eleasePS/
+ComplementoRevit/dlldata.c
 
 # Benchmark Results
 SeparadorDeSalas/BenchmarkDotNet.Artifacts/
 Servidor/BenchmarkDotNet.Artifacts/
+ComplementoRevit/BenchmarkDotNet.Artifacts/
 
 # .NET Core
 SeparadorDeSalas/project.lock.json
@@ -173,14 +198,19 @@ SeparadorDeSalas/artifacts/
 Servidor/project.lock.json
 Servidor/project.fragment.lock.json
 Servidor/artifacts/
+ComplementoRevit/project.lock.json
+ComplementoRevit/project.fragment.lock.json
+ComplementoRevit/artifacts/
 
 # ASP.NET Scaffolding
 SeparadorDeSalas/ScaffoldingReadMe.txt
 Servidor/ScaffoldingReadMe.txt
+ComplementoRevit/ScaffoldingReadMe.txt
 
 # StyleCop
 SeparadorDeSalas/StyleCopReport.xml
 Servidor/StyleCopReport.xml
+ComplementoRevit/StyleCopReport.xml
 
 # Files built by Visual Studio
 *_i.c
@@ -189,6 +219,7 @@ Servidor/StyleCopReport.xml
 *.ilk
 SeparadorDeSalas/*.meta
 Servidor/*.meta
+ComplementoRevit/*.meta
 *.obj
 *.iobj
 *.pch
@@ -213,6 +244,7 @@ Servidor/*.meta
 *.vssscc
 SeparadorDeSalas/builds
 Servidor/builds
+ComplementoRevit/builds
 *.pidb
 *.svclog
 *.scc
@@ -220,10 +252,11 @@ Servidor/builds
 # Chutzpah Test files
 SeparadorDeSalas/_Chutzpah*
 Servidor/_Chutzpah*
-
+ComplementoRevit/_Chutzpah*
 # Visual C++ cache files
 SeparadorDeSalas/ipch/
 Servidor/ipch/
+ComplementoRevit/ipch/
 *.aps
 *.ncb
 *.opendb
@@ -251,12 +284,14 @@ $tf/
 # ReSharper is a .NET coding add-in
 SeparadorDeSalas/_ReSharper*/
 Servidor/_ReSharper*/
+ComplementoRevit/_ReSharper*/
 *.[Rr]e[Ss]harper
 *.DotSettings.user
 
 # TeamCity is a build add-in
 SeparadorDeSalas/_TeamCity*
 Servidor/_TeamCity*
+ComplementoRevit/_TeamCity*
 
 # DotCover is a Code Coverage Tool
 *.dotCover
@@ -266,6 +301,7 @@ SeparadorDeSalas/axoCover/*
 !SeparadorDeSalas/axoCover/settings.json
 Servidor/axoCover/*
 Servidor/axoCover/settings.json
+ComplementoRevit/axoCover/*
 
 # Coverlet is a free, cross platform Code Coverage Tool
 SeparadorDeSalas/coverage*.json
@@ -274,6 +310,9 @@ SeparadorDeSalas/coverage*.info
 Servidor/coverage*.json
 Servidor/coverage*.xml
 Servidor/coverage*.info
+ComplementoRevit/coverage*.json
+ComplementoRevit/coverage*.xml
+ComplementoRevit/coverage*.info
 
 # Visual Studio code coverage results
 *.coverage
@@ -286,19 +325,25 @@ SeparadorDeSalas/nCrunchTemp_*
 Servidor/_NCrunch_*
 Servidor/*crunch*.local.xml
 Servidor/nCrunchTemp_*
+ComplementoRevit/_NCrunch_*
+ComplementoRevit/*crunch*.local.xml
+ComplementoRevit/nCrunchTemp_*
 
 # MightyMoose
 *.mm.*
 SeparadorDeSalas/AutoTest.Net/
 Servidor/AutoTest.Net/
+ComplementoRevit/AutoTest.Net/
 
 # Web workbench (sass)
 SeparadorDeSalas/sass-cache/
 Servidor/sass-cache/
+ComplementoRevit/sass-cache/
 
 # Installshield output folder
 SeparadorDeSalas/[Ee]xpress/
 Servidor/[Ee]xpress/
+ComplementoRevit/[Ee]xpress/
 
 # DocProject is a documentation generator add-in
 SeparadorDeSalas/DocProject/buildhelp/
@@ -319,9 +364,19 @@ Servidor/DocProject/Help/*.hhp
 Servidor/DocProject/Help/Html2
 Servidor/DocProject/Help/html
 
+ComplementoRevit/DocProject/buildhelp/
+ComplementoRevit/DocProject/Help/*.HxT
+ComplementoRevit/DocProject/Help/*.HxC
+ComplementoRevit/DocProject/Help/*.hhc
+ComplementoRevit/DocProject/Help/*.hhk
+ComplementoRevit/DocProject/Help/*.hhp
+ComplementoRevit/DocProject/Help/Html2
+ComplementoRevit/DocProject/Help/html
+
 # Click-Once directory
 SeparadorDeSalas/publish/
 Servidor/publish/
+ComplementoRevit/publish/
 
 # Publish Web Output
 *.[Pp]ublish.xml
@@ -336,6 +391,7 @@ Servidor/publish/
 # in these scripts will be unencrypted
 SeparadorDeSalas/PublishScripts/
 Servidor/PublishScripts/
+ComplementoRevit/PublishScripts/
 
 # NuGet Packages
 *.nupkg
@@ -344,6 +400,7 @@ Servidor/PublishScripts/
 # The packages folder can be ignored because of Package Restore
 Servidor/**/[Pp]ackages/*
 SeparadorDeSalas/**/[Pp]ackages/*
+ComplementoRevit/**/[Pp]ackages/*
 # except build/, which is used as an MSBuild target.
 !**/[Pp]ackages/build/
 # Uncomment if necessary however generally it will be regenerated when needed
@@ -355,6 +412,7 @@ SeparadorDeSalas/**/[Pp]ackages/*
 # Microsoft Azure Build Output
 SeparadorDeSalas/csx/
 Servidor/csx/
+ComplementoRevit/csx/
 *.build.csdef
 
 # Microsoft Azure Emulator
@@ -362,6 +420,8 @@ SeparadorDeSalas/ecf/
 SeparadorDeSalas/rcf/
 Servidor/ecf/
 Servidor/rcf/
+ComplementoRevit/ecf/
+ComplementoRevit/rcf/
 
 # Windows Store app package directories and files
 SeparadorDeSalas/AppPackages/
@@ -372,6 +432,10 @@ Servidor/AppPackages/
 Servidor/BundleArtifacts/
 Servidor/Package.StoreAssociation.xml
 Servidor/_pkginfo.txt
+ComplementoRevit/AppPackages/
+ComplementoRevit/BundleArtifacts/
+ComplementoRevit/Package.StoreAssociation.xml
+ComplementoRevit/_pkginfo.txt
 *.appx
 *.appxbundle
 *.appxupload
@@ -385,6 +449,7 @@ Servidor/_pkginfo.txt
 # Others
 SeparadorDeSalas/ClientBin/
 Servidor/ClientBin/
+ComplementoRevit/ClientBin/
 ~$*
 *~
 *.dbmdl
@@ -394,6 +459,7 @@ Servidor/ClientBin/
 *.publishsettings
 SeparadorDeSalas/orleans.codegen.cs
 Servidor/orleans.codegen.cs
+ComplementoRevit/orleans.codegen.cs
 
 # Including strong name files can present a security risk
 # (https://github.com/github/gitignore/pull/2483#issue-259490424)
@@ -406,6 +472,7 @@ Servidor/orleans.codegen.cs
 # RIA/Silverlight projects
 SeparadorDeSalas/Generated_Code/
 Servidor/Generated_Code/
+ComplementoRevit/Generated_Code/
 
 # Backup & report files from converting an old project file
 # to a newer Visual Studio version. Backup files are not needed,
@@ -420,6 +487,11 @@ Servidor/Backup*/
 Servidor/UpgradeLog*.XML
 Servidor/UpgradeLog*.htm
 Servidor/ServiceFabricBackup/
+ComplementoRevit/_UpgradeReport_Files/
+ComplementoRevit/Backup*/
+ComplementoRevit/UpgradeLog*.XML
+ComplementoRevit/UpgradeLog*.htm
+ComplementoRevit/ServiceFabricBackup/
 *.rptproj.bak
 
 # SQL Server files
@@ -439,6 +511,7 @@ Servidor/ServiceFabricBackup/
 # Microsoft Fakes
 SeparadorDeSalas/FakesAssemblies/
 Servidor/FakesAssemblies/
+ComplementoRevit/FakesAssemblies/
 
 # GhostDoc plugin setting file
 *.GhostDoc.xml
@@ -448,6 +521,8 @@ SeparadorDeSalas/ntvs_analysis.dat
 SeparadorDeSalas/node_modules/
 Servidor/ntvs_analysis.dat
 Servidor/node_modules/
+ComplementoRevit/ntvs_analysis.dat
+ComplementoRevit/node_modules/
 
 # Visual Studio 6 workspace options file
 *.opt
@@ -474,24 +549,30 @@ Servidor/node_modules/
 **/*.Server/ModelManifest.xml
 SeparadorDeSalas/_Pvt_Extensions
 Servidor/_Pvt_Extensions
+ComplementoRevit/_Pvt_Extensions
 
 # Paket dependency manager
 SeparadorDeSalas/paket/paket.exe
 SeparadorDeSalas/paket-files/
 Servidor/paket/paket.exe
 Servidor/paket-files/
+ComplementoRevit/paket/paket.exe
+ComplementoRevit/paket-files/
 
 # FAKE - F# Make
 SeparadorDeSalas/fake/
 Servidor/fake/
+ComplementoRevit/fake/
 
 # CodeRush personal settings
 SeparadorDeSalas/cr/personal
 Servidor/cr/personal
+ComplementoRevit/cr/personal
 
 # Python Tools for Visual Studio (PTVS)
 SeparadorDeSalas/__pycache__/
 Servidor/__pycache__/
+ComplementoRevit/__pycache__/
 *.pyc
 
 # Cake - Uncomment if you are using it
@@ -513,10 +594,12 @@ Servidor/__pycache__/
 # OpenCover UI analysis results
 SeparadorDeSalas/OpenCover/
 Servidor/OpenCover/
+ComplementoRevit/OpenCover/
 
 # Azure Stream Analytics local run output
 SeparadorDeSalas/ASALocalRun/
 Servidor/ASALocalRun/
+ComplementoRevit/ASALocalRun/
 
 # MSBuild Binary and Structured Log
 *.binlog
@@ -527,29 +610,36 @@ Servidor/ASALocalRun/
 # MFractors (Xamarin productivity tool) working folder
 SeparadorDeSalas/mfractor/
 Servidor/mfractor/
+ComplementoRevit/mfractor/
 
 # Local History for Visual Studio
 SeparadorDeSalas/localhistory/
 Servidor/localhistory/
+ComplementoRevit/localhistory/
 
 # Visual Studio History (VSHistory) files
 SeparadorDeSalas/vshistory/
 Servidor/vshistory/
+ComplementoRevit/vshistory/
 
 # BeatPulse healthcheck temp database
 SeparadorDeSalas/healthchecksdb
 Servidor/healthchecksdb
+ComplementoRevit/healthchecksdb
 
 # Backup folder for Package Reference Convert tool in Visual Studio 2017
 SeparadorDeSalas/MigrationBackup/
 Servidor/MigrationBackup/
+ComplementoRevit/MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 SeparadorDeSalas/ionide/
 Servidor/ionide/
+ComplementoRevit/ionide/
 
 # Fody - auto-generated XML schema
 SeparadorDeSalas/FodyWeavers.xsd
+ComplementoRevit/FodyWeavers.xsd
 
 # VS Code files for those working on multiple tools
 SeparadorDeSalas/.vscode/*
@@ -564,11 +654,18 @@ Servidor/.vscode/tasks.json
 Servidor/.vscode/launch.json
 Servidor/.vscode/extensions.json
 
+ComplementoRevit/.vscode/*
+ComplementoRevit/.vscode/settings.json
+ComplementoRevit/.vscode/tasks.json
+ComplementoRevit/.vscode/launch.json
+ComplementoRevit/.vscode/extensions.json
+
 *.code-workspace
 
 # Local History for Visual Studio Code
 SeparadorDeSalas/history/
 Servidor/history/
+ComplementoRevit/history/
 
 # Windows Installer files from build outputs
 *.cab

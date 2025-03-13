@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+	<AddIn Type="Application">
+		<Name>Plug_in_Revit</Name>
+		<FullClassName>Plug_in_Revit.Class1</FullClassName>
+		<Assembly>Plug_in_Revit.dll</Assembly>
+		<ClientId>A06E9012-9C38-49E9-AB3A-E013A86EBD25</ClientId>
+		<VendorId>Jose Gómez</VendorId>
+		<VendorDescription>ja.gomez@i2con.org.</VendorDescription>
+	</AddIn>
+</RevitAddIns>

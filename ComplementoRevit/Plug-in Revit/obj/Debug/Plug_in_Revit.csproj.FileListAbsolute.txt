@@ -1,0 +1,6 @@
+C:\Users\I2Con-Jose Antonio\Desktop\BIM2XR(V.2)\Plug-in Revit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.AssemblyReference.cache
+C:\Users\I2Con-Jose Antonio\Desktop\BIM2XR(V.2)\Plug-in Revit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.CoreCompileInputs.cache
+C:\Users\I2Con-Jose Antonio\Desktop\BIM2XR(V.2)\Plug-in Revit\Plug-in Revit\bin\Debug\Plug_in_Revit.dll
+C:\Users\I2Con-Jose Antonio\Desktop\BIM2XR(V.2)\Plug-in Revit\Plug-in Revit\bin\Debug\Plug_in_Revit.pdb
+C:\Users\I2Con-Jose Antonio\Desktop\BIM2XR(V.2)\Plug-in Revit\Plug-in Revit\obj\Debug\Plug_in_Revit.dll
+C:\Users\I2Con-Jose Antonio\Desktop\BIM2XR(V.2)\Plug-in Revit\Plug-in Revit\obj\Debug\Plug_in_Revit.pdb
