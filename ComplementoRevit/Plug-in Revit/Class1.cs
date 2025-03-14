@@ -129,7 +129,7 @@ namespace Plug_in_Revit
 
             // Obtener el documento activo
             UIDocument uiDoc = commandData.Application.ActiveUIDocument;
-            Document doc = uiDoc.Document; // <- Aquí se declara la variable doc
+            Document doc = uiDoc.Document; 
 
             // Solicitar nombres de las fases
             string phase1Name = Interaction.InputBox("¿Cuál es la primera fase que quieres exportar?", "Primera Fase", "Fase 1");
