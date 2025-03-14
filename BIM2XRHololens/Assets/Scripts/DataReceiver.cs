@@ -19,12 +19,24 @@ using System;
 [Serializable]
 public class Room
 {
+    public double[]smashedPoints;
     public double[][] points;
     public int numPoints;
 
     public void CalculateNumPoints()
     {
         numPoints = points.Length;
+    }
+
+    public void CalculateSmashedPoints()
+    {
+        smashedPoints = new double[numPoints * 3];
+        for (int i = 0; i < numPoints; i++)
+        {
+            smashedPoints[i * 3] = points[i][0];
+            smashedPoints[i * 3 + 1] = points[i][1];
+            smashedPoints[i * 3 + 2] = points[i][2];
+        }
     }
 }
 
@@ -456,6 +468,7 @@ public class DataReceiver : MonoBehaviour
         }
         
         room.CalculateNumPoints();
+        room.CalculateSmashedPoints();
         return room;
     }
 }
