@@ -53,6 +53,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     public void StartRegistration()
     {
         // Compute transform matrix
+        Debug.Log(_registrationManager.GetCandidateCount());
         Matrix4x4 transformMatrix = _registrationManager.Registration();
 
         // Apply computed transform to the meshes parent.
