@@ -1,5 +1,6 @@
 using Microsoft.MixedReality.Toolkit;
 using Microsoft.MixedReality.Toolkit.UI;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
@@ -149,10 +150,12 @@ public class StateManagerTest : MonoBehaviour
         }
     }
 
-    public void StartRegistration()
+    public async void StartRegistration()
     {
+        UpdateButtonText(ref _registrationText, "Registrando...");
+
         // Compute transform matrix
-        Matrix4x4 transformMatrix = _registrationManager.Registration();
+        Matrix4x4 transformMatrix = await Task.Run(() => _registrationManager.Registration());
 
         // Apply computed transform to the meshes parent.
         _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);
@@ -160,6 +163,8 @@ public class StateManagerTest : MonoBehaviour
 
         // Make meshes visible
         _meshesParent.SetChildrenActive(true);
+
+        UpdateButtonText(ref _registrationText, registrationTitle);
     }
 
     public void ExportPLY()
