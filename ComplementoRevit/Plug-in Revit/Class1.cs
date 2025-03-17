@@ -40,7 +40,7 @@ namespace Plug_in_Revit
 
             // Crear un botón en el panel con un icono si existe
             PushButtonData buttonData = new PushButtonData("Button2", "BIM2XR", assemblyPath, "Plug_in_Revit.CommandHello");
-            string iconPath = Path.Combine(bimFolderPath, "icon.png");
+            string iconPath = Path.Combine(bimFolderPath, "ComplementoRevit", "icon.png");
             if (File.Exists(iconPath))
             {
                 Uri uriImage = new Uri(iconPath, UriKind.Absolute);
@@ -71,7 +71,7 @@ namespace Plug_in_Revit
             // Verificar rutas y solicitar al usuario si están vacías o incorrectas
             if (string.IsNullOrEmpty(bimFolderPath) || !Directory.Exists(bimFolderPath))
             {
-                bimFolderPath = GetFolderPath("Seleccione la carpeta BIM2XR(V.2)");
+                bimFolderPath = GetFolderPath("Seleccione la carpeta BIM2XR");
                 if (string.IsNullOrEmpty(bimFolderPath))
                 {
                     TaskDialog.Show("Error", "No se seleccionó ninguna carpeta.");
@@ -129,7 +129,7 @@ namespace Plug_in_Revit
 
             // Obtener el documento activo
             UIDocument uiDoc = commandData.Application.ActiveUIDocument;
-            Document doc = uiDoc.Document; 
+            Document doc = uiDoc.Document;
 
             // Solicitar nombres de las fases
             string phase1Name = Interaction.InputBox("¿Cuál es la primera fase que quieres exportar?", "Primera Fase", "Fase 1");
@@ -161,8 +161,8 @@ namespace Plug_in_Revit
             string coordZ = Interaction.InputBox("¿Cuáles son las coordenadas en Z?", "Coordenada Z", "0.0");
 
             // Definir la ruta del archivo
-            string qrCoordinatesFolder = Path.Combine(Class1.bimFolderPath, "QR_Coordenadas");
-            string estudioFilePath = Path.Combine(qrCoordinatesFolder, "ModeloDeEstudio.txt");
+            string qrCoordinatesFolder = Path.Combine(Class1.bimFolderPath, "QRdata");
+            string estudioFilePath = Path.Combine(qrCoordinatesFolder, "BIM2XR_Datos.txt");
 
             if (!Directory.Exists(qrCoordinatesFolder))
             {
@@ -200,19 +200,34 @@ namespace Plug_in_Revit
                 return Result.Failed;
             }
 
-            string fbxFilePath1 = Path.Combine(Class1.bimFolderPath, $"{phase1Name}.fbx");
-            string fbxFilePath2 = Path.Combine(Class1.bimFolderPath, $"{phase2Name}.fbx");
+            // Definir la ruta para los archivos FBX y asegurarse de que la carpeta exista
+            string fbxDirectoryPath = Path.Combine(Class1.bimFolderPath, "FBXFiles");
 
+            // Asegurarse de que la carpeta "FBXFiles" exista
+            if (!Directory.Exists(fbxDirectoryPath))
+            {
+                Directory.CreateDirectory(fbxDirectoryPath);
+            }
+
+            string fbxFilePath1 = Path.Combine(fbxDirectoryPath, $"{phase1Name}.fbx");
+            string fbxFilePath2 = Path.Combine(fbxDirectoryPath, $"{phase2Name}.fbx");
+
+            // Asegurarse de que se exporten a la ruta correcta
             using (Transaction tx = new Transaction(doc, "Exportar Fases a FBX"))
             {
                 tx.Start();
+
                 FBXExportOptions exportOptions = new FBXExportOptions();
+
+                // Exportar las vistas 3D de las fases
                 ViewSet viewSet1 = new ViewSet();
                 viewSet1.Insert(phase1View);
-                doc.Export(Class1.bimFolderPath, $"{phase1Name}.fbx", viewSet1, exportOptions);
+                doc.Export(fbxDirectoryPath, $"{phase1Name}.fbx", viewSet1, exportOptions);
+
                 ViewSet viewSet2 = new ViewSet();
                 viewSet2.Insert(phase2View);
-                doc.Export(Class1.bimFolderPath, $"{phase2Name}.fbx", viewSet2, exportOptions);
+                doc.Export(fbxDirectoryPath, $"{phase2Name}.fbx", viewSet2, exportOptions);
+
                 tx.Commit();
             }
 
@@ -237,14 +252,21 @@ namespace Plug_in_Revit
 
         private async void ConvertFBXToGLB(string fbx1, string fbx2)
         {
-            string scriptPath = Path.Combine(Class1.bimFolderPath, "convert_fbx_to_glb.py");
-            string glbFilePath1 = Path.Combine(Class1.bimFolderPath, $"{Path.GetFileNameWithoutExtension(fbx1)}.glb");
-            string glbFilePath2 = Path.Combine(Class1.bimFolderPath, $"{Path.GetFileNameWithoutExtension(fbx2)}.glb");
+            // Ruta del script Python: ahora está en la subcarpeta "BIM2XR\ComplementoRevit"
+            string scriptPath = Path.Combine(Class1.bimFolderPath, "ComplementoRevit", "convert_fbx_to_glb.py");
+
+            // Ruta para los archivos GLB, ahora se guardarán en la carpeta "BIM2XR\GLBFiles"
+            string glbFilePath1 = Path.Combine(Class1.bimFolderPath, "GLBFiles", $"{Path.GetFileNameWithoutExtension(fbx1)}.glb");
+            string glbFilePath2 = Path.Combine(Class1.bimFolderPath, "GLBFiles", $"{Path.GetFileNameWithoutExtension(fbx2)}.glb");
+
+            // Ruta para los archivos FBX, ahora se toman de la carpeta "BIM2XR\FBXFiles"
+            string fbxFilePath1 = Path.Combine(Class1.bimFolderPath, "FBXFiles", Path.GetFileName(fbx1));
+            string fbxFilePath2 = Path.Combine(Class1.bimFolderPath, "FBXFiles", Path.GetFileName(fbx2));
 
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = Class1.blenderExecutablePath,
-                Arguments = $"-b -P \"{scriptPath}\" -- \"{fbx1}\" \"{glbFilePath1}\" \"{fbx2}\" \"{glbFilePath2}\"",
+                Arguments = $"-b -P \"{scriptPath}\" -- \"{fbxFilePath1}\" \"{glbFilePath1}\" \"{fbxFilePath2}\" \"{glbFilePath2}\"",
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -273,7 +295,7 @@ namespace Plug_in_Revit
 
         private void StartTCPServer()
         {
-            string serverExePath = Path.Combine(Class1.bimFolderPath, @"ServidorPCJose\ServidorPCJose\bin\Debug\ServidorPCJose.exe");
+            string serverExePath = Path.Combine(Class1.bimFolderPath, @"Servidor\ServidorPCJose\bin\Debug\ServidorPCJose.exe");
             if (File.Exists(serverExePath))
             {
                 Process.Start(serverExePath);
