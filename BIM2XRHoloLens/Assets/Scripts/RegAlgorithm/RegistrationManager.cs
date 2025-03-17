@@ -143,7 +143,7 @@ public class RegistrationManager
     public Matrix4x4 Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9)
     {
         Debug.Log("Starting registration");
-
+        Debug.Log(_candidateCount);
         // Update target pcd in the plugin side
         UpdateTargetPCD();
 
