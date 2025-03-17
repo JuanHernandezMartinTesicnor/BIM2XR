@@ -384,6 +384,11 @@ public class DataReceiver : MonoBehaviour
     {
         string phaseName = "Fase " + (phaseIndex + 1);
         Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
+        if( phaseIndex >= phaseMaterialsList.Count )
+        {
+            phaseIndex = 0;
+            return;
+        }
         var phaseMaterials = phaseMaterialsList[phaseIndex];
 
         if (phaseMaterials == null)
