@@ -59,6 +59,7 @@ public class DataReceiver : MonoBehaviour
     private IPEndPoint endPoint;
     private string serverIP;
     public PointCloud pointCloud;
+    public RegAlgorithmStateManager regAlgorithmStateManager;
 
     [System.Serializable]
     public class PhaseMaterials
@@ -77,6 +78,7 @@ public class DataReceiver : MonoBehaviour
 
     public void Start()
     {
+        regAlgorithmStateManager.InitStateManager();
         StartListening();
         layerButtons.models = models;
     }
@@ -469,6 +471,7 @@ public class DataReceiver : MonoBehaviour
         
         room.CalculateNumPoints();
         room.CalculateSmashedPoints();
+        regAlgorithmStateManager.ReceivePoints(room.smashedPoints);
         return room;
     }
 }

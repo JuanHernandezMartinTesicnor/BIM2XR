@@ -16,7 +16,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private bool _isRegistrationStarted = false;
     private bool _isRegistrationFinished = false;
 
-    public void InitRegistration()
+    public void InitStateManager()
     {
         _cloudUpdater = new HL2CloudUpdater();
         _registrationManager = new RegistrationManager();
@@ -27,23 +27,33 @@ public class RegAlgorithmStateManager : MonoBehaviour
         // Store inital position and rotation of the candidate meshes
         _initMeshesPos = _meshesParent.transform.position;
         _initMeshesRot = _meshesParent.transform.rotation;
+    }
 
+    public void InitRegistration()
+    {
         _isRegistrationStarted = true;
     }
 
     private void LateUpdate()
     {
-        if(!_isRegistrationStarted) return;
-        if(_isRegistrationFinished) return;
+        if (!_isRegistrationStarted) return;
+        if (_isRegistrationFinished) return;
 
         Vector3[] newPoints = _cloudUpdater.GetNewPoints();
         if (newPoints.Length == 0) return;
-        Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);   
+        Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);
+    }
+
+
+    public void ReceivePoints(double[] points)
+    {
+        _registrationManager.SetCandidate(ref points);
     }
 
     public void StartRegistration()
     {
         // Compute transform matrix
+        Debug.Log(_registrationManager.GetCandidateCount());
         Matrix4x4 transformMatrix = _registrationManager.Registration();
 
         // Apply computed transform to the meshes parent.
@@ -54,10 +64,5 @@ public class RegAlgorithmStateManager : MonoBehaviour
         _meshesParent.SetChildrenActive(true);
 
         _isRegistrationFinished = true;
-    }
-
-    private void UpdateButtonText(ref TMP_Text text, string title, string subtitle = "")
-    {
-        text.text = title;
     }
 }
