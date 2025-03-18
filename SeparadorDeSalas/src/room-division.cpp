@@ -184,9 +184,33 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     std::cout << "Number of clusters: " << numClusters << "\n";
 
-    // 6. Get the clusters PCDs
+    // 6. Filter clusters. Delete too small clusters in any dimension. 
+    //    Delete clusters that are too small to create actual rooms.
+
+    std::vector<std::vector<Eigen::Vector3f>> filteredClusterProbes;
+    filteredClusterProbes.reserve(numClusters);
+
+    for (int i = 0; i < numClusters; i++)
+    {
+        BoundingBox bb = BoundingBox();
+
+        for (auto probe : clusterProbes[i])
+        {
+            bb.AddPoint(probe);
+        }
+
+        if (bb.GetXLength() >= 1.5f && bb.GetYLength() >= 1.5f && bb.GetZLength() >= 2.0f)
+        {
+            filteredClusterProbes.push_back(clusterProbes[i]);
+        }
+    }
+
+    filteredClusterProbes.shrink_to_fit();
+    numClusters = filteredClusterProbes.size();
+
+    // 7. Get the clusters PCDs
     std::vector<std::shared_ptr<Geometry::PCD>> pcds(numClusters);
-    Geometry::RaytraceRoomsClouds(pcds, mesh, clusterProbes, numRaysPerProbe);
+    Geometry::RaytraceRoomsClouds(pcds, mesh, filteredClusterProbes, numRaysPerProbe);
 
     return pcds;
 }
