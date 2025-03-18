@@ -186,8 +186,10 @@ internal class HololensConection
         }
     }
 
-    private static void sendNameOfModels(TcpClient client, string modelName )
+    private static void sendNameOfModels(TcpClient client, string modelPath )
     {
+        string modelName = Path.GetFileNameWithoutExtension(modelPath);
+
         try
         {
             NetworkStream stream = client.GetStream();
