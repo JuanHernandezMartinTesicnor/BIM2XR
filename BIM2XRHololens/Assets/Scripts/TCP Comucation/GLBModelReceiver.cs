@@ -22,6 +22,7 @@ public class GLBModelReceiver
         for (int i = 0; i < numberOfModels; i++)
         {
             yield return ReceiveAndProcessModel(i);
+            yield return ReadNameOfModel(models[i]);
         }
 
         SetModelsVisibility();
@@ -67,6 +68,7 @@ public class GLBModelReceiver
         NetworkStream stream = null;
         MemoryStream ms = null;
         byte[] fileData = null;
+        string modelName = null;
 
         try
         {
@@ -174,18 +176,41 @@ public class GLBModelReceiver
         }
     }
 
-    private string ReadNameOfModel(NetworkStream stream)
+    private IEnumerator ReadNameOfModel( GameObject model )
     {
-        // Leer la longitud del string (int = 4 bytes)
-        byte[] lengthBuffer = new byte[4];
-        stream.Read(lengthBuffer, 0, lengthBuffer.Length);
-        int length = BitConverter.ToInt32(lengthBuffer, 0);
+        TcpClient client = null;
+        NetworkStream stream = null;
+        MemoryStream ms = null;
 
-        // Leer los datos del string
-        byte[] stringBuffer = new byte[length];
-        stream.Read(stringBuffer, 0, stringBuffer.Length);
+        try
+        {
+            client = new TcpClient(serverIP, serverPort);
+            stream = client.GetStream();
+            ms = new MemoryStream();
+            // Leer la longitud del string (int = 4 bytes)
+            byte[] lengthBuffer = new byte[4];
+            stream.Read(lengthBuffer, 0, lengthBuffer.Length);
+            int length = BitConverter.ToInt32(lengthBuffer, 0);
 
-        return System.Text.Encoding.UTF8.GetString(stringBuffer);
+            // Leer los datos del string
+            byte[] stringBuffer = new byte[length];
+            stream.Read(stringBuffer, 0, stringBuffer.Length);
+
+            model.name = System.Text.Encoding.UTF8.GetString(stringBuffer);
+
+        }
+        catch (System.Exception ex)
+        {
+            UnityEngine.Debug.LogError($"Error al recibir el nombre del archivo GLB para {model.name}: {ex.Message}");
+        }
+        finally
+        {
+            if (stream != null) stream.Close();
+            if (client != null) client.Close();
+            if (ms != null) ms.Close();
+        }
+
+        yield return null;
     }
 
     private void SetModelsVisibility()

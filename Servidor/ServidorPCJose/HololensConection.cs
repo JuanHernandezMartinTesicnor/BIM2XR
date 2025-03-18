@@ -148,6 +148,10 @@ internal class HololensConection
                 {
                     int nextGLBFileIndex = fbxFiles.Count - glbFilesRemaining;
                     SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
+                    client.Close();
+                    Thread.Sleep(100);
+                    client = server.AcceptTcpClient();
+                    sendNameOfModels(client, fbxFiles[nextGLBFileIndex]);
                     Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
                     glbFilesRemaining--;
                 }
@@ -182,36 +186,29 @@ internal class HololensConection
         }
     }
 
-
-    private static void sendPointData(TcpClient client, string pointsPath)
+    private static void sendNameOfModels(TcpClient client, string modelName )
     {
-        List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
-        List<List<double>> allPoints = new List<List<double>>();
-
         try
         {
-            foreach (var filePath in pointFiles)
-            {
-                Console.WriteLine(filePath);
+            NetworkStream stream = client.GetStream();
 
-                // Leer el archivo GLB en bytes
-                byte[] fileData = File.ReadAllBytes(filePath);
+            // Convertir el string a bytes
+            byte[] stringBytes = System.Text.Encoding.UTF8.GetBytes(modelName);
+            int length = stringBytes.Length;
 
-                if (fileData.Length == 0)
-                {
-                    Console.WriteLine($"El archivo PLY ({Path.GetFileName(filePath)}) está vacío o no se pudo leer.");
-                    return;
-                }
+            // Enviar la longitud del string primero (int = 4 bytes)
+            byte[] lengthBuffer = BitConverter.GetBytes(length);
+            stream.Write(lengthBuffer, 0, lengthBuffer.Length);
 
-                // Enviar el archivo al cliente
-                NetworkStream stream = client.GetStream();
-                stream.Write(fileData, 0, fileData.Length);
-                Console.WriteLine($"Datos del archivo PLY ({Path.GetFileName(filePath)}) enviados al cliente.");
-            }
+            // Enviar los datos del string
+            stream.Write(stringBytes, 0, stringBytes.Length);
+            stream.Flush();
+
+            Console.WriteLine($"Enviado nombre de modelo: {modelName} al cliente.");
         }
         catch (Exception ex)
         {
-            Console.WriteLine("Error al enviar el archivo PLY: " + ex.Message);
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
         }
     }
 
