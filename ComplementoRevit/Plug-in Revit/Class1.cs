@@ -156,9 +156,9 @@ namespace Plug_in_Revit
             }
 
             // Preguntar al usuario por las coordenadas X, Y, Z
-            string coordX = Interaction.InputBox("¿Cuáles son las coordenadas en X?", "Coordenada X", "0.0");
-            string coordY = Interaction.InputBox("¿Cuáles son las coordenadas en Y?", "Coordenada Y", "0.0");
-            string coordZ = Interaction.InputBox("¿Cuáles son las coordenadas en Z?", "Coordenada Z", "0.0");
+            string coordX = Interaction.InputBox("¿Cuáles son las coordenadas en X?", "Coordenada X", "-1.76");
+            string coordY = Interaction.InputBox("¿Cuáles son las coordenadas en Y?", "Coordenada Y", "-1.65");
+            string coordZ = Interaction.InputBox("¿Cuáles son las coordenadas en Z?", "Coordenada Z", "-0.35");
 
             // Definir la ruta del archivo
             string qrCoordinatesFolder = Path.Combine(Class1.bimFolderPath, "QRdata");
@@ -181,12 +181,12 @@ namespace Plug_in_Revit
                 lines.Add("Texto fijo en la primera línea");
             }
 
-            while (lines.Count < 5) lines.Add("");
+            while (lines.Count < 7) lines.Add("");
 
-            lines[1] = closestToReality;
-            lines[2] = coordX;
-            lines[3] = coordY;
-            lines[4] = coordZ;
+            lines[6] = closestToReality;
+            lines[0] = coordX;
+            lines[1] = coordY;
+            lines[2] = coordZ;
 
             File.WriteAllLines(estudioFilePath, lines);
 
@@ -295,7 +295,7 @@ namespace Plug_in_Revit
 
         private void StartTCPServer()
         {
-            string serverExePath = Path.Combine(Class1.bimFolderPath, @"Servidor\ServidorPCJose\bin\Debug\ServidorPCJose.exe");
+            string serverExePath = Path.Combine(Class1.bimFolderPath, @"Servidor\ServidorPCJose\bin\Release\ServidorPCJose.exe");
             if (File.Exists(serverExePath))
             {
                 Process.Start(serverExePath);
