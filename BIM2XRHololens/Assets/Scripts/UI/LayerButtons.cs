@@ -12,7 +12,7 @@ public class LayerButtons : MonoBehaviour
     public List<GameObject> layerButtons;
     public float buttonOffset = 0.05f;
 
-    private bool buttonsCreated = false;
+    public bool buttonsCreated = false;
 
     public void CreatePhaseButtons()
     {   

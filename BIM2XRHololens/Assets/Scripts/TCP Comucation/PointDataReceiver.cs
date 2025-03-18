@@ -1,0 +1,97 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Net.Sockets;
+using UnityEngine;
+
+public class PointDataReceiver
+{
+    public string serverIP;
+    public int serverPort;
+    public PointCloud pointCloud;
+    public RegAlgorithmStateManager regAlgorithmStateManager;
+
+    public IEnumerator ReceivePointsData()
+    {
+        TcpClient client = null;
+        NetworkStream stream = null;
+        MemoryStream ms = null;
+        pointCloud.rooms = new List<Room>();
+
+        try
+        {
+            client = new TcpClient(serverIP, serverPort);
+            stream = client.GetStream();
+
+            int numRooms = ReadNumRooms(stream);
+            Debug.Log("Rooms: " + numRooms);
+
+            for (int i = 0; i < numRooms; i++)
+            {
+                Room room = new Room();
+                pointCloud.rooms.Add(ReadRoomPoints(stream, room));
+            }
+        }
+        catch (System.Exception ex)
+        {
+            UnityEngine.Debug.LogError($"Error al recibir el array de puntos: {ex.Message}");
+        }
+        finally
+        {
+            stream?.Close();
+            client?.Close();
+            ms?.Close();
+        }
+
+        yield return null;
+    }
+
+
+    private int ReadNumRooms(NetworkStream stream)
+    {
+        byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
+        stream.Read(sizeBuffer, 0, sizeBuffer.Length);
+        return BitConverter.ToInt32(sizeBuffer, 0);
+    }
+
+    private Room ReadRoomPoints(NetworkStream stream, Room room)
+    {
+        // Leer las dimensiones del array primero (suponiendo que son 2 enteros: filas y columnas)
+        byte[] sizeBuffer = new byte[8]; // 2 int32 = 12 bytes
+        stream.Read(sizeBuffer, 0, sizeBuffer.Length);
+        int numPoints = BitConverter.ToInt32(sizeBuffer, 0);
+        int numDimensions = BitConverter.ToInt32(sizeBuffer, 4);
+
+        // Ahora leer todos los datos de puntos (rows * cols * 8 bytes cada uno)
+        int totalDoubles = numPoints * numDimensions;
+        int totalBytes = totalDoubles * sizeof(double); // Cada double son 8 bytes
+
+        byte[] fileData = new byte[totalBytes];
+
+        int totalRead = 0;
+        while (totalRead < totalBytes)
+        {
+            int bytesRead = stream.Read(fileData, totalRead, totalBytes - totalRead);
+            if (bytesRead <= 0) throw new System.Exception("Conexión cerrada prematuramente.");
+            totalRead += bytesRead;
+        }
+
+        // Convertir el array de bytes en un array bidimensional de doubles
+        room.points = new double[numPoints][];
+        for (int pointIndex = 0; pointIndex < numPoints; pointIndex++)
+        {
+            room.points[pointIndex] = new double[numDimensions];
+            for (int j = 0; j < numDimensions; j++)
+            {
+                int byteIndex = (pointIndex * numDimensions + j) * sizeof(double);
+                room.points[pointIndex][j] = BitConverter.ToDouble(fileData, byteIndex);
+            }
+        }
+
+        room.CalculateNumPoints();
+        room.CalculateSmashedPoints();
+        regAlgorithmStateManager.ReceivePoints(room.smashedPoints);
+        return room;
+    }
+}

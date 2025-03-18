@@ -1,0 +1,155 @@
+using UnityEngine;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Globalization;
+using System;
+
+/// <summary>
+/// Clase GLBReceiver que recibe modelos GLB y datos de posición y rotación desde un servidor a través de UDP y TCP,
+/// asigna materiales específicos según la fase, y aplica la posición y rotación en la escena.
+/// </summary>
+/// 
+
+[Serializable]
+public class Room
+{
+    public double[] smashedPoints;
+    public double[][] points;
+    public int numPoints;
+
+    public void CalculateNumPoints()
+    {
+        numPoints = points.Length;
+    }
+
+    public void CalculateSmashedPoints()
+    {
+        smashedPoints = new double[numPoints * 3];
+        for (int i = 0; i < numPoints; i++)
+        {
+            smashedPoints[i * 3] = points[i][0];
+            smashedPoints[i * 3 + 1] = points[i][1];
+            smashedPoints[i * 3 + 2] = points[i][2];
+        }
+    }
+}
+
+[Serializable]
+public class PointCloud
+{
+    public List<Room> rooms;
+}
+
+[System.Serializable]
+public class PhaseMaterials
+{
+    public Material materialMuro;
+    public Material materialSuelo;
+    public Material materialVentana;
+    public Material materialPuerta;
+    public Material materialTecho;
+    public Material materialCristal;
+    public Material materialBarandilla;
+}
+
+public class DataReceiver : MonoBehaviour
+{
+    public LayerButtons layerButtons;
+    public int serverPort = 8888;
+    [HideInInspector]
+    public int numberOfModels = 0;
+
+    private UdpClient udpClient;
+    private IPEndPoint endPoint;
+    private string serverIP;
+    public PointCloud pointCloud;
+    public RegAlgorithmStateManager regAlgorithmStateManager;
+
+    public List<PhaseMaterials> phaseMaterialsList;
+    private List<GameObject> models = new List<GameObject>();
+
+    private GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
+    private QRDataReceiver qrDataReceiver = new QRDataReceiver();
+    private PointDataReceiver pointDataReceiver = new PointDataReceiver();
+
+    public void Start()
+    {
+        regAlgorithmStateManager.InitStateManager();
+        StartListening();
+    }
+
+    void StartListening()
+    {
+        udpClient = new UdpClient(8889);
+        udpClient.EnableBroadcast = true;
+        endPoint = new IPEndPoint(IPAddress.Any, 8889);
+        UnityEngine.Debug.Log("Escuchando en el puerto 8889 para mensajes de difusión.");
+        StartCoroutine(ListenForBroadcast());
+    }
+
+    private IEnumerator ListenForBroadcast()
+    {
+        bool mesajeSended = false;
+
+        while (!mesajeSended)
+        {
+            try
+            {
+                if (udpClient.Available > 0)
+                {
+                    mesajeSended = true;
+                    byte[] buffer = udpClient.Receive(ref endPoint);
+                    string message = Encoding.UTF8.GetString(buffer);
+                    UnityEngine.Debug.Log($"Mensaje recibido: {message}");
+                    if (message.StartsWith("SERVER_IP:"))
+                    {
+                        serverIP = message.Substring("SERVER_IP:".Length);
+                        UnityEngine.Debug.Log($"IP del servidor obtenida: {serverIP}");
+                        StartCoroutine(ReceiveData());
+                    }
+                }
+            }
+            catch (System.Exception ex)
+            {
+                UnityEngine.Debug.LogError($"Error al recibir el mensaje de difusión: {ex.Message}");
+            }
+
+            yield return null;
+        }
+    }
+
+    private IEnumerator ReceiveData()
+    {
+        InitReceivers();
+        yield return glbModelReceiver.ReceiveModels();
+        models = glbModelReceiver.models;
+
+        qrDataReceiver.models = models;
+        yield return qrDataReceiver.ReceivePositionAndRotationData();
+
+        yield return pointDataReceiver.ReceivePointsData();
+
+        layerButtons.models = models;
+        layerButtons.buttonsCreated = false;
+    }
+
+    public void InitReceivers()
+    {
+        glbModelReceiver.serverIP = serverIP;
+        glbModelReceiver.serverPort = serverPort;
+        glbModelReceiver.phaseMaterialsList = phaseMaterialsList;
+        glbModelReceiver.parent = gameObject;
+
+        qrDataReceiver.serverIP = serverIP;
+        qrDataReceiver.serverPort = serverPort;
+
+        pointDataReceiver.serverIP = serverIP;
+        pointDataReceiver.serverPort = serverPort;
+        pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
+        pointDataReceiver.pointCloud = pointCloud;
+    }
+}
