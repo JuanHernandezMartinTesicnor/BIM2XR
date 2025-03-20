@@ -22,7 +22,7 @@ Para poder trabajar en este proyecto hay que seguir los siguientes pasos para po
 
 - Clonar este repositorio ```git clone https://github.com/JuanHernandezMartinTesicnor/Separador-de-salas.git```
 - Descargar [Embree 4.3.3](https://github.com/RenderKit/embree/releases) y añadir el contenido del archivo comprimido dentro de *dependencies/embree*.
-- Descargar [Open3D 0.19.0](https://github.com/isl-org/Open3D/releases) y añadir el contenido de la carpeta "*open3d-devel-windows-amd64-0.18.0*" (o similar) del archivo comprimido dentro de *dependencies/open3d*.
+- Descargar [Open3D 0.19.0](https://github.com/isl-org/Open3D/releases) y añadir el contenido de la carpeta "*open3d-devel-windows-amd64-XX.YY.ZZ*" (o similar) del archivo comprimido dentro de *dependencies/open3d*.
 - Descargar [Eigen 3.4.0](https://gitlab.com/libeigen/eigen/-/releases) y añadir la carpeta "*Eigen*", que se encuentra dentro de la carpeta "*eigen-3.4.0*" en el archivo comprimido, dendro de *dependencies/eigen*.
 
 La estructura del directorio "*dependencies*" tiene que verse de la siguiente manera:
