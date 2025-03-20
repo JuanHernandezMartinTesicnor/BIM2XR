@@ -16,5 +16,7 @@ public class PCDElemRenderer : MonoBehaviour
             elem.transform.localRotation = Quaternion.identity;
             points.Add(elem);
         }
+
+        StaticBatchingUtility.Combine(this.gameObject);
     }
 }
