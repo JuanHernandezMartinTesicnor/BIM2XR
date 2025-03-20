@@ -45,30 +45,23 @@ class Program
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
         HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath, pointsPath);
         //HololensConection.sendPointData(server, pointsPath);
-
-        Console.Write("Press <Enter> to exit... ");
-        while (Console.ReadKey().Key != ConsoleKey.Enter) { }
-
     }
 
     static void GeneratePointCloud(string glbFilePath)
     {
-        try
+        System.Diagnostics.Process process = new System.Diagnostics.Process();
+        System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
+        startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
+        startInfo.FileName = "powershell.exe";
+        startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath}'\"";
+        process.StartInfo = startInfo;
+        process.Start();
+        process.WaitForExit();
+        if (process.ExitCode != 0)
         {
-            System.Diagnostics.Process process = new System.Diagnostics.Process();
-            System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
-            startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
-            startInfo.FileName = "powershell.exe";
-            startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath}'\"";
-            process.StartInfo = startInfo;
-            process.Start();
-            process.WaitForExit();
-            Console.WriteLine("Generación de nube de puntos completada.");
+            throw new Exception($"Separador de salas no se ejecutó correctamente (Exit code: {process.ExitCode})");
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine("Error al generar la nube de puntos: " + ex.Message);
-        }
+        Console.WriteLine($"Generación de nube de puntos completada.");
     }
 
     public static List<string> GetAllFilesInFolder(string folder)
