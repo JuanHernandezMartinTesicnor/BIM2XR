@@ -74,7 +74,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
     float x, y, z;
     x = mainBB.GetMinCoord()[0] + probeStep;
 
-    // 3. Compute probes position.
+    // 4. Compute probes position.
     for (int i = 0; i < numProbesX; i++)
     {
         y = mainBB.GetMinCoord()[1] + probeStep;
@@ -99,7 +99,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     probes.shrink_to_fit();
 
-    std::cout << "Step: " << probeStep << "\n";
+    std::cout << "Step: " << probeStep << " m\n";
     std::cout << "Total visibility probes: " << probes.size() << "\n";
 
     // 5. Visibility. Cluster probes together given their visibility. 
