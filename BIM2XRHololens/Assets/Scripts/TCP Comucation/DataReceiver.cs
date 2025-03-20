@@ -33,7 +33,7 @@ public class Room
         {
             smashedPoints[i * 3] = points[i][0];
             smashedPoints[i * 3 + 1] = points[i][1];
-            smashedPoints[i * 3 + 2] = points[i][2];
+            smashedPoints[i * 3 + 2] = -points[i][2];   // Invert Z coordinate. It seems to be needed.
         }
     }
 }

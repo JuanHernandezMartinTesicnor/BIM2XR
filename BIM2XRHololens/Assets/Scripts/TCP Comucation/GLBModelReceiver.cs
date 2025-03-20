@@ -119,6 +119,8 @@ public class GLBModelReceiver
             AssignMaterialsToModel(context.Root, phaseIndex);
 
             context.Root.name = phaseName;
+            context.Root.transform.position = Vector3.zero;
+            context.Root.transform.rotation = Quaternion.identity;
             models.Add(context.Root);
         }
 

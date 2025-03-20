@@ -31,7 +31,7 @@ public class QRDataReceiver
                 string[] parts = data.Split(';');
                 if (parts.Length == 2)
                 {
-                    ApplyPositionAndRotationData(parts[0], parts[1]);
+                    //ApplyPositionAndRotationData(parts[0], parts[1]);
                 }
                 else
                 {

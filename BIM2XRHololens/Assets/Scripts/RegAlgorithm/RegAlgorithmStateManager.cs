@@ -1,5 +1,6 @@
 using Microsoft.MixedReality.Toolkit;
 using Microsoft.MixedReality.Toolkit.UI;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -16,6 +17,10 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private bool _isRegistrationStarted = false;
     private bool _isRegistrationFinished = false;
 
+    // Debug
+    [SerializeField]
+    private PointCloudRenderer _pcdR = null;
+
     public void InitStateManager()
     {
         _cloudUpdater = new HL2CloudUpdater();
@@ -27,6 +32,12 @@ public class RegAlgorithmStateManager : MonoBehaviour
         // Store inital position and rotation of the candidate meshes
         _initMeshesPos = _meshesParent.transform.position;
         _initMeshesRot = _meshesParent.transform.rotation;
+
+#if UNITY_EDITOR
+#else
+        // Do not debug point clouds
+        _pcdR = null;
+#endif
     }
 
     public void InitRegistration()
@@ -44,10 +55,26 @@ public class RegAlgorithmStateManager : MonoBehaviour
         Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);
     }
 
+    private void DrawPCD(ref double[] points)
+    {
+        if (_pcdR == null) return;
+
+        List<Vector3> pcdList = new List<Vector3>();
+        for (int i = 0; i < points.Length / 3; i++)
+        {
+            Vector3 point = new Vector3((float)points[i * 3 + 0], (float)points[i * 3 + 1], (float)points[i * 3 + 2]);
+            pcdList.Add(point);
+        }
+
+        Vector3[] pcd = pcdList.ToArray();
+        _pcdR.AddPoints(ref pcd);
+    }
+
 
     public void ReceivePoints(double[] points)
     {
         _registrationManager.SetCandidate(ref points);
+        DrawPCD(ref points);
     }
 
     public void StartRegistration()
