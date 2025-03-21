@@ -74,7 +74,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     public void ReceivePoints(double[] points)
     {
         _registrationManager.SetCandidate(ref points);
-        DrawPCD(ref points);
+        //DrawPCD(ref points); // Destruye mi portatil, optimizar (Juan)
     }
 
     public void StartRegistration()

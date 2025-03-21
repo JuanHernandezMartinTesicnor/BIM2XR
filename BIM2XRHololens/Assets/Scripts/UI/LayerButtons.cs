@@ -11,7 +11,9 @@ public class LayerButtons : MonoBehaviour
     public List<GameObject> models = new List<GameObject>();
     public List<GameObject> layerButtons;
     public float buttonOffset = 0.05f;
+    public bool toggleMode = false;
 
+    [HideInInspector]
     public bool buttonsCreated = false;
 
     public void CreatePhaseButtons()
@@ -52,14 +54,25 @@ public class LayerButtons : MonoBehaviour
 
         // Anadir el boton a la lista de botones
         layerButtons.Add(layerButton);
+
+        layerButton1.toggleMode = toggleMode;
+        if( toggleMode )
+        {
+            layerButton1.toggledIndicator.SetActive(layerButton1.model.activeSelf);
+        }
+        else
+        {
+            layerButton1.toggledIndicator.SetActive(false);
+        }
     }
 
-    public void ShowLayer( GameObject model )
+    public void ChooseLayer( GameObject model )
     {
         // Ocultar todos los modelos
-        foreach (GameObject currModel in models)
+        for( int i = 0; i < models.Count; i++ )
         {
-            currModel.SetActive(false);
+            models[i].SetActive(false);
+            layerButtons[i].GetComponent<LayerButton>().toggledIndicator.SetActive(false);
         }
 
         // Mostrar el modelo seleccionado
@@ -71,6 +84,14 @@ public class LayerButtons : MonoBehaviour
         foreach (GameObject button in layerButtons)
         {
             button.SetActive(!button.activeSelf);
+            button.GetComponent<LayerButton>().model.SetActive(button.activeSelf);
         }
+    }
+
+    public void ToggleButton( GameObject model, LayerButton button )
+    {
+        model.SetActive(!model.activeSelf);
+        //add toggled indicator to the button.
+        button.toggledIndicator.SetActive(model.activeSelf);
     }
 }
