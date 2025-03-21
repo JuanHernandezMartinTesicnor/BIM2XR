@@ -84,7 +84,6 @@ public class LayerButtons : MonoBehaviour
         foreach (GameObject button in layerButtons)
         {
             button.SetActive(!button.activeSelf);
-            button.GetComponent<LayerButton>().model.SetActive(button.activeSelf);
         }
     }
 
