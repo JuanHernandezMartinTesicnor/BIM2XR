@@ -76,6 +76,7 @@ public class DataReceiver : MonoBehaviour
     [HideInInspector]
     public QRDataReceiver qrDataReceiver = new QRDataReceiver();
     private PointDataReceiver pointDataReceiver = new PointDataReceiver();
+    private MdnsReceiver mdnsReceiver = new MdnsReceiver();
 
     public void Start()
     {
@@ -83,13 +84,19 @@ public class DataReceiver : MonoBehaviour
         StartListening();
     }
 
-    void StartListening()
+    async void StartListening()
     {
+        /*
         udpClient = new UdpClient(8889);
         udpClient.EnableBroadcast = true;
         endPoint = new IPEndPoint(IPAddress.Any, 8889);
         UnityEngine.Debug.Log("Escuchando en el puerto 8889 para mensajes de difusión.");
         StartCoroutine(ListenForBroadcast());
+        */
+
+        await mdnsReceiver.ListenForService("BIM2XR._server._udp.local");
+        serverIP = mdnsReceiver.GetServiceIP();
+        StartCoroutine(ReceiveData());
     }
 
     private IEnumerator ListenForBroadcast()

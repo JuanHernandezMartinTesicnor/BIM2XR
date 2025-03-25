@@ -38,7 +38,8 @@ class Program
         }
 
         // Configura la difusión UDP
-        Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
+        //Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
+        Thread udpBroadcastThread = new Thread(() => HololensConection.SendMDNS());
         udpBroadcastThread.Start();
 
         // Inicia la conexión con el servidor TCP
