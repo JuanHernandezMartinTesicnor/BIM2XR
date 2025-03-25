@@ -93,21 +93,20 @@ public class DataReceiver : MonoBehaviour
 
     private IEnumerator ListenForBroadcast()
     {
-        bool mesajeSended = false;
+        bool messageSended = false;
 
-        while (!mesajeSended)
+        while (!messageSended)
         {
             try
             {
                 if (udpClient.Available > 0)
                 {
-                    mesajeSended = true;
+                    messageSended = true;
                     byte[] buffer = udpClient.Receive(ref endPoint);
                     string message = Encoding.UTF8.GetString(buffer);
-                    UnityEngine.Debug.Log($"Mensaje recibido: {message}");
                     if (message.StartsWith("SERVER_IP:"))
                     {
-                        serverIP = message.Substring("SERVER_IP:".Length);
+                        serverIP = endPoint.Address.ToString();
                         UnityEngine.Debug.Log($"IP del servidor obtenida: {serverIP}");
                         StartCoroutine(ReceiveData());
                     }
