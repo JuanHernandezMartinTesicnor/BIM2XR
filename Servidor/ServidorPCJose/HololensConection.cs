@@ -37,7 +37,7 @@ internal class HololensConection
             {
                 await udpClient.SendAsync(query, query.Length, new IPEndPoint(MdnsMulticastAddress, MdnsPort));
                 Console.WriteLine($"Consulta mDNS del servicio {serviceName} enviada.");
-                await Task.Delay(2000);
+                await Task.Delay(5000);
             }
             Console.WriteLine($"Difusión mDNS del servicio {serviceName} finalizada.");
         }
