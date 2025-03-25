@@ -5,9 +5,9 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Scenes/BIM2XR.unity
+    guid: 6869de0ab765365418e3b98330a71d77
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: aa5aef8cffcad964b803169cdae3d084, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 0cfdc9351c2ac49469baae8959f0de5e, type: 2}

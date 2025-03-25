@@ -19,7 +19,6 @@ public class StartRegistryButton : MonoBehaviour
 
     public void StartRegistry()
     {
-#if ENABLE_WINMD_SUPPORT
 
         if (isScanning)
         {
@@ -30,9 +29,8 @@ public class StartRegistryButton : MonoBehaviour
         isScanning = true;
         scanningIndicator.SetActive(true);
         regAlgorythm.InitRegistration();
-        Invoke(nameof(EndRegistry), RegistrationDuration);
+        Invoke(nameof(EndRegistry), maxRegistrationDuration);
         buttonConfigHelper.MainLabelText = "Scanning";
-#endif
     }
 
     public void EndRegistry()
