@@ -31,7 +31,11 @@ class Program
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
 
         // Genera la nube de puntos
-        GeneratePointCloud(fbxFiles[0]);
+        if (GeneratePointCloud(fbxFiles[0]) != 0)
+        {
+            Console.WriteLine("Fallo en la generación de salas. EJECUCIÓN ABORTADA");
+            return;
+        }
 
         // Configura la difusión UDP
         Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
@@ -47,7 +51,7 @@ class Program
         //HololensConection.sendPointData(server, pointsPath);
     }
 
-    static void GeneratePointCloud(string glbFilePath)
+    static int GeneratePointCloud(string glbFilePath)
     {
         System.Diagnostics.Process process = new System.Diagnostics.Process();
         System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
@@ -57,11 +61,9 @@ class Program
         process.StartInfo = startInfo;
         process.Start();
         process.WaitForExit();
-        if (process.ExitCode != 0)
-        {
-            throw new Exception($"Separador de salas no se ejecutó correctamente (Exit code: {process.ExitCode})");
-        }
-        Console.WriteLine($"Generación de nube de puntos completada.");
+        string status = process.ExitCode == 0 ? "SUCCESS" : "FAILED";
+        Console.WriteLine($"Generación de nube de puntos completada con estado: ({status})");
+        return process.ExitCode;
     }
 
     public static List<string> GetAllFilesInFolder(string folder)
