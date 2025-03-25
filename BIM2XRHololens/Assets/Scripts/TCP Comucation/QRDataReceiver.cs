@@ -9,7 +9,17 @@ public class QRDataReceiver
 {
     public string serverIP;
     public int serverPort;
-    public List<GameObject> models = new List<GameObject>();
+    public GameObject modelParent;
+    public Vector3 originalPosition;
+    public Vector3 originalRotation;
+    private string[] QRdata;
+
+    public void setParentData(GameObject parent)
+    {
+        modelParent = parent;
+        originalPosition = modelParent.transform.position;
+        originalRotation = modelParent.transform.eulerAngles;
+    }
 
     public IEnumerator ReceivePositionAndRotationData()
     {
@@ -28,12 +38,8 @@ public class QRDataReceiver
 
             if (!string.IsNullOrEmpty(data))
             {
-                string[] parts = data.Split(';');
-                if (parts.Length == 2)
-                {
-                    //ApplyPositionAndRotationData(parts[0], parts[1]);
-                }
-                else
+                QRdata = data.Split(';');
+                if (QRdata.Length != 2)
                 {
                     UnityEngine.Debug.LogError("Datos de posición y rotación no válidos.");
                 }
@@ -57,10 +63,10 @@ public class QRDataReceiver
         yield return null;
     }
 
-    private void ApplyPositionAndRotationData(string positionData, string rotationData)
+    public void ApplyPositionAndRotationData()
     {
-        string[] positionParts = positionData.Split(',');
-        string[] rotationParts = rotationData.Split(',');
+        string[] positionParts = QRdata[0].Split(',');
+        string[] rotationParts = QRdata[1].Split(',');
 
         CultureInfo invariantCulture = CultureInfo.InvariantCulture;
 
@@ -72,12 +78,7 @@ public class QRDataReceiver
             float rotacionBY = PlayerPrefs.GetFloat("RotacionBY");
             Vector3 rotacionB = new Vector3(0, rotacionBY, 0);
             Vector3 newRotation = new Vector3(rotX, rotY, rotZ);
-
-            foreach (var model in models)
-            {
-                model.transform.eulerAngles = rotacionB + newRotation;
-            }
-
+            modelParent.transform.eulerAngles = rotacionB + newRotation;
             Camera.main.transform.eulerAngles = rotacionB;
         }
 
@@ -92,15 +93,10 @@ public class QRDataReceiver
             Vector3 puntoB = new Vector3(puntoBX, puntoBY, puntoBZ);
 
             Vector3 serverPosition = new Vector3(x, y, z);
-
-            foreach (var model in models)
-            {
-                Quaternion modelRotation = model.transform.rotation;
-                Vector3 globalServerPosition = modelRotation * serverPosition;
-                Vector3 finalPosition = puntoB + globalServerPosition;
-
-                model.transform.position = finalPosition;
-            }
+            Quaternion modelRotation = modelParent.transform.rotation;
+            Vector3 globalServerPosition = modelRotation * serverPosition;
+            Vector3 finalPosition = puntoB + globalServerPosition;
+            modelParent.transform.position = finalPosition;
 
             Camera mainCamera = Camera.main;
             if (mainCamera != null)
@@ -108,5 +104,11 @@ public class QRDataReceiver
                 mainCamera.transform.position = puntoB;
             }
         }
+    }
+
+    public void ResetPositionAndRotation()
+    {
+        modelParent.transform.position = originalPosition;
+        modelParent.transform.eulerAngles = originalRotation;
     }
 }
