@@ -7,19 +7,25 @@ public class StartRegistryButton : MonoBehaviour
 {
     public DataReceiver dataReceiver;
     public RegAlgorithmStateManager regAlgorythm; // Asigna aqu� tu RegAlgorythm
-    public float maxRegistrationDuration = 20.0f;
+    public float maxRegistrationDuration = 60.0f;
     public GameObject scanningIndicator;
+    public Color scanningColor = Color.red;
+    public Color registrationColor = Color.yellow;
 
     private bool isScanning = false;
+    private bool isRegistrating = false;
     private ButtonConfigHelper buttonConfigHelper;
+    private Material scanningIndicatorMat;
 
     public void Start()
     {
         buttonConfigHelper = GetComponent<ButtonConfigHelper>();
+        scanningIndicatorMat = scanningIndicator.GetComponent<Renderer>().material;
     }
 
     public void StartRegistry()
     {
+        if (isRegistrating) return;
 
         if (isScanning)
         {
@@ -33,14 +39,18 @@ public class StartRegistryButton : MonoBehaviour
         regAlgorythm.InitRegistration();
         Invoke(nameof(EndRegistry), maxRegistrationDuration);
         buttonConfigHelper.MainLabelText = "Scanning";
+        scanningIndicatorMat.color = scanningColor;
     }
 
-    public void EndRegistry()
+    public async void EndRegistry()
     {
-        isScanning = false;
+        scanningIndicatorMat.color = registrationColor;
+        buttonConfigHelper.MainLabelText = "Registrating";
+        isRegistrating = true;
+        await regAlgorythm.StartRegistration();
         scanningIndicator.SetActive(false);
-        regAlgorythm.StartRegistration();
-        scanningIndicator.SetActive(true);
         buttonConfigHelper.MainLabelText = "Auto";
+        isScanning = false;
+        isRegistrating = false;
     }
 }

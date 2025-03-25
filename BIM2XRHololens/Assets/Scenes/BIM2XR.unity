@@ -24139,5 +24139,9 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5225503647562606761, guid: b04fdf85cf108af4bb697c16f30ab077, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b04fdf85cf108af4bb697c16f30ab077, type: 3}

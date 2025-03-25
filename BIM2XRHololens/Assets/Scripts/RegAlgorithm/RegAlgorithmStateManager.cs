@@ -3,6 +3,7 @@ using Microsoft.MixedReality.Toolkit.UI;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using System.Threading.Tasks;
 
 
 public class RegAlgorithmStateManager : MonoBehaviour
@@ -77,11 +78,11 @@ public class RegAlgorithmStateManager : MonoBehaviour
         //DrawPCD(ref points); // Destruye mi portatil, optimizar (Juan)
     }
 
-    public void StartRegistration()
+    public async Task StartRegistration()
     {
         // Compute transform matrix
         Debug.Log(_registrationManager.GetCandidateCount());
-        Matrix4x4 transformMatrix = _registrationManager.Registration();
+        Matrix4x4 transformMatrix = await Task.Run(() => _registrationManager.Registration());
 
         // Apply computed transform to the meshes parent.
         _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);
