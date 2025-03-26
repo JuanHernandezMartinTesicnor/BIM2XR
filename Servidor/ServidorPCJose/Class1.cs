@@ -30,8 +30,9 @@ class Program
         }
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
 
+        string favGLBPath = GetFavGLBPathFromQRData();
         // Genera la nube de puntos
-        if (GeneratePointCloud(fbxFiles[0]) != 0)
+        if (GeneratePointCloud(favGLBPath) != 0)
         {
             Console.WriteLine("Fallo en la generación de salas. EJECUCIÓN ABORTADA");
             return;
@@ -88,6 +89,19 @@ class Program
         }
 
         return filesInFolder;
+    }
+
+    public static string GetFavGLBPathFromQRData()
+    {
+        List<string> QRDataFiles = GetAllFilesInFolder(QRDataPath);
+        string modelStudyPath = QRDataFiles[0];
+
+        // in the line 9 of the txt file is the name of the chosen GLB file
+        string[] lines = File.ReadAllLines(modelStudyPath);
+        string fbxFileName = lines[9];
+
+        // get the path of the chosen GLB file
+        return Path.Combine(fbxPath, fbxFileName);
     }
 }
 
