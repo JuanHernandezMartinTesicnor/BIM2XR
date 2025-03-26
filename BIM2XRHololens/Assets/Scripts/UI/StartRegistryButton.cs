@@ -37,7 +37,7 @@ public class StartRegistryButton : MonoBehaviour
         isScanning = true;
         scanningIndicator.SetActive(true);
         regAlgorythm.InitRegistration();
-        Invoke(nameof(EndRegistry), maxRegistrationDuration);
+        //Invoke(nameof(EndRegistry), maxRegistrationDuration);
         buttonConfigHelper.MainLabelText = "Scanning";
         scanningIndicatorMat.color = scanningColor;
     }
