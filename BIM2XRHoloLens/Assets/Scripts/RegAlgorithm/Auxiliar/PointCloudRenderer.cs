@@ -1,30 +1,71 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class PointCloudRenderer : MonoBehaviour
 {
-    public GameObject chunckElem;
-    List<GameObject> chuncks = new List<GameObject>();
+    public Material mat;
 
-    public void AddPoints(ref Vector3[] arrVertices)
+    private List<Vector3> _pointsList;
+    private ComputeBuffer _pointBuffer;
+    private int _pointCount = 0;
+
+    private void Start()
     {
-        GameObject chunck = Instantiate(chunckElem, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, this.gameObject.transform);
-        chunck.transform.parent = transform;
-        chunck.transform.localPosition = Vector3.zero;
-        chunck.transform.localRotation = Quaternion.identity;
-        chunck.transform.localScale = Vector3.one;
-        chuncks.Add(chunck);
+        _pointsList = new List<Vector3>();
+    }
 
-        chunck.GetComponent<PCDElemRenderer>().AddPoints(ref arrVertices);
+    private void OnRenderObject()
+    {
+        if (_pointBuffer == null || mat == null) return;
+
+        // Set render pass
+        mat.SetPass(0);
+
+        // Draw points
+        Graphics.DrawProceduralNow(MeshTopology.Points, _pointCount);
+    }
+
+    private void OnDisable()
+    {
+        Clear();
+    }
+
+    private void OnEnable()
+    {
+        StartCoroutine(UpdatePoints(new Vector3[0]));
+    }
+
+    public void AddPoints(ref Vector3[] points)
+    {
+        StartCoroutine(UpdatePoints(points));
     }
 
     public void Clear()
     {
-        int count = chuncks.Count;
-        for (int i = 0; i < count; i++)
+        if (_pointBuffer != null) _pointBuffer.Release();
+    }
+
+    private IEnumerator UpdatePoints(Vector3[] points)
+    {
+        // Add new points to the list
+        foreach (var point in points)
         {
-            Destroy(chuncks[i]);
+            _pointsList.Add(point);
         }
-        chuncks = new List<GameObject>();
+
+        _pointCount = _pointsList.Count;
+
+        // Release the buffer if it already exists
+        if (_pointBuffer != null) _pointBuffer.Release();
+
+        // Create a new Compute Buffer and fill it
+        _pointBuffer = new ComputeBuffer(_pointCount, sizeof(float) * 3);
+        _pointBuffer.SetData(_pointsList.ToArray());
+
+        // Upload the buffer and its count to the material
+        mat.SetBuffer("_PointBuffer", _pointBuffer);
+
+        yield return null;
     }
 }
