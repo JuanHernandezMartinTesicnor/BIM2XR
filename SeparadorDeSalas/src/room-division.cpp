@@ -184,33 +184,33 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     std::cout << "Number of clusters: " << numClusters << "\n";
 
-    // 6. Filter clusters. Delete too small clusters in any dimension. 
-    //    Delete clusters that are too small to create actual rooms.
+    // 6. Get the clusters PCDs
+    std::vector<std::shared_ptr<Geometry::PCD>> pcds(numClusters);
+    Geometry::RaytraceRoomsClouds(pcds, mesh, clusterProbes, numRaysPerProbe);
 
-    std::vector<std::vector<Eigen::Vector3f>> filteredClusterProbes;
-    filteredClusterProbes.reserve(numClusters);
+    // 7. Filter pcds. Delete too small pcds in any dimension. 
+    //    Delete pcds that are too small to be actual rooms.
+    std::vector<std::shared_ptr<Geometry::PCD>> filteredPCDs;
+    filteredPCDs.reserve(numClusters);
 
+    #pragma omp parallel for
     for (int i = 0; i < numClusters; i++)
     {
         BoundingBox bb = BoundingBox();
 
-        for (auto probe : clusterProbes[i])
+        for (auto point : pcds[i]->GetPoints())
         {
-            bb.AddPoint(probe);
+            bb.AddPoint(point);
         }
 
+        #pragma omp critical
         if (bb.GetXLength() >= 1.5f && bb.GetYLength() >= 1.5f && bb.GetZLength() >= 2.0f)
         {
-            filteredClusterProbes.push_back(clusterProbes[i]);
+            filteredPCDs.push_back(pcds[i]);
         }
     }
 
-    filteredClusterProbes.shrink_to_fit();
-    numClusters = filteredClusterProbes.size();
+    filteredPCDs.shrink_to_fit();
 
-    // 7. Get the clusters PCDs
-    std::vector<std::shared_ptr<Geometry::PCD>> pcds(numClusters);
-    Geometry::RaytraceRoomsClouds(pcds, mesh, filteredClusterProbes, numRaysPerProbe);
-
-    return pcds;
+    return filteredPCDs;
 }
