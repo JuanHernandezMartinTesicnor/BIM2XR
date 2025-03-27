@@ -18,7 +18,11 @@ RoomDivision.exe .\archivo3d.glb .\carpeta-cualquiera
 
 ## Preparación para programar
 
-Para poder trabajar en este proyecto hay que seguir los siguientes pasos para poder añadir las dependencias necesarias.
+Para poder trabajar en este proyecto es necesario configurar sus dependencias. 
+
+Puedes ejecutar el archivo ```dependencies/configure.bat``` para **descargar las dependencias y compilar la solución de manera automática**.
+
+También puedes configurarlas de manera manual según los siguientes pasos.
 
 - Clonar este repositorio ```git clone https://github.com/JuanHernandezMartinTesicnor/Separador-de-salas.git```
 - Descargar [Embree 4.3.3](https://github.com/RenderKit/embree/releases) y añadir el contenido del archivo comprimido dentro de *dependencies/embree*.
