@@ -10,7 +10,7 @@ public class PointCloudRenderer : MonoBehaviour
     private ComputeBuffer _pointBuffer;
     private int _pointCount = 0;
 
-    private void Start()
+    private void Awake()
     {
         _pointsList = new List<Vector3>();
     }

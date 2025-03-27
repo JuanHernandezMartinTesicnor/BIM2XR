@@ -6853,6 +6853,7 @@ MonoBehaviour:
   - {fileID: 1110722717}
   - {fileID: 1127957075}
   - {fileID: 251267152}
+  - {fileID: 1258217727}
   buttonsToHide:
   - {fileID: 2085803760}
   - {fileID: 330963422}
@@ -6867,6 +6868,7 @@ MonoBehaviour:
   - {fileID: 1322473422}
   - {fileID: 260496585}
   - {fileID: 251267152}
+  - {fileID: 1258217727}
 --- !u!114 &601790097
 MonoBehaviour:
   m_ObjectHideFlags: 0
