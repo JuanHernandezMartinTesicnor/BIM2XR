@@ -155,7 +155,7 @@ public class RegistrationManager
 #if ENABLE_WINMD_SUPPORT
         fitness = pcdRegistration.RANSAC(transform, voxelSize, correspondenceEdgeLength);
 #else
-        fitness = new float[0];
+        return Matrix4x4.identity;
 #endif
         int bestFitIndex = 0;
         float bestFit = 0.0f;
