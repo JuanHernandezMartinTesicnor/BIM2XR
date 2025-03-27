@@ -56,15 +56,18 @@ public class PointCloudRenderer : MonoBehaviour
 
         _pointCount = _pointsList.Count;
 
-        // Release the buffer if it already exists
-        if (_pointBuffer != null) _pointBuffer.Release();
+        if (_pointCount > 0)
+        {
+            // Release the buffer if it already exists
+            if (_pointBuffer != null) _pointBuffer.Release();
 
-        // Create a new Compute Buffer and fill it
-        _pointBuffer = new ComputeBuffer(_pointCount, sizeof(float) * 3);
-        _pointBuffer.SetData(_pointsList.ToArray());
+            // Create a new Compute Buffer and fill it
+            _pointBuffer = new ComputeBuffer(_pointCount, sizeof(float) * 3);
+            _pointBuffer.SetData(_pointsList.ToArray());
 
-        // Upload the buffer and its count to the material
-        mat.SetBuffer("_PointBuffer", _pointBuffer);
+            // Upload the buffer and its count to the material
+            mat.SetBuffer("_PointBuffer", _pointBuffer);
+        }
 
         yield return null;
     }
