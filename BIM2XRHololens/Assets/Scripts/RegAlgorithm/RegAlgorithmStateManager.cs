@@ -18,7 +18,6 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private bool _isRegistrationStarted = false;
     private bool _isRegistrationFinished = false;
 
-    // Debug
     [SerializeField]
     private PointCloudRenderer _pcdR = null;
 
@@ -33,12 +32,6 @@ public class RegAlgorithmStateManager : MonoBehaviour
         // Store inital position and rotation of the candidate meshes
         _initMeshesPos = _meshesParent.transform.position;
         _initMeshesRot = _meshesParent.transform.rotation;
-
-#if UNITY_EDITOR
-#else
-        // Do not debug point clouds
-        _pcdR = null;
-#endif
     }
 
     public void InitRegistration()
@@ -54,6 +47,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
         Vector3[] newPoints = _cloudUpdater.GetNewPoints();
         if (newPoints.Length == 0) return;
         Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);
+        _pcdR.AddPoints(ref cleanPoints);
     }
 
     private void DrawPCD(ref double[] points)
