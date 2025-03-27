@@ -1,4 +1,4 @@
-Shader "Unlit/PointCloud"
+Shader "Custom/PointCloud"
 {
     Properties
     {
@@ -8,77 +8,60 @@ Shader "Unlit/PointCloud"
     SubShader
     {
         Tags { "RenderType"="Opaque" }
-        LOD 100
-
         Pass
         {
+            // Usamos el shader de vértices y fragmentos
             CGPROGRAM
+            #pragma multi_compile_instancing
             #pragma vertex vert
-            #pragma geometry geom
             #pragma fragment frag
 
             #include "UnityCG.cginc"
 
-            // Output data from vertex shader
+            // Estructura de entrada para cada punto
+            struct appdata
+            {
+                uint vertexID : SV_VertexID;
+                uint instanceID : SV_InstanceID;
+            };
+
+            // Datos de salida del vértice
             struct v2f
             {
                 float4 pos : SV_POSITION;
                 float4 color : COLOR;
+                float pointSize : PSIZE;
             };
 
-            // Point buffer that is filled from pointcloud renderer script
+            // Buffer de puntos que se llena desde el script
             StructuredBuffer<float3> _PointBuffer;
-            // Defined in properties above
             fixed4 _PointColor;
-            // Defined in properties above
             float _PointSize;
 
-            v2f vert (uint vertexID : SV_VertexID)
+            v2f vert (appdata v)
             {
                 v2f o;
-                // Transform point pos to clip space. Use vertex ID to retrieve its position
-                o.pos = UnityObjectToClipPos(float4(_PointBuffer[vertexID], 1.0));
+                // Inicializamos el ID de la instancia
+                UNITY_SETUP_INSTANCE_ID(v);
+                // En Single Pass Instanced se emite una instancia para cada ojo
+                // Calculamos el indice en el array dividiendo el instanceID entre 2
+                uint pointIndex = v.instanceID / 2;
+                // Obtenemos la posición del punto 
+                float3 pos = _PointBuffer[pointIndex];
+
+                // Transformar la posición a clip space
+                o.pos = UnityObjectToClipPos(float4(pos, 1.0));
                 o.color = _PointColor;
+                o.pointSize = _PointSize;
                 return o;
             }
 
-            // Geometry shader. Creates a quad for every point position
-            [maxvertexcount(4)]
-            void geom(point v2f input[1], inout TriangleStream<v2f> triStream)
-            {
-                // Center of the quad (point position)
-                float4 center = input[0].pos;
-
-                // Compute quad size in clip space (-1.0 to 1.0, so its size is 2.0) 
-                float2 pixelSize = float2(2.0 / _ScreenParams.x, 2.0 / _ScreenParams.y);
-                float2 halfSize = (_PointSize * 0.5) * pixelSize;
-
-                // Create the quad vertices
-                v2f o;
-                o.color = input[0].color;
-
-                // Top-Left
-                o.pos = center + float4(-halfSize.x, halfSize.y, 0, 0);
-                triStream.Append(o);
-                
-                // Bottom-Left
-                o.pos = center + float4(-halfSize.x, -halfSize.y, 0, 0);
-                triStream.Append(o);
-                
-                // Top-Right
-                o.pos = center + float4(halfSize.x, halfSize.y, 0, 0);
-                triStream.Append(o);
-                
-                // Bottom-Right
-                o.pos = center + float4(halfSize.x, -halfSize.y, 0, 0);
-                triStream.Append(o);
-            }
-
-            fixed4 frag (v2f i) : SV_Target
+            fixed4 frag(v2f i) : SV_Target
             {
                 return i.color;
             }
             ENDCG
         }
     }
+    FallBack "Diffuse"
 }

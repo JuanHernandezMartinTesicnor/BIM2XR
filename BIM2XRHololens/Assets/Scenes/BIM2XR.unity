@@ -22485,9 +22485,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2952112065798293680, guid: 06f9820f4f052fa44a2bba2d1c072283, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 963194227}
+    - target: {fileID: 2952112065798293680, guid: 06f9820f4f052fa44a2bba2d1c072283, type: 3}
       propertyPath: mat
       value: 
-      objectReference: {fileID: 2100000, guid: a66ba414c171fbd47bf5da7fb8046ff5, type: 2}
+      objectReference: {fileID: 2100000, guid: 28975f86eed079048bb1fcc111112448, type: 2}
     - target: {fileID: 2952112065798293680, guid: 06f9820f4f052fa44a2bba2d1c072283, type: 3}
       propertyPath: mesh
       value: 
