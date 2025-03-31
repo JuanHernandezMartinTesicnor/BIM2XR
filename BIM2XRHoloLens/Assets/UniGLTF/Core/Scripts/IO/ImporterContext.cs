@@ -532,7 +532,7 @@ namespace UniGLTF
                     _ =>
                     {
                         OnLoadModel();
-                        Debug.Log(GetSpeedLog());
+                        //Debug.Log(GetSpeedLog());
                         return Unit.Default;
                     });
         }

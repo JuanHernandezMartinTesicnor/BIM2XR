@@ -34,24 +34,24 @@ public class QRDataReceiver
             reader = new StreamReader(stream);
 
             string data = reader.ReadLine();
-            UnityEngine.Debug.Log($"Datos de posición y rotación recibidos: {data}");
+            UnityEngine.Debug.Log($"Datos de posicion y rotacion recibidos: {data}");
 
             if (!string.IsNullOrEmpty(data))
             {
                 QRdata = data.Split(';');
                 if (QRdata.Length != 2)
                 {
-                    UnityEngine.Debug.LogError("Datos de posición y rotación no válidos.");
+                    UnityEngine.Debug.LogError("Datos de posicion y rotacion no válidos.");
                 }
             }
             else
             {
-                UnityEngine.Debug.LogError("Datos de posición y rotación vacíos.");
+                UnityEngine.Debug.LogError("Datos de posicion y rotacion vacios.");
             }
         }
         catch (System.Exception ex)
         {
-            UnityEngine.Debug.LogError($"Error al recibir los datos de posición y rotación: {ex.Message}");
+            UnityEngine.Debug.LogError($"Error al recibir los datos de posicion y rotacion: {ex.Message}");
         }
         finally
         {
