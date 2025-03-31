@@ -10,7 +10,6 @@ Shader "Custom/PointCloud"
         Tags { "RenderType"="Opaque" }
         Pass
         {
-            // Usamos el shader de vértices y fragmentos
             CGPROGRAM
             #pragma multi_compile_instancing
             #pragma vertex vert
@@ -18,14 +17,13 @@ Shader "Custom/PointCloud"
 
             #include "UnityCG.cginc"
 
-            // Estructura de entrada para cada punto
+            // Vertex shader input
             struct appdata
             {
                 uint vertexID : SV_VertexID;
-                uint instanceID : SV_InstanceID;
             };
 
-            // Datos de salida del vértice
+            // Vertex shader output / Fragment shader input
             struct v2f
             {
                 float4 pos : SV_POSITION;
@@ -33,7 +31,7 @@ Shader "Custom/PointCloud"
                 float pointSize : PSIZE;
             };
 
-            // Buffer de puntos que se llena desde el script
+            // All buffer values are filled from a C# companion script
             StructuredBuffer<float3> _PointBuffer;
             fixed4 _PointColor;
             float _PointSize;
@@ -41,18 +39,15 @@ Shader "Custom/PointCloud"
             v2f vert (appdata v)
             {
                 v2f o;
-                // Inicializamos el ID de la instancia
-                UNITY_SETUP_INSTANCE_ID(v);
-                // En Single Pass Instanced se emite una instancia para cada ojo
-                // Calculamos el indice en el array dividiendo el instanceID entre 2
-                uint pointIndex = v.instanceID / 2;
-                // Obtenemos la posición del punto 
-                float3 pos = _PointBuffer[pointIndex];
+                
+                // get point position
+                float3 pos = _PointBuffer[v.vertexID];
 
-                // Transformar la posición a clip space
+                // Transform position to clip space
                 o.pos = UnityObjectToClipPos(float4(pos, 1.0));
                 o.color = _PointColor;
                 o.pointSize = _PointSize;
+
                 return o;
             }
 
