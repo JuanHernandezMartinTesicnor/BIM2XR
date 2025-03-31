@@ -55,6 +55,7 @@ class Program
 
     static int GeneratePointCloud(string glbFilePath)
     {
+        DeletePrePointsData();
         System.Diagnostics.Process process = new System.Diagnostics.Process();
         System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
         startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
@@ -104,6 +105,16 @@ class Program
 
         // get the path of the chosen GLB file
         return fbxFileName;
+    }
+
+
+    public static void DeletePrePointsData()
+    {
+        string[] files = Directory.GetFiles(pointsPath, "*");
+        foreach (string file in files)
+        {
+            File.Delete(file);
+        }
     }
 }
 
