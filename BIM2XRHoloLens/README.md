@@ -2,6 +2,8 @@
 
 Aquí se encuentra el proyecto de Unity de la aplicación BIM2XR para las Microsoft HoloLens 2.
 
+**IMPORTANTE.** Para ejecutar la aplicación, es necesario activar el [Research Mode](https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) en las HoloLens 2.
+
 ## Uso
 
 Para poder trabajar sobre este proyecto, hay que cumplir los siguientes requisitos.
