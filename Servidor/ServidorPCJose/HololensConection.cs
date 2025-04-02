@@ -199,7 +199,6 @@ internal class HololensConection
                 {
                     sendNumberOfModels(client, fbxFiles.Count);
                     numberOfModelsSent = true;
-                    Console.WriteLine("numero de puntos enviado");
                 }
                 else if (glbFilesRemaining > 0)
                 {

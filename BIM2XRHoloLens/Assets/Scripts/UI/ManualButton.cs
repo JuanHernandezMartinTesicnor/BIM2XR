@@ -5,9 +5,21 @@ using UnityEngine;
 public class ManualButton : MonoBehaviour
 {
     public DataReceiver dataReceiver;
-    
+    public GameObject scaningIndicator;
+    public Transform FollowCameraTransform;
+    private bool isPositioning = false;
+
     public void SetQRPositionToModels()
     {
-        dataReceiver.qrDataReceiver.ApplyPositionAndRotationData();
+        isPositioning = !isPositioning;
+        scaningIndicator.SetActive(isPositioning);
+    }
+
+    public void Update()
+    {
+        if (isPositioning && dataReceiver.qrDataReceiver.isInitialiced)
+        {
+            dataReceiver.qrDataReceiver.ApplyPositionAndRotationData( FollowCameraTransform );
+        }
     }
 }
