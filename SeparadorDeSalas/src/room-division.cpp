@@ -215,9 +215,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
     filteredPCDs.shrink_to_fit();
 
     // 8. Reduce cloud density
-    
-
-    //#pragma omp parallel for
+    #pragma omp parallel for
     for (int i = 0; i < filteredPCDs.size(); i++)
     {
         filteredPCDs[i]->DownSample(5.0f);
