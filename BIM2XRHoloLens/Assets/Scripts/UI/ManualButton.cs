@@ -9,17 +9,31 @@ public class ManualButton : MonoBehaviour
     public Transform FollowCameraTransform;
     private bool isPositioning = false;
 
+    private bool firstTime = true;
+
     public void SetQRPositionToModels()
-    {
+    {   
+        if( !dataReceiver.qrDataReceiver.isInitialiced)
+        {
+            return;
+        }
+
         isPositioning = !isPositioning;
         scaningIndicator.SetActive(isPositioning);
-    }
 
-    public void Update()
-    {
-        if (isPositioning && dataReceiver.qrDataReceiver.isInitialiced)
+        if (isPositioning)
         {
-            dataReceiver.qrDataReceiver.ApplyPositionAndRotationData( FollowCameraTransform );
+            if (firstTime)
+            {
+                dataReceiver.qrDataReceiver.ApplyPositionAndRotationData( FollowCameraTransform );
+                firstTime = false;
+            }
+            
+            dataReceiver.qrDataReceiver.StartMovingMovel( FollowCameraTransform );
+        }
+        else
+        {
+            dataReceiver.qrDataReceiver.StopMovingMovel( FollowCameraTransform );
         }
     }
 }

@@ -19,6 +19,9 @@ public class QRDataReceiver
 
     public bool isInitialiced = false;
 
+    private Vector3 currPositionOffset = new Vector3(0, 0, 0);
+    private Vector3 currRotationOffset = new Vector3(0, 0, 0);
+
     public void setParentData(GameObject parent)
     {
         modelParent = parent;
@@ -88,9 +91,10 @@ public class QRDataReceiver
 
     public void ApplyPositionAndRotationData(Transform followCameraTransform)
     {
-        MoveModel(followCameraTransform);
-        RotateModel(followCameraTransform);
+        MoveModelWithQRData(followCameraTransform);
+        RotateModelWithQRData(followCameraTransform);
     }
+
 
     public void ResetPositionAndRotation()
     {
@@ -98,11 +102,9 @@ public class QRDataReceiver
         modelParent.transform.eulerAngles = originalRotation;
     }
 
-
-    public void RotateModel( Transform followCameraTransform )
+    public void RotateModelWithQRData( Transform followCameraTransform )
     {
-        modelParent.transform.eulerAngles = new Vector3();
-        Vector3 newModelRotation = new Vector3();
+        Vector3 newModelRotation = currRotationOffset;
         newModelRotation += originalRotation;
         newModelRotation += QRrotationOffset;
         newModelRotation += followCameraTransform.eulerAngles;
@@ -116,12 +118,24 @@ public class QRDataReceiver
         followCameraTransform.eulerAngles = new Vector3(0, yRotation, 0);
     }
 
-    public void MoveModel( Transform followCameraTransform )
+    public void MoveModelWithQRData( Transform followCameraTransform )
     {
-        Vector3 newModelPosition = new Vector3();
+        Vector3 newModelPosition = currPositionOffset;
         newModelPosition += originalPosition;
         newModelPosition += QRoffset;
         newModelPosition += followCameraTransform.position;
         modelParent.transform.position = newModelPosition;
+    }
+
+    public void StartMovingMovel(Transform followCameraTransform)
+    {
+        modelParent.transform.SetParent(followCameraTransform);
+    }
+
+    public void StopMovingMovel(Transform followCameraTransform)
+    {
+        modelParent.transform.SetParent(null);
+        currPositionOffset = -followCameraTransform.position;
+        currRotationOffset = -followCameraTransform.eulerAngles;
     }
 }
