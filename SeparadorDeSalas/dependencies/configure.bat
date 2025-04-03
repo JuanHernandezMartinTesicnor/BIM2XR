@@ -47,4 +47,5 @@ powershell -Command "& Copy-item -Force -Recurse '%EIGEN_DIR%\eigen-%EIGEN_VER%\
 powershell -Command "& Remove-item -Force -Recurse -LiteralPath '%EIGEN_DIR%\eigen-%EIGEN_VER%'"
 
 echo "Compiling Separador de salas"
-"%MSBUILD_PATH%" "%SLN%" /t:restore /p:Configuration="%CONFIGURATION%" /p:Platform="x64" /maxcpucount
+"%MSBUILD_PATH%" "%SLN%" /t:restore
+"%MSBUILD_PATH%" "%SLN%" /p:Configuration="%CONFIGURATION%" /p:Platform="x64" /maxcpucount
