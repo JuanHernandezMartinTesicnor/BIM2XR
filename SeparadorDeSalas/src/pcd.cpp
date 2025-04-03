@@ -149,11 +149,58 @@ namespace Geometry
 		}
 	}
 
+	size_t HashPoint(const Eigen::Vector3f& vec, const float& precision)
+	{
+		float x = std::roundf(vec[0] * precision) / precision;
+		float y = std::roundf(vec[1] * precision) / precision;
+		float z = std::roundf(vec[2] * precision) / precision;
+
+		// Combine vector components
+		return std::hash<float>()(x) ^
+			(std::hash<float>()(y) << 1) ^
+			(std::hash<float>()(z) << 2);
+	}
+
+	void PCD::DownSample(float precision)
+	{
+		std::unordered_set<size_t> regularGrid;
+
+		std::vector<Eigen::Vector3f> newPoints;
+		newPoints.reserve(m_Points.size());
+		std::vector<Eigen::Vector3f> newColors;
+		newColors.reserve(m_Points.size());
+		std::vector<Eigen::Vector3f> newNormals;
+		newNormals.reserve(m_Points.size());
+
+		for (int i = 0; i < m_Points.size(); i++)
+		{
+			size_t hash = HashPoint(m_Points[i], precision);
+			if (regularGrid.find(hash) == regularGrid.end())
+			{
+				newPoints.push_back(m_Points[i]);
+				newColors.push_back(m_Colors[i]);
+				newNormals.push_back(m_Normals[i]);
+
+				regularGrid.insert(hash);
+			}
+		}
+
+		std::cout << "(Previous points: " << m_Points.size() << ") (New points: " << newPoints.size() << ")\n";
+
+		newPoints.shrink_to_fit();
+		newColors.shrink_to_fit();
+		newNormals.shrink_to_fit();
+
+		m_Points = newPoints;
+		m_Colors = newColors;
+		m_Normals = newNormals;
+	}
+
 	void PCD::ApplyTransform(const Eigen::Matrix4f& transform)
 	{
 		Eigen::Transform<float, 3, Eigen::Affine> T(transform);
 
-#pragma omp parallel for
+		#pragma omp parallel for
 		for (int i = 0; i < m_Points.size(); i++)
 		{
 			m_Points[i] = T * m_Points[i];
