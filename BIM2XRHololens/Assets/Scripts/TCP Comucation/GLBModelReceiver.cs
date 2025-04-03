@@ -238,6 +238,4 @@ public class GLBModelReceiver
         // Hide all meshes
         parent.SetChildrenActive(false);
     }
-
-
 }

@@ -116,6 +116,11 @@ public class RegistrationManager
         return cleanPoints.ToArray();
     }
 
+    public void CleanTarget()
+    {
+        _targetPCD.Clear();
+    }
+
     private void UpdateTargetPCD()
     {
         double[] pluginPoints = new double[_targetPCD.Count * 3];
