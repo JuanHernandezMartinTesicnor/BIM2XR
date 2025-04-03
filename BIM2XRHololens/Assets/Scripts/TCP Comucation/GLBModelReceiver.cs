@@ -1,3 +1,4 @@
+using Microsoft.MixedReality.Toolkit;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -217,6 +218,7 @@ public class GLBModelReceiver
 
     private void SetModelsVisibility()
     {
+        /*
         if (models.Count > 0)
         {
             if (models[0] != null)
@@ -231,7 +233,9 @@ public class GLBModelReceiver
                 }
             }
         }
+        */
+
+        // Hide all meshes
+        parent.SetChildrenActive(false);
     }
-
-
 }

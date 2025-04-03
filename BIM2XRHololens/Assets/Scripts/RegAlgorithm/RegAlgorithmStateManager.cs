@@ -65,11 +65,10 @@ public class RegAlgorithmStateManager : MonoBehaviour
         _pcdR.AddPoints(ref pcd);
     }
 
-
     public void ReceivePoints(double[] points)
     {
         _registrationManager.SetCandidate(ref points);
-        DrawPCD(ref points);
+        //DrawPCD(ref points);
     }
 
     public async Task StartRegistration()
@@ -82,8 +81,12 @@ public class RegAlgorithmStateManager : MonoBehaviour
         _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);
         _meshesParent.transform.rotation = transformMatrix.rotation * _initMeshesRot;
 
+        // TODO: Hay que hacer visible la fase actual unicamente
         // Make meshes visible
         _meshesParent.SetChildrenActive(true);
+
+        _pcdR.Clear();
+        _registrationManager.CleanTarget();
 
         _isRegistrationFinished = true;
     }
