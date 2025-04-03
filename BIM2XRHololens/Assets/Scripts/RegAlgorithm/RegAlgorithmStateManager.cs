@@ -69,7 +69,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     public void ReceivePoints(double[] points)
     {
         _registrationManager.SetCandidate(ref points);
-        DrawPCD(ref points);
+        //DrawPCD(ref points);
     }
 
     public async Task StartRegistration()
@@ -84,6 +84,8 @@ public class RegAlgorithmStateManager : MonoBehaviour
 
         // Make meshes visible
         _meshesParent.SetChildrenActive(true);
+
+        _pcdR.Clear();
 
         _isRegistrationFinished = true;
     }
