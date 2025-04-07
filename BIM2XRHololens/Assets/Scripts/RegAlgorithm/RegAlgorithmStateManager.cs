@@ -14,6 +14,8 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private Quaternion _initMeshesRot;
     private RegistrationManager _registrationManager;
     private HL2CloudUpdater _cloudUpdater;
+    // Use to debug and compare performance
+    private ExportResults _exportResults;
 
     private bool _isRegistrationStarted = false;
     private bool _isRegistrationFinished = false;
@@ -25,6 +27,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     {
         _cloudUpdater = new HL2CloudUpdater();
         _registrationManager = new RegistrationManager();
+        _exportResults = new ExportResults();
 
         _registrationManager.Init();
         _cloudUpdater.Init();
@@ -76,6 +79,9 @@ public class RegAlgorithmStateManager : MonoBehaviour
         // Compute transform matrix
         Debug.Log(_registrationManager.GetCandidateCount());
         Matrix4x4 transformMatrix = await Task.Run(() => _registrationManager.Registration());
+
+        // Export registration result and time metrics
+        _exportResults.ExportRegistrationResult(ref _registrationManager);
 
         // Apply computed transform to the meshes parent.
         _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);

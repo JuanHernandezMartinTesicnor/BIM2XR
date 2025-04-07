@@ -18,6 +18,9 @@ public class RegistrationManager
     private Matrix4x4 transformMatrix;
     private int[] _regularGrid;
     private int _candidateCount = 0;
+    private UInt32[] _RANSACExecTimes;
+    private UInt32[] _ICPExecTime;
+    private float[] _fitnessRes;
 #if ENABLE_WINMD_SUPPORT
     private PCDRegistration pcdRegistration;
 #endif
@@ -82,6 +85,21 @@ public class RegistrationManager
     public int GetCandidateCount()
     {
         return _candidateCount;
+    }
+
+    public UInt32[] GetRANSACExecTimes()
+    {
+        return _RANSACExecTimes;
+    }
+
+    public UInt32 GetICPExecTime()
+    {
+        return _ICPExecTime[0];
+    }
+
+    public float[] GetFitnessResults()
+    {
+        return _fitnessRes;
     }
 
     #endregion
@@ -156,21 +174,22 @@ public class RegistrationManager
         UpdateTargetPCD();
 
         double[] transform = new double[16 * _candidateCount];
-        float[] fitness;
+        _RANSACExecTimes = new UInt32[_candidateCount];
+
 #if ENABLE_WINMD_SUPPORT
-        fitness = pcdRegistration.RANSAC(transform, voxelSize, correspondenceEdgeLength);
+        _fitnessRes = pcdRegistration.RANSAC(transform, voxelSize, correspondenceEdgeLength, _RANSACExecTimes);
 #else
         return Matrix4x4.identity;
 #endif
         int bestFitIndex = 0;
         float bestFit = 0.0f;
 
-        for (int i = 0; i < fitness.Length; i++)
+        for (int i = 0; i < _fitnessRes.Length; i++)
         {
-            Debug.Log(i + " result: " + fitness[i]);
-            if (fitness[i] > bestFit)
+            Debug.Log(i + " result: " + _fitnessRes[i]);
+            if (_fitnessRes[i] > bestFit)
             {
-                bestFit = fitness[i];
+                bestFit = _fitnessRes[i];
                 bestFitIndex = i;
             }
         }
@@ -190,8 +209,10 @@ public class RegistrationManager
 
         // Execute ICP to improve registration result
         float fitnessICP = 0.0f;
+        _ICPExecTime = new UInt32[1];
+
 #if ENABLE_WINMD_SUPPORT
-        fitnessICP = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 0.5, 30);
+        fitnessICP = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 0.5, 30, _ICPExecTime);
 #endif
 
         Matrix4x4 transformMat = new Matrix4x4();

@@ -6,9 +6,10 @@ using UnityEngine;
 
 public class ExportResults
 {
-    public void ExportRegistrationResult(ref RegistrationManager regManager)
+
+    public void ExportRegistrationResult(ref RegistrationManager manager)
     {
-        int selectedCandidate = regManager.GetSelectedCandidate();
+        int selectedCandidate = manager.GetSelectedCandidate();
         if (selectedCandidate == -1)
         {
             Debug.Log("ERROR: ¡No hay ningún resultado que exportar!");
@@ -18,14 +19,15 @@ public class ExportResults
         string date = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
         string targetPath = Application.persistentDataPath + "/target-" + date + ".ply";
         string candidatePath = Application.persistentDataPath + "/candidate-" + date + ".ply";
+        string performancePath = Application.persistentDataPath + "/performance-" + date + ".csv";
 
         StreamWriter writer = new StreamWriter(targetPath);
 
-        Vector3[] targetPCD = regManager.GetTargetPCD();
+        Vector3[] targetPCD = manager.GetTargetPCD();
 
         WritePLYHeader(ref writer, targetPCD.Length);
 
-        for (int i = 0; i < regManager.GetTargetPCD().Length; i++)
+        for (int i = 0; i < manager.GetTargetPCD().Length; i++)
         {
             writer.WriteLine(targetPCD[i].x + " " + targetPCD[i].y + " " + targetPCD[i].z);
         }
@@ -34,11 +36,11 @@ public class ExportResults
 
         writer = new StreamWriter(candidatePath);
 
-        Vector3[] candidatePCD = regManager.GetCandidatePCD(selectedCandidate);
+        Vector3[] candidatePCD = manager.GetCandidatePCD(selectedCandidate);
 
         WritePLYHeader(ref writer, candidatePCD.Length);
 
-        Matrix4x4 transformMatrix = regManager.GetTransformMatrix();
+        Matrix4x4 transformMatrix = manager.GetTransformMatrix();
 
         for (int i = 0; i < candidatePCD.Length; i++)
         {
@@ -48,10 +50,38 @@ public class ExportResults
 
         writer.Close();
 
+        ExportPerformanceMetrics(ref manager, performancePath);
+
         Debug.Log("Results exported successfully");
     }
 
-    void WritePLYHeader(ref StreamWriter writer, int pointsCount)
+    private void ExportPerformanceMetrics(ref RegistrationManager manager, string filePath)
+    {
+        StreamWriter writer = new StreamWriter(filePath);
+
+        UInt32[] RANSACTimes = manager.GetRANSACExecTimes();
+        UInt32 ICPTime = manager.GetICPExecTime();
+        float[] fitness = manager.GetFitnessResults();
+        string zero = (0.0f).ToString();
+
+        writer.WriteLine($"Room number;RANSAC Time;ICP Time;Fitness");
+
+        for (int i = 0; i < manager.GetCandidateCount(); i++)
+        {
+            if (i == manager.GetSelectedCandidate())
+            {
+                writer.WriteLine($"{i};{RANSACTimes[i]};{ICPTime};{fitness[i]}");
+            }
+            else
+            {
+                writer.WriteLine($"{i};{RANSACTimes[i]};{zero};{fitness[i]}");
+            }
+        }
+
+        writer.Close();
+    }
+
+    private void WritePLYHeader(ref StreamWriter writer, int pointsCount)
     {
         // Magic number
         writer.WriteLine("ply");
