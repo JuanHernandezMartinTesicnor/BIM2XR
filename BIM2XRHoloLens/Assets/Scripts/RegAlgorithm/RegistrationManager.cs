@@ -12,11 +12,12 @@ using BIM2XRUnityPlugin;
 
 public class RegistrationManager
 {
-    private int regularGridSize = 100;
+    // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
+    private float _regularGridSize = 0.1f; 
     private List<Vector3> _targetPCD;
     private int _selectedCandidate = -1;
     private Matrix4x4 transformMatrix;
-    private int[] _regularGrid;
+    private HashSet<UInt64> _regularGrid;
     private int _candidateCount = 0;
     private UInt32[] _RANSACExecTimes;
     private UInt32[] _ICPExecTime;
@@ -28,9 +29,7 @@ public class RegistrationManager
     public void Init()
     {
         _targetPCD = new List<Vector3>();
-        _regularGrid = new int[regularGridSize * regularGridSize * regularGridSize];
-        for (int i = 0; i < _regularGrid.Length; i++)
-            _regularGrid[i] = -1;
+        _regularGrid = new HashSet<UInt64>();
 
 #if ENABLE_WINMD_SUPPORT
         pcdRegistration = new PCDRegistration();
@@ -104,24 +103,40 @@ public class RegistrationManager
 
     #endregion
 
+    private UInt64 HashPoint(ref Vector3 point, float precision)
+    {
+        UInt64 hash = 0;
+        float aux;
+
+        unsafe
+        {
+            aux = Mathf.Round(point.x / precision) * precision;
+            UInt64 x = (UInt64)(*((UInt32*)&aux));
+            aux = Mathf.Round(point.y / precision) * precision;
+            UInt64 y = (UInt64)(*((UInt32*)&aux));
+            aux = Mathf.Round(point.z / precision) * precision;
+            UInt64 z = (UInt64)(*((UInt32*)&aux));
+
+            hash = x ^ (y << 1) ^ (z << 2);
+        }
+
+        return hash;
+    }
+
     public Vector3[] AppendToTarget(ref Vector3[] points)
     {
         Debug.Log("Cleaning a " + _targetPCD.Count + " point cloud");
 
         List<Vector3> cleanPoints = new List<Vector3>();
 
-        int x, y, z;
         int cleanPointsCount = 0;
         for (int i = 0; i < points.Length; i++)
         {
-            x = (int)(points[i].x * 10) + (regularGridSize / 2);
-            y = (int)(points[i].y * 10) + (regularGridSize / 2);
-            z = (int)(points[i].z * 10) + (regularGridSize / 2);
+            UInt64 hash = HashPoint(ref points[i], _regularGridSize);
 
-            int index = x * regularGridSize * regularGridSize + y * regularGridSize + z;
-            if (_regularGrid[index] == -1)
+            if (!_regularGrid.Contains(hash))
             {
-                _regularGrid[index] = _targetPCD.Count + cleanPointsCount;
+                _regularGrid.Add(hash);
                 cleanPointsCount++;
                 cleanPoints.Add(points[i]);
             }
@@ -137,6 +152,7 @@ public class RegistrationManager
     public void CleanTarget()
     {
         _targetPCD.Clear();
+        _regularGrid.Clear();
     }
 
     private void UpdateTargetPCD()
