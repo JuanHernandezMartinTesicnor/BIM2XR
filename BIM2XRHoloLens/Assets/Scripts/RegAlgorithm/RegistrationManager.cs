@@ -21,7 +21,9 @@ public class RegistrationManager
     private int _candidateCount = 0;
     private UInt32[] _RANSACExecTimes;
     private UInt32[] _ICPExecTime;
+    private UInt32 _RegistrationTime = 0;
     private float[] _fitnessRes;
+    private float _ICPFitness = 0.0f;
 #if ENABLE_WINMD_SUPPORT
     private PCDRegistration pcdRegistration;
 #endif
@@ -96,9 +98,24 @@ public class RegistrationManager
         return _ICPExecTime[0];
     }
 
+    public UInt32 GetRegistrationTime()
+    {
+        return _RegistrationTime;
+    }
+
     public float[] GetFitnessResults()
     {
         return _fitnessRes;
+    }
+
+    public float GetICPFitness()
+    { 
+        return _ICPFitness;
+    }
+
+    public float GetGridSize()
+    {
+        return _regularGridSize;
     }
 
     #endregion
@@ -186,6 +203,8 @@ public class RegistrationManager
 
     public Matrix4x4 Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9)
     {
+        var regWatch = System.Diagnostics.Stopwatch.StartNew();
+
         // Update target pcd in the plugin side
         UpdateTargetPCD();
 
@@ -224,11 +243,10 @@ public class RegistrationManager
         }
 
         // Execute ICP to improve registration result
-        float fitnessICP = 0.0f;
         _ICPExecTime = new UInt32[1];
 
 #if ENABLE_WINMD_SUPPORT
-        fitnessICP = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 0.5, 30, _ICPExecTime);
+        _ICPFitness = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 0.5, 30, _ICPExecTime);
 #endif
 
         Matrix4x4 transformMat = new Matrix4x4();
@@ -244,6 +262,9 @@ public class RegistrationManager
             }
         }
         transformMatrix = transformMatICP;
+
+        regWatch.Stop();
+        _RegistrationTime = (UInt32) regWatch.ElapsedMilliseconds;
 
         return transformMatrix;
     }

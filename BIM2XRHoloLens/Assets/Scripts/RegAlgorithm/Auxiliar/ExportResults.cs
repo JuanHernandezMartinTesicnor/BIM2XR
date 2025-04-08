@@ -21,38 +21,32 @@ public class ExportResults
         string candidatePath = Application.persistentDataPath + "/candidate-" + date + ".ply";
         string performancePath = Application.persistentDataPath + "/performance-" + date + ".csv";
 
-        StreamWriter writer = new StreamWriter(targetPath);
-
         Vector3[] targetPCD = manager.GetTargetPCD();
-
-        WritePLYHeader(ref writer, targetPCD.Length);
-
-        for (int i = 0; i < manager.GetTargetPCD().Length; i++)
-        {
-            writer.WriteLine(targetPCD[i].x + " " + targetPCD[i].y + " " + targetPCD[i].z);
-        }
-
-        writer.Close();
-
-        writer = new StreamWriter(candidatePath);
-
         Vector3[] candidatePCD = manager.GetCandidatePCD(selectedCandidate);
-
-        WritePLYHeader(ref writer, candidatePCD.Length);
-
         Matrix4x4 transformMatrix = manager.GetTransformMatrix();
 
-        for (int i = 0; i < candidatePCD.Length; i++)
-        {
-            Vector3 point = transformMatrix.MultiplyPoint(candidatePCD[i]);
-            writer.WriteLine(point.x + " " + point.y + " " + point.z);
-        }
+        ExportPointCloud(ref targetPCD, targetPath, Matrix4x4.identity);
 
-        writer.Close();
+        ExportPointCloud(ref candidatePCD, candidatePath, transformMatrix);
 
         ExportPerformanceMetrics(ref manager, performancePath);
 
         Debug.Log("Results exported successfully");
+    }
+
+    private void ExportPointCloud(ref Vector3[] pcd, string filePath, Matrix4x4 transformMatrix)
+    {
+        StreamWriter writer = new StreamWriter(filePath);
+
+        WritePLYHeader(ref writer, pcd.Length);
+
+        for (int i = 0; i < pcd.Length; i++)
+        {
+            Vector3 point = transformMatrix.MultiplyPoint(pcd[i]);
+            writer.WriteLine(point.x + " " + point.y + " " + point.z);
+        }
+
+        writer.Close();
     }
 
     private void ExportPerformanceMetrics(ref RegistrationManager manager, string filePath)
@@ -64,19 +58,23 @@ public class ExportResults
         float[] fitness = manager.GetFitnessResults();
         string zero = (0.0f).ToString();
 
-        writer.WriteLine($"Room number;RANSAC Time;ICP Time;Fitness");
+        writer.WriteLine($"Room number;Points;RANSAC Time (ms);ICP Time (ms);Fitness; ICP Fitness");
 
         for (int i = 0; i < manager.GetCandidateCount(); i++)
         {
             if (i == manager.GetSelectedCandidate())
             {
-                writer.WriteLine($"{i};{RANSACTimes[i]};{ICPTime};{fitness[i]}");
+                writer.WriteLine($"{i};{manager.GetCandidatePCD(i).Length};{RANSACTimes[i]};{ICPTime};{fitness[i]};{manager.GetICPFitness()}");
             }
             else
             {
-                writer.WriteLine($"{i};{RANSACTimes[i]};{zero};{fitness[i]}");
+                writer.WriteLine($"{i};{manager.GetCandidatePCD(i).Length};{RANSACTimes[i]};{zero};{fitness[i]};{zero}");
             }
         }
+
+        writer.WriteLine($"Target PCD;{manager.GetTargetPCD().Length}");
+        writer.WriteLine($"Regular grid size (m);{manager.GetGridSize()}");
+        writer.WriteLine($"Total time (ms);{manager.GetRegistrationTime()}");
 
         writer.Close();
     }
