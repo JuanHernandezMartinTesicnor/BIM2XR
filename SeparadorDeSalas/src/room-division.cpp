@@ -186,11 +186,50 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     std::cout << "Number of clusters: " << numClusters << "\n";
 
-    // 6. Get the clusters PCDs
+    // 6. Check if the cluster is a posible room with floor and ceiling.
+    //    cast rays in the vertical axis to check if there is a ceiling or floor
+
+    std::vector<std::vector<Eigen::Vector3f>> newClusters;
+    newClusters.reserve(numClusters);
+    Eigen::Vector3f up(0.0f, 1.0f, 0.0f);
+    Eigen::Vector3f down(0.0f, -1.0f, 0.0f);
+    float threshold = 0.6f;
+
+    #pragma omp parallel for
+    for (int i = 0; i < numClusters; i++)
+    {
+        float coverage = 0.0f;
+
+        for (auto probe : clusterProbes[i])
+        {
+            Ray rayUp(probe, up);
+            Ray rayDown(probe, down);
+            Intersection resUp, resDown;
+
+            rt.RayIntersect(rayUp, resUp);
+            rt.RayIntersect(rayDown, resDown);
+
+            coverage += (resUp.hit && resDown.hit) ? 1.0f : 0.0f;
+        }
+
+        coverage /= (float)clusterProbes.size();
+
+        #pragma omp critical
+        if (coverage >= threshold)
+        {
+            newClusters.push_back(clusterProbes[i]);
+        }
+    }
+
+    newClusters.shrink_to_fit();
+    clusterProbes = newClusters;
+    numClusters = newClusters.size();
+
+    // 7. Get the clusters PCDs
     std::vector<std::shared_ptr<Geometry::PCD>> pcds(numClusters);
     Geometry::RaytraceRoomsClouds(pcds, mesh, clusterProbes, numRaysPerProbe);
 
-    // 7. Filter pcds. Delete too small pcds in any dimension. 
+    // 8. Filter pcds. Delete too small pcds in any dimension. 
     //    Delete pcds that are too small to be actual rooms.
     std::vector<std::shared_ptr<Geometry::PCD>> filteredPCDs;
     filteredPCDs.reserve(numClusters);
@@ -214,11 +253,11 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     filteredPCDs.shrink_to_fit();
 
-    // 8. Reduce cloud density
+    // 9. Reduce cloud density
     #pragma omp parallel for
     for (int i = 0; i < filteredPCDs.size(); i++)
     {
-        filteredPCDs[i]->DownSample(5.0f);
+        filteredPCDs[i]->DownSample(0.1f);
     }
 
     return filteredPCDs;
