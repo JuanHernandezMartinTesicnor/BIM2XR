@@ -164,7 +164,8 @@ internal class HololensConection
 
             string positionData = $"{coordinatesAndRotations[0].Trim()},{coordinatesAndRotations[1].Trim()},{coordinatesAndRotations[2].Trim()}";
             string rotationData = $"{coordinatesAndRotations[3].Trim()},{coordinatesAndRotations[4].Trim()},{coordinatesAndRotations[5].Trim()}";
-            string combinedData = $"{positionData};{rotationData}";
+            string favNameData = coordinatesAndRotations[6];
+            string combinedData = $"{positionData};{rotationData};{favNameData}";
 
             // Enviar los datos de posición y rotación
             NetworkStream stream = client.GetStream();

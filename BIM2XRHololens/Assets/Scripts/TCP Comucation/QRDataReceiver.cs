@@ -13,6 +13,7 @@ public class QRDataReceiver
     public GameObject modelParent;
     public Vector3 originalPosition;
     public Vector3 originalRotation;
+    public string favModelName;
 
     public Vector3 QRoffset;
     public Vector3 QRrotationOffset;
@@ -62,12 +63,13 @@ public class QRDataReceiver
             if (!string.IsNullOrEmpty(data))
             {
                 string[] QRdata = data.Split(';');
-                if (QRdata.Length != 2)
+                if (QRdata.Length != 3)
                 {
                     UnityEngine.Debug.LogError("Datos de posicion y rotacion no válidos.");
                 }
                 QRoffset = GetVector3FromArray(QRdata[0].Split(','));
                 QRrotationOffset = GetVector3FromArray(QRdata[1].Split(','));
+                favModelName = QRdata[2];
             }
             else
             {

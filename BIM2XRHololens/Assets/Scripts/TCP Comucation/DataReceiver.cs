@@ -161,4 +161,27 @@ public class DataReceiver : MonoBehaviour
         pointDataReceiver.pointCloud = pointCloud;
     }
 
+    public void hideModels()
+    {
+        foreach (GameObject model in models)
+        {
+            model.SetActive(false);
+        }
+    }
+
+    public void showFavModel()
+    {
+        foreach (GameObject model in models)
+        {
+            if (model.name == qrDataReceiver.favModelName)
+            {
+                model.SetActive(true);
+            }
+            else
+            {
+                model.SetActive(false);
+            }
+        }
+    }
+
 }

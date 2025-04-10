@@ -40,10 +40,12 @@ public class StartRegistryButton : MonoBehaviour
         //Invoke(nameof(EndRegistry), maxRegistrationDuration);
         buttonConfigHelper.MainLabelText = "Scanning";
         scanningIndicatorMat.color = scanningColor;
+        dataReceiver.hideModels();
     }
 
     public async void EndRegistry()
     {
+        dataReceiver.showFavModel();
         scanningIndicatorMat.color = registrationColor;
         buttonConfigHelper.MainLabelText = "Registrating";
         isRegistrating = true;
