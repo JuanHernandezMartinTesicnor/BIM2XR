@@ -23,6 +23,7 @@ struct Intersection
 {
 	bool hit;
 	Eigen::Vector3f point;
+	Eigen::Vector3f normal;
 	float dist;
 	int primID;
 
@@ -30,6 +31,7 @@ struct Intersection
 	{
 		hit = false;
 		point = Eigen::Vector3f(INFINITY, INFINITY, INFINITY);
+		normal = Eigen::Vector3f(0.0f, 0.0f, 0.0f);
 		dist = INFINITY;
 		primID = -1;
 	}
@@ -43,6 +45,7 @@ struct Intersection
 	{
 		hit = inters.hit;
 		point = inters.point;
+		normal = inters.normal;
 		dist = inters.dist;
 		primID = inters.primID;
 

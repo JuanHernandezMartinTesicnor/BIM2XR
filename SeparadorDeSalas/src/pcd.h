@@ -15,7 +15,7 @@ namespace Geometry
 	public:
 		PCD() = default;
 		PCD(const std::vector<Eigen::Vector3f> points);
-		PCD(const std::vector<Eigen::Vector3f> points, const std::vector<Eigen::Vector3f> colors);
+		PCD(const std::vector<Eigen::Vector3f> points, const std::vector<Eigen::Vector3f> normals);
 		PCD(const std::vector<Eigen::Vector3f> points, const std::vector<Eigen::Vector3f> colors, const std::vector<Eigen::Vector3f> normals);
 		virtual ~PCD() = default;
 

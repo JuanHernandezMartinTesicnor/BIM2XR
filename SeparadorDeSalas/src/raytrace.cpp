@@ -70,6 +70,9 @@ void Raytracer::RayIntersect(Ray& ray, Intersection& query)
 		query.dist = rayHit.ray.tfar;
 		query.hit = true;
 		query.point = ray.origin + query.dist * ray.dir;
+		query.normal.x() = rayHit.hit.Ng_x;
+		query.normal.y() = rayHit.hit.Ng_y;
+		query.normal.z() = rayHit.hit.Ng_z;
 		query.primID = rayHit.hit.primID;
 	}
 }

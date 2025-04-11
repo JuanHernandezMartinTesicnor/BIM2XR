@@ -25,7 +25,9 @@ namespace Geometry
 		for (int i = 0; i < probes.size(); i++)
 		{
 			std::vector<Eigen::Vector3f> points;
+			std::vector<Eigen::Vector3f> normals;
 			points.reserve(numPointsPerProbe * probes.size());
+			normals.reserve(numPointsPerProbe * probes.size());
 
 			for (int j = 0; j < probes[i].size(); j++)
 			{
@@ -50,12 +52,19 @@ namespace Geometry
 					//res = RayIntersect(ray, walls, tris, vertices);
 					rt.RayIntersect(ray, res);
 					//std::cout << res.dist << "\t [" << res.point[0] << " " << res.point[1] << " " << res.point[2] << "] \t" << res.hit << "\n";
-					if (res.hit) points.push_back(res.point);
+					if (res.hit)
+					{
+						points.push_back(res.point);
+						normals.push_back(res.normal);
+					}
 					//else points.push_back(probe + direction);
 				}
 			}
 
-			pcds[i] = std::shared_ptr<PCD>(new PCD(points));
+			points.shrink_to_fit();
+			normals.shrink_to_fit();
+
+			pcds[i] = std::shared_ptr<PCD>(new PCD(points, normals));
 			pcds[i]->PaintUniform(Eigen::Vector3f(rand() * fInvRandMax, rand() * fInvRandMax, rand() * fInvRandMax));
 			#pragma omp critical
 			std::cout << "\tRoom " << i << " has been raytraced\n";
@@ -71,11 +80,11 @@ namespace Geometry
 		m_Normals = std::vector<Eigen::Vector3f>(m_Points.size(), ZeroVector);
 	}
 
-	PCD::PCD(const std::vector<Eigen::Vector3f> points, const std::vector<Eigen::Vector3f> colors)
+	PCD::PCD(const std::vector<Eigen::Vector3f> points, const std::vector<Eigen::Vector3f> normals)
 	{
 		m_Points = points;
-		m_Colors = colors;
-		m_Normals = std::vector<Eigen::Vector3f>(m_Points.size(), ZeroVector);
+		m_Colors = std::vector<Eigen::Vector3f>(m_Points.size(), DefaultColor);
+		m_Normals = normals;
 	}
 
 	PCD::PCD(const std::vector<Eigen::Vector3f> points, const std::vector<Eigen::Vector3f> colors, const std::vector<Eigen::Vector3f> normals)
@@ -151,9 +160,9 @@ namespace Geometry
 
 	size_t HashPoint(const Eigen::Vector3f& vec, const float& precision)
 	{
-		float x = std::roundf(vec[0] * precision) / precision;
-		float y = std::roundf(vec[1] * precision) / precision;
-		float z = std::roundf(vec[2] * precision) / precision;
+		float x = std::roundf(vec[0] / precision) * precision;
+		float y = std::roundf(vec[1] / precision) * precision;
+		float z = std::roundf(vec[2] / precision) * precision;
 
 		// Combine vector components
 		return std::hash<float>()(x) ^
