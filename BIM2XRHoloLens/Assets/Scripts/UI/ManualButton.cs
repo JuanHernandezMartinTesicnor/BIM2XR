@@ -9,7 +9,8 @@ public class ManualButton : MonoBehaviour
     public Transform FollowCameraTransform;
     private bool isPositioning = false;
 
-    private bool firstTime = true;
+    [HideInInspector]
+    public bool isFirstTime = true;
 
     public void SetQRPositionToModels()
     {   
@@ -23,10 +24,12 @@ public class ManualButton : MonoBehaviour
 
         if (isPositioning)
         {
-            if (firstTime)
+            if (isFirstTime)
             {
+                dataReceiver.hideModels();
+                dataReceiver.showFavModel();
                 dataReceiver.qrDataReceiver.ApplyPositionAndRotationData( FollowCameraTransform );
-                firstTime = false;
+                isFirstTime = false;
             }
             
             dataReceiver.qrDataReceiver.StartMovingMovel( FollowCameraTransform );

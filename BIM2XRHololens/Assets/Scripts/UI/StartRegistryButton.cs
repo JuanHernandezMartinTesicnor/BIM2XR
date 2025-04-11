@@ -11,6 +11,7 @@ public class StartRegistryButton : MonoBehaviour
     public GameObject scanningIndicator;
     public Color scanningColor = Color.red;
     public Color registrationColor = Color.yellow;
+    public ManualButton manualButton;
 
     private bool isScanning = false;
     private bool isRegistrating = false;
@@ -33,6 +34,7 @@ public class StartRegistryButton : MonoBehaviour
             return;
         }
 
+        manualButton.isFirstTime = true;
         dataReceiver.qrDataReceiver.ResetPositionAndRotation();
         isScanning = true;
         scanningIndicator.SetActive(true);

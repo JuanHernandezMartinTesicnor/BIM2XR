@@ -14654,6 +14654,7 @@ MonoBehaviour:
   dataReceiver: {fileID: 2001616940}
   scaningIndicator: {fileID: 1876232809}
   FollowCameraTransform: {fileID: 581886667}
+  isFirstTime: 1
 --- !u!1 &1272286166
 GameObject:
   m_ObjectHideFlags: 0
@@ -24627,6 +24628,10 @@ PrefabInstance:
       propertyPath: dataReceiver
       value: 
       objectReference: {fileID: 2001616940}
+    - target: {fileID: 5032436917593470180, guid: b04fdf85cf108af4bb697c16f30ab077, type: 3}
+      propertyPath: manualButton
+      value: 
+      objectReference: {fileID: 1258217736}
     - target: {fileID: 5032436917593470180, guid: b04fdf85cf108af4bb697c16f30ab077, type: 3}
       propertyPath: regAlgorythm
       value: 
