@@ -5,6 +5,7 @@ using UnityEngine;
 public class ManualButton : MonoBehaviour
 {
     public DataReceiver dataReceiver;
+    public Collider grabCollider;
     public GameObject scaningIndicator;
     public Transform FollowCameraTransform;
     private bool isPositioning = false;
@@ -32,10 +33,12 @@ public class ManualButton : MonoBehaviour
                 isFirstTime = false;
             }
             
+            grabCollider.enabled = true;
             dataReceiver.qrDataReceiver.StartMovingMovel( FollowCameraTransform );
         }
         else
         {
+            grabCollider.enabled = false;
             dataReceiver.qrDataReceiver.StopMovingMovel( FollowCameraTransform );
         }
     }
