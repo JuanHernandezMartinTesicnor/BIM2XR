@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ManualButton : MonoBehaviour
 {
+    public ButtonsManager buttonsManager;
     public DataReceiver dataReceiver;
     public Collider grabCollider;
     public GameObject scaningIndicator;

@@ -5,6 +5,7 @@ using Microsoft.MixedReality.Toolkit.UI;
 
 public class LayerButtons : MonoBehaviour
 {
+    public ButtonsManager buttonsManager;
     public GameObject layerButtonPrefab;
     [HideInInspector]
     public List<GameObject> models = new List<GameObject>();
@@ -62,6 +63,7 @@ public class LayerButtons : MonoBehaviour
         {
             layerButton1.toggledIndicator.SetActive(false);
         }
+        buttonsManager.ToggleHighlightButton(this.gameObject);
     }
 
     public void ChooseLayer( GameObject model )
@@ -79,6 +81,8 @@ public class LayerButtons : MonoBehaviour
 
     public void ToggleButtons()
     {
+        buttonsManager.ToggleHighlightButton(this.gameObject);
+
         foreach (GameObject button in layerButtons)
         {
             button.SetActive(!button.activeSelf);
