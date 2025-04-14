@@ -5,7 +5,6 @@ using Microsoft.MixedReality.Toolkit.UI;
 
 public class LayerButtons : MonoBehaviour
 {
-    public Transform modelParent;
     public GameObject layerButtonPrefab;
     [HideInInspector]
     public List<GameObject> models = new List<GameObject>();
@@ -24,11 +23,10 @@ public class LayerButtons : MonoBehaviour
             return;
         }
 
-        Vector3 position = modelParent.position;
         // Crear botones para cada fase
         for (int i = 0; i < models.Count; i++)
         {
-            Vector3 buttonPos = position + new Vector3(i * buttonOffset, 0.05f, 0);
+            Vector3 buttonPos = transform.position + new Vector3(i * buttonOffset, 0.05f, 0);
             CreatePhaseButton( models[i], buttonPos );	
         }
         buttonsCreated = true;
