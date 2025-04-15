@@ -23,6 +23,7 @@ public class ManualButton : MonoBehaviour
 
         isPositioning = !isPositioning;
         scaningIndicator.SetActive(isPositioning);
+        buttonsManager.ToggleHighlightButton( gameObject );
 
         if (isPositioning)
         {

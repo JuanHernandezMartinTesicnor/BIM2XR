@@ -11,6 +11,12 @@ public class ButtonsManager : MonoBehaviour
     public float xRotation = 10.0f;
 
     private bool buttonHiglighted = false;
+    private float originalYPos = 0.0f;
+
+    public void Start()
+    {
+        originalYPos = buttons[0].transform.localPosition.y;
+    }
 
     public void ToggleButtons()
     {
@@ -32,17 +38,14 @@ public class ButtonsManager : MonoBehaviour
 
     public void HiglightButton(GameObject chosenButton)
     {
-        //move buttonsParent so the chosenButton is in the middle of the screen
-        Vector3 paretnsPos = buttonsParent.transform.position;
-        Vector3 chosenButtonPos = chosenButton.transform.position;
-        float xOffset = chosenButtonPos.x - paretnsPos.x;
-        buttonsParent.transform.position += new Vector3(-xOffset, 0, 0);
+        slideButtonsToMiddle(chosenButton);
 
         foreach (GameObject btn in buttons)
         {
             if (btn != chosenButton)
             {
-                btn.transform.position += new Vector3(0, -yOffset, zOffset);
+                btn.transform.position += btn.transform.forward * zOffset;
+                btn.transform.position += btn.transform.up * -yOffset;
                 btn.GetComponent<BoxCollider>().enabled = false;
                 btn.transform.eulerAngles -= new Vector3(xRotation, 0, 0);
             }
@@ -51,20 +54,38 @@ public class ButtonsManager : MonoBehaviour
 
     public void ResetButtons(GameObject chosenButton)
     {
-        //reset the buttons to their original position
-        Vector3 paretnsPos = buttonsParent.transform.position;
-        Vector3 chosenButtonPos = chosenButton.transform.position;
-        float xOffset = chosenButtonPos.x - paretnsPos.x;
-        buttonsParent.transform.position += new Vector3(xOffset, 0, 0);
+        resetButtonsToOriginalPosition(chosenButton);
 
         foreach (GameObject btn in buttons)
         {
             if (btn != chosenButton)
             {
-                btn.transform.position -= new Vector3(0, -yOffset, zOffset);
+                Vector3 btnPos = btn.transform.localPosition;
+                btnPos.y = originalYPos;
+                btnPos.z = 0;
+                btn.transform.localPosition = btnPos;
                 btn.GetComponent<BoxCollider>().enabled = true;
                 btn.transform.eulerAngles += new Vector3(xRotation, 0, 0);
             }
         }
+    }
+
+
+    private void slideButtonsToMiddle(GameObject chosenButton)
+    {
+        Vector3 paretnsPos = buttonsParent.transform.position;
+        Vector3 chosenButtonPos = chosenButton.transform.position;
+        Vector3 offset = chosenButtonPos - paretnsPos;
+        offset.y = 0;
+        buttonsParent.transform.position -= offset;
+    }
+
+    private void resetButtonsToOriginalPosition(GameObject chosenButton)
+    {
+        Vector3 paretnsPos = buttonsParent.transform.position;
+        Vector3 chosenButtonPos = chosenButton.transform.position;
+        Vector3 offset = chosenButtonPos - paretnsPos;
+        offset.y = 0;
+        buttonsParent.transform.position += offset;
     }
 }

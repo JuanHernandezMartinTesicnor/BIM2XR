@@ -14381,7 +14381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a53b44c3f1a937f4b92dd18b5ded6656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonsManager: {fileID: 0}
+  buttonsManager: {fileID: 220851643}
   dataReceiver: {fileID: 2001616940}
   grabCollider: {fileID: 2001616942}
   scaningIndicator: {fileID: 1876232809}
