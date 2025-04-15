@@ -10,6 +10,7 @@ public class ButtonsManager : MonoBehaviour
     public float zOffset = 0.05f;
     public float yOffset = 0.02f;
     public float xRotation = 10.0f;
+    public float animTime = 0.1f;
 
     private bool buttonHiglighted = false;
     private float originalYPos = 0.0f;
@@ -45,10 +46,17 @@ public class ButtonsManager : MonoBehaviour
         {
             if (btn != chosenButton)
             {
-                btn.transform.position += btn.transform.forward * zOffset;
-                btn.transform.position += btn.transform.up * -yOffset;
+                //btn.transform.position += btn.transform.forward * zOffset;
+                //btn.transform.position += btn.transform.up * -yOffset;
+                //do it with Dotween instead
+                Vector3 btnPos = btn.transform.localPosition;
+                btnPos.y = originalYPos - yOffset;
+                btnPos.z = zOffset;
+                //btn.transform.localPosition = btnPos;
+                btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
                 btn.GetComponent<BoxCollider>().enabled = false;
-                btn.transform.eulerAngles -= new Vector3(xRotation, 0, 0);
+                //btn.transform.eulerAngles -= new Vector3(xRotation, 0, 0);
+                btn.transform.DOLocalRotate(new Vector3(-xRotation, 0, 0), animTime).SetEase(Ease.OutBack);
             }
         }
     }
@@ -64,9 +72,11 @@ public class ButtonsManager : MonoBehaviour
                 Vector3 btnPos = btn.transform.localPosition;
                 btnPos.y = originalYPos;
                 btnPos.z = 0;
-                btn.transform.localPosition = btnPos;
+                //btn.transform.localPosition = btnPos;
+                btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
                 btn.GetComponent<BoxCollider>().enabled = true;
-                btn.transform.eulerAngles += new Vector3(xRotation, 0, 0);
+                //btn.transform.eulerAngles += new Vector3(xRotation, 0, 0);
+                btn.transform.DOLocalRotate(new Vector3(0, 0, 0), animTime).SetEase(Ease.OutBack);
             }
         }
     }
@@ -78,7 +88,8 @@ public class ButtonsManager : MonoBehaviour
         Vector3 chosenButtonPos = chosenButton.transform.position;
         Vector3 offset = chosenButtonPos - paretnsPos;
         offset.y = 0;
-        buttonsParent.transform.position -= offset;
+        //buttonsParent.transform.position -= offset;
+        buttonsParent.transform.DOMove(buttonsParent.transform.position - offset, animTime).SetEase(Ease.OutBack);
     }
 
     private void resetButtonsToOriginalPosition(GameObject chosenButton)
@@ -87,6 +98,7 @@ public class ButtonsManager : MonoBehaviour
         Vector3 chosenButtonPos = chosenButton.transform.position;
         Vector3 offset = chosenButtonPos - paretnsPos;
         offset.y = 0;
-        buttonsParent.transform.position += offset;
+        //buttonsParent.transform.position += offset;
+        buttonsParent.transform.DOMove(buttonsParent.transform.position + offset, animTime).SetEase(Ease.OutBack);
     }
 }
