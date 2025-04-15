@@ -1829,9 +1829,9 @@ MonoBehaviour:
   - {fileID: 1110722717}
   - {fileID: 1258217727}
   - {fileID: 251267152}
-  zOffset: 0.05
+  zOffset: 0.1
   yOffset: 0.02
-  xRotation: 10
+  xRotation: 25
 --- !u!1 &234799063
 GameObject:
   m_ObjectHideFlags: 0
@@ -24585,9 +24585,13 @@ PrefabInstance:
       propertyPath: regAlgorythm
       value: 
       objectReference: {fileID: 1007769205}
+    - target: {fileID: 5032436917593470180, guid: b04fdf85cf108af4bb697c16f30ab077, type: 3}
+      propertyPath: buttonsManager
+      value: 
+      objectReference: {fileID: 220851643}
     - target: {fileID: 5032436917593470188, guid: b04fdf85cf108af4bb697c16f30ab077, type: 3}
       propertyPath: m_RootOrder
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5032436917593470188, guid: b04fdf85cf108af4bb697c16f30ab077, type: 3}
       propertyPath: m_LocalPosition.x

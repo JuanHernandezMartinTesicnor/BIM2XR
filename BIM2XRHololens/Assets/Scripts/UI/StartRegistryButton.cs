@@ -5,6 +5,7 @@ using Microsoft.MixedReality.Toolkit.UI;
 
 public class StartRegistryButton : MonoBehaviour
 {
+    public ButtonsManager buttonsManager;
     public DataReceiver dataReceiver;
     public RegAlgorithmStateManager regAlgorythm; // Asigna aqu� tu RegAlgorythm
     public float maxRegistrationDuration = 60.0f;
@@ -34,6 +35,7 @@ public class StartRegistryButton : MonoBehaviour
             return;
         }
 
+        buttonsManager.ToggleHighlightButton(gameObject);
         manualButton.isFirstTime = true;
         dataReceiver.qrDataReceiver.ResetPositionAndRotation();
         isScanning = true;
@@ -56,5 +58,6 @@ public class StartRegistryButton : MonoBehaviour
         buttonConfigHelper.MainLabelText = "Auto";
         isScanning = false;
         isRegistrating = false;
+        buttonsManager.ToggleHighlightButton(gameObject);
     }
 }
