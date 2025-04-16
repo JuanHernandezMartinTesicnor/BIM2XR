@@ -62,6 +62,7 @@ public class DataReceiver : MonoBehaviour
     public int serverPort = 8888;
     [HideInInspector]
     public int numberOfModels = 0;
+    public ButtonsManager buttonsManager;
 
     private UdpClient udpClient;
     private IPEndPoint endPoint;
@@ -142,6 +143,7 @@ public class DataReceiver : MonoBehaviour
 
         layerButtons.models = models;
         layerButtons.buttonsCreated = false;
+        buttonsManager.DataReceived();
     }
 
     public void InitReceivers()

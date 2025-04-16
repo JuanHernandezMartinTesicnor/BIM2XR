@@ -7,6 +7,7 @@ public class ButtonsManager : MonoBehaviour
 {
     public GameObject buttonsParent;
     public List<GameObject> buttons;
+    public GameObject serverText;
     public float zOffset = 0.05f;
     public float yOffset = 0.02f;
     public float xRotation = 10.0f;
@@ -14,14 +15,22 @@ public class ButtonsManager : MonoBehaviour
 
     private bool buttonHiglighted = false;
     private float originalYPos = 0.0f;
+    private bool dataReceived = false;
 
     public void Start()
     {
         originalYPos = buttons[0].transform.localPosition.y;
+        DeactivateButtons();
     }
 
     public void ToggleButtons()
     {
+        if (!dataReceived)
+        {
+            serverText.SetActive(!serverText.activeSelf);
+            return;
+        }
+        
         buttonsParent.SetActive(!buttonsParent.activeSelf);
     }
 
@@ -81,6 +90,21 @@ public class ButtonsManager : MonoBehaviour
         }
     }
 
+    public void ResetButtons()
+    {
+        foreach (GameObject btn in buttons)
+        {
+            Vector3 btnPos = btn.transform.localPosition;
+            btnPos.y = originalYPos;
+            btnPos.z = 0;
+            //btn.transform.localPosition = btnPos;
+            btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
+            btn.GetComponent<BoxCollider>().enabled = true;
+            //btn.transform.eulerAngles += new Vector3(xRotation, 0, 0);
+            btn.transform.DOLocalRotate(new Vector3(0, 0, 0), animTime).SetEase(Ease.OutBack);
+        }
+    }
+
 
     private void slideButtonsToMiddle(GameObject chosenButton)
     {
@@ -100,5 +124,30 @@ public class ButtonsManager : MonoBehaviour
         offset.y = 0;
         //buttonsParent.transform.position += offset;
         buttonsParent.transform.DOMove(buttonsParent.transform.position + offset, animTime).SetEase(Ease.OutBack);
+    }
+
+    public void DeactivateButtons()
+    {
+        buttonsParent.SetActive(false);
+        buttonHiglighted = false;
+        foreach (GameObject btn in buttons)
+        {
+            Vector3 btnPos = btn.transform.localPosition;
+            btnPos.y = originalYPos - yOffset;
+            btnPos.z = zOffset;
+            //btn.transform.localPosition = btnPos;
+            btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
+            btn.GetComponent<BoxCollider>().enabled = false;
+            //btn.transform.eulerAngles -= new Vector3(xRotation, 0, 0);
+            btn.transform.DOLocalRotate(new Vector3(-xRotation, 0, 0), animTime).SetEase(Ease.OutBack);
+        }
+    }
+
+    public void DataReceived()
+    {
+        dataReceived = true;
+        serverText.SetActive(false);
+        buttonsParent.SetActive(true);
+        ResetButtons();
     }
 }
