@@ -1,0 +1,52 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+public class ManualRoomSelector : MonoBehaviour
+{
+    public DataReceiver dataReceiver;
+    public Transform centerParent;
+    public GameObject roomCenterPrefab;
+    public List<GameObject> roomCenters = new List<GameObject>();
+    
+    private bool isRoomCentersCreated = false;
+
+    public void ToggleRoomCenters()
+    {
+        centerParent.gameObject.SetActive(!centerParent.gameObject.activeSelf);
+    }
+
+    public void CreateRoomCenters()
+    {
+        if( isRoomCentersCreated )
+        {
+            return;
+        }
+
+        isRoomCentersCreated = true;
+        for( int i = 0; i < dataReceiver.pointCloud.rooms.Count; i++ )
+        {
+            Vector3 currRoomCenter = GetRoomCenter(dataReceiver.pointCloud.rooms[i]);
+            GameObject newRoomCenter = Instantiate(roomCenterPrefab, currRoomCenter, Quaternion.identity);
+            newRoomCenter.name = "RoomCenter_" + i;
+            //newRoomCenter.transform.SetParent(transform);
+            roomCenters.Add(newRoomCenter);
+            newRoomCenter.transform.SetParent(centerParent);
+        }
+    }
+
+    public Vector3 GetRoomCenter( Room room )
+    {
+        Vector3 center = Vector3.zero;
+        for( int i = 0; i < room.numPoints; i++ )
+        {
+            center.x += (float)room.points[i][0];
+            //center.y += (float)room.points[i][1];
+            center.z -= (float)room.points[i][2];
+        }
+        center /= room.numPoints;
+        return center;
+    }
+}

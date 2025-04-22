@@ -63,6 +63,7 @@ public class DataReceiver : MonoBehaviour
     [HideInInspector]
     public int numberOfModels = 0;
     public ButtonsManager buttonsManager;
+    public ManualRoomSelector manualRoomSelector;
 
     private UdpClient udpClient;
     private IPEndPoint endPoint;
@@ -144,6 +145,7 @@ public class DataReceiver : MonoBehaviour
         layerButtons.models = models;
         layerButtons.buttonsCreated = false;
         buttonsManager.DataReceived();
+        manualRoomSelector.CreateRoomCenters();
     }
 
     public void InitReceivers()

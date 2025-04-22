@@ -47,6 +47,7 @@ public class ButtonsManager : MonoBehaviour
         buttonHiglighted = !buttonHiglighted;
     }
 
+
     public void HiglightButton(GameObject chosenButton)
     {
         slideButtonsToMiddle(chosenButton);
@@ -67,7 +68,18 @@ public class ButtonsManager : MonoBehaviour
                 //btn.transform.eulerAngles -= new Vector3(xRotation, 0, 0);
                 btn.transform.DOLocalRotate(new Vector3(-xRotation, 0, 0), animTime).SetEase(Ease.OutBack);
             }
+            else
+            {
+                btn.GetComponent<BoxCollider>().enabled = false;
+                StartCoroutine(ReEnableChosenButtonColider(btn));
+            }
         }
+    }
+
+    private IEnumerator ReEnableChosenButtonColider(GameObject chosenButton)
+    {
+        chosenButton.GetComponent<BoxCollider>().enabled = true;
+        yield return new WaitForSeconds(animTime);
     }
 
     public void ResetButtons(GameObject chosenButton)
