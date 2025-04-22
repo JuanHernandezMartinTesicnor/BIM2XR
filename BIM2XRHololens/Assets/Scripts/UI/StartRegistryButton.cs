@@ -47,7 +47,6 @@ public class StartRegistryButton : MonoBehaviour
 
     public async void EndRegistry()
     {
-        dataReceiver.showFavModel();
         scanningIndicatorMat.color = registrationColor;
         buttonConfigHelper.MainLabelText = "Registrating";
         isRegistrating = true;
@@ -57,5 +56,6 @@ public class StartRegistryButton : MonoBehaviour
         isScanning = false;
         isRegistrating = false;
         buttonsManager.ToggleHighlightButton(gameObject);
+        dataReceiver.showFavModel();
     }
 }

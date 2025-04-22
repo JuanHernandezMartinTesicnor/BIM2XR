@@ -89,7 +89,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
 
         // TODO: Hay que hacer visible la fase actual unicamente
         // Make meshes visible
-        _meshesParent.SetChildrenActive(true);
+        //_meshesParent.SetChildrenActive(true);
 
         _pcdR.Clear();
         _registrationManager.CleanTarget();
