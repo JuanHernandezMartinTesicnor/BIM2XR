@@ -56,25 +56,49 @@ public class ExportResults
         UInt32[] RANSACTimes = manager.GetRANSACExecTimes();
         UInt32 ICPTime = manager.GetICPExecTime();
         float[] fitness = manager.GetFitnessResults();
+        float[] gridSizes = manager.GetGridSizes();
         string zero = (0.0f).ToString();
+        int candidateCount = manager.GetCandidateCount();
+        UInt32 timeSum = ICPTime;
+        float speedUp = 0.0f;
 
-        writer.WriteLine($"Room number;Points;RANSAC Time (ms);ICP Time (ms);Fitness; ICP Fitness");
+        writer.Write($"Room number;Points;");
 
-        for (int i = 0; i < manager.GetCandidateCount(); i++)
+        for (int j = 0; j < gridSizes.Length; j++)
         {
+            writer.Write($"RANSAC Time [{gridSizes[j]}] (ms);");
+        }
+
+        writer.Write($"ICP Time (ms);Fitness; ICP Fitness\n");
+
+        for (int i = 0; i < candidateCount; i++)
+        {
+            writer.Write($"{i};{manager.GetCandidatePCD(i).Length};");
+
+            for (int j = 0; j < gridSizes.Length; j++)
+            {
+                int id = i + j * candidateCount;
+                writer.Write($"{RANSACTimes[id]};");
+                timeSum += RANSACTimes[id];
+            }
+
             if (i == manager.GetSelectedCandidate())
             {
-                writer.WriteLine($"{i};{manager.GetCandidatePCD(i).Length};{RANSACTimes[i]};{ICPTime};{fitness[i]};{manager.GetICPFitness()}");
+                writer.Write($"{ICPTime};{fitness[i]};{manager.GetICPFitness()}\n");
             }
             else
             {
-                writer.WriteLine($"{i};{manager.GetCandidatePCD(i).Length};{RANSACTimes[i]};{zero};{fitness[i]};{zero}");
+                writer.Write($"{zero};{fitness[i]};{zero}\n");
             }
         }
+
+        speedUp = (float)timeSum / (float)manager.GetRegistrationTime();
 
         writer.WriteLine($"Target PCD;{manager.GetTargetPCD().Length}");
         writer.WriteLine($"Regular grid size (m);{manager.GetGridSize()}");
         writer.WriteLine($"Total time (ms);{manager.GetRegistrationTime()}");
+        writer.WriteLine($"Sum of all times (ms);{timeSum}");
+        writer.WriteLine($"Multithreading speed up;{speedUp}");
 
         writer.Close();
     }

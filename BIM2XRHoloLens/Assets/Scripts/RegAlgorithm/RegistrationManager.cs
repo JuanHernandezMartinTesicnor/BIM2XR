@@ -19,6 +19,7 @@ public class RegistrationManager
     private Matrix4x4 transformMatrix;
     private HashSet<UInt64> _regularGrid;
     private int _candidateCount = 0;
+    private float[] _gridSizes = { 2.0f, 1.0f, 0.5f };
     private UInt32[] _RANSACExecTimes;
     private UInt32[] _ICPExecTime;
     private UInt32 _RegistrationTime = 0;
@@ -32,9 +33,9 @@ public class RegistrationManager
     {
         _targetPCD = new List<Vector3>();
         _regularGrid = new HashSet<UInt64>();
-
 #if ENABLE_WINMD_SUPPORT
         pcdRegistration = new PCDRegistration();
+        pcdRegistration.SetGridSizes(_gridSizes);
 #endif
     }
 
@@ -116,6 +117,11 @@ public class RegistrationManager
     public float GetGridSize()
     {
         return _regularGridSize;
+    }
+
+    public float[] GetGridSizes()
+    {
+        return _gridSizes;
     }
 
     #endregion
@@ -209,10 +215,10 @@ public class RegistrationManager
         UpdateTargetPCD();
 
         double[] transform = new double[16 * _candidateCount];
-        _RANSACExecTimes = new UInt32[_candidateCount];
+        _RANSACExecTimes = new UInt32[_candidateCount * _gridSizes.Length];
 
 #if ENABLE_WINMD_SUPPORT
-        _fitnessRes = pcdRegistration.RANSAC(transform, voxelSize, correspondenceEdgeLength, _RANSACExecTimes);
+        _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);
 #else
         return Matrix4x4.identity;
 #endif
