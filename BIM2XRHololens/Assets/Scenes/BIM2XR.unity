@@ -16040,6 +16040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonsManager: {fileID: 220851643}
+  moveModel: {fileID: 1639166479}
   manualButtons:
   - {fileID: 1726674946}
   - {fileID: 1639166477}
@@ -20616,6 +20617,7 @@ MonoBehaviour:
   grabCollider: {fileID: 2001616942}
   scaningIndicator: {fileID: 765457555}
   FollowCameraTransform: {fileID: 581886667}
+  isPositioning: 0
   isFirstTime: 1
 --- !u!114 &1639166480
 MonoBehaviour:

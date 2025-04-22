@@ -8,7 +8,9 @@ public class MoveModel : MonoBehaviour
     public Collider grabCollider;
     public GameObject scaningIndicator;
     public Transform FollowCameraTransform;
-    private bool isPositioning = false;
+
+    [HideInInspector]
+    public bool isPositioning = false;
 
     [HideInInspector]
     public bool isFirstTime = true;
