@@ -7,6 +7,9 @@
 #include <stdlib.h>
 #include <time.h>
 #include <iostream>
+#include <random>
+#include <limits>
+#include <utility>
 
 namespace Geometry
 {
@@ -158,6 +161,80 @@ namespace Geometry
 		}
 	}
 
+	// Farthest (or furthest) point sampling
+	void PCD::ReducePoints(uint32_t maxPoints)
+	{
+		const size_t cloudPoints = m_Points.size();
+		std::vector<size_t> selected;
+		std::vector<double> minDistances(cloudPoints, std::numeric_limits<double>::max());
+
+		std::mt19937 rng(42);
+		std::uniform_int_distribution<size_t> dist(0, cloudPoints - 1);
+		size_t firstIndex = dist(rng);
+
+		selected.push_back(firstIndex);
+		minDistances[firstIndex] = 0.0;
+
+		for (size_t i = 1; i < maxPoints; ++i) {
+			const auto& refPoint = m_Points[selected.back()];
+
+			// Actualizar minDistances en paralelo
+			#pragma omp parallel for schedule(static)
+			for (int j = 0; j < static_cast<int>(cloudPoints); ++j) {
+				if (minDistances[j] > 0.0) {
+					double dist2 = (m_Points[j] - refPoint).squaredNorm();
+					if (dist2 < minDistances[j]) {
+						minDistances[j] = dist2;
+					}
+				}
+			}
+
+			// Reducción paralela para encontrar el índice del punto más lejano
+			size_t bestIdx = 0;
+			double bestDist = -1.0;
+
+			#pragma omp parallel
+			{
+				size_t localBestIdx = 0;
+				double localBestDist = -1.0;
+
+				#pragma omp for nowait
+				for (int j = 0; j < static_cast<int>(cloudPoints); ++j) {
+					if (minDistances[j] > localBestDist) {
+						localBestDist = minDistances[j];
+						localBestIdx = j;
+					}
+				}
+
+				#pragma omp critical
+				{
+					if (localBestDist > bestDist) {
+						bestDist = localBestDist;
+						bestIdx = localBestIdx;
+					}
+				}
+			}
+
+			selected.push_back(bestIdx);
+			minDistances[bestIdx] = 0.0;
+		}
+
+		std::vector<Eigen::Vector3f> newPoints;
+		newPoints.reserve(maxPoints);
+		std::vector<Eigen::Vector3f> newNormals;
+		newNormals.reserve(maxPoints);
+
+		for (const auto& id : selected)
+		{
+			newPoints.push_back(m_Points[id]);
+			newNormals.push_back(m_Normals[id]);
+		}
+
+		m_Points = newPoints;
+		m_Normals = newNormals;
+		m_Colors.resize(maxPoints);
+	}
+
 	size_t HashPoint(const Eigen::Vector3f& vec, const float& precision)
 	{
 		float x = std::roundf(vec[0] / precision) * precision;
@@ -194,7 +271,10 @@ namespace Geometry
 			}
 		}
 
-		std::cout << "(Previous points: " << m_Points.size() << ") (New points: " << newPoints.size() << ")\n";
+		#pragma omp critical
+		{
+			std::cout << "(Previous points: " << m_Points.size() << ") (New points: " << newPoints.size() << ")\n";
+		}
 
 		newPoints.shrink_to_fit();
 		newColors.shrink_to_fit();

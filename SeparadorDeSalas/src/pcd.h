@@ -24,6 +24,7 @@ namespace Geometry
 		void PaintUniform(Eigen::Vector3f color);
 
 		void FromMesh(Mesh& mesh, uint32_t numPoints, Eigen::Vector3f color = DefaultColor);
+		void ReducePoints(uint32_t maxPoints);
 		void DownSample(float precision);
 
 		const std::vector<Eigen::Vector3f>& GetPoints() const { return m_Points; }
