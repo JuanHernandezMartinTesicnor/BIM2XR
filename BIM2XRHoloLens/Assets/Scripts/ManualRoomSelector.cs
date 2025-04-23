@@ -43,10 +43,22 @@ public class ManualRoomSelector : MonoBehaviour
         for( int i = 0; i < room.numPoints; i++ )
         {
             center.x += (float)room.points[i][0];
-            //center.y += (float)room.points[i][1];
+            center.y += (float)room.points[i][1];
             center.z -= (float)room.points[i][2];
         }
         center /= room.numPoints;
+
+        // trow a raycast donwards to find the floor
+        LayerMask floorLayer = LayerMask.GetMask("Floor");
+        RaycastHit hit;
+        if( Physics.Raycast(center, Vector3.down, out hit, floorLayer ) )
+        {
+            center.y = hit.point.y;
+        }
+        else
+        {
+            Debug.LogWarning("No floor found for room center.");
+        }
         return center;
     }
 }

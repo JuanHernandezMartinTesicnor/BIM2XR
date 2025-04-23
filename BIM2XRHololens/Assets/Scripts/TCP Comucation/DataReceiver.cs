@@ -146,6 +146,7 @@ public class DataReceiver : MonoBehaviour
         layerButtons.buttonsCreated = false;
         buttonsManager.DataReceived();
         manualRoomSelector.CreateRoomCenters();
+        glbModelReceiver.SetModelsVisibility();
     }
 
     public void InitReceivers()

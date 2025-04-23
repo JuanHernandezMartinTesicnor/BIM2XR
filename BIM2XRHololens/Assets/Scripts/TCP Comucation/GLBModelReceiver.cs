@@ -11,6 +11,7 @@ public class GLBModelReceiver
 {
     public List<GameObject> models = new List<GameObject>();
     public List<PhaseMaterials> phaseMaterialsList;
+    public List<MeshCollider> floorColliders = new List<MeshCollider>();
     public string serverIP;
     public int serverPort;
     public GameObject parent;
@@ -26,8 +27,8 @@ public class GLBModelReceiver
             yield return ReadNameOfModel(models[i]);
         }
 
-        SetModelsVisibility();
-
+        //SetModelsVisibility();
+        InitialiceFloorColliders();
         yield return null;
     }
 
@@ -179,7 +180,7 @@ public class GLBModelReceiver
         }
     }
 
-    private IEnumerator ReadNameOfModel( GameObject model )
+    private IEnumerator ReadNameOfModel(GameObject model)
     {
         TcpClient client = null;
         NetworkStream stream = null;
@@ -216,26 +217,35 @@ public class GLBModelReceiver
         yield return null;
     }
 
-    private void SetModelsVisibility()
+    public void SetModelsVisibility()
     {
-        /*
-        if (models.Count > 0)
+        parent.SetChildrenActive(false);
+    }
+
+
+    private void InitialiceFloorColliders()
+    {
+        Transform modelParent = null;
+
+        foreach (Transform model in parent.transform)
         {
-            if (models[0] != null)
+            if (!model.gameObject.name.ToLower().Contains("roomcenters"))
             {
-                models[0].SetActive(true);
-            }
-            for (int i = 1; i < models.Count; i++)
-            {
-                if (models[i] != null)
-                {
-                    models[i].SetActive(false);
-                }
+                modelParent = model.gameObject.transform;
+                break;
             }
         }
-        */
 
-        // Hide all meshes
-        parent.SetChildrenActive(false);
+        foreach (Transform model in modelParent)
+        {
+            if (model.gameObject.name.ToLower().Contains("suelo"))
+            {
+                model.gameObject.AddComponent<MeshCollider>();
+                MeshCollider meshCollider = model.gameObject.GetComponent<MeshCollider>();
+                //meshCollider.enabled = false;
+                floorColliders.Add(meshCollider);
+                model.gameObject.layer = LayerMask.NameToLayer("Floor");
+            }
+        }
     }
 }
