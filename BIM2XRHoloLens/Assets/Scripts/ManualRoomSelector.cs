@@ -10,12 +10,15 @@ public class ManualRoomSelector : MonoBehaviour
     public Transform centerParent;
     public GameObject roomCenterPrefab;
     public List<GameObject> roomCenters = new List<GameObject>();
+    public ChangeRoomButtons changeRoomButtons;
+    public GameObject roomSelectorButtons;
+    
     
     private bool isRoomCentersCreated = false;
 
-    public void ToggleRoomCenters()
+    public void ToggleRoomSelectorButtons()
     {
-        centerParent.gameObject.SetActive(!centerParent.gameObject.activeSelf);
+        roomSelectorButtons.SetActive(!roomSelectorButtons.activeSelf);
     }
 
     public void CreateRoomCenters()
@@ -35,6 +38,7 @@ public class ManualRoomSelector : MonoBehaviour
             roomCenters.Add(newRoomCenter);
             newRoomCenter.transform.SetParent(centerParent);
         }
+        changeRoomButtons.roomCenters = roomCenters;
     }
 
     public Vector3 GetRoomCenter( Room room )
@@ -61,4 +65,7 @@ public class ManualRoomSelector : MonoBehaviour
         }
         return center;
     }
+
+    
+
 }

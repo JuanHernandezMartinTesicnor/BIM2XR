@@ -22335,6 +22335,7 @@ Transform:
   - {fileID: 159028211}
   - {fileID: 249516078}
   - {fileID: 1629304180}
+  - {fileID: 2040455476}
   m_Father: {fileID: 1258217728}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -22518,7 +22519,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1726674955}
         m_TargetAssemblyTypeName: ManualRoomSelector, Assembly-CSharp
-        m_MethodName: ToggleRoomCenters
+        m_MethodName: ToggleRoomSelectorButtons
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22836,6 +22837,8 @@ MonoBehaviour:
   centerParent: {fileID: 1725136605}
   roomCenterPrefab: {fileID: 4200470442924466911, guid: 4d265ed3039064644b35d877639bb485, type: 3}
   roomCenters: []
+  changeRoomButtons: {fileID: 2040455478}
+  roomSelectorButtons: {fileID: 2040455477}
 --- !u!1 &1727272223
 GameObject:
   m_ObjectHideFlags: 0
@@ -27099,6 +27102,132 @@ MonoBehaviour:
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+--- !u!1001 &2040455475
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1726674947}
+    m_Modifications:
+    - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: dataReceiver
+      value: 
+      objectReference: {fileID: 2001616940}
+    - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1906561524}
+    - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: cameraFollowTransform
+      value: 
+      objectReference: {fileID: 581886667}
+    - target: {fileID: 4892480318071009353, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2040455478}
+    - target: {fileID: 4892480318071009353, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GoToNextRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 4892480318071009353, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ChangeRoomButtons, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_RootOrder
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.6666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0379
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5241932016781894897, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2040455478}
+    - target: {fileID: 5241932016781894897, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GoToPrevRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 5241932016781894897, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ChangeRoomButtons, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5265674835322224060, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_Name
+      value: UIRoomSelector
+      objectReference: {fileID: 0}
+    - target: {fileID: 5265674835322224060, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+--- !u!4 &2040455476 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+  m_PrefabInstance: {fileID: 2040455475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2040455477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5265674835322224060, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+  m_PrefabInstance: {fileID: 2040455475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2040455478 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+  m_PrefabInstance: {fileID: 2040455475}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040455477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19fe7e92bcbe239448f07546b93c5aa0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2048069370
 GameObject:
   m_ObjectHideFlags: 0

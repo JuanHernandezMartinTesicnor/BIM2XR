@@ -97,6 +97,11 @@ public class QRDataReceiver
         RotateModelWithQRData(followCameraTransform);
     }
 
+    public void SetNewPositionData(Vector3 newPosition)
+    {
+        QRoffset = newPosition;
+    }
+    
 
     public void ResetPositionAndRotation()
     {

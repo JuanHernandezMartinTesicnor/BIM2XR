@@ -248,4 +248,12 @@ public class GLBModelReceiver
             }
         }
     }
+
+    public void DisableFloorColliders()
+    {
+        foreach (MeshCollider meshCollider in floorColliders)
+        {
+            meshCollider.enabled = false;
+        }
+    }
 }
