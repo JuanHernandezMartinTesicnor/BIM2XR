@@ -6,8 +6,13 @@ public class ChangeRoomButtons : MonoBehaviour
 {
     public List<GameObject> roomCenters = new List<GameObject>();
     public Transform cameraTransform;
-    public int currentRoomIndex = 0;
+
+    private int currentRoomIndex = 0;
+    [HideInInspector]
     public DataReceiver dataReceiver;
+    [HideInInspector]
+    public ButtonsManager buttonsManager;
+
 
 
     public void GoToNextRoom()
@@ -32,6 +37,8 @@ public class ChangeRoomButtons : MonoBehaviour
 
     public void GoToRoom()
     {
+        dataReceiver.showFavModel();
+        buttonsManager.roomChoosed = true;
         if( roomCenters.Count == 0 )
         {
             return;

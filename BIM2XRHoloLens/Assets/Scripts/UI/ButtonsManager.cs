@@ -7,6 +7,7 @@ public class ButtonsManager : MonoBehaviour
 {
     public GameObject buttonsParent;
     public List<GameObject> buttons;
+    public List<bool> toBeDeactivatedUntilRoomChoosed;
     public GameObject serverText;
     public float zOffset = 0.05f;
     public float yOffset = 0.02f;
@@ -16,6 +17,8 @@ public class ButtonsManager : MonoBehaviour
     private bool buttonHiglighted = false;
     private float originalYPos = 0.0f;
     private bool dataReceived = false;
+    [HideInInspector]
+    public bool roomChoosed;
 
     public void Start()
     {
@@ -30,7 +33,7 @@ public class ButtonsManager : MonoBehaviour
             serverText.SetActive(!serverText.activeSelf);
             return;
         }
-        
+
         buttonsParent.SetActive(!buttonsParent.activeSelf);
     }
 
@@ -90,6 +93,10 @@ public class ButtonsManager : MonoBehaviour
         {
             if (btn != chosenButton)
             {
+                if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
+                {
+                    continue;
+                }
                 Vector3 btnPos = btn.transform.localPosition;
                 btnPos.y = originalYPos;
                 btnPos.z = 0;
@@ -106,6 +113,10 @@ public class ButtonsManager : MonoBehaviour
     {
         foreach (GameObject btn in buttons)
         {
+            if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
+            {
+                continue;
+            }
             Vector3 btnPos = btn.transform.localPosition;
             btnPos.y = originalYPos;
             btnPos.z = 0;

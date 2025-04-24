@@ -29,6 +29,7 @@ public class MoveModel : MonoBehaviour
 
         if (isPositioning)
         {
+            /*
             if (isFirstTime)
             {
                 dataReceiver.hideModels();
@@ -36,6 +37,8 @@ public class MoveModel : MonoBehaviour
                 dataReceiver.qrDataReceiver.ApplyPositionAndRotationData( FollowCameraTransform );
                 isFirstTime = false;
             }
+            */
+            
             
             grabCollider.enabled = true;
             dataReceiver.qrDataReceiver.StartMovingMovel( FollowCameraTransform );

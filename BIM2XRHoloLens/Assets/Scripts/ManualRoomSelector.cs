@@ -41,6 +41,8 @@ public class ManualRoomSelector : MonoBehaviour
             newRoomCenter.transform.SetParent(centerParent);
         }
         changeRoomButtons.roomCenters = roomCenters;
+        changeRoomButtons.buttonsManager = buttonsManager;
+        changeRoomButtons.dataReceiver = dataReceiver;
     }
 
     public Vector3 GetRoomCenter( Room room )

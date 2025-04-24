@@ -55,6 +55,7 @@ public class StartRegistryButton : MonoBehaviour
         buttonConfigHelper.MainLabelText = "Auto";
         isScanning = false;
         isRegistrating = false;
+        buttonsManager.roomChoosed = true;
         buttonsManager.ToggleHighlightButton(gameObject);
         dataReceiver.showFavModel();
     }
