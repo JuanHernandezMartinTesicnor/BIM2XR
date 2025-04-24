@@ -27,10 +27,10 @@ public class ChangeRoomButtons : MonoBehaviour
 
     public void GoToPrevRoom()
     {
-        currentRoomIndex++;
-        if( currentRoomIndex >= roomCenters.Count )
+        currentRoomIndex--;
+        if( currentRoomIndex < 0 )
         {
-            currentRoomIndex = 0;
+            currentRoomIndex = roomCenters.Count - 1;
         }
         GoToRoom();
     }
