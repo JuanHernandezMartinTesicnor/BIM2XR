@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class MoveModel : MonoBehaviour
 {
+    public ButtonsManager buttonsManager;
     public DataReceiver dataReceiver;
     public Collider grabCollider;
     public GameObject scaningIndicator;
@@ -22,6 +23,7 @@ public class MoveModel : MonoBehaviour
             return;
         }
 
+        buttonsManager.ToggleHighlightButton(gameObject);
         isPositioning = !isPositioning;
         scaningIndicator.SetActive(isPositioning);
 

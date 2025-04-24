@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class ManualRoomSelector : MonoBehaviour
 {
+    public ButtonsManager buttonsManager;
     public DataReceiver dataReceiver;
     public Transform centerParent;
     public GameObject roomCenterPrefab;
@@ -19,6 +20,7 @@ public class ManualRoomSelector : MonoBehaviour
     public void ToggleRoomSelectorButtons()
     {
         roomSelectorButtons.SetActive(!roomSelectorButtons.activeSelf);
+        buttonsManager.ToggleHighlightButton(gameObject);
     }
 
     public void CreateRoomCenters()
