@@ -34,6 +34,12 @@ public class ManualRoomSelector : MonoBehaviour
         isRoomCentersCreated = true;
         for( int i = 0; i < dataReceiver.pointCloud.rooms.Count; i++ )
         {
+            if( !IsRoomValid(dataReceiver.pointCloud.rooms[i]) )
+            {
+                Debug.LogWarning("Room " + i + " is not valid. Skipping.");
+                continue;
+            }
+            
             Vector3 currRoomCenter = GetRoomCenter(dataReceiver.pointCloud.rooms[i]);
             GameObject newRoomCenter = Instantiate(roomCenterPrefab, currRoomCenter, Quaternion.identity);
             newRoomCenter.name = "RoomCenter_" + i;
@@ -44,6 +50,28 @@ public class ManualRoomSelector : MonoBehaviour
         changeRoomButtons.roomCenters = roomCenters;
         changeRoomButtons.buttonsManager = buttonsManager;
         changeRoomButtons.dataReceiver = dataReceiver;
+    }
+
+    public bool IsRoomValid( Room room )
+    {
+        Vector3 center = Vector3.zero;
+        for( int i = 0; i < room.numPoints; i++ )
+        {
+            center.x += (float)room.points[i][0];
+            center.y += (float)room.points[i][1];
+            center.z -= (float)room.points[i][2];
+        }
+        center /= room.numPoints;
+
+        // trow a raycast donwards to find the floor
+        LayerMask floorLayer = LayerMask.GetMask("Floor");
+        RaycastHit hit;
+        if( Physics.Raycast(center, Vector3.down, out hit, floorLayer ) )
+        {
+            return true;
+        }
+        
+        return false;
     }
 
     public Vector3 GetRoomCenter( Room room )
