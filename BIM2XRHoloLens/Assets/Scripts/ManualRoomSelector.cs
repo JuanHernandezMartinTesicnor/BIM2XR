@@ -21,6 +21,7 @@ public class ManualRoomSelector : MonoBehaviour
     {
         roomSelectorButtons.SetActive(!roomSelectorButtons.activeSelf);
         buttonsManager.ToggleHighlightButton(gameObject);
+        changeRoomButtons.DelayedGoToRoom();
     }
 
     public void CreateRoomCenters()
@@ -69,6 +70,7 @@ public class ManualRoomSelector : MonoBehaviour
         }
         return center;
     }
+
 
     
 

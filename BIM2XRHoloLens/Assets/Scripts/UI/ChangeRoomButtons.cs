@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class ChangeRoomButtons : MonoBehaviour
 {
     public List<GameObject> roomCenters = new List<GameObject>();
     public Transform cameraTransform;
+    public TextMeshPro roomNameText;
 
     private int currentRoomIndex = 0;
     [HideInInspector]
@@ -18,7 +20,7 @@ public class ChangeRoomButtons : MonoBehaviour
     public void GoToNextRoom()
     {
         currentRoomIndex++;
-        if( currentRoomIndex >= roomCenters.Count )
+        if (currentRoomIndex >= roomCenters.Count)
         {
             currentRoomIndex = 0;
         }
@@ -28,7 +30,7 @@ public class ChangeRoomButtons : MonoBehaviour
     public void GoToPrevRoom()
     {
         currentRoomIndex--;
-        if( currentRoomIndex < 0 )
+        if (currentRoomIndex < 0)
         {
             currentRoomIndex = roomCenters.Count - 1;
         }
@@ -39,12 +41,24 @@ public class ChangeRoomButtons : MonoBehaviour
     {
         dataReceiver.showFavModel();
         buttonsManager.roomChoosed = true;
-        if( roomCenters.Count == 0 )
+        if (roomCenters.Count == 0)
         {
             return;
         }
 
         cameraTransform.position = roomCenters[currentRoomIndex].transform.position;
+        UpdateRoomName();
     }
+
+    public void UpdateRoomName()
+    {
+        roomNameText.text = "Sala\n" + (currentRoomIndex + 1) + " de " + roomCenters.Count;
+    }
+
+    public void DelayedGoToRoom()
+    {
+        Invoke(nameof(GoToRoom), buttonsManager.animTime*1.5f);
+    }
+
 
 }
