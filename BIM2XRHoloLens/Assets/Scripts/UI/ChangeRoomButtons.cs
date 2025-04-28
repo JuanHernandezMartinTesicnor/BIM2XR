@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Microsoft.MixedReality.Toolkit.UI;
 using TMPro;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ public class ChangeRoomButtons : MonoBehaviour
 {
     public List<GameObject> roomCenters = new List<GameObject>();
     public Transform cameraTransform;
-    public TextMeshPro roomNameText;
+    public ButtonConfigHelper buttonConfigHelper;
     public Maquete maquete;
 
     private int currentRoomIndex = 0;
@@ -53,12 +54,12 @@ public class ChangeRoomButtons : MonoBehaviour
 
     public void UpdateRoomName()
     {
-        roomNameText.text = "Sala\n" + (currentRoomIndex + 1) + " de " + roomCenters.Count;
+        buttonConfigHelper.MainLabelText = "Sala\n" + (currentRoomIndex + 1) + " de " + roomCenters.Count;
     }
 
     public void DelayedGoToRoom()
     {
-        Invoke(nameof(GoToRoom), buttonsManager.animTime*1.5f);
+        Invoke(nameof(GoToRoom), buttonsManager.animTime * 1.5f);
     }
 
     public void CreateMaquete()
