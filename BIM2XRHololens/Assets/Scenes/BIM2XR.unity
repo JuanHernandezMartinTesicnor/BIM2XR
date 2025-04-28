@@ -780,6 +780,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98880895}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &105902520 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+  m_PrefabInstance: {fileID: 2040455475}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d80be2e5c577e24d87a9136e41c7446, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &128360842
 GameObject:
   m_ObjectHideFlags: 0
@@ -24983,7 +24994,7 @@ GameObject:
   - component: {fileID: 2001616949}
   - component: {fileID: 2001616950}
   m_Layer: 0
-  m_Name: Models
+  m_Name: Data
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25631,6 +25642,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1726674947}
     m_Modifications:
     - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: maquete
+      value: 
+      objectReference: {fileID: 105902520}
+    - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: dataReceiver
       value: 
       objectReference: {fileID: 2001616940}
@@ -25638,33 +25653,9 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 1906561524}
-    - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: cameraFollowTransform
-      value: 
-      objectReference: {fileID: 581886667}
-    - target: {fileID: 4892480318071009353, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 2040455478}
-    - target: {fileID: 4892480318071009353, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GoToNextRoom
-      objectReference: {fileID: 0}
-    - target: {fileID: 4892480318071009353, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ChangeRoomButtons, Assembly-CSharp
-      objectReference: {fileID: 0}
     - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: m_RootOrder
       value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.6666667
-      objectReference: {fileID: 0}
-    - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.6666667
       objectReference: {fileID: 0}
     - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25672,7 +25663,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0379
+      value: 0.035
       objectReference: {fileID: 0}
     - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -25706,18 +25697,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5241932016781894897, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 2040455478}
-    - target: {fileID: 5241932016781894897, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GoToPrevRoom
-      objectReference: {fileID: 0}
-    - target: {fileID: 5241932016781894897, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
-      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ChangeRoomButtons, Assembly-CSharp
-      objectReference: {fileID: 0}
     - target: {fileID: 5265674835322224060, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: m_Name
       value: UIRoomSelector
@@ -25726,6 +25705,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: maqueteMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: e01f953c632c4c2468ae02adb73f9219, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
 --- !u!4 &2040455476 stripped

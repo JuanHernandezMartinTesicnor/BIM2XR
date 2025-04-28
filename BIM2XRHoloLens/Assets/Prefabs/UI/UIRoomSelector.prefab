@@ -4578,9 +4578,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ManualButton, Assembly-CSharp
-        m_MethodName: ShowManualButtons
+      - m_Target: {fileID: 2986208677952916845}
+        m_TargetAssemblyTypeName: ChangeRoomButtons, Assembly-CSharp
+        m_MethodName: GoToNextRoom
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5761,7 +5761,7 @@ Transform:
   m_GameObject: {fileID: 5265674835322224060}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6666667, y: 0.6666667, z: 1}
   m_Children:
   - {fileID: 5853053662355859853}
   - {fileID: 7935362415204967686}
@@ -6868,9 +6868,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ManualButton, Assembly-CSharp
-        m_MethodName: ShowManualButtons
+      - m_Target: {fileID: 2986208677952916845}
+        m_TargetAssemblyTypeName: ChangeRoomButtons, Assembly-CSharp
+        m_MethodName: GoToPrevRoom
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10110,6 +10110,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6054258368059532283}
+  - component: {fileID: 7367119169711988624}
   m_Layer: 0
   m_Name: BuildingMap
   m_TagString: Untagged
@@ -10131,6 +10132,18 @@ Transform:
   m_Father: {fileID: 4913662032646753202}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7367119169711988624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8143037485983956200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d80be2e5c577e24d87a9136e41c7446, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8284096380120467911
 GameObject:
   m_ObjectHideFlags: 0

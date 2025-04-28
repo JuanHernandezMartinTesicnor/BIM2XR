@@ -8,6 +8,7 @@ public class ChangeRoomButtons : MonoBehaviour
     public List<GameObject> roomCenters = new List<GameObject>();
     public Transform cameraTransform;
     public TextMeshPro roomNameText;
+    public Maquete maquete;
 
     private int currentRoomIndex = 0;
     [HideInInspector]
@@ -60,5 +61,8 @@ public class ChangeRoomButtons : MonoBehaviour
         Invoke(nameof(GoToRoom), buttonsManager.animTime*1.5f);
     }
 
-
+    public void CreateMaquete()
+    {
+        maquete.CreateMaquete(dataReceiver.GetFavModel());
+    }
 }

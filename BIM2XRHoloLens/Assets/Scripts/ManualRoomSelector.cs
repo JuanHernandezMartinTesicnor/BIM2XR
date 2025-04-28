@@ -22,6 +22,7 @@ public class ManualRoomSelector : MonoBehaviour
         roomSelectorButtons.SetActive(!roomSelectorButtons.activeSelf);
         buttonsManager.ToggleHighlightButton(gameObject);
         changeRoomButtons.DelayedGoToRoom();
+        changeRoomButtons.CreateMaquete();
     }
 
     public void CreateRoomCenters()
@@ -39,7 +40,7 @@ public class ManualRoomSelector : MonoBehaviour
                 Debug.LogWarning("Room " + i + " is not valid. Skipping.");
                 continue;
             }
-            
+
             Vector3 currRoomCenter = GetRoomCenter(dataReceiver.pointCloud.rooms[i]);
             GameObject newRoomCenter = Instantiate(roomCenterPrefab, currRoomCenter, Quaternion.identity);
             newRoomCenter.name = "RoomCenter_" + i;

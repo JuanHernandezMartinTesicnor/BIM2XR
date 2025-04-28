@@ -75,7 +75,6 @@ public class DataReceiver : MonoBehaviour
     private List<GameObject> models = new List<GameObject>();
 
     private GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
-    [HideInInspector]
     public QRDataReceiver qrDataReceiver = new QRDataReceiver();
     private PointDataReceiver pointDataReceiver = new PointDataReceiver();
     private MdnsReceiver mdnsReceiver = new MdnsReceiver();
@@ -188,6 +187,19 @@ public class DataReceiver : MonoBehaviour
                 model.SetActive(false);
             }
         }
+    }
+
+    public GameObject GetFavModel()
+    {
+        foreach (GameObject model in models)
+        {
+            if (model.name == qrDataReceiver.favModelName)
+            {
+                return model;
+            }
+        }
+
+        return null;
     }
 
 }
