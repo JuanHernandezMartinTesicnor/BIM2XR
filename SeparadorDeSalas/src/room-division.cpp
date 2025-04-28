@@ -259,11 +259,12 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
     for (int i = 0; i < filteredPCDs.size(); i++)
     {
         filteredPCDs[i]->DownSample(0.1f);
-
+        /*
         if (filteredPCDs[i]->GetPoints().size() > maxPoints)
         {
             filteredPCDs[i]->ReducePoints(maxPoints);
         }
+        */
     }
 
     return filteredPCDs;

@@ -56,7 +56,7 @@ int main(int argc, char* argv[])
 	_MM_SET_DENORMALS_ZERO_MODE(_MM_DENORMALS_ZERO_ON);
 
 	// Compute point clouds
-	std::vector<std::shared_ptr<Geometry::PCD>> pcds = RoomDivision(bimMesh, 1.0f, 500);
+	std::vector<std::shared_ptr<Geometry::PCD>> pcds = RoomDivision(bimMesh, 0.5f, 200);
 	
 	// Export point clouds
 	std::cout << "\nExporting point clouds...\n";
