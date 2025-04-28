@@ -56,7 +56,7 @@ public class ExportResults
         UInt32[] RANSACTimes = manager.GetRANSACExecTimes();
         UInt32 ICPTime = manager.GetICPExecTime();
         float[] fitness = manager.GetFitnessResults();
-        float[] gridSizes = manager.GetGridSizes();
+        UInt32[] downsampleSizes = manager.GetDownsamplingSizes();
         string zero = (0.0f).ToString();
         int candidateCount = manager.GetCandidateCount();
         UInt32 timeSum = ICPTime;
@@ -64,9 +64,9 @@ public class ExportResults
 
         writer.Write($"Room number;Points;");
 
-        for (int j = 0; j < gridSizes.Length; j++)
+        for (int j = 0; j < downsampleSizes.Length; j++)
         {
-            writer.Write($"RANSAC Time [{gridSizes[j]}] (ms);");
+            writer.Write($"RANSAC Time [{downsampleSizes[j]}] (ms);");
         }
 
         writer.Write($"ICP Time (ms);Fitness; ICP Fitness\n");
@@ -75,7 +75,7 @@ public class ExportResults
         {
             writer.Write($"{i};{manager.GetCandidatePCD(i).Length};");
 
-            for (int j = 0; j < gridSizes.Length; j++)
+            for (int j = 0; j < downsampleSizes.Length; j++)
             {
                 int id = i + j * candidateCount;
                 writer.Write($"{RANSACTimes[id]};");

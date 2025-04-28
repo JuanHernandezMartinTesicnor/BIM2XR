@@ -19,7 +19,7 @@ public class RegistrationManager
     private Matrix4x4 transformMatrix;
     private HashSet<UInt64> _regularGrid;
     private int _candidateCount = 0;
-    private float[] _gridSizes = { 2.0f, 1.0f, 0.5f };
+    private UInt32[] _downsamplingSizes = { 100, 500, 1000 };
     private UInt32[] _RANSACExecTimes;
     private UInt32[] _ICPExecTime;
     private UInt32 _RegistrationTime = 0;
@@ -35,7 +35,7 @@ public class RegistrationManager
         _regularGrid = new HashSet<UInt64>();
 #if ENABLE_WINMD_SUPPORT
         pcdRegistration = new PCDRegistration();
-        pcdRegistration.SetGridSizes(_gridSizes);
+        pcdRegistration.SetDownsamplingSizes(_downsamplingSizes);
 #endif
     }
 
@@ -119,9 +119,9 @@ public class RegistrationManager
         return _regularGridSize;
     }
 
-    public float[] GetGridSizes()
+    public UInt32[] GetDownsamplingSizes()
     {
-        return _gridSizes;
+        return _downsamplingSizes;
     }
 
     #endregion
@@ -215,7 +215,7 @@ public class RegistrationManager
         UpdateTargetPCD();
 
         double[] transform = new double[16 * _candidateCount];
-        _RANSACExecTimes = new UInt32[_candidateCount * _gridSizes.Length];
+        _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
 
 #if ENABLE_WINMD_SUPPORT
         _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);
