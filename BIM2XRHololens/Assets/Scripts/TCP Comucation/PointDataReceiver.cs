@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Sockets;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class PointDataReceiver
@@ -44,9 +45,22 @@ public class PointDataReceiver
             ms?.Close();
         }
 
+        _ = UploadRooms();
+
         yield return null;
     }
 
+    // Upload all rooms to the plugin asynchronously
+    private async Task UploadRooms()
+    {
+        await Task.Run(() =>
+        {
+            foreach (Room room in pointCloud.rooms)
+            {
+                regAlgorithmStateManager.ReceivePoints(room.smashedPoints);
+            }
+        });
+    }
 
     private int ReadNumRooms(NetworkStream stream)
     {
@@ -91,7 +105,6 @@ public class PointDataReceiver
 
         room.CalculateNumPoints();
         room.CalculateSmashedPoints();
-        regAlgorithmStateManager.ReceivePoints(room.smashedPoints);
         return room;
     }
 }
