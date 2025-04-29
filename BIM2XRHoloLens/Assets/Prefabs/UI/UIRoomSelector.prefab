@@ -6490,6 +6490,7 @@ MonoBehaviour:
   cameraTransform: {fileID: 0}
   buttonConfigHelper: {fileID: 1541369343602744867}
   maquete: {fileID: 0}
+  userHeight: 1.7
   dataReceiver: {fileID: 0}
   buttonsManager: {fileID: 0}
 --- !u!1 &5376184017842930003
@@ -11657,13 +11658,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8143037485983956200}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 4913662032646753202}
   m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!114 &7367119169711988624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11677,7 +11678,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maqueteScale: 0.01
-  maqueteMaterial: {fileID: 0}
+  maqueteMaterial: {fileID: 2100000, guid: e01f953c632c4c2468ae02adb73f9219, type: 2}
+  roomCenterMaterial: {fileID: 2100000, guid: 6876d012e27e9f543be68578bbd699bf, type: 2}
 --- !u!1 &8284096380120467911
 GameObject:
   m_ObjectHideFlags: 0

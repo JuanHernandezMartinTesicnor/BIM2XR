@@ -27282,6 +27282,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 105902520}
     - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: userHeight
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: dataReceiver
       value: 
       objectReference: {fileID: 2001616940}
@@ -27342,9 +27346,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: maqueteScale
+      value: 0.003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: maqueteMaterial
       value: 
       objectReference: {fileID: 2100000, guid: e01f953c632c4c2468ae02adb73f9219, type: 2}
+    - target: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: roomCenterMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 6876d012e27e9f543be68578bbd699bf, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
 --- !u!4 &2040455476 stripped

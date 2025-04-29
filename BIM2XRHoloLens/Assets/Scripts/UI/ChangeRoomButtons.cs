@@ -10,7 +10,7 @@ public class ChangeRoomButtons : MonoBehaviour
     public Transform cameraTransform;
     public ButtonConfigHelper buttonConfigHelper;
     public Maquete maquete;
-    public float userHeight = 1.7f;
+    public float userHeight = 1.6f;
 
     private int currentRoomIndex = 0;
     [HideInInspector]
@@ -52,6 +52,7 @@ public class ChangeRoomButtons : MonoBehaviour
         Vector3 nextPosition = roomCenters[currentRoomIndex].transform.position;
         nextPosition.y += userHeight;
         cameraTransform.position = nextPosition;
+        maquete.ChooseRoomCenter(currentRoomIndex);
         UpdateRoomName();
     }
 
@@ -67,6 +68,6 @@ public class ChangeRoomButtons : MonoBehaviour
 
     public void CreateMaquete()
     {
-        maquete.CreateMaquete(dataReceiver.GetFavModel());
+        maquete.CreateMaquete(dataReceiver.GetFavModel(), roomCenters);
     }
 }

@@ -2,16 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using Vuforia;
 
 public class Maquete : MonoBehaviour
 {
     public float maqueteScale = 0.01f;
     public Material maqueteMaterial;
+    public Material roomCenterMaterial;
     private GameObject maqueteGameOBject;
+    private List<GameObject> roomCenters;
 
-    public void CreateMaquete(GameObject favLayer)
+    public void CreateMaquete(GameObject favLayer, List<GameObject> inRoomCenters)
     {
-        maqueteGameOBject = Instantiate(favLayer, Vector3.zero, Quaternion.identity);
+        maqueteGameOBject = Instantiate(favLayer, favLayer.transform.position, Quaternion.identity);
+        CreateRoomCenters(inRoomCenters, maqueteGameOBject.transform);
+        maqueteGameOBject.transform.position = new Vector3(0, 0, 0);
         maqueteGameOBject.transform.SetParent(transform);
         maqueteGameOBject.transform.localPosition = Vector3.zero;
         maqueteGameOBject.transform.localRotation = Quaternion.identity;
@@ -28,6 +33,43 @@ public class Maquete : MonoBehaviour
             if (meshRenderer != null)
             {
                 meshRenderer.material = maqueteMaterial;
+            }
+        }
+
+        foreach (GameObject roomCenter in roomCenters)
+        {
+            Renderer meshRenderer = roomCenter.GetComponent<Renderer>();
+            if (meshRenderer != null)
+            {
+                print(roomCenter.name);
+                meshRenderer.material = roomCenterMaterial;
+            }
+        }
+    }
+
+    public void CreateRoomCenters(List<GameObject> inRoomCenters, Transform favLayerTransform)
+    {
+        roomCenters = new List<GameObject>();
+        foreach (GameObject roomCenter in inRoomCenters)
+        {
+            GameObject newRoomCenter = Instantiate(roomCenter, roomCenter.transform.position, Quaternion.identity);
+            newRoomCenter.transform.SetParent(favLayerTransform);
+            roomCenters.Add(newRoomCenter);
+        }
+    }
+
+
+    public void ChooseRoomCenter(int inRoomCenterIndex )
+    {
+        for (int roomCenterIndex = 0; roomCenterIndex < roomCenters.Count; roomCenterIndex++)
+        {
+            if (roomCenterIndex == inRoomCenterIndex)
+            {
+                roomCenters[roomCenterIndex].SetActive(true);
+            }
+            else
+            {
+                roomCenters[roomCenterIndex].SetActive(false);
             }
         }
     }
