@@ -10,6 +10,7 @@ public class ChangeRoomButtons : MonoBehaviour
     public Transform cameraTransform;
     public ButtonConfigHelper buttonConfigHelper;
     public Maquete maquete;
+    public float userHeight = 1.7f;
 
     private int currentRoomIndex = 0;
     [HideInInspector]
@@ -48,7 +49,9 @@ public class ChangeRoomButtons : MonoBehaviour
             return;
         }
 
-        cameraTransform.position = roomCenters[currentRoomIndex].transform.position;
+        Vector3 nextPosition = roomCenters[currentRoomIndex].transform.position;
+        nextPosition.y += userHeight;
+        cameraTransform.position = nextPosition;
         UpdateRoomName();
     }
 

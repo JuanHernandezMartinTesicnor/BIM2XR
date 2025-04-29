@@ -13,29 +13,35 @@ public class ManualRoomSelector : MonoBehaviour
     public List<GameObject> roomCenters = new List<GameObject>();
     public ChangeRoomButtons changeRoomButtons;
     public GameObject roomSelectorButtons;
-    
-    
+
+
+    private bool isFirstTime = true;
     private bool isRoomCentersCreated = false;
 
     public void ToggleRoomSelectorButtons()
     {
         roomSelectorButtons.SetActive(!roomSelectorButtons.activeSelf);
         buttonsManager.ToggleHighlightButton(gameObject);
-        changeRoomButtons.DelayedGoToRoom();
-        changeRoomButtons.CreateMaquete();
+
+        if (isFirstTime)
+        {
+            changeRoomButtons.DelayedGoToRoom();
+            changeRoomButtons.CreateMaquete();
+            isFirstTime = false;
+        }
     }
 
     public void CreateRoomCenters()
     {
-        if( isRoomCentersCreated )
+        if (isRoomCentersCreated)
         {
             return;
         }
 
         isRoomCentersCreated = true;
-        for( int i = 0; i < dataReceiver.pointCloud.rooms.Count; i++ )
+        for (int i = 0; i < dataReceiver.pointCloud.rooms.Count; i++)
         {
-            if( !IsRoomValid(dataReceiver.pointCloud.rooms[i]) )
+            if (!IsRoomValid(dataReceiver.pointCloud.rooms[i]))
             {
                 Debug.LogWarning("Room " + i + " is not valid. Skipping.");
                 continue;
@@ -53,10 +59,10 @@ public class ManualRoomSelector : MonoBehaviour
         changeRoomButtons.dataReceiver = dataReceiver;
     }
 
-    public bool IsRoomValid( Room room )
+    public bool IsRoomValid(Room room)
     {
         Vector3 center = Vector3.zero;
-        for( int i = 0; i < room.numPoints; i++ )
+        for (int i = 0; i < room.numPoints; i++)
         {
             center.x += (float)room.points[i][0];
             center.y += (float)room.points[i][1];
@@ -67,18 +73,18 @@ public class ManualRoomSelector : MonoBehaviour
         // trow a raycast donwards to find the floor
         LayerMask floorLayer = LayerMask.GetMask("Floor");
         RaycastHit hit;
-        if( Physics.Raycast(center, Vector3.down, out hit, floorLayer ) )
+        if (Physics.Raycast(center, Vector3.down, out hit, floorLayer))
         {
             return true;
         }
-        
+
         return false;
     }
 
-    public Vector3 GetRoomCenter( Room room )
+    public Vector3 GetRoomCenter(Room room)
     {
         Vector3 center = Vector3.zero;
-        for( int i = 0; i < room.numPoints; i++ )
+        for (int i = 0; i < room.numPoints; i++)
         {
             center.x += (float)room.points[i][0];
             center.y += (float)room.points[i][1];
@@ -89,7 +95,7 @@ public class ManualRoomSelector : MonoBehaviour
         // trow a raycast donwards to find the floor
         LayerMask floorLayer = LayerMask.GetMask("Floor");
         RaycastHit hit;
-        if( Physics.Raycast(center, Vector3.down, out hit, floorLayer ) )
+        if (Physics.Raycast(center, Vector3.down, out hit, floorLayer))
         {
             center.y = hit.point.y;
         }
@@ -101,6 +107,6 @@ public class ManualRoomSelector : MonoBehaviour
     }
 
 
-    
+
 
 }

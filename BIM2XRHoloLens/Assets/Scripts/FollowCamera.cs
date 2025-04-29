@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FolloCamera : MonoBehaviour
+public class FollowCamera : MonoBehaviour
 {
-    Transform target; // El objeto al que la cámara seguirá
+    public Transform target; // El objeto al que la cámara seguirá
 
     public void Update()
     {
@@ -25,7 +25,7 @@ public class FolloCamera : MonoBehaviour
     public void UpdateRotation()
     {
         Vector3 nextRotation = new Vector3();
-        nextRotation.y = target.rotation.y;
-        transform.rotation = Quaternion.Euler(nextRotation);
+        nextRotation.y = target.rotation.eulerAngles.y;
+        transform.eulerAngles = nextRotation;
     }
 }
