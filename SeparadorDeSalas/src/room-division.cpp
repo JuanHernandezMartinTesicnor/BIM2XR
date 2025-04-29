@@ -11,16 +11,7 @@
 #include "raytrace.h"
 #include "mesh_Open3D.h"
 #include "boundingBox.h"
-
-bool IsInBBs(const std::vector<BoundingBox>& BBs, Eigen::Vector3f point)
-{
-    for (const BoundingBox& bb : BBs)
-    {
-        if (bb.Contains(point)) return true;
-    }
-
-    return false;
-}
+#include "boundingBoxGrid.h"
 
 std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, float probeStep, uint32_t numRaysPerProbe)
 {
@@ -34,9 +25,10 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     // 2. Subdivide main BB into smaller BBs and discard the empty ones
     float stepDistance = 5.0f;  // Distance in meters
-    uint32_t xDiv = (uint32_t)std::floor((mainBB.GetMaxCoord()[0] - mainBB.GetMinCoord()[0]) / stepDistance);
-    uint32_t yDiv = (uint32_t)std::floor((mainBB.GetMaxCoord()[1] - mainBB.GetMinCoord()[1]) / stepDistance);
-    uint32_t zDiv = (uint32_t)std::floor((mainBB.GetMaxCoord()[2] - mainBB.GetMinCoord()[2]) / stepDistance);
+    Eigen::Vector3f bbExtent = mainBB.GetExtent();
+    uint32_t xDiv = (uint32_t)std::floor(bbExtent[0] / stepDistance);
+    uint32_t yDiv = (uint32_t)std::floor(bbExtent[1] / stepDistance);
+    uint32_t zDiv = (uint32_t)std::floor(bbExtent[2] / stepDistance);
     std::vector<BoundingBox> subBBs = mainBB.Subdivide(xDiv, yDiv, zDiv);
 
     std::vector<BoundingBox> finalBBs;
@@ -62,13 +54,16 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     finalBBs.shrink_to_fit();
 
+    BBGridIndex bbIndex;        // Accel struct
+    bbIndex.Build(finalBBs, stepDistance);
+
     std::cout << "Initial BBs: " << subBBs.size() << "\n";
     std::cout << "Final BBs: " << finalBBs.size() << "\n";
 
     // 3. Compute number of probes given a certain step and the final bounding boxes
-    int numProbesX = std::floor((mainBB.GetMaxCoord()[0] - mainBB.GetMinCoord()[0]) / probeStep);
-    int numProbesY = std::floor((mainBB.GetMaxCoord()[1] - mainBB.GetMinCoord()[1]) / probeStep);
-    int numProbesZ = std::floor((mainBB.GetMaxCoord()[2] - mainBB.GetMinCoord()[2]) / probeStep);
+    int numProbesX = std::floor(bbExtent[0] / probeStep);
+    int numProbesY = std::floor(bbExtent[1] / probeStep);
+    int numProbesZ = std::floor(bbExtent[2] / probeStep);
 
     std::vector<Eigen::Vector3f> probes;
     probes.reserve(numProbesX * numProbesY * numProbesZ);
@@ -87,7 +82,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
             {
                 Eigen::Vector3f probe = Eigen::Vector3f(x, y, z);
 
-                if (IsInBBs(finalBBs, probe))
+                if (IsInGrid(probe, finalBBs, bbIndex))
                 {
                     probes.push_back(probe);
                 }
@@ -104,14 +99,14 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
     std::cout << "Step: " << probeStep << " m\n";
     std::cout << "Total visibility probes: " << probes.size() << "\n";
 
-    // 5. Visibility. Cluster probes together given their visibility. 
+    // 5. Visibility. Cluster probes together given their visibility.
     Raytracer rt;
     rt.LoadData(mesh);
 
-    std::unordered_map<uint32_t, uint32_t> clusters;
+    std::vector<int> clusterIDs(probes.size(), -1); // -1 = Not assigned
     std::vector<std::vector<Eigen::Vector3f>> clusterProbes;
     clusterProbes.reserve(10);
-    clusters.reserve(probes.size());
+
     uint32_t numClusters = 0;
     uint32_t checkerID;
 
@@ -122,64 +117,62 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
     {
         checkerID = queue.front();
         queue.pop();
-        
-        // If the probe does not belong to any cluster, create a new one
-        if (clusters.find(checkerID) == clusters.end())
+
+        // If not in a cluster, assign to a new one
+        if (clusterIDs[checkerID] == -1)
         {
-            // Add new cluster
-            clusters[checkerID] = numClusters;
-            clusterProbes.push_back(std::vector<Eigen::Vector3f>());
-            clusterProbes[numClusters].reserve(100);
-            clusterProbes[numClusters].push_back(probes[checkerID]);
+            clusterIDs[checkerID] = numClusters;
+            clusterProbes.emplace_back(); // New cluster
+            clusterProbes.back().push_back(probes[checkerID]);
             numClusters++;
         }
 
         uint32_t numVisible = 0;
 
-        // Check probes visibitily for checkerID probe
-        std::vector<Intersection> results(probes.size());
+        // Filter unassigned probes other than checker
+        std::vector<int> candidates;
+        for (int i = 0; i < probes.size(); ++i)
+        {
+            if (i != checkerID && clusterIDs[i] == -1)
+                candidates.push_back(i);
+        }
+
+        // Raytrace candidates
+        std::vector<Intersection> results(candidates.size());
         #pragma omp parallel for
-        for (int i = 0; i < probes.size(); i++)
+        for (int k = 0; k < candidates.size(); ++k)
         {
-            if (checkerID != (uint32_t)i && clusters.find(i) == clusters.end())
-            {
-                Ray ray(probes[checkerID], (probes[i] - probes[checkerID]).normalized());
+            int i = candidates[k];
+            Eigen::Vector3f dir = probes[i] - probes[checkerID];
+            Ray ray(probes[checkerID], dir);
+            rt.RayIntersect(ray, results[k]);
+        }
 
-                rt.RayIntersect(ray, results[i]);
+        // Evaluate results and assign to cluster if visible
+        for (int k = 0; k < candidates.size(); ++k)
+        {
+            int i = candidates[k];
+            float dist = (probes[i] - probes[checkerID]).norm();
+
+            if (results[k].dist > dist)
+            {
+                clusterIDs[i] = clusterIDs[checkerID];
+                queue.push(i);
+                clusterProbes[clusterIDs[checkerID]].push_back(probes[i]);
+                numVisible++;
             }
         }
 
-        for (int i = 0; i < probes.size(); i++)
-        {
-            if (checkerID != (uint32_t)i && clusters.find(i) == clusters.end())
-            {
-                float probesDist = PointDistance(probes[checkerID], probes[i]);
-                
-                if (results[i].dist > probesDist)
-                {
-                    clusters[i] = clusters[checkerID];
-                    queue.push(i);
-
-                    numVisible++;
-
-                    // Add probe to the list of probes from this cluster
-                    clusterProbes[clusters[checkerID]].push_back(probes[i]);
-                }
-            }
-        }
-        
-        // If checkerID probe does not see any other probe, the queue is empty and there are still not visited probes
-        // Check for an unvisited probe to continue the process
+        // Find next unassigned probe if none visible was found
         if (numVisible == 0 && queue.empty())
         {
-            uint32_t id = 0;
-            while (queue.empty() && id < probes.size())
+            for (uint32_t id = 0; id < probes.size(); ++id)
             {
-                if (clusters.find(id) == clusters.end())
+                if (clusterIDs[id] == -1)
                 {
                     queue.push(id);
+                    break;
                 }
-                id++;
             }
         }
     }
@@ -212,7 +205,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
             coverage += (resUp.hit && resDown.hit) ? 1.0f : 0.0f;
         }
 
-        coverage /= (float)clusterProbes.size();
+        coverage /= (float)clusterProbes[i].size();
 
         #pragma omp critical
         if (coverage >= threshold)

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef _BOUNDING_BOX_H_
+#define _BOUNDING_BOX_H_
 
 #include <vector>
 #include <iostream>
@@ -19,6 +20,7 @@ public:
 
 	inline const Eigen::Vector3f& GetMinCoord() const { return minCoord; }
 	inline const Eigen::Vector3f& GetMaxCoord() const { return maxCoord; }
+	inline Eigen::Vector3f GetExtent() const { return maxCoord - minCoord; }
 	inline const uint32_t GetXLength() const { return maxCoord.x() - minCoord.x(); }
 	inline const uint32_t GetYLength() const { return maxCoord.y() - minCoord.y(); }
 	inline const uint32_t GetZLength() const { return maxCoord.z() - minCoord.z(); }
@@ -107,3 +109,5 @@ std::string BoundingBox::ToString()
 
 	return ss.str();
 }
+
+#endif // !_BOUNDING_BOX_H_
