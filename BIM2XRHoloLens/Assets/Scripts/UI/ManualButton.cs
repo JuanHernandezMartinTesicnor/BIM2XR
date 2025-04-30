@@ -12,7 +12,7 @@ public class ManualButton : MonoBehaviour
     {   
         if( moveModel.isPositioning )
         {
-            moveModel.SetQRPositionToModels();
+            moveModel.MoveModelButtonPressed();
         }
         
         buttonsManager.ToggleHighlightButton( gameObject );

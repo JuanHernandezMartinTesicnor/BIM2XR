@@ -35,14 +35,13 @@ public class StartRegistryButton : MonoBehaviour
         }
 
         buttonsManager.ToggleHighlightButton(gameObject);
-        dataReceiver.qrDataReceiver.ResetPositionAndRotation();
         isScanning = true;
         scanningIndicator.SetActive(true);
         regAlgorythm.InitRegistration();
         //Invoke(nameof(EndRegistry), maxRegistrationDuration);
         buttonConfigHelper.MainLabelText = "Scanning";
         scanningIndicatorMat.color = scanningColor;
-        dataReceiver.hideModels();
+        dataReceiver.HideModels();
     }
 
     public async void EndRegistry()
@@ -57,6 +56,6 @@ public class StartRegistryButton : MonoBehaviour
         isRegistrating = false;
         buttonsManager.roomChoosed = true;
         buttonsManager.ToggleHighlightButton(gameObject);
-        dataReceiver.showFavModel();
+        dataReceiver.ShowAllModels();
     }
 }

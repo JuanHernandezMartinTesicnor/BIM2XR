@@ -183,7 +183,6 @@ internal class HololensConection
     public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string modelStudyPath, string pointsPath)
     {
         bool numberOfModelsSent = false;
-        bool positionAndRotationSent = false;
         bool pointDataSent = false;
         int glbFilesRemaining = fbxFiles.Count;
 
@@ -211,12 +210,6 @@ internal class HololensConection
                     sendNameOfModels(client, fbxFiles[nextGLBFileIndex]);
                     Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
                     glbFilesRemaining--;
-                }
-                else if (!positionAndRotationSent)
-                {
-                    SendPositionAndRotationData(client, fbxPath, modelStudyPath);
-                    positionAndRotationSent = true;
-                    Console.WriteLine("posicion y rotacion enviado");
                 }
                 else if (!pointDataSent)
                 {

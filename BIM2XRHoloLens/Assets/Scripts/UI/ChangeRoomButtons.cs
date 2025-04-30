@@ -42,7 +42,7 @@ public class ChangeRoomButtons : MonoBehaviour
 
     public void GoToRoom()
     {
-        dataReceiver.showFavModel();
+        dataReceiver.ShowAllModels();
         buttonsManager.roomChoosed = true;
         if (roomCenters.Count == 0)
         {
@@ -68,6 +68,6 @@ public class ChangeRoomButtons : MonoBehaviour
 
     public void CreateMaquete()
     {
-        maquete.CreateMaquete(dataReceiver.GetFavModel(), roomCenters);
+        maquete.CreateMaquete(dataReceiver.gameObject, roomCenters);
     }
 }

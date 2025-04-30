@@ -99,7 +99,7 @@ class Program
 
         // in the line 7 of the txt file is the name of the chosen GLB file
         string[] lines = File.ReadAllLines(modelStudyPath);
-        string fbxFileName = lines[6];
+        string fbxFileName = lines[0];
         fbxFileName = fbxFileName + ".glb";
         fbxFileName = Path.Combine(fbxPath, fbxFileName);
 

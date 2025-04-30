@@ -16,37 +16,32 @@ public class MoveModel : MonoBehaviour
     [HideInInspector]
     public bool isFirstTime = true;
 
-    public void SetQRPositionToModels()
+    public void MoveModelButtonPressed()
     {   
-        if( !dataReceiver.qrDataReceiver.isInitialiced)
-        {
-            return;
-        }
-
         buttonsManager.ToggleHighlightButton(gameObject);
         isPositioning = !isPositioning;
         scaningIndicator.SetActive(isPositioning);
 
         if (isPositioning)
         {
-            /*
-            if (isFirstTime)
-            {
-                dataReceiver.hideModels();
-                dataReceiver.showFavModel();
-                dataReceiver.qrDataReceiver.ApplyPositionAndRotationData( FollowCameraTransform );
-                isFirstTime = false;
-            }
-            */
-            
-            
             grabCollider.enabled = true;
-            dataReceiver.qrDataReceiver.StartMovingMovel( FollowCameraTransform );
+            StartMovingMovel( FollowCameraTransform );
         }
         else
         {
             grabCollider.enabled = false;
-            dataReceiver.qrDataReceiver.StopMovingMovel( FollowCameraTransform );
+            StopMovingMovel();
         }
+    }
+
+
+    public void StartMovingMovel(Transform followCameraTransform)
+    {
+        dataReceiver.gameObject.transform.SetParent(followCameraTransform);
+    }
+
+    public void StopMovingMovel()
+    {
+        dataReceiver.gameObject.transform.SetParent(null);
     }
 }

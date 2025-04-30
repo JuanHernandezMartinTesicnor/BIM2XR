@@ -12,9 +12,9 @@ public class Maquete : MonoBehaviour
     private GameObject maqueteGameOBject;
     private List<GameObject> roomCenters;
 
-    public void CreateMaquete(GameObject favLayer, List<GameObject> inRoomCenters)
+    public void CreateMaquete(GameObject model, List<GameObject> inRoomCenters)
     {
-        maqueteGameOBject = Instantiate(favLayer, favLayer.transform.position, Quaternion.identity);
+        maqueteGameOBject = Instantiate(model, model.transform.position, Quaternion.identity);
         CreateRoomCenters(inRoomCenters, maqueteGameOBject.transform);
         maqueteGameOBject.transform.position = new Vector3(0, 0, 0);
         maqueteGameOBject.transform.SetParent(transform);
@@ -29,10 +29,19 @@ public class Maquete : MonoBehaviour
     {
         foreach (Transform child in maqueteGameOBject.transform)
         {
-            Renderer meshRenderer = child.GetComponent<Renderer>();
-            if (meshRenderer != null)
+            if (child.name == "RoomCenters")
             {
-                meshRenderer.material = maqueteMaterial;
+                continue;
+            }
+
+            child.gameObject.SetActive(true);
+            foreach (Transform grandChild in child)
+            {
+                Renderer meshRenderer = grandChild.GetComponent<Renderer>();
+                if (meshRenderer != null)
+                {
+                    meshRenderer.material = maqueteMaterial;
+                }
             }
         }
 
@@ -59,7 +68,7 @@ public class Maquete : MonoBehaviour
     }
 
 
-    public void ChooseRoomCenter(int inRoomCenterIndex )
+    public void ChooseRoomCenter(int inRoomCenterIndex)
     {
         for (int roomCenterIndex = 0; roomCenterIndex < roomCenters.Count; roomCenterIndex++)
         {

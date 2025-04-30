@@ -75,7 +75,6 @@ public class DataReceiver : MonoBehaviour
     private List<GameObject> models = new List<GameObject>();
 
     private GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
-    public QRDataReceiver qrDataReceiver = new QRDataReceiver();
     private PointDataReceiver pointDataReceiver = new PointDataReceiver();
     private MdnsReceiver mdnsReceiver = new MdnsReceiver();
 
@@ -136,9 +135,6 @@ public class DataReceiver : MonoBehaviour
         yield return glbModelReceiver.ReceiveModels();
         models = glbModelReceiver.models;
 
-        qrDataReceiver.modelParent = this.gameObject;
-        yield return qrDataReceiver.ReceivePositionAndRotationData();
-
         yield return pointDataReceiver.ReceivePointsData();
 
         layerButtons.models = models;
@@ -156,17 +152,13 @@ public class DataReceiver : MonoBehaviour
         glbModelReceiver.phaseMaterialsList = phaseMaterialsList;
         glbModelReceiver.parent = gameObject;
 
-        qrDataReceiver.serverIP = serverIP;
-        qrDataReceiver.serverPort = serverPort;
-        qrDataReceiver.setParentData(gameObject);
-
         pointDataReceiver.serverIP = serverIP;
         pointDataReceiver.serverPort = serverPort;
         pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
         pointDataReceiver.pointCloud = pointCloud;
     }
 
-    public void hideModels()
+    public void HideModels()
     {
         foreach (GameObject model in models)
         {
@@ -174,32 +166,17 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    public void showFavModel()
+    public void ShowAllModels()
     {
         foreach (GameObject model in models)
         {
-            if (model.name == qrDataReceiver.favModelName)
-            {
-                model.SetActive(true);
-            }
-            else
-            {
-                model.SetActive(false);
-            }
+            model.SetActive(true);
         }
     }
 
-    public GameObject GetFavModel()
+    public List<GameObject> GetAllModels()
     {
-        foreach (GameObject model in models)
-        {
-            if (model.name == qrDataReceiver.favModelName)
-            {
-                return model;
-            }
-        }
-
-        return null;
+        return models;
     }
 
 }

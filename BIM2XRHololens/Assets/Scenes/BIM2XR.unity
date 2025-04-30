@@ -20996,7 +20996,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1639166479}
         m_TargetAssemblyTypeName: MoveModel, Assembly-CSharp
-        m_MethodName: SetQRPositionToModels
+        m_MethodName: MoveModelButtonPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -26840,6 +26840,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c67cb7822f5dab741a20657b2d4b7b5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dataReceiver: {fileID: 0}
   FollowCameraTransform: {fileID: 581886667}
 --- !u!1 &2017938404
 GameObject:
