@@ -23,9 +23,14 @@ public class ManualRoomSelector : MonoBehaviour
         roomSelectorButtons.SetActive(!roomSelectorButtons.activeSelf);
         buttonsManager.ToggleHighlightButton(gameObject);
 
+        if( roomSelectorButtons.activeSelf )
+        {
+            dataReceiver.transform.eulerAngles = new Vector3(0, 0, 0);
+            changeRoomButtons.DelayedGoToRoom();
+        }
+
         if (isFirstTime)
         {
-            changeRoomButtons.DelayedGoToRoom();
             changeRoomButtons.CreateMaquete();
             isFirstTime = false;
         }
