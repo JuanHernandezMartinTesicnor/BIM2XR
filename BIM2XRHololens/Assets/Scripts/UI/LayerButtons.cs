@@ -31,6 +31,7 @@ public class LayerButtons : MonoBehaviour
             CreatePhaseButton( models[i], buttonPos );	
         }
         buttonsCreated = true;
+        buttonsManager.ToggleHighlightButton(this.gameObject);
     }
 
 
@@ -63,7 +64,6 @@ public class LayerButtons : MonoBehaviour
         {
             layerButton1.toggledIndicator.SetActive(false);
         }
-        buttonsManager.ToggleHighlightButton(this.gameObject);
     }
 
     public void ChooseLayer( GameObject model )
