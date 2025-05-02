@@ -27,21 +27,21 @@ public class Maquete : MonoBehaviour
 
     public void ChangeMaqueteMaterial()
     {
-        foreach (Transform child in maqueteGameOBject.transform)
+        SetMaqueteActive( maqueteGameOBject, true);
+        Renderer[] renderers = maqueteGameOBject.GetComponentsInChildren<Renderer>();
+        print("Renderers count: " + renderers.Length);
+        foreach (Renderer renderer in renderers)
         {
-            if (child.name == "RoomCenters")
+            if (renderer.gameObject.name.Contains("RoomCenter"))
             {
+                renderer.gameObject.SetActive(false);
                 continue;
             }
 
-            child.gameObject.SetActive(true);
-            foreach (Transform grandChild in child)
+            renderer.gameObject.SetActive(true);
+            if (renderer.material != null)
             {
-                Renderer meshRenderer = grandChild.GetComponent<Renderer>();
-                if (meshRenderer != null)
-                {
-                    meshRenderer.material = maqueteMaterial;
-                }
+                renderer.material = maqueteMaterial;
             }
         }
 
@@ -50,7 +50,6 @@ public class Maquete : MonoBehaviour
             Renderer meshRenderer = roomCenter.GetComponent<Renderer>();
             if (meshRenderer != null)
             {
-                print(roomCenter.name);
                 meshRenderer.material = roomCenterMaterial;
             }
         }
@@ -82,4 +81,17 @@ public class Maquete : MonoBehaviour
             }
         }
     }
+
+
+
+
+    private void SetMaqueteActive( GameObject obj, bool state)
+    {
+        obj.SetActive(state);
+        foreach (Transform child in obj.transform)
+        {
+            SetMaqueteActive(child.gameObject, state);
+        }
+    }
+
 }
