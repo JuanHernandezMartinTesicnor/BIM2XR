@@ -28,7 +28,6 @@ public class GLBModelReceiver
         }
 
         //SetModelsVisibility();
-        InitialiceFloorColliders();
         yield return null;
     }
 
@@ -70,7 +69,6 @@ public class GLBModelReceiver
         NetworkStream stream = null;
         MemoryStream ms = null;
         byte[] fileData = null;
-        string modelName = null;
 
         try
         {
@@ -156,6 +154,7 @@ public class GLBModelReceiver
             else if (objectName.Contains("suelo"))
             {
                 renderer.material = phaseMaterials.materialSuelo;
+                InitialiceFloorColliders(renderer.gameObject);
             }
             else if (objectName.Contains("ventana"))
             {
@@ -223,30 +222,13 @@ public class GLBModelReceiver
     }
 
 
-    private void InitialiceFloorColliders()
+    private void InitialiceFloorColliders(GameObject model)
     {
-        Transform modelParent = null;
-
-        foreach (Transform model in parent.transform)
-        {
-            if (!model.gameObject.name.ToLower().Contains("roomcenters"))
-            {
-                modelParent = model.gameObject.transform;
-                break;
-            }
-        }
-
-        foreach (Transform model in modelParent)
-        {
-            if (model.gameObject.name.ToLower().Contains("suelo"))
-            {
-                model.gameObject.AddComponent<MeshCollider>();
-                MeshCollider meshCollider = model.gameObject.GetComponent<MeshCollider>();
-                //meshCollider.enabled = false;
-                floorColliders.Add(meshCollider);
-                model.gameObject.layer = LayerMask.NameToLayer("Floor");
-            }
-        }
+        model.AddComponent<MeshCollider>();
+        MeshCollider meshCollider = model.GetComponent<MeshCollider>();
+        //meshCollider.enabled = false;
+        floorColliders.Add(meshCollider);
+        model.layer = LayerMask.NameToLayer("Floor");
     }
 
     public void DisableFloorColliders()
