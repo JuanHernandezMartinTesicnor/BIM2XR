@@ -18,16 +18,14 @@ public class Maquete : MonoBehaviour
         CreateRoomCenters(inRoomCenters, maqueteGameOBject.transform);
         maqueteGameOBject.transform.position = new Vector3(0, 0, 0);
         maqueteGameOBject.transform.SetParent(transform);
-        maqueteGameOBject.transform.localPosition = Vector3.zero;
-        maqueteGameOBject.transform.localRotation = Quaternion.identity;
-        maqueteGameOBject.transform.localScale = new Vector3(maqueteScale, maqueteScale, maqueteScale);
+        MoveMqueteToCenter();
         maqueteGameOBject.SetActive(true);
         ChangeMaqueteMaterial();
     }
 
     public void ChangeMaqueteMaterial()
     {
-        SetMaqueteActive( maqueteGameOBject, true);
+        SetMaqueteActive(maqueteGameOBject, true);
         Renderer[] renderers = maqueteGameOBject.GetComponentsInChildren<Renderer>();
         print("Renderers count: " + renderers.Length);
         foreach (Renderer renderer in renderers)
@@ -82,10 +80,7 @@ public class Maquete : MonoBehaviour
         }
     }
 
-
-
-
-    private void SetMaqueteActive( GameObject obj, bool state)
+    private void SetMaqueteActive(GameObject obj, bool state)
     {
         obj.SetActive(state);
         foreach (Transform child in obj.transform)
@@ -94,4 +89,24 @@ public class Maquete : MonoBehaviour
         }
     }
 
+
+    private void MoveMqueteToCenter()
+    {
+        maqueteGameOBject.transform.localPosition = Vector3.zero;
+        maqueteGameOBject.transform.localRotation = Quaternion.identity;
+        maqueteGameOBject.transform.localScale = new Vector3(maqueteScale, maqueteScale, maqueteScale);
+
+        //calculate the offset of each room center from the maquete center
+        Vector3 medianOffset = Vector3.zero;
+        foreach (GameObject roomCenter in roomCenters)
+        {
+            Vector3 offset = roomCenter.transform.position - maqueteGameOBject.transform.position;
+            medianOffset += offset;
+        }
+        medianOffset /= roomCenters.Count;
+        
+        //move the maquete to the center of the room centers
+        Vector3 maquetePosition = maqueteGameOBject.transform.position - medianOffset;
+        maqueteGameOBject.transform.position = maquetePosition;
+    }
 }
