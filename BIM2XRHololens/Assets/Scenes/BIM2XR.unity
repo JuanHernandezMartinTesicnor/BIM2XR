@@ -27275,9 +27275,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2001616940}
     - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: modelsParent
+      value: 
+      objectReference: {fileID: 2001616941}
+    - target: {fileID: 2986208677952916845, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 1906561524}
+      objectReference: {fileID: 963194228}
     - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: m_RootOrder
       value: 6
