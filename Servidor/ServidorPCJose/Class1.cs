@@ -97,7 +97,7 @@ class Program
         List<string> QRDataFiles = GetAllFilesInFolder(QRDataPath);
         string modelStudyPath = QRDataFiles[0];
 
-        // in the line 7 of the txt file is the name of the chosen GLB file
+        // Name of GLB file is in first line
         string[] lines = File.ReadAllLines(modelStudyPath);
         string fbxFileName = lines[0];
         fbxFileName = fbxFileName + ".glb";
