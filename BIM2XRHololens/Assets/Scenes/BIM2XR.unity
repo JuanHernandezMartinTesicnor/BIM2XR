@@ -14058,7 +14058,8 @@ MonoBehaviour:
   layerButtonPrefab: {fileID: 6204683197778064664, guid: 707d71476f5594d4699377f27cda4861, type: 3}
   models: []
   layerButtons: []
-  buttonOffset: 0.05
+  buttonOffset: 0.04
+  buttonHeight: 0.04
   toggleMode: 1
   buttonsCreated: 0
 --- !u!1 &1130901915
@@ -23519,7 +23520,6 @@ GameObject:
   - component: {fileID: 1808832583}
   - component: {fileID: 1808832582}
   - component: {fileID: 1808832581}
-  - component: {fileID: 1808832589}
   m_Layer: 0
   m_Name: Close
   m_TagString: Untagged
@@ -24028,20 +24028,6 @@ Transform:
   m_Father: {fileID: 220851640}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1808832589
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1808832580}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35dd86024a048714187c3f0fb1f5f676, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  arCamera: {fileID: 963194225}
-  relativePosition: {x: -0.1438, y: -0.1684, z: 0.5}
 --- !u!1 &1816259243
 GameObject:
   m_ObjectHideFlags: 0
@@ -26840,8 +26826,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c67cb7822f5dab741a20657b2d4b7b5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dataReceiver: {fileID: 0}
-  FollowCameraTransform: {fileID: 581886667}
 --- !u!1 &2017938404
 GameObject:
   m_ObjectHideFlags: 0

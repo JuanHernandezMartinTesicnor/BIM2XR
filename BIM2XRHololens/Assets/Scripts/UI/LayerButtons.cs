@@ -10,7 +10,8 @@ public class LayerButtons : MonoBehaviour
     [HideInInspector]
     public List<GameObject> models = new List<GameObject>();
     public List<GameObject> layerButtons;
-    public float buttonOffset = 0.05f;
+    public float buttonOffset = 0.04f;
+    public float buttonHeight = 0.04f;
     public bool toggleMode = false;
 
     [HideInInspector]
@@ -24,22 +25,27 @@ public class LayerButtons : MonoBehaviour
             return;
         }
 
+        float xOffsetToCenter = (models.Count - 1) * buttonOffset / 2.0f;
+        print("xOffsetToCenter: " + xOffsetToCenter);
+
         // Crear botones para cada fase
         for (int i = 0; i < models.Count; i++)
         {
-            Vector3 buttonPos = transform.position + new Vector3(i * buttonOffset, 0.05f, 0);
-            CreatePhaseButton( models[i], buttonPos );	
+            Vector3 offset = new Vector3((i * buttonOffset)-xOffsetToCenter, buttonHeight, 0);
+            CreatePhaseButton( models[i], offset );	
         }
+
+
         buttonsCreated = true;
         buttonsManager.ToggleHighlightButton(this.gameObject);
     }
 
-
-    public void CreatePhaseButton( GameObject model, Vector3 position )
+    public void CreatePhaseButton( GameObject model, Vector3 offset )
     {
         // Crear un nuevo boton
-        GameObject layerButton = Instantiate(layerButtonPrefab, position, transform.rotation);
+        GameObject layerButton = Instantiate(layerButtonPrefab, transform.position, transform.rotation);
         layerButton.transform.SetParent(transform);
+        layerButton.transform.localPosition = offset;
 
         // Cambiar el nombre del boton
         layerButton.name = model.name + "Button";
