@@ -8,6 +8,7 @@ public class ChangeRoomButtons : MonoBehaviour
 {
     public List<GameObject> roomCenters = new List<GameObject>();
     public Transform cameraTransform;
+    public Transform modelsParent;
     public ButtonConfigHelper buttonConfigHelper;
     public Maquete maquete;
     public float userHeight = 1.6f;
@@ -49,9 +50,12 @@ public class ChangeRoomButtons : MonoBehaviour
             return;
         }
 
+        modelsParent.position = Vector3.zero;   // Reset parent before getting the next position. 
         Vector3 nextPosition = roomCenters[currentRoomIndex].transform.position;
-        nextPosition.y += userHeight;
-        cameraTransform.position = nextPosition;
+        //nextPosition.y += userHeight;
+        //cameraTransform.position = nextPosition;
+        modelsParent.position = cameraTransform.position - nextPosition;   // Move the models to our position (camera position)
+        modelsParent.position -= new Vector3(0.0f, userHeight, 0.0f);
         maquete.ChooseRoomCenter(currentRoomIndex);
         UpdateRoomName();
     }
