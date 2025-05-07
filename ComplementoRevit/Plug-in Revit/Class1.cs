@@ -155,11 +155,7 @@ namespace Plug_in_Revit
                 return Result.Failed;
             }
 
-            // Preguntar al usuario por las coordenadas X, Y, Z
-            string coordX = Interaction.InputBox("¿Cuáles son las coordenadas en X?", "Coordenada X", "-1.76");
-            string coordY = Interaction.InputBox("¿Cuáles son las coordenadas en Y?", "Coordenada Y", "-1.65");
-            string coordZ = Interaction.InputBox("¿Cuáles son las coordenadas en Z?", "Coordenada Z", "-0.35");
-
+            
             // Definir la ruta del archivo
             string qrCoordinatesFolder = Path.Combine(Class1.bimFolderPath, "QRdata");
             string estudioFilePath = Path.Combine(qrCoordinatesFolder, "BIM2XR_Datos.txt");
@@ -183,10 +179,8 @@ namespace Plug_in_Revit
 
             while (lines.Count < 7) lines.Add("");
 
-            lines[6] = closestToReality;
-            lines[0] = coordX;
-            lines[1] = coordY;
-            lines[2] = coordZ;
+            lines[0] = closestToReality;
+            
 
             File.WriteAllLines(estudioFilePath, lines);
 

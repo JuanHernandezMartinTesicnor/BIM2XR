@@ -10,3 +10,9 @@ C:\Users\I2Con-Jose Antonio\Documents\GitHub\BIM2XR\ComplementoRevit\Plug-in Rev
 C:\Users\I2Con-Jose Antonio\Documents\GitHub\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.CoreCompileInputs.cache
 C:\Users\I2Con-Jose Antonio\Documents\GitHub\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.dll
 C:\Users\I2Con-Jose Antonio\Documents\GitHub\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.pdb
+C:\BIM2XR\ComplementoRevit\Plug-in Revit\bin\Debug\Plug_in_Revit.dll
+C:\BIM2XR\ComplementoRevit\Plug-in Revit\bin\Debug\Plug_in_Revit.pdb
+C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.AssemblyReference.cache
+C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.CoreCompileInputs.cache
+C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.dll
+C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.pdb
