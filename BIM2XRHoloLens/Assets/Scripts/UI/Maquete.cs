@@ -7,6 +7,7 @@ using Vuforia;
 public class Maquete : MonoBehaviour
 {
     public float maqueteScale = 0.01f;
+    public Transform maqueteCenter;
     public Material maqueteMaterial;
     public Material roomCenterMaterial;
     private GameObject maqueteGameOBject;
@@ -14,13 +15,25 @@ public class Maquete : MonoBehaviour
 
     public void CreateMaquete(GameObject model, List<GameObject> inRoomCenters)
     {
+        model.SetActive(false);
         maqueteGameOBject = Instantiate(model, model.transform.position, Quaternion.identity);
+        model.SetActive(true);
+
+        // Desactivar scripts de lógica en la maqueta
+        foreach (var script in maqueteGameOBject.GetComponentsInChildren<MonoBehaviour>())
+        {
+            script.enabled = false;
+        }
+        maqueteGameOBject.SetActive(true);
+
         CreateRoomCenters(inRoomCenters, maqueteGameOBject.transform);
         maqueteGameOBject.transform.position = new Vector3(0, 0, 0);
         maqueteGameOBject.transform.SetParent(transform);
         MoveMqueteToCenter();
         maqueteGameOBject.SetActive(true);
         ChangeMaqueteMaterial();
+
+        maqueteGameOBject.SetActive(true);
     }
 
     public void ChangeMaqueteMaterial()
@@ -104,7 +117,7 @@ public class Maquete : MonoBehaviour
             medianOffset += offset;
         }
         medianOffset /= roomCenters.Count;
-        
+
         //move the maquete to the center of the room centers
         Vector3 maquetePosition = maqueteGameOBject.transform.position - medianOffset;
         maqueteGameOBject.transform.position = maquetePosition;
