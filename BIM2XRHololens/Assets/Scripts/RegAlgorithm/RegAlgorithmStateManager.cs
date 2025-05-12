@@ -18,7 +18,6 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private ExportResults _exportResults;
 
     private bool _isRegistrationStarted = false;
-    private bool _isRegistrationFinished = false;
 
     [SerializeField]
     private PointCloudRenderer _pcdR = null;
@@ -45,7 +44,6 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private void LateUpdate()
     {
         if (!_isRegistrationStarted) return;
-        if (_isRegistrationFinished) return;
 
         Vector3[] newPoints = _cloudUpdater.GetNewPoints();
         if (newPoints.Length == 0) return;
@@ -87,13 +85,10 @@ public class RegAlgorithmStateManager : MonoBehaviour
         _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);
         _meshesParent.transform.rotation = transformMatrix.rotation * _initMeshesRot;
 
-        // TODO: Hay que hacer visible la fase actual unicamente
-        // Make meshes visible
-        //_meshesParent.SetChildrenActive(true);
-
+        // Clear target point cloud and point cloud renderer
         _pcdR.Clear();
         _registrationManager.CleanTarget();
 
-        _isRegistrationFinished = true;
+        _isRegistrationStarted = false;
     }
 }

@@ -44,6 +44,8 @@ public class PointCloudRenderer : MonoBehaviour
     public void Clear()
     {
         if (_pointBuffer != null) _pointBuffer.Release();
+        _pointsList.Clear();
+        _pointCount = 0;
     }
 
     private IEnumerator UpdatePoints(Vector3[] points)
