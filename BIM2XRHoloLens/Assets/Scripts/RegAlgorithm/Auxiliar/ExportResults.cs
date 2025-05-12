@@ -1,8 +1,7 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using System.Globalization;
 
 public class ExportResults
 {
@@ -32,21 +31,6 @@ public class ExportResults
         ExportPerformanceMetrics(ref manager, performancePath);
 
         Debug.Log("Results exported successfully");
-    }
-
-    private void ExportPointCloud(ref Vector3[] pcd, string filePath, Matrix4x4 transformMatrix)
-    {
-        StreamWriter writer = new StreamWriter(filePath);
-
-        WritePLYHeader(ref writer, pcd.Length);
-
-        for (int i = 0; i < pcd.Length; i++)
-        {
-            Vector3 point = transformMatrix.MultiplyPoint(pcd[i]);
-            writer.WriteLine(point.x + " " + point.y + " " + point.z);
-        }
-
-        writer.Close();
     }
 
     private void ExportPerformanceMetrics(ref RegistrationManager manager, string filePath)
@@ -99,6 +83,22 @@ public class ExportResults
         writer.WriteLine($"Total time (ms);{manager.GetRegistrationTime()}");
         writer.WriteLine($"Sum of all times (ms);{timeSum}");
         writer.WriteLine($"Multithreading speed up;{speedUp}");
+
+        writer.Close();
+    }
+
+    private void ExportPointCloud(ref Vector3[] pcd, string filePath, Matrix4x4 transformMatrix)
+    {
+        StreamWriter writer = new StreamWriter(filePath, false, System.Text.Encoding.UTF8);
+        
+        WritePLYHeader(ref writer, pcd.Length);
+
+        for (int i = 0; i < pcd.Length; i++)
+        {
+            Vector3 point = transformMatrix.MultiplyPoint(pcd[i]);
+            string line = string.Format(CultureInfo.InvariantCulture, "{0} {1} {2}", point.x, point.y, point.z);
+            writer.WriteLine(line);
+        }
 
         writer.Close();
     }
