@@ -9,14 +9,18 @@ using System.Threading;
 
 class Program
 {
-    static string fbxPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\GLBFiles\"));
-    static string pointsPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\pointsGenerated\"));
-    static string QRDataPath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\QRdata\"));
+    static string fbxPath;
+    static string pointsPath;
+    static string QRDataPath;
     static string executablePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"));
     static List<string> fbxFiles = new List<string>();
 
     static void Main(string[] args)
     {
+        fbxPath = Path.GetFullPath(args[0]);
+        pointsPath = Path.GetFullPath(args[1]);
+        QRDataPath = Path.GetFullPath(args[2]);
+
         // Rutas de los archivos GLB de las fases
         fbxFiles = GetAllFilesInFolder(fbxPath);
 
