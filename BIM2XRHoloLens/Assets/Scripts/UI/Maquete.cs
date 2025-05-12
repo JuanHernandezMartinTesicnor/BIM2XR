@@ -30,6 +30,7 @@ public class Maquete : MonoBehaviour
         maqueteGameOBject.transform.position = new Vector3(0, 0, 0);
         maqueteGameOBject.transform.SetParent(transform);
         MoveMqueteToCenter();
+        
         maqueteGameOBject.SetActive(true);
         ChangeMaqueteMaterial();
 
@@ -107,7 +108,8 @@ public class Maquete : MonoBehaviour
     {
         maqueteGameOBject.transform.localPosition = Vector3.zero;
         maqueteGameOBject.transform.localRotation = Quaternion.identity;
-        maqueteGameOBject.transform.localScale = new Vector3(maqueteScale, maqueteScale, maqueteScale);
+
+        AutoScaleMaquete();
 
         //calculate the offset of each room center from the maquete center
         Vector3 medianOffset = Vector3.zero;
@@ -121,5 +123,25 @@ public class Maquete : MonoBehaviour
         //move the maquete to the center of the room centers
         Vector3 maquetePosition = maqueteGameOBject.transform.position - medianOffset;
         maqueteGameOBject.transform.position = maquetePosition;
+    }
+
+    private void AutoScaleMaquete()
+    {
+        Bounds bounds = new Bounds(maqueteCenter.transform.position, Vector3.zero);
+        Renderer[] renderers = maqueteGameOBject.GetComponentsInChildren<Renderer>();
+
+        if (renderers.Length == 0) return;
+
+        foreach (Renderer renderer in renderers)
+        {
+            bounds.Encapsulate(renderer.bounds);
+        }
+
+        float maxSize = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
+        float targetSize = maqueteScale; // tamaño deseado en metros en la UI (ajusta según tu caso)
+
+        float scaleFactor = targetSize / maxSize;
+
+        maqueteGameOBject.transform.localScale = Vector3.one * scaleFactor;
     }
 }

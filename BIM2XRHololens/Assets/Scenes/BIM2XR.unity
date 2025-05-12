@@ -27353,8 +27353,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: maqueteScale
-      value: 0.003
+      value: 0.085
       objectReference: {fileID: 0}
+    - target: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: maqueteCenter
+      value: 
+      objectReference: {fileID: 808862053}
     - target: {fileID: 7367119169711988624, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: maqueteMaterial
       value: 
