@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
@@ -33,14 +34,6 @@ class Program
             Console.WriteLine("Ruta Fase " + (i + 1) + " GLB: " + fbxFiles[i]);
         }
         Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
-
-        string favGLBPath = GetFavGLBPathFromQRData();
-        // Genera la nube de puntos
-        if (GeneratePointCloud(favGLBPath) != 0)
-        {
-            Console.WriteLine("Fallo en la generación de salas. EJECUCIÓN ABORTADA");
-            return;
-        }
 
         // Configura la difusión UDP
         //Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
@@ -91,6 +84,7 @@ class Program
         else
         {
             Console.WriteLine("The folder does not exist.");
+            Console.WriteLine(folder);
         }
 
         return filesInFolder;
