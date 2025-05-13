@@ -4,7 +4,7 @@ REM Archivo: procesar_glb.bat
 REM === RUTAS FIJAS ===
 set "GLB_FOLDER=CloserGLBToReality"
 set "EXE_PATH=..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"
-set "OUTPUT_FOLDER=RoomsData"
+set "OUTPUT_FOLDER=RoomsData\\"
 
 REM === OBTENER EL ARCHIVO .GLB ===
 for %%f in ("%GLB_FOLDER%\*.glb") do set "GLB_PATH=%%f"
@@ -23,6 +23,7 @@ del /q "%OUTPUT_FOLDER%\*"
 
 REM === EJECUTAR EL PROGRAMA C# ===
 echo Ejecutando el programa C# con el archivo: %GLB_PATH%
+echo "%EXE_PATH%" "%GLB_PATH%" "%OUTPUT_FOLDER%"
 "%EXE_PATH%" "%GLB_PATH%" "%OUTPUT_FOLDER%"
 
 echo Proceso completado.
