@@ -142,46 +142,9 @@ internal class HololensConection
         throw new Exception("No network adapters with an IPv4 address in the system!");
     }
 
-    //Envía la posición y rotación a través del servidor.
-    public static void SendPositionAndRotationData(TcpClient client, string fbxPath, string modelStudyPath)
+    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string QRFilePath, string pointsPath)
     {
-        try
-        {
-            // Leer el archivo ModeloDeEstudio.txt para obtener el nombre del archivo de coordenadas y rotaciones
-            if (!File.Exists(modelStudyPath))
-            {
-                Console.WriteLine("El archivo ModeloDeEstudio.txt no se encuentra en la ruta especificada: " + modelStudyPath);
-                return;
-            }
-
-            // Leer las posiciones y rotaciones desde el archivo
-            string[] coordinatesAndRotations = File.ReadAllLines(modelStudyPath);
-            if (coordinatesAndRotations.Length < 6)
-            {
-                Console.WriteLine("El archivo de coordenadas no tiene el formato esperado.");
-                return;
-            }
-
-            string positionData = $"{coordinatesAndRotations[0].Trim()},{coordinatesAndRotations[1].Trim()},{coordinatesAndRotations[2].Trim()}";
-            string rotationData = $"{coordinatesAndRotations[3].Trim()},{coordinatesAndRotations[4].Trim()},{coordinatesAndRotations[5].Trim()}";
-            string favNameData = coordinatesAndRotations[6];
-            string combinedData = $"{positionData};{rotationData};{favNameData}";
-
-            // Enviar los datos de posición y rotación
-            NetworkStream stream = client.GetStream();
-            StreamWriter writer = new StreamWriter(stream);
-            writer.WriteLine(combinedData);
-            writer.Flush();
-            Console.WriteLine("Datos de posición y rotación enviados al cliente." + combinedData);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine("Error al enviar los datos de posición y rotación: " + ex.Message);
-        }
-    }
-
-    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string modelStudyPath, string pointsPath)
-    {
+        bool QRDataSent = false;
         bool numberOfModelsSent = false;
         bool pointDataSent = false;
         int glbFilesRemaining = fbxFiles.Count;
@@ -194,8 +157,13 @@ internal class HololensConection
                 TcpClient client = server.AcceptTcpClient();
                 Console.WriteLine("Cliente conectado.");
 
-
-                if (!numberOfModelsSent)
+                if( !QRDataSent)
+                {
+                    SendQRData( client, QRFilePath);
+                    QRDataSent = true;
+                    Console.WriteLine("Datos de posición y rotación enviados.");
+                }
+                else if (!numberOfModelsSent)
                 {
                     sendNumberOfModels(client, fbxFiles.Count);
                     numberOfModelsSent = true;
@@ -439,6 +407,30 @@ internal class HololensConection
             Console.WriteLine($"Error al enviar datos: {ex.Message}");
         }
     }
+
+    private static void SendQRData(TcpClient client, string QRFilePath)
+    {
+        try
+        {
+            // Leer las posiciones y rotaciones desde el archivo
+            string[] coordinatesAndRotations = File.ReadAllLines(QRFilePath);
+            string positionData = $"{coordinatesAndRotations[0].Trim()},{coordinatesAndRotations[1].Trim()},{coordinatesAndRotations[2].Trim()}";
+            string rotationData = $"{coordinatesAndRotations[3].Trim()},{coordinatesAndRotations[4].Trim()},{coordinatesAndRotations[5].Trim()}";
+            string combinedData = $"{positionData};{rotationData}";
+
+            // Enviar los datos de posición y rotación
+            NetworkStream stream = client.GetStream();
+            StreamWriter writer = new StreamWriter(stream);
+            writer.WriteLine(combinedData);
+            writer.Flush();
+            Console.WriteLine("Datos de posición y rotación enviados al cliente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
+        }
+    }
+
 }
 
 

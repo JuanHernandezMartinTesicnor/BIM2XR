@@ -75,6 +75,8 @@ public class DataReceiver : MonoBehaviour
     private List<GameObject> models = new List<GameObject>();
 
     private GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
+    [HideInInspector]
+    public QRDataReceiver qrDataReceiver = new QRDataReceiver();
     private PointDataReceiver pointDataReceiver = new PointDataReceiver();
     private MdnsReceiver mdnsReceiver = new MdnsReceiver();
 
@@ -132,6 +134,8 @@ public class DataReceiver : MonoBehaviour
     private IEnumerator ReceiveData()
     {
         InitReceivers();
+        yield return qrDataReceiver.ReceiveQRData();
+
         yield return glbModelReceiver.ReceiveModels();
         models = glbModelReceiver.models;
 
@@ -156,6 +160,9 @@ public class DataReceiver : MonoBehaviour
         pointDataReceiver.serverPort = serverPort;
         pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
         pointDataReceiver.pointCloud = pointCloud;
+
+        qrDataReceiver.serverIP = serverIP;
+        qrDataReceiver.serverPort = serverPort;
     }
 
     public void HideModels()

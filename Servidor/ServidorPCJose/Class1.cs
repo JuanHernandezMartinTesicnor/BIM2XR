@@ -26,14 +26,14 @@ class Program
         fbxFiles = GetAllFilesInFolder(fbxPath);
 
         List<string> QRDataFiles = GetAllFilesInFolder(QRDataPath);
-        string modelStudyPath = QRDataFiles[0];	
+        string QRFilePath = QRDataFiles[0];	
 
         // Muestra las rutas para verificar
         for (int i = 0; i < fbxFiles.Count; i++)
         {
             Console.WriteLine("Ruta Fase " + (i + 1) + " GLB: " + fbxFiles[i]);
         }
-        Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + modelStudyPath);
+        Console.WriteLine("Ruta del archivo ModeloDeEstudio: " + QRFilePath);
 
         // Configura la difusión UDP
         //Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
@@ -46,7 +46,7 @@ class Program
         Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...");
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
-        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, modelStudyPath, pointsPath);
+        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, QRFilePath, pointsPath);
         //HololensConection.sendPointData(server, pointsPath);
     }
 
