@@ -20,7 +20,7 @@ public class ButtonsManager : MonoBehaviour
     [HideInInspector]
     public bool roomChoosed;
 
-    public void Start()
+    public void Awake()
     {
         originalYPos = buttons[0].transform.localPosition.y;
         DeactivateButtons();
