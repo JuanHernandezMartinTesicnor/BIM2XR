@@ -31,6 +31,7 @@ public class ManualRoomSelector : MonoBehaviour
 
         if (isFirstTime)
         {
+            dataReceiver.ShowAllModels();
             changeRoomButtons.CreateMaquete();
             isFirstTime = false;
         }

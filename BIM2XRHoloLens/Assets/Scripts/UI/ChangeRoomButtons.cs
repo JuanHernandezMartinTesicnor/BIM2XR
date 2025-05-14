@@ -43,7 +43,6 @@ public class ChangeRoomButtons : MonoBehaviour
 
     public void GoToRoom()
     {
-        dataReceiver.ShowAllModels();
         buttonsManager.roomChoosed = true;
         if (roomCenters.Count == 0)
         {
