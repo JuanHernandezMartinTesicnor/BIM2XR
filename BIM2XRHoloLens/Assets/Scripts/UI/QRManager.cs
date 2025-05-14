@@ -35,8 +35,10 @@ public class QRManager : MonoBehaviour
     {
         model.transform.position = Vector3.zero;   // Reset parent before getting the next position. 
         Vector3 nextPosition = model.qrDataReceiver.QRPosition;
-        model.transform.position = qrImage.transform.position - nextPosition;   // Move the models to our position (camera position)
+        model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
+        model.transform.eulerAngles = model.qrDataReceiver.QRRotation;
         model.transform.position -= new Vector3(0.0f, 1.6f, 0.0f);
+        model.ShowAllModels();
         EndQRScan();
     }
 }
