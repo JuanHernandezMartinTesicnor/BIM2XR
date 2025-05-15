@@ -17,6 +17,7 @@ public class StartRegistryButton : MonoBehaviour
     private bool isRegistrating = false;
     private ButtonConfigHelper buttonConfigHelper;
     private Material scanningIndicatorMat;
+    private List<GameObject> activeModels = new List<GameObject>();
 
     public void Start()
     {
@@ -41,7 +42,7 @@ public class StartRegistryButton : MonoBehaviour
         //Invoke(nameof(EndRegistry), maxRegistrationDuration);
         buttonConfigHelper.MainLabelText = "Scanning";
         scanningIndicatorMat.color = scanningColor;
-        dataReceiver.HideModels();
+        activeModels = dataReceiver.HideModels();
     }
 
     public async void EndRegistry()
@@ -56,6 +57,15 @@ public class StartRegistryButton : MonoBehaviour
         isRegistrating = false;
         buttonsManager.roomChoosed = true;
         buttonsManager.ToggleHighlightButton(gameObject);
-        dataReceiver.ShowAllModels();
+
+        if (activeModels.Count == 0)
+        {
+            dataReceiver.ShowAllModels();
+        }
+        else
+        {
+            dataReceiver.ShowModels(activeModels);
+        }
+
     }
 }

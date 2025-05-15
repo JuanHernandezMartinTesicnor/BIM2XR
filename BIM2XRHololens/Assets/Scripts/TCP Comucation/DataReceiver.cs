@@ -165,17 +165,37 @@ public class DataReceiver : MonoBehaviour
         qrDataReceiver.serverPort = serverPort;
     }
 
-    public void HideModels()
+    public List<GameObject> HideModels()
     {
+        List<GameObject> currentlyActiveModels = new List<GameObject>();
         foreach (GameObject model in models)
         {
+            if( model.activeSelf )
+            {
+                currentlyActiveModels.Add(model);
+            }
             model.SetActive(false);
         }
+
+        return currentlyActiveModels;
     }
 
     public void ShowAllModels()
     {
         foreach (GameObject model in models)
+        {
+            model.SetActive(true);
+        }
+    }
+
+    public void ShowModels( List<GameObject> modelsToShow )
+    {
+        foreach (GameObject model in models)
+        {
+            model.SetActive(false);
+        }
+
+        foreach (GameObject model in modelsToShow)
         {
             model.SetActive(true);
         }
