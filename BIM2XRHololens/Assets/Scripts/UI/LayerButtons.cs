@@ -22,6 +22,7 @@ public class LayerButtons : MonoBehaviour
         if (buttonsCreated)
         {   
             ToggleButtons();
+            CheckModels();
             return;
         }
 
@@ -100,5 +101,13 @@ public class LayerButtons : MonoBehaviour
         model.SetActive(!model.activeSelf);
         //add toggled indicator to the button.
         button.toggledIndicator.SetActive(model.activeSelf);
+    }
+
+    public void CheckModels()
+    {
+        for (int i = 0; i < models.Count; i++)
+        {
+            layerButtons[i].GetComponent<LayerButton>().toggledIndicator.SetActive(models[i].activeSelf);
+        }
     }
 }
