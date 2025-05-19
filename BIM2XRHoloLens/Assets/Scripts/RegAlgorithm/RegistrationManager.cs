@@ -13,7 +13,7 @@ using BIM2XRUnityPlugin;
 public class RegistrationManager
 {
     // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
-    private float _regularGridSize = 0.1f; 
+    private float _regularGridSize = 0.1f;
     private List<Vector3> _targetPCD;
     private int _selectedCandidate = -1;
     private Matrix4x4 transformMatrix;
@@ -110,7 +110,7 @@ public class RegistrationManager
     }
 
     public float GetICPFitness()
-    { 
+    {
         return _ICPFitness;
     }
 
@@ -207,7 +207,7 @@ public class RegistrationManager
     }
     */
 
-    public Matrix4x4 Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9)
+    public Matrix4x4 Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9, float maxRotationAngle = 20.0f)
     {
         var regWatch = System.Diagnostics.Stopwatch.StartNew();
 
@@ -218,28 +218,24 @@ public class RegistrationManager
         _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
 
 #if ENABLE_WINMD_SUPPORT
-        _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);
+                _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);
 #else
         return Matrix4x4.identity;
 #endif
-        int bestFitIndex = 0;
-        float bestFit = 0.0f;
 
-        for (int i = 0; i < _fitnessRes.Length; i++)
-        {
-            Debug.Log(i + " result: " + _fitnessRes[i]);
-            if (_fitnessRes[i] > bestFit)
-            {
-                bestFit = _fitnessRes[i];
-                bestFitIndex = i;
-            }
-        }
-
-        _selectedCandidate = bestFitIndex;
+        FilterRotatedResults(transform, maxRotationAngle);
+        _selectedCandidate = FindBestFitness();
 
         double[] transformICP = new double[16];
         double[] initICP = new double[16];
+        PrepareForIcp(transform, transformICP, initICP);
 
+        return BuildFinalMatrix(initICP, transformICP, regWatch);
+    }
+
+
+    private void PrepareForIcp(double[] transform, double[] transformICP, double[] initICP)
+    {
         for (int i = 0; i < 4; i++)
         {
             for (int j = 0; j < 4; j++)
@@ -254,10 +250,62 @@ public class RegistrationManager
 #if ENABLE_WINMD_SUPPORT
         _ICPFitness = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 0.5, 30, _ICPExecTime);
 #endif
+    }
 
+
+
+    private void FilterRotatedResults(double[] transform, float maxRotation)
+    {
+        for (int i = 0; i < _candidateCount; i++)
+        {
+            // Build matrix for this candidate
+            Matrix4x4 ransacMat = Matrix4x4.identity;
+            for (int r = 0; r < 4; r++)
+            {
+                for (int c = 0; c < 4; c++)
+                {
+                    ransacMat[c, r] = (float)transform[i * 16 + r * 4 + c];
+                }
+            }
+
+            // Extract rotation quaternion
+            Vector3 euler = ransacMat.rotation.eulerAngles;
+
+            // Normalize from [0,360) to [-180,180)
+            float rotX = euler.x > 180f ? euler.x - 360f : euler.x;
+            float rotZ = euler.z > 180f ? euler.z - 360f : euler.z;
+
+            // Compute rotation angle
+            if (Mathf.Abs(rotX) > maxRotation || Mathf.Abs(rotZ) > maxRotation)
+            {
+                _fitnessRes[i] = 0f;
+            }
+        }
+    }
+
+
+    private int FindBestFitness()
+    {
+        int bestFitIndex = 0;
+        float bestFit = 0.0f;
+
+        for (int i = 0; i < _fitnessRes.Length; i++)
+        {
+            Debug.Log(i + " result: " + _fitnessRes[i]);
+            if (_fitnessRes[i] > bestFit)
+            {
+                bestFit = _fitnessRes[i];
+                bestFitIndex = i;
+            }
+        }
+        return bestFitIndex;
+    }
+
+
+    private Matrix4x4 BuildFinalMatrix(double[] initICP, double[] transformICP, System.Diagnostics.Stopwatch regWatch)
+    {
         Matrix4x4 transformMat = new Matrix4x4();
-        Matrix4x4 transformMatICP = new Matrix4x4();
-        transformMatICP = Matrix4x4.identity;
+        Matrix4x4 transformMatICP = Matrix4x4.identity;
 
         for (int i = 0; i < 4; i++)
         {
@@ -270,7 +318,7 @@ public class RegistrationManager
         transformMatrix = transformMatICP;
 
         regWatch.Stop();
-        _RegistrationTime = (UInt32) regWatch.ElapsedMilliseconds;
+        _RegistrationTime = (UInt32)regWatch.ElapsedMilliseconds;
 
         return transformMatrix;
     }

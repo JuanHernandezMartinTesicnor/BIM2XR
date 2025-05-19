@@ -11,7 +11,7 @@ public class ExportResults
         int selectedCandidate = manager.GetSelectedCandidate();
         if (selectedCandidate == -1)
         {
-            Debug.Log("ERROR: ¡No hay ningún resultado que exportar!");
+            Debug.Log("ERROR: No hay ningun resultado que exportar!");
             return;
         }
 
