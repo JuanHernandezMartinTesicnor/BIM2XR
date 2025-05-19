@@ -11,10 +11,14 @@ public class QRManager : MonoBehaviour
     public GameObject qrImage;
     public float timeToScanQR;
 
+    private List<GameObject> activeModels = new List<GameObject>();
+
     public void ScanQR()
     {
-        holoCamera.SetActive(false);
+
         UI.SetActive(false);
+        activeModels = model.HideModels();
+        holoCamera.SetActive(false);
         qrCamera.SetActive(true);
         qrImage.SetActive(true);
 
@@ -29,6 +33,15 @@ public class QRManager : MonoBehaviour
         holoCamera.SetActive(true);
         UI.SetActive(true);
         CancelInvoke(nameof(EndQRScan));
+
+        if (activeModels.Count == 0)
+        {
+            model.ShowAllModels();
+        }
+        else
+        {
+            model.ShowModels(activeModels);
+        }
     }
 
     public void QRFound()
