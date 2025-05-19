@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <CppWinRTGenerateWindowsMetadata>true</CppWinRTGenerateWindowsMetadata>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{22bbc1b2-d6ef-49f0-b6ba-f439c5695c47}</ProjectGuid>
+    <ProjectName>BIM2XRUnityPlugin</ProjectName>
+    <RootNamespace>BIM2XRUnityPlugin</RootNamespace>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>14.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>true</AppContainerApplication>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion Condition=" '$(WindowsTargetPlatformVersion)' == '' ">10.0.22621.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.17134.0</WindowsTargetPlatformMinVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM">
+      <Configuration>Release</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '16.0'">v142</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '15.0'">v141</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '14.0'">v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <GenerateManifest>false</GenerateManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="PropertySheet.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj</AdditionalOptions>
+      <PreprocessorDefinitions>_WINRT_DLL;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalUsingDirectories>$(WindowsSDK_WindowsMetadata);$(AdditionalUsingDirectories)</AdditionalUsingDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateWindowsMetadata>false</GenerateWindowsMetadata>
+      <ModuleDefinitionFile>BIM2XRUnityPlugin.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions);NOMINMAX</PreprocessorDefinitions>
+      <AdditionalHeaderUnitDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">%(AdditionalHeaderUnitDependencies)</AdditionalHeaderUnitDependencies>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">$(ProjectDir)Dependencies\eigen-3.4.0\;$(ProjectDir)Dependencies\qhull\src\;$(ProjectDir)Dependencies\tomasakeninemoeller\include\;%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\rply-vs\src\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)Dependencies\eigen-3.4.0\;$(ProjectDir)Dependencies\qhull\src\;$(ProjectDir)Dependencies\tomasakeninemoeller\include\;%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\rply-vs\src\</AdditionalIncludeDirectories>
+      <OpenMPSupport Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</OpenMPSupport>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">$(ProjectDir);$(GeneratedFilesDir);$(IntDir);%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\dirent\include\;$(ProjectDir)Dependencies\rply\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectDir);$(GeneratedFilesDir);$(IntDir);%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\dirent\include\;$(ProjectDir)Dependencies\rply\</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">qhullstatic.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">$(ProjectDir)Dependencies\qhull\build-arm64\Release\;%(AdditionalLibraryDirectories);$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+    </Link>
+    <Link>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">qhullstatic.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)Dependencies\qhull\build-x64\Release\;%(AdditionalLibraryDirectories);$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+    </Link>
+    <Link>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">;$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">$(CoreLibraryDependencies);%(AdditionalDependencies), rply-vs.lib</AdditionalDependencies>
+    </Link>
+    <Link>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">;$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(CoreLibraryDependencies);%(AdditionalDependencies), rply-vs.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions);NOMINMAX</PreprocessorDefinitions>
+      <FavorSizeOrSpeed Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Speed</FavorSizeOrSpeed>
+      <AdditionalHeaderUnitDependencies Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">%(AdditionalHeaderUnitDependencies)</AdditionalHeaderUnitDependencies>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">$(ProjectDir)Dependencies\eigen-3.4.0\;$(ProjectDir)Dependencies\qhull\src\;$(ProjectDir)Dependencies\tomasakeninemoeller\include\;%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\rply-vs\src\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)Dependencies\eigen-3.4.0\;$(ProjectDir)Dependencies\qhull\src\;$(ProjectDir)Dependencies\tomasakeninemoeller\include\;%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\rply-vs\src\</AdditionalIncludeDirectories>
+      <OpenMPSupport Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</OpenMPSupport>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">$(ProjectDir);$(GeneratedFilesDir);$(IntDir);%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\dirent\include\;$(ProjectDir)Dependencies\rply\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir);$(GeneratedFilesDir);$(IntDir);%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\dirent\include\;$(ProjectDir)Dependencies\rply\</AdditionalIncludeDirectories>
+      <EnableEnhancedInstructionSet Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">CPUExtensionRequirementsARMv80</EnableEnhancedInstructionSet>
+      <FloatingPointModel Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Precise</FloatingPointModel>
+      <OpenMPSupport Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">true</OpenMPSupport>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">qhullstatic.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">$(ProjectDir)Dependencies\qhull\build-arm64\Release\;%(AdditionalLibraryDirectories);$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">qhullstatic.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)Dependencies\qhull\build-x64\Release\;%(AdditionalLibraryDirectories);$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">;$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">;$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">$(CoreLibraryDependencies);%(AdditionalDependencies), rply-vs.lib</AdditionalDependencies>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(CoreLibraryDependencies);%(AdditionalDependencies), rply-vs.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="open3d\geometry\BoundingVolume.h" />
+    <ClInclude Include="open3d\geometry\Geometry.h" />
+    <ClInclude Include="open3d\geometry\Geometry2D.h" />
+    <ClInclude Include="open3d\geometry\Geometry3D.h" />
+    <ClInclude Include="open3d\geometry\HalfEdgeTriangleMesh.h" />
+    <ClInclude Include="open3d\geometry\Image.h" />
+    <ClInclude Include="open3d\geometry\IntersectionTest.h" />
+    <ClInclude Include="open3d\geometry\KDTreeFlann.h" />
+    <ClInclude Include="open3d\geometry\KDTreeSearchParam.h" />
+    <ClInclude Include="open3d\geometry\Line3D.h" />
+    <ClInclude Include="open3d\geometry\MeshBase.h" />
+    <ClInclude Include="open3d\geometry\nanoflann.hpp" />
+    <ClInclude Include="open3d\geometry\PointCloud.h" />
+    <ClInclude Include="open3d\geometry\Qhull.h" />
+    <ClInclude Include="open3d\geometry\TetraMesh.h" />
+    <ClInclude Include="open3d\geometry\TriangleMesh.h" />
+    <ClInclude Include="open3d\Macro.h" />
+    <ClInclude Include="open3d\Open3D.h" />
+    <ClInclude Include="open3d\pipelines\registration\CorrespondenceChecker.h" />
+    <ClInclude Include="open3d\pipelines\registration\Feature.h" />
+    <ClInclude Include="open3d\pipelines\registration\Registration.h" />
+    <ClInclude Include="open3d\pipelines\registration\RobustKernel.h" />
+    <ClInclude Include="open3d\pipelines\registration\TransformationEstimation.h" />
+    <ClInclude Include="open3d\utility\Eigen.h" />
+    <ClInclude Include="open3d\utility\Helper.h" />
+    <ClInclude Include="open3d\utility\Logging.h" />
+    <ClInclude Include="open3d\utility\Optional.h" />
+    <ClInclude Include="open3d\utility\Parallel.h" />
+    <ClInclude Include="open3d\utility\ParallelScan.h" />
+    <ClInclude Include="open3d\utility\ProgressBar.h" />
+    <ClInclude Include="open3d\utility\ProgressReporters.h" />
+    <ClInclude Include="open3d\utility\Random.h" />
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="PCDRegistration.h">
+      <DependentUpon>PCDRegistration.idl</DependentUpon>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="open3d\geometry\BoundingVolume.cpp" />
+    <ClCompile Include="open3d\geometry\EstimateNormals.cpp" />
+    <ClCompile Include="open3d\geometry\Geometry3D.cpp" />
+    <ClCompile Include="open3d\geometry\HalfEdgeTriangleMesh.cpp" />
+    <ClCompile Include="open3d\geometry\Image.cpp" />
+    <ClCompile Include="open3d\geometry\IntersectionTest.cpp" />
+    <ClCompile Include="open3d\geometry\KDTreeFlann.cpp" />
+    <ClCompile Include="open3d\geometry\Line3D.cpp" />
+    <ClCompile Include="open3d\geometry\MeshBase.cpp" />
+    <ClCompile Include="open3d\geometry\PointCloud.cpp" />
+    <ClCompile Include="open3d\geometry\Qhull.cpp" />
+    <ClCompile Include="open3d\geometry\TetraMesh.cpp" />
+    <ClCompile Include="open3d\geometry\TriangleMesh.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\CorrespondenceChecker.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\Feature.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\Registration.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\RobustKernel.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\TransformationEstimation.cpp" />
+    <ClCompile Include="open3d\utility\Eigen.cpp" />
+    <ClCompile Include="open3d\utility\Helper.cpp" />
+    <ClCompile Include="open3d\utility\Logging.cpp" />
+    <ClCompile Include="open3d\utility\Parallel.cpp" />
+    <ClCompile Include="open3d\utility\ProgressBar.cpp" />
+    <ClCompile Include="open3d\utility\Random.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PCDRegistration.cpp">
+      <DependentUpon>PCDRegistration.idl</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="PCDRegistration.idl" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="BIM2XRUnityPlugin.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="open3d\utility\Helper.isph" />
+    <None Include="packages.config" />
+    <None Include="PropertySheet.props" />
+    <Text Include="readme.txt">
+      <DeploymentContent>false</DeploymentContent>
+    </Text>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props'))" />
+    <Error Condition="!Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets'))" />
+  </Target>
+</Project>

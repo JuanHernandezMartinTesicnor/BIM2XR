@@ -1,0 +1,9 @@
+namespace BIM2XRUnityPlugin
+{
+    [default_interface]
+    runtimeclass BIM2XR
+    {
+        BIM2XR();
+        Int32 MyProperty;
+    }
+}

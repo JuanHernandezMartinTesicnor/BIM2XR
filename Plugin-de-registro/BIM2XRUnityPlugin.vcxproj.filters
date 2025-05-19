@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Resources">
+      <UniqueIdentifier>accd3aa8-1ba0-4223-9bbe-0c431709210b</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tga;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Generated Files">
+      <UniqueIdentifier>{926ab91d-31b4-48c3-b9a4-e681349f27f0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+    <ClCompile Include="open3d\geometry\EstimateNormals.cpp" />
+    <ClCompile Include="open3d\geometry\Geometry3D.cpp" />
+    <ClCompile Include="open3d\geometry\HalfEdgeTriangleMesh.cpp" />
+    <ClCompile Include="open3d\geometry\KDTreeFlann.cpp" />
+    <ClCompile Include="open3d\geometry\MeshBase.cpp" />
+    <ClCompile Include="open3d\geometry\PointCloud.cpp" />
+    <ClCompile Include="open3d\geometry\TetraMesh.cpp" />
+    <ClCompile Include="open3d\geometry\TriangleMesh.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\CorrespondenceChecker.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\Feature.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\Registration.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\RobustKernel.cpp" />
+    <ClCompile Include="open3d\pipelines\registration\TransformationEstimation.cpp" />
+    <ClCompile Include="open3d\utility\Eigen.cpp" />
+    <ClCompile Include="open3d\utility\Logging.cpp" />
+    <ClCompile Include="open3d\utility\Parallel.cpp" />
+    <ClCompile Include="open3d\utility\ProgressBar.cpp" />
+    <ClCompile Include="open3d\utility\Random.cpp" />
+    <ClCompile Include="open3d\utility\Helper.cpp" />
+    <ClCompile Include="open3d\geometry\Image.cpp" />
+    <ClCompile Include="open3d\geometry\BoundingVolume.cpp" />
+    <ClCompile Include="open3d\geometry\Qhull.cpp" />
+    <ClCompile Include="open3d\geometry\IntersectionTest.cpp" />
+    <ClCompile Include="open3d\geometry\Line3D.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="open3d\geometry\Geometry.h" />
+    <ClInclude Include="open3d\geometry\Geometry3D.h" />
+    <ClInclude Include="open3d\geometry\HalfEdgeTriangleMesh.h" />
+    <ClInclude Include="open3d\geometry\KDTreeFlann.h" />
+    <ClInclude Include="open3d\geometry\KDTreeSearchParam.h" />
+    <ClInclude Include="open3d\geometry\MeshBase.h" />
+    <ClInclude Include="open3d\geometry\PointCloud.h" />
+    <ClInclude Include="open3d\geometry\TetraMesh.h" />
+    <ClInclude Include="open3d\geometry\TriangleMesh.h" />
+    <ClInclude Include="open3d\pipelines\registration\CorrespondenceChecker.h" />
+    <ClInclude Include="open3d\pipelines\registration\Feature.h" />
+    <ClInclude Include="open3d\pipelines\registration\Registration.h" />
+    <ClInclude Include="open3d\pipelines\registration\RobustKernel.h" />
+    <ClInclude Include="open3d\pipelines\registration\TransformationEstimation.h" />
+    <ClInclude Include="open3d\utility\Eigen.h" />
+    <ClInclude Include="open3d\utility\Logging.h" />
+    <ClInclude Include="open3d\utility\Parallel.h" />
+    <ClInclude Include="open3d\utility\ParallelScan.h" />
+    <ClInclude Include="open3d\utility\ProgressBar.h" />
+    <ClInclude Include="open3d\utility\ProgressReporters.h" />
+    <ClInclude Include="open3d\utility\Random.h" />
+    <ClInclude Include="open3d\Open3D.h" />
+    <ClInclude Include="open3d\Macro.h" />
+    <ClInclude Include="open3d\utility\Helper.h" />
+    <ClInclude Include="open3d\geometry\Geometry2D.h" />
+    <ClInclude Include="open3d\geometry\Image.h" />
+    <ClInclude Include="open3d\utility\Optional.h" />
+    <ClInclude Include="open3d\geometry\nanoflann.hpp" />
+    <ClInclude Include="open3d\geometry\BoundingVolume.h" />
+    <ClInclude Include="open3d\geometry\Qhull.h" />
+    <ClInclude Include="open3d\geometry\IntersectionTest.h" />
+    <ClInclude Include="open3d\geometry\Line3D.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="PCDRegistration.idl" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="BIM2XRUnityPlugin.def" />
+    <None Include="packages.config" />
+    <None Include="open3d\utility\Helper.isph" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PropertySheet.props" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="readme.txt" />
+  </ItemGroup>
+</Project>
