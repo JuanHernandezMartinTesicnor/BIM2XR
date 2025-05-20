@@ -173,37 +173,61 @@ namespace Plug_in_Revit
                 }
             }
 
-            // Solicitar nombres de las fases
-            string phase1Name = Interaction.InputBox("¿Cuál es la primera fase que quieres exportar?", "Primera Fase", "Fase 1");
-            string phase2Name = Interaction.InputBox("¿Cuál es la segunda fase que quieres exportar?", "Segunda Fase", "Fase 2");
+            // 1. Solicitar nombres de vistas 3D dinámicamente
+            List<View3D> selectedViews = new List<View3D>();
 
-            // Preguntar cuál de las dos fases es la más cercana a la realidad
-            string closestToReality = Interaction.InputBox("¿Cuál es la fase más cercana a la realidad?", "Fase más real", phase1Name);
-
-            // Validar que la vista 3D de la fase más cercana a la realidad existe
-            bool phaseExists = false;
-            foreach (View3D view in new FilteredElementCollector(doc).OfClass(typeof(View3D)).Cast<View3D>())
+            while (true)
             {
-                if (view.Name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase))
-                {
-                    phaseExists = true;
+                string input = Interaction.InputBox(
+                    "Introduce el nombre de una vista 3D (o escribe 'c' para cancelar):",
+                    "Seleccionar vistas");
+
+                if (string.IsNullOrWhiteSpace(input))
+                    continue;
+
+                if (input.ToLower() == "c")
                     break;
+
+                View3D view = new FilteredElementCollector(doc)
+                    .OfClass(typeof(View3D))
+                    .Cast<View3D>()
+                    .FirstOrDefault(v => v.Name.Equals(input, StringComparison.OrdinalIgnoreCase));
+
+                if (view != null)
+                {
+                    if (selectedViews.Any(v => v.Name.Equals(view.Name, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        MessageBox.Show($"Ya has añadido la vista '{view.Name}'.");
+                    }
+                    else
+                    {
+                        selectedViews.Add(view);
+                        MessageBox.Show($"Vista '{view.Name}' añadida correctamente.");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"No se encontró la vista 3D con el nombre '{input}'. Asegúrate de que el nombre es correcto.");
                 }
             }
 
-            // Validar que el nombre introducido coincide con una de las fases proporcionadas
-            bool matchesInputPhases =
-                closestToReality.Equals(phase1Name, StringComparison.OrdinalIgnoreCase) ||
-                closestToReality.Equals(phase2Name, StringComparison.OrdinalIgnoreCase);
-
-            if (!phaseExists)
+            if (selectedViews.Count < 1)
             {
-                MessageBox.Show($"La vista 3D '{closestToReality}' no existe en el proyecto. Asegúrese de que el nombre es correcto.");
-                return Result.Failed;
+                MessageBox.Show("No se seleccionaron vistas. Operación cancelada.");
+                return Result.Cancelled;
             }
-            else if (!matchesInputPhases)
+
+            // 2. Preguntar cuál es la fase más cercana a la realidad
+            string viewNamesList = string.Join(", ", selectedViews.Select(v => v.Name));
+            string closestToReality = Interaction.InputBox(
+                $"Has seleccionado estas vistas: {viewNamesList}\n\n¿Cuál representa la fase más cercana a la realidad?",
+                "Fase más real");
+
+            bool exists = selectedViews.Any(v => v.Name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase));
+
+            if (!exists)
             {
-                MessageBox.Show($"La fase más cercana a la realidad ('{closestToReality}') no coincide con ninguna de las dos fases proporcionadas ('{phase1Name}' o '{phase2Name}').");
+                MessageBox.Show($"La fase '{closestToReality}' no coincide con ninguna de las vistas seleccionadas.");
                 return Result.Failed;
             }
 
@@ -270,150 +294,79 @@ namespace Plug_in_Revit
             }
 
 
-            // Obtener las vistas 3D de las fases y exportarlas como FBX
-            View3D phase1View = FindViewByName(doc, phase1Name);
-            View3D phase2View = FindViewByName(doc, phase2Name);
-
-            if (phase1View == null || phase2View == null)
-            {
-                TaskDialog.Show("Error", "No se encontraron las vistas.");
-                return Result.Failed;
-            }
-
-            // Definir la ruta para los archivos FBX y asegurarse de que la carpeta exista
+            // 1. Crear carpeta de destino
             string fbxDirectoryPath = Path.Combine(projectFolder, "FBXFiles");
 
-            // Asegurarse de que la carpeta "FBXFiles" exista
             if (!Directory.Exists(fbxDirectoryPath))
             {
                 Directory.CreateDirectory(fbxDirectoryPath);
             }
 
-            string fbxFilePath1 = Path.Combine(fbxDirectoryPath, $"{phase1Name}.fbx");
-            string fbxFilePath2 = Path.Combine(fbxDirectoryPath, $"{phase2Name}.fbx");
+            // 2. Preparar las rutas de archivos y exportar
+            List<string> fbxFilePaths = new List<string>();
 
-            // Asegurarse de que se exporten a la ruta correcta
-            using (Transaction tx = new Transaction(doc, "Exportar Fases a FBX"))
+            using (Transaction tx = new Transaction(doc, "Exportar Vistas a FBX"))
             {
                 tx.Start();
 
                 FBXExportOptions exportOptions = new FBXExportOptions();
 
-                // Exportar las vistas 3D de las fases
-                ViewSet viewSet1 = new ViewSet();
-                viewSet1.Insert(phase1View);
-                doc.Export(fbxDirectoryPath, $"{phase1Name}.fbx", viewSet1, exportOptions);
+                foreach (View3D view in selectedViews)
+                {
+                    string fbxFilePath = Path.Combine(fbxDirectoryPath, $"{view.Name}.fbx");
+                    ViewSet viewSet = new ViewSet();
+                    viewSet.Insert(view);
 
-                ViewSet viewSet2 = new ViewSet();
-                viewSet2.Insert(phase2View);
-                doc.Export(fbxDirectoryPath, $"{phase2Name}.fbx", viewSet2, exportOptions);
+                    doc.Export(fbxDirectoryPath, $"{view.Name}.fbx", viewSet, exportOptions);
+                    fbxFilePaths.Add(fbxFilePath);
+                }
 
                 tx.Commit();
             }
 
-            // Convertir los archivos FBX a GLB
-            ConvertFBXToGLB(fbxFilePath1, fbxFilePath2, projectFolder, closestToReality);
+            // 3. Convertir todos los FBX a GLB
+            ConvertFBXListToGLB(fbxFilePaths, projectFolder, closestToReality);
 
-            /*
-            // Esperar a que aparezca un archivo GLB actualizado en CloserGLBToReality
-            string closerGLBFolder = Path.Combine(projectFolder, "CloserGLBToReality");
             
-            const int maxWaitTimeMs = 60000; // Máximo 60 segundos de espera
-            const int checkIntervalMs = 500; // Cada 0.5 segundos
-            int waitedMs = 0;
-            bool fileReady = false;
-
-            while (waitedMs < maxWaitTimeMs)
-            {
-                if (Directory.Exists(closerGLBFolder))
-                {
-                    var glbFiles = Directory.GetFiles(closerGLBFolder, "*.glb");
-
-                    foreach (var glbFile in glbFiles)
-                    {
-                        var lastWrite = File.GetLastWriteTime(glbFile);
-                        if ((DateTime.Now - lastWrite).TotalSeconds <= 10) // Cambia si necesitas más margen
-                        {
-                            fileReady = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (fileReady)
-                    break;
-
-                Thread.Sleep(checkIntervalMs);
-                waitedMs += checkIntervalMs;
-            }
-
-            if (!fileReady)
-            {
-                TaskDialog.Show("Error", "No se detectó ningún archivo .glb actualizado en CloserGLBToReality.");
-                return Result.Failed;
-            }
-
-            string generateRoomDataBat = Path.Combine(projectFolder, "generateRoomData.bat");
-
-            if (File.Exists(generateRoomDataBat))
-            {
-                var processInfo = new ProcessStartInfo
-                {
-                    FileName = generateRoomDataBat,
-                    UseShellExecute = true,  // Necesario para ejecutar .bat con extensión asociada
-                    CreateNoWindow = false    // Mostrar o no la ventana de consola 
-                };
-
-                using (var process = Process.Start(processInfo))
-                {
-                    process.WaitForExit(); // Espera a que termine el .bat
-                }
-
-            }
-            */
-
-            // Iniciar el servidor TCP
-            //StartTCPServer(projectFolder);
-
             TaskDialog.Show("Exportación", "Fases exportadas y convertidas a GLB.");
 
             return Result.Succeeded;
         }
         
 
-        private View3D FindViewByName(Document doc, string viewName)
-        {
-            return new FilteredElementCollector(doc)
-                .OfClass(typeof(View3D))
-                .Cast<View3D>()
-                .FirstOrDefault(v => v.Name.Equals(viewName, StringComparison.OrdinalIgnoreCase));
-        }
-
-        private async void ConvertFBXToGLB(string fbx1, string fbx2, string projectFolder, string closestToReality)
+        private async void ConvertFBXListToGLB(List<string> fbxPaths, string projectFolder, string closestToReality)
         {
             // Ruta del script Python
             string scriptPath = Path.Combine(Class1.bimFolderPath, "ComplementoRevit", "convert_fbx_to_glb.py");
 
-            // Rutas de entrada FBX
-            string fbxFilePath1 = Path.Combine(projectFolder, "FBXFiles", Path.GetFileName(fbx1));
-            string fbxFilePath2 = Path.Combine(projectFolder, "FBXFiles", Path.GetFileName(fbx2));
-
-            // Asegurar que la carpeta GLBFiles exista
+            // Crear carpeta de salida GLB si no existe
             string glbDirectory = Path.Combine(projectFolder, "GLBFiles");
             if (!Directory.Exists(glbDirectory))
             {
                 Directory.CreateDirectory(glbDirectory);
             }
 
-            // Rutas de salida GLB
-            string glbFilePath1 = Path.Combine(glbDirectory, $"{Path.GetFileNameWithoutExtension(fbx1)}.glb");
-            string glbFilePath2 = Path.Combine(glbDirectory, $"{Path.GetFileNameWithoutExtension(fbx2)}.glb");
+            // Crear la lista de argumentos para Blender
+            List<string> arguments = new List<string> { "-b", "-P", $"\"{scriptPath}\"", "--" };
 
-            // Ejecutar Blender con el script
+            // Diccionario para vincular FBX -> GLB
+            Dictionary<string, string> fbxToGlb = new Dictionary<string, string>();
+
+            foreach (string fbxPath in fbxPaths)
+            {
+                string fbxName = Path.GetFileNameWithoutExtension(fbxPath);
+                string glbPath = Path.Combine(glbDirectory, $"{fbxName}.glb");
+                fbxToGlb[fbxPath] = glbPath;
+
+                arguments.Add($"\"{fbxPath}\"");
+                arguments.Add($"\"{glbPath}\"");
+            }
+
+            // Ejecutar Blender
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = Class1.blenderExecutablePath,
-                Arguments = $"-b -P \"{scriptPath}\" -- \"{fbxFilePath1}\" \"{glbFilePath1}\" \"{fbxFilePath2}\" \"{glbFilePath2}\"",
+                Arguments = string.Join(" ", arguments),
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -441,18 +394,16 @@ namespace Plug_in_Revit
             }
 
             // === Copiar el GLB correspondiente a la vista más cercana a la realidad ===
-            string sourceGLBToCopy = "";
+            string sourceGLBToCopy = null;
 
-            string name1 = Path.GetFileNameWithoutExtension(fbx1);
-            string name2 = Path.GetFileNameWithoutExtension(fbx2);
-
-            if (name1.Equals(closestToReality, StringComparison.OrdinalIgnoreCase))
+            foreach (var kvp in fbxToGlb)
             {
-                sourceGLBToCopy = glbFilePath1;
-            }
-            else if (name2.Equals(closestToReality, StringComparison.OrdinalIgnoreCase))
-            {
-                sourceGLBToCopy = glbFilePath2;
+                string name = Path.GetFileNameWithoutExtension(kvp.Key);
+                if (name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase))
+                {
+                    sourceGLBToCopy = kvp.Value;
+                    break;
+                }
             }
 
             if (!string.IsNullOrEmpty(sourceGLBToCopy))
@@ -473,27 +424,6 @@ namespace Plug_in_Revit
                 {
                     TaskDialog.Show("Error", $"No se pudo copiar el archivo GLB más cercano a la realidad:\n{ex.Message}");
                 }
-            }
-        }
-
-        private void StartTCPServer(string projectFolder)
-        {
-            string launchBatPath = Path.Combine(projectFolder, "LaunchServer.bat");
-
-            if (File.Exists(launchBatPath))
-            {
-                var processInfo = new ProcessStartInfo
-                {
-                    FileName = launchBatPath,
-                    UseShellExecute = true,  // Necesario para ejecutar .bat
-                    CreateNoWindow = false   // Cambia a true si no quieres ver la ventana de consola
-                };
-
-                Process.Start(processInfo);
-            }
-            else
-            {
-                TaskDialog.Show("Error", "No se encontró LaunchServer.bat en la carpeta del proyecto.");
             }
         }
     }

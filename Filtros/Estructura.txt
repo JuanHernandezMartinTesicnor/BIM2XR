@@ -1,0 +1,17 @@
+Acopladores de armadura estructural
+Armadura estructural
+Armazón auxiliar MEP
+Armazón estructural
+Cimentación estructural
+Cimentación vertical
+Elementos de detalle
+Líneas
+Mallazo de refuerzo estructural
+Pilares
+Pilares estructurales
+Refuerzo de área estructural
+Refuerzo estructural por camino
+Sistemas de vigas estructurales
+Vigas de celosía estructurales
+Áreas de mallazo estructural
+Estructuras temporales
