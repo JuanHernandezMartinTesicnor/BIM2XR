@@ -41,7 +41,7 @@ public class ButtonsManager : MonoBehaviour
     {
         if (!buttonHiglighted)
         {
-            HiglightButton(chosenButton);
+            ChooseButton(chosenButton);
         }
         else
         {
@@ -51,20 +51,15 @@ public class ButtonsManager : MonoBehaviour
     }
 
 
-    public void HiglightButton(GameObject chosenButton)
+    public void ChooseButton(GameObject chosenButton)
     {
-        slideButtonsToMiddle(chosenButton);
+        SlideButtons(chosenButton);
 
         foreach (GameObject btn in buttons)
         {
             if (btn != chosenButton)
             {
-                Vector3 btnPos = btn.transform.localPosition;
-                btnPos.y = originalYPos - yOffset;
-                btnPos.z = zOffset;
-                btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
-                btn.GetComponent<BoxCollider>().enabled = false;
-                btn.transform.DOLocalRotate(new Vector3(-xRotation, 0, 0), animTime).SetEase(Ease.OutBack);
+                HiglightButton(btn, false);
             }
             else
             {
@@ -82,7 +77,7 @@ public class ButtonsManager : MonoBehaviour
 
     public void ResetButtons(GameObject chosenButton)
     {
-        resetButtonsToOriginalPosition(chosenButton);
+        SlideButtons(chosenButton, false);
 
         foreach (GameObject btn in buttons)
         {
@@ -94,11 +89,7 @@ public class ButtonsManager : MonoBehaviour
                 {
                     continue;
                 }
-                Vector3 btnPos = btn.transform.localPosition;
-                btnPos.y = originalYPos;
-                btnPos.z = 0;
-                btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
-                btn.transform.DOLocalRotate(new Vector3(0, 0, 0), animTime).SetEase(Ease.OutBack);
+                HiglightButton(btn);
             }
         }
     }
@@ -111,32 +102,25 @@ public class ButtonsManager : MonoBehaviour
             {
                 continue;
             }
-            Vector3 btnPos = btn.transform.localPosition;
-            btnPos.y = originalYPos;
-            btnPos.z = 0;
-            btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
-            btn.GetComponent<BoxCollider>().enabled = true;
-            btn.transform.DOLocalRotate(new Vector3(0, 0, 0), animTime).SetEase(Ease.OutBack);
+            HiglightButton(btn);
         }
     }
 
 
-    private void slideButtonsToMiddle(GameObject chosenButton)
+    private void SlideButtons(GameObject chosenButton, bool slideIn = true)
     {
         Vector3 paretnsPos = buttonsParent.transform.position;
         Vector3 chosenButtonPos = chosenButton.transform.position;
         Vector3 offset = chosenButtonPos - paretnsPos;
         offset.y = 0;
-        buttonsParent.transform.DOMove(buttonsParent.transform.position - offset, animTime).SetEase(Ease.OutBack);
-    }
-
-    private void resetButtonsToOriginalPosition(GameObject chosenButton)
-    {
-        Vector3 paretnsPos = buttonsParent.transform.position;
-        Vector3 chosenButtonPos = chosenButton.transform.position;
-        Vector3 offset = chosenButtonPos - paretnsPos;
-        offset.y = 0;
-        buttonsParent.transform.DOMove(buttonsParent.transform.position + offset, animTime).SetEase(Ease.OutBack);
+        if (slideIn)
+        {
+            buttonsParent.transform.DOMove(buttonsParent.transform.position - offset, animTime).SetEase(Ease.OutBack);
+        }
+        else
+        {
+            buttonsParent.transform.DOMove(buttonsParent.transform.position + offset, animTime).SetEase(Ease.OutBack);
+        }
     }
 
     public void DeactivateButtons()
@@ -145,12 +129,7 @@ public class ButtonsManager : MonoBehaviour
         buttonHiglighted = false;
         foreach (GameObject btn in buttons)
         {
-            Vector3 btnPos = btn.transform.localPosition;
-            btnPos.y = originalYPos - yOffset;
-            btnPos.z = zOffset;
-            btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
-            btn.GetComponent<BoxCollider>().enabled = false;
-            btn.transform.DOLocalRotate(new Vector3(-xRotation, 0, 0), animTime).SetEase(Ease.OutBack);
+            HiglightButton(btn, false);
         }
     }
 
@@ -160,5 +139,16 @@ public class ButtonsManager : MonoBehaviour
         serverText.SetActive(false);
         buttonsParent.SetActive(true);
         ResetButtons();
+    }
+
+    public void HiglightButton(GameObject btn, bool highlight = true)
+    {
+        Vector3 btnPos = btn.transform.localPosition;
+        btn.GetComponent<BoxCollider>().enabled = highlight;
+        int toHiglithAsInt = highlight ? 0 : 1;
+        btnPos.y = originalYPos - yOffset * toHiglithAsInt;
+        btnPos.z = zOffset * toHiglithAsInt;
+        btn.transform.DOLocalRotate(new Vector3(-xRotation*toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
+        btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
     }
 }
