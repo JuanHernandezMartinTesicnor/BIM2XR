@@ -13,7 +13,8 @@ public class ChangeRoomButtons : MonoBehaviour
     public Maquete maquete;
     public float userHeight = 1.6f;
 
-    private int currentRoomIndex = 0;
+    [HideInInspector]
+    public int currentRoomIndex = 0;
     [HideInInspector]
     public DataReceiver dataReceiver;
     [HideInInspector]
@@ -56,6 +57,7 @@ public class ChangeRoomButtons : MonoBehaviour
         modelsParent.position = cameraTransform.position - nextPosition;   // Move the models to our position (camera position)
         modelsParent.position -= new Vector3(0.0f, userHeight, 0.0f);
         maquete.ChooseRoomCenter(currentRoomIndex);
+        dataReceiver.currentRoom = currentRoomIndex;
         UpdateRoomName();
     }
 

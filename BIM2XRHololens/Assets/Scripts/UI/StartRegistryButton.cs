@@ -35,7 +35,6 @@ public class StartRegistryButton : MonoBehaviour
             return;
         }
 
-        buttonsManager.ToggleHighlightButton(gameObject);
         isScanning = true;
         scanningIndicator.SetActive(true);
         regAlgorythm.InitRegistration();
@@ -51,12 +50,12 @@ public class StartRegistryButton : MonoBehaviour
         buttonConfigHelper.MainLabelText = "Registrating";
         isRegistrating = true;
         await regAlgorythm.StartRegistration();
+        dataReceiver.currentRoom = regAlgorythm.roomSelected;
         scanningIndicator.SetActive(false);
         buttonConfigHelper.MainLabelText = "Auto";
         isScanning = false;
         isRegistrating = false;
         buttonsManager.roomChoosed = true;
-        buttonsManager.ToggleHighlightButton(gameObject);
 
         if (activeModels.Count == 0)
         {
@@ -67,5 +66,27 @@ public class StartRegistryButton : MonoBehaviour
             dataReceiver.ShowModels(activeModels);
         }
 
+    }
+
+    public void StartLocalRegistry()
+    {
+        return;
+        
+        if (isRegistrating) return;
+
+        if (isScanning)
+        {
+            EndRegistry();
+            return;
+        }
+
+        isScanning = true;
+        scanningIndicator.SetActive(true);
+        //regAlgorythm.InitRegistration();
+        //regAlgorythm.InitLocalRegistration( dataReceiver.currentRoom );
+        //Invoke(nameof(EndRegistry), maxRegistrationDuration);
+        buttonConfigHelper.MainLabelText = "Scanning";
+        scanningIndicatorMat.color = scanningColor;
+        activeModels = dataReceiver.HideModels();
     }
 }

@@ -12,6 +12,7 @@ using BIM2XRUnityPlugin;
 
 public class RegistrationManager
 {
+    public int roomSelected = -1;
     // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
     private float _regularGridSize = 0.1f;
     private List<Vector3> _targetPCD;
@@ -225,7 +226,8 @@ public class RegistrationManager
 
         //FilterRotatedResults(transform, maxRotationAngle);
         _selectedCandidate = FindBestFitness();
-
+        roomSelected = _selectedCandidate;
+        
         double[] transformICP = new double[16];
         double[] initICP = new double[16];
         PrepareForIcp(transform, transformICP, initICP);

@@ -8,6 +8,8 @@ using System.Threading.Tasks;
 
 public class RegAlgorithmStateManager : MonoBehaviour
 {
+    [HideInInspector]
+    public int roomSelected = -1;
     [SerializeField]
     private GameObject _meshesParent;
     private Vector3 _initMeshesPos;
@@ -77,6 +79,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
         // Compute transform matrix
         Debug.Log(_registrationManager.GetCandidateCount());
         Matrix4x4 transformMatrix = await Task.Run(() => _registrationManager.Registration());
+        roomSelected = _registrationManager.roomSelected;
 
         // Export registration result and time metrics
         _exportResults.ExportRegistrationResult(ref _registrationManager);

@@ -58,6 +58,9 @@ public class PhaseMaterials
 
 public class DataReceiver : MonoBehaviour
 {
+    [HideInInspector]
+    public int currentRoom;
+
     public LayerButtons layerButtons;
     public int serverPort = 8888;
     [HideInInspector]
@@ -82,6 +85,7 @@ public class DataReceiver : MonoBehaviour
 
     public void Start()
     {
+        currentRoom = -1;
         regAlgorithmStateManager.InitStateManager();
         StartListening();
     }
