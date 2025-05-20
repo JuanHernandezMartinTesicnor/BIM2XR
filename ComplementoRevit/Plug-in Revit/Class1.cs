@@ -12,6 +12,7 @@ using System.Linq;
 using System.Windows.Forms;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace Plug_in_Revit
 {
@@ -131,6 +132,47 @@ namespace Plug_in_Revit
             UIDocument uiDoc = commandData.Application.ActiveUIDocument;
             Document doc = uiDoc.Document;
 
+           // Obtener ruta de BIM2XR desde la variable estática
+            string bim2xrPath = Class1.bimFolderPath;
+
+            // Obtener el nombre del proyecto (sin extensión)
+            string projectName = Path.GetFileNameWithoutExtension(doc.Title);
+            string projectFolder = Path.Combine(bim2xrPath, "RevitData", projectName);
+
+            // Crear la carpeta del proyecto si no existe
+            if (!Directory.Exists(projectFolder))
+            {
+                Directory.CreateDirectory(projectFolder);
+            }
+
+            // Crear subcarpetas dentro del proyecto
+            string[] subFolders = { "CloserGLBToReality", "GLBFiles", "QRData", "RoomsData" };
+            foreach (string folder in subFolders)
+            {
+                string subFolderPath = Path.Combine(projectFolder, folder);
+                if (!Directory.Exists(subFolderPath))
+                {
+                    Directory.CreateDirectory(subFolderPath);
+                }
+            }
+
+            // Copiar archivos .bat desde BIM2XR
+            string[] batFiles = { "generateRoomData.bat", "LaunchServer.bat" };
+            foreach (string batFile in batFiles)
+            {
+                string sourcePath = Path.Combine(bim2xrPath, batFile);
+                string destinationPath = Path.Combine(projectFolder, batFile);
+
+                if (File.Exists(sourcePath))
+                {
+                    File.Copy(sourcePath, destinationPath, overwrite: true);
+                }
+                else
+                {
+                    TaskDialog.Show("Error", $"No se encontró el archivo: {batFile} en la ruta BIM2XR.");
+                }
+            }
+
             // Solicitar nombres de las fases
             string phase1Name = Interaction.InputBox("¿Cuál es la primera fase que quieres exportar?", "Primera Fase", "Fase 1");
             string phase2Name = Interaction.InputBox("¿Cuál es la segunda fase que quieres exportar?", "Segunda Fase", "Fase 2");
@@ -149,40 +191,84 @@ namespace Plug_in_Revit
                 }
             }
 
+            // Validar que el nombre introducido coincide con una de las fases proporcionadas
+            bool matchesInputPhases =
+                closestToReality.Equals(phase1Name, StringComparison.OrdinalIgnoreCase) ||
+                closestToReality.Equals(phase2Name, StringComparison.OrdinalIgnoreCase);
+
             if (!phaseExists)
             {
                 MessageBox.Show($"La vista 3D '{closestToReality}' no existe en el proyecto. Asegúrese de que el nombre es correcto.");
                 return Result.Failed;
             }
-
-            
-            // Definir la ruta del archivo
-            string qrCoordinatesFolder = Path.Combine(Class1.bimFolderPath, "QRdata");
-            string estudioFilePath = Path.Combine(qrCoordinatesFolder, "BIM2XR_Datos.txt");
-
-            if (!Directory.Exists(qrCoordinatesFolder))
+            else if (!matchesInputPhases)
             {
-                Directory.CreateDirectory(qrCoordinatesFolder);
+                MessageBox.Show($"La fase más cercana a la realidad ('{closestToReality}') no coincide con ninguna de las dos fases proporcionadas ('{phase1Name}' o '{phase2Name}').");
+                return Result.Failed;
             }
 
-            // Leer el contenido actual del archivo
-            List<string> lines = new List<string>();
-            if (File.Exists(estudioFilePath))
+
+            // Preguntar al usuario si quiere introducir la ubicación del QR
+            string respuestaQR = Microsoft.VisualBasic.Interaction.InputBox(
+                "¿Quieres introducir la ubicación del QR? (S/N)", "Ubicación QR", "S");
+
+            // Convertir a mayúsculas y eliminar espacios por si acaso
+            respuestaQR = respuestaQR.Trim().ToUpper();
+
+            // Declarar rutas al principio para que estén disponibles en ambos bloques
+            string qrDataFolder = Path.Combine(projectFolder, "QRData");
+            string qrDataFilePath = Path.Combine(qrDataFolder, "QRData.txt");
+
+            if (respuestaQR == "S")
             {
-                lines = File.ReadAllLines(estudioFilePath).ToList();
+                // Asegurarse de que existe la carpeta QRData
+                if (!Directory.Exists(qrDataFolder))
+                {
+                    Directory.CreateDirectory(qrDataFolder);
+                }
+
+                // Pedir los valores al usuario
+                string inputX = Microsoft.VisualBasic.Interaction.InputBox("Introduce la posición en X:", "Coordenada X", "0");
+                string inputY = Microsoft.VisualBasic.Interaction.InputBox("Introduce la posición en Y:", "Coordenada Y", "0");
+                string inputZ = Microsoft.VisualBasic.Interaction.InputBox("Introduce la altura (Z):", "Coordenada Z", "0");
+
+                string inputRotX = Microsoft.VisualBasic.Interaction.InputBox("Introduce la rotación en X (grados):", "Rotación X", "0");
+                string inputRotY = Microsoft.VisualBasic.Interaction.InputBox("Introduce la rotación en Y (grados):", "Rotación Y", "0");
+                string inputRotZ = Microsoft.VisualBasic.Interaction.InputBox("Introduce la rotación en Z (grados):", "Rotación Z", "0");
+
+                // Crear una lista con los datos
+                List<string> qrDataLines = new List<string>
+                    {
+                        inputX,
+                        inputY,
+                        inputZ,
+                        inputRotX,
+                        inputRotY,
+                        inputRotZ
+                    };
+
+                // Escribir (sobrescribir) el archivo con los datos
+                File.WriteAllLines(qrDataFilePath, qrDataLines);
+            }
+            else
+            {
+                // Si la carpeta o el archivo no existen, los crea y escribe 6 ceros
+                bool folderExists = Directory.Exists(qrDataFolder);
+                bool fileExists = File.Exists(qrDataFilePath);
+
+                if (!folderExists)
+                {
+                    Directory.CreateDirectory(qrDataFolder);
+                }
+
+                if (!fileExists)
+                {
+                    List<string> defaultData = Enumerable.Repeat("0", 6).ToList();
+                    File.WriteAllLines(qrDataFilePath, defaultData);
+                }
+                // Si ambos existen, no hace nada
             }
 
-            if (lines.Count == 0)
-            {
-                lines.Add("Texto fijo en la primera línea");
-            }
-
-            while (lines.Count < 7) lines.Add("");
-
-            lines[0] = closestToReality;
-            
-
-            File.WriteAllLines(estudioFilePath, lines);
 
             // Obtener las vistas 3D de las fases y exportarlas como FBX
             View3D phase1View = FindViewByName(doc, phase1Name);
@@ -195,7 +281,7 @@ namespace Plug_in_Revit
             }
 
             // Definir la ruta para los archivos FBX y asegurarse de que la carpeta exista
-            string fbxDirectoryPath = Path.Combine(Class1.bimFolderPath, "FBXFiles");
+            string fbxDirectoryPath = Path.Combine(projectFolder, "FBXFiles");
 
             // Asegurarse de que la carpeta "FBXFiles" exista
             if (!Directory.Exists(fbxDirectoryPath))
@@ -226,15 +312,74 @@ namespace Plug_in_Revit
             }
 
             // Convertir los archivos FBX a GLB
-            ConvertFBXToGLB(fbxFilePath1, fbxFilePath2);
+            ConvertFBXToGLB(fbxFilePath1, fbxFilePath2, projectFolder, closestToReality);
+
+            /*
+            // Esperar a que aparezca un archivo GLB actualizado en CloserGLBToReality
+            string closerGLBFolder = Path.Combine(projectFolder, "CloserGLBToReality");
+            
+            const int maxWaitTimeMs = 60000; // Máximo 60 segundos de espera
+            const int checkIntervalMs = 500; // Cada 0.5 segundos
+            int waitedMs = 0;
+            bool fileReady = false;
+
+            while (waitedMs < maxWaitTimeMs)
+            {
+                if (Directory.Exists(closerGLBFolder))
+                {
+                    var glbFiles = Directory.GetFiles(closerGLBFolder, "*.glb");
+
+                    foreach (var glbFile in glbFiles)
+                    {
+                        var lastWrite = File.GetLastWriteTime(glbFile);
+                        if ((DateTime.Now - lastWrite).TotalSeconds <= 10) // Cambia si necesitas más margen
+                        {
+                            fileReady = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (fileReady)
+                    break;
+
+                Thread.Sleep(checkIntervalMs);
+                waitedMs += checkIntervalMs;
+            }
+
+            if (!fileReady)
+            {
+                TaskDialog.Show("Error", "No se detectó ningún archivo .glb actualizado en CloserGLBToReality.");
+                return Result.Failed;
+            }
+
+            string generateRoomDataBat = Path.Combine(projectFolder, "generateRoomData.bat");
+
+            if (File.Exists(generateRoomDataBat))
+            {
+                var processInfo = new ProcessStartInfo
+                {
+                    FileName = generateRoomDataBat,
+                    UseShellExecute = true,  // Necesario para ejecutar .bat con extensión asociada
+                    CreateNoWindow = false    // Mostrar o no la ventana de consola 
+                };
+
+                using (var process = Process.Start(processInfo))
+                {
+                    process.WaitForExit(); // Espera a que termine el .bat
+                }
+
+            }
+            */
 
             // Iniciar el servidor TCP
-            StartTCPServer();
+            //StartTCPServer(projectFolder);
 
-            TaskDialog.Show("Exportación", "Fases exportadas, convertidas a GLB y servidor TCP iniciado.");
+            TaskDialog.Show("Exportación", "Fases exportadas y convertidas a GLB.");
 
             return Result.Succeeded;
         }
+        
 
         private View3D FindViewByName(Document doc, string viewName)
         {
@@ -244,19 +389,27 @@ namespace Plug_in_Revit
                 .FirstOrDefault(v => v.Name.Equals(viewName, StringComparison.OrdinalIgnoreCase));
         }
 
-        private async void ConvertFBXToGLB(string fbx1, string fbx2)
+        private async void ConvertFBXToGLB(string fbx1, string fbx2, string projectFolder, string closestToReality)
         {
-            // Ruta del script Python: ahora está en la subcarpeta "BIM2XR\ComplementoRevit"
+            // Ruta del script Python
             string scriptPath = Path.Combine(Class1.bimFolderPath, "ComplementoRevit", "convert_fbx_to_glb.py");
 
-            // Ruta para los archivos GLB, ahora se guardarán en la carpeta "BIM2XR\GLBFiles"
-            string glbFilePath1 = Path.Combine(Class1.bimFolderPath, "GLBFiles", $"{Path.GetFileNameWithoutExtension(fbx1)}.glb");
-            string glbFilePath2 = Path.Combine(Class1.bimFolderPath, "GLBFiles", $"{Path.GetFileNameWithoutExtension(fbx2)}.glb");
+            // Rutas de entrada FBX
+            string fbxFilePath1 = Path.Combine(projectFolder, "FBXFiles", Path.GetFileName(fbx1));
+            string fbxFilePath2 = Path.Combine(projectFolder, "FBXFiles", Path.GetFileName(fbx2));
 
-            // Ruta para los archivos FBX, ahora se toman de la carpeta "BIM2XR\FBXFiles"
-            string fbxFilePath1 = Path.Combine(Class1.bimFolderPath, "FBXFiles", Path.GetFileName(fbx1));
-            string fbxFilePath2 = Path.Combine(Class1.bimFolderPath, "FBXFiles", Path.GetFileName(fbx2));
+            // Asegurar que la carpeta GLBFiles exista
+            string glbDirectory = Path.Combine(projectFolder, "GLBFiles");
+            if (!Directory.Exists(glbDirectory))
+            {
+                Directory.CreateDirectory(glbDirectory);
+            }
 
+            // Rutas de salida GLB
+            string glbFilePath1 = Path.Combine(glbDirectory, $"{Path.GetFileNameWithoutExtension(fbx1)}.glb");
+            string glbFilePath2 = Path.Combine(glbDirectory, $"{Path.GetFileNameWithoutExtension(fbx2)}.glb");
+
+            // Ejecutar Blender con el script
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = Class1.blenderExecutablePath,
@@ -283,20 +436,64 @@ namespace Plug_in_Revit
                 if (process.ExitCode != 0)
                 {
                     TaskDialog.Show("Error", $"Error al convertir FBX a GLB:\n{error}");
+                    return;
+                }
+            }
+
+            // === Copiar el GLB correspondiente a la vista más cercana a la realidad ===
+            string sourceGLBToCopy = "";
+
+            string name1 = Path.GetFileNameWithoutExtension(fbx1);
+            string name2 = Path.GetFileNameWithoutExtension(fbx2);
+
+            if (name1.Equals(closestToReality, StringComparison.OrdinalIgnoreCase))
+            {
+                sourceGLBToCopy = glbFilePath1;
+            }
+            else if (name2.Equals(closestToReality, StringComparison.OrdinalIgnoreCase))
+            {
+                sourceGLBToCopy = glbFilePath2;
+            }
+
+            if (!string.IsNullOrEmpty(sourceGLBToCopy))
+            {
+                string closerGLBDirectory = Path.Combine(projectFolder, "CloserGLBToReality");
+                if (!Directory.Exists(closerGLBDirectory))
+                {
+                    Directory.CreateDirectory(closerGLBDirectory);
+                }
+
+                string destinationGLB = Path.Combine(closerGLBDirectory, $"{closestToReality}.glb");
+
+                try
+                {
+                    File.Copy(sourceGLBToCopy, destinationGLB, overwrite: true);
+                }
+                catch (Exception ex)
+                {
+                    TaskDialog.Show("Error", $"No se pudo copiar el archivo GLB más cercano a la realidad:\n{ex.Message}");
                 }
             }
         }
 
-        private void StartTCPServer()
+        private void StartTCPServer(string projectFolder)
         {
-            string serverExePath = Path.Combine(Class1.bimFolderPath, @"Servidor\ServidorPCJose\bin\Release\ServidorPCJose.exe");
-            if (File.Exists(serverExePath))
+            string launchBatPath = Path.Combine(projectFolder, "LaunchServer.bat");
+
+            if (File.Exists(launchBatPath))
             {
-                Process.Start(serverExePath);
+                var processInfo = new ProcessStartInfo
+                {
+                    FileName = launchBatPath,
+                    UseShellExecute = true,  // Necesario para ejecutar .bat
+                    CreateNoWindow = false   // Cambia a true si no quieres ver la ventana de consola
+                };
+
+                Process.Start(processInfo);
             }
             else
             {
-                TaskDialog.Show("Error", "No se encontró el servidor TCP.");
+                TaskDialog.Show("Error", "No se encontró LaunchServer.bat en la carpeta del proyecto.");
             }
         }
     }
