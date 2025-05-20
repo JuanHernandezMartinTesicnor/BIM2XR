@@ -223,7 +223,7 @@ public class RegistrationManager
         return Matrix4x4.identity;
 #endif
 
-        FilterRotatedResults(transform, maxRotationAngle);
+        //FilterRotatedResults(transform, maxRotationAngle);
         _selectedCandidate = FindBestFitness();
 
         double[] transformICP = new double[16];

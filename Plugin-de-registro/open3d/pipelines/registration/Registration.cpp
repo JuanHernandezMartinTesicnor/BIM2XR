@@ -25,7 +25,9 @@ static RegistrationResult GetRegistrationResultAndCorrespondences(
         const geometry::PointCloud &target,
         const geometry::KDTreeFlann &target_kdtree,
         double max_correspondence_distance,
-        const Eigen::Matrix4d &transformation) {
+        const Eigen::Matrix4d &transformation,
+        double maxRotationDeg = 20.0f )
+{
     RegistrationResult result(transformation);
     if (max_correspondence_distance <= 0.0) {
         return result;
@@ -66,6 +68,25 @@ static RegistrationResult GetRegistrationResultAndCorrespondences(
         size_t corres_number = result.correspondence_set_.size();
         result.fitness_ = (double)corres_number / (double)source.points_.size();
         result.inlier_rmse_ = std::sqrt(error2 / (double)corres_number);
+
+        // === FILTRO DE ROTACIÓN EN X Y Z ===
+        // Extraemos la submatriz 3x3 de rotación
+        Eigen::Matrix3d R = transformation.block<3, 3>(0, 0);
+        // Obtenemos ángulos de Euler (intrínsecos XYZ), en radianes
+        Eigen::Vector3d euler = R.eulerAngles(0, 1, 2);
+        // Convertimos a grados y normalizamos a [-180,180)
+        double rotX = euler[0] * 180.0 / M_PI;
+        double rotZ = euler[2] * 180.0 / M_PI;
+        if (rotX > 180.0) rotX -= 360.0;
+        if (rotZ > 180.0) rotZ -= 360.0;
+
+        // Si supera el umbral, anulamos el fitness
+        if (std::abs(rotX) > maxRotationDeg ||
+            std::abs(rotZ) > maxRotationDeg)
+        {
+            // opcionalmente: result.inlier_rmse_ = std::numeric_limits<double>::infinity();
+            result.fitness_ = 0.0;
+        }
     }
     return result;
 }
