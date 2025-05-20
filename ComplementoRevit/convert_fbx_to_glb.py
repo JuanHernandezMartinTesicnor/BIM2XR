@@ -12,20 +12,22 @@ def convert_fbx_to_glb(fbx_filepath, glb_filepath):
     bpy.ops.export_scene.gltf(filepath=glb_filepath, export_format='GLB')
 
 if __name__ == "__main__":
-    if len(sys.argv) < 5:
-        print("Usage: blender -b -P convert_fbx_to_glb.py -- <fbx_filepath_1> <glb_filepath_1> <fbx_filepath_2> <glb_filepath_2>")
-    else:
-        fbx_filepath_1 = sys.argv[-4]
-        glb_filepath_1 = sys.argv[-3]
-        fbx_filepath_2 = sys.argv[-2]
-        glb_filepath_2 = sys.argv[-1]
-        
-        # Convertir el primer archivo FBX a GLB
-        convert_fbx_to_glb(fbx_filepath_1, glb_filepath_1)
-        
-        # Limpiar la escena para el segundo archivo
-        bpy.ops.wm.read_factory_settings(use_empty=True)
-        
-        # Convertir el segundo archivo FBX a GLB
-        convert_fbx_to_glb(fbx_filepath_2, glb_filepath_2)
+    args = sys.argv
 
+    # Buscar el índice del "--"
+    try:
+        idx = args.index("--")
+        conversion_args = args[idx + 1:]  # Solo los argumentos después del --
+    except ValueError:
+        print("Error: No se encontró '--' en los argumentos.")
+        sys.exit(1)
+
+    if len(conversion_args) % 2 != 0:
+        print("Error: Debes proporcionar pares de argumentos <fbx_filepath> <glb_filepath>.")
+        sys.exit(1)
+
+    # Procesar cada par de fbx/glb
+    for i in range(0, len(conversion_args), 2):
+        fbx_filepath = conversion_args[i]
+        glb_filepath = conversion_args[i + 1]
+        convert_fbx_to_glb(fbx_filepath, glb_filepath)
