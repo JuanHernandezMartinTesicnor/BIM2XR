@@ -90,6 +90,8 @@ BIM2XRHoloLens/[Aa]ssets/[Ss]treamingAssets/aa/*
 SeparadorDeSalas/dependencies/*/
 Servidor/dependencies/*/
 ComplementoRevit/dependencies/*/
+Plugin-de-registro/dependencies/*/
+
 # User-specific files
 *.rsuser
 *.suo
@@ -104,6 +106,7 @@ ComplementoRevit/dependencies/*/
 SeparadorDeSalas/mono_crash.*
 Servidor/mono_crash.*
 ComplementoRevit/mono_crash.*
+Plugin-de-registro/mono_crash.*
 
 # Build results0
 SeparadorDeSalas/[Dd]ebug/
@@ -151,10 +154,26 @@ Servidor/[Oo]bj/
 Servidor/[Ll]og/
 Servidor/[Ll]ogs/
 
+Plugin-de-registro/[Dd]ebug/
+Plugin-de-registro/[Dd]ebugPublic/
+Plugin-de-registro/[Rr]elease/
+Plugin-de-registro/[Rr]eleases/
+Plugin-de-registro/x64/
+Plugin-de-registro/x86/
+Plugin-de-registro/[Ww][Ii][Nn]32/
+Plugin-de-registro/[Aa][Rr][Mm]/
+Plugin-de-registro/[Aa][Rr][Mm]64/
+Plugin-de-registro/bld/
+Plugin-de-registro/[Bb]in/
+Plugin-de-registro/[Oo]bj/
+Plugin-de-registro/[Ll]og/
+Plugin-de-registro/[Ll]ogs/
+
 # Visual Studio 2015/2017 cache/options directory
 SeparadorDeSalas/.vs/
 Servidor/.vs/
 ComplementoRevit/.vs/
+Plugin-de-registro/.vs/
 # Uncomment if you have tasks that create the project's static files in wwwroot
 #wwwroot/
 
@@ -162,6 +181,7 @@ ComplementoRevit/.vs/
 SeparadorDeSalas/Generated\ Files/
 Servidor/Generated\ Files/
 ComplementoRevit/Generated\ Files/
+Plugin-de-registro/Generated\ Files/
 
 # MSTest test Results
 SeparadorDeSalas/[Tt]est[Rr]esult*/
@@ -170,6 +190,8 @@ Servidor/[Tt]est[Rr]esult*/
 Servidor/[Bb]uild[Ll]og.*
 ComplementoRevit/[Tt]est[Rr]esult*/
 ComplementoRevit/[Bb]uild[Ll]og.*
+Plugin-de-registro/[Tt]est[Rr]esult*/
+Plugin-de-registro/[Bb]uild[Ll]og.*
 
 # NUnit
 *.VisualState.xml
@@ -179,6 +201,8 @@ Servidor/TestResult.xml
 Servidor/nunit-*.xml
 ComplementoRevit/TestResult.xml
 ComplementoRevit/nunit-*.xml
+Plugin-de-registro/TestResult.xml
+Plugin-de-registro/nunit-*.xml
 
 # Build Results of an ATL Project
 SeparadorDeSalas/[Dd]ebugPS/
@@ -190,11 +214,15 @@ Servidor/dlldata.c
 ComplementoRevit/[Dd]ebugPS/
 ComplementoRevit/[Rr]eleasePS/
 ComplementoRevit/dlldata.c
+Plugin-de-registro/[Dd]ebugPS/
+Plugin-de-registro/[Rr]eleasePS/
+Plugin-de-registro/dlldata.c
 
 # Benchmark Results
 SeparadorDeSalas/BenchmarkDotNet.Artifacts/
 Servidor/BenchmarkDotNet.Artifacts/
 ComplementoRevit/BenchmarkDotNet.Artifacts/
+Plugin-de-registro/BenchmarkDotNet.Artifacts/
 
 # .NET Core
 SeparadorDeSalas/project.lock.json
@@ -206,16 +234,21 @@ Servidor/artifacts/
 ComplementoRevit/project.lock.json
 ComplementoRevit/project.fragment.lock.json
 ComplementoRevit/artifacts/
+Plugin-de-registro/project.lock.json
+Plugin-de-registro/project.fragment.lock.json
+Plugin-de-registro/artifacts/
 
 # ASP.NET Scaffolding
 SeparadorDeSalas/ScaffoldingReadMe.txt
 Servidor/ScaffoldingReadMe.txt
 ComplementoRevit/ScaffoldingReadMe.txt
+Plugin-de-registro/ScaffoldingReadMe.txt
 
 # StyleCop
 SeparadorDeSalas/StyleCopReport.xml
 Servidor/StyleCopReport.xml
 ComplementoRevit/StyleCopReport.xml
+Plugin-de-registro/StyleCopReport.xml
 
 # Files built by Visual Studio
 *_i.c
@@ -225,6 +258,7 @@ ComplementoRevit/StyleCopReport.xml
 SeparadorDeSalas/*.meta
 Servidor/*.meta
 ComplementoRevit/*.meta
+Plugin-de-registro/*.meta
 *.obj
 *.iobj
 *.pch
@@ -250,6 +284,7 @@ ComplementoRevit/*.meta
 SeparadorDeSalas/builds
 Servidor/builds
 ComplementoRevit/builds
+Plugin-de-registro/builds
 *.pidb
 *.svclog
 *.scc
@@ -258,10 +293,12 @@ ComplementoRevit/builds
 SeparadorDeSalas/_Chutzpah*
 Servidor/_Chutzpah*
 ComplementoRevit/_Chutzpah*
+Plugin-de-registro/_Chutzpah*
 # Visual C++ cache files
 SeparadorDeSalas/ipch/
 Servidor/ipch/
 ComplementoRevit/ipch/
+Plugin-de-registro/ipch/
 *.aps
 *.ncb
 *.opendb
@@ -290,6 +327,7 @@ $tf/
 SeparadorDeSalas/_ReSharper*/
 Servidor/_ReSharper*/
 ComplementoRevit/_ReSharper*/
+Plugin-de-registro/_ReSharper*/
 *.[Rr]e[Ss]harper
 *.DotSettings.user
 
@@ -297,6 +335,7 @@ ComplementoRevit/_ReSharper*/
 SeparadorDeSalas/_TeamCity*
 Servidor/_TeamCity*
 ComplementoRevit/_TeamCity*
+Plugin-de-registro/_TeamCity*
 
 # DotCover is a Code Coverage Tool
 *.dotCover
@@ -307,6 +346,7 @@ SeparadorDeSalas/axoCover/*
 Servidor/axoCover/*
 Servidor/axoCover/settings.json
 ComplementoRevit/axoCover/*
+Plugin-de-registro/axoCover/*
 
 # Coverlet is a free, cross platform Code Coverage Tool
 SeparadorDeSalas/coverage*.json
@@ -318,6 +358,9 @@ Servidor/coverage*.info
 ComplementoRevit/coverage*.json
 ComplementoRevit/coverage*.xml
 ComplementoRevit/coverage*.info
+Plugin-de-registro/coverage*.json
+Plugin-de-registro/coverage*.xml
+Plugin-de-registro/coverage*.info
 
 # Visual Studio code coverage results
 *.coverage
@@ -333,22 +376,28 @@ Servidor/nCrunchTemp_*
 ComplementoRevit/_NCrunch_*
 ComplementoRevit/*crunch*.local.xml
 ComplementoRevit/nCrunchTemp_*
+Plugin-de-registro/_NCrunch_*
+Plugin-de-registro/*crunch*.local.xml
+Plugin-de-registro/nCrunchTemp_*
 
 # MightyMoose
 *.mm.*
 SeparadorDeSalas/AutoTest.Net/
 Servidor/AutoTest.Net/
 ComplementoRevit/AutoTest.Net/
+Plugin-de-registro/AutoTest.Net/
 
 # Web workbench (sass)
 SeparadorDeSalas/sass-cache/
 Servidor/sass-cache/
 ComplementoRevit/sass-cache/
+Plugin-de-registro/sass-cache/
 
 # Installshield output folder
 SeparadorDeSalas/[Ee]xpress/
 Servidor/[Ee]xpress/
 ComplementoRevit/[Ee]xpress/
+Plugin-de-registro/[Ee]xpress/
 
 # DocProject is a documentation generator add-in
 SeparadorDeSalas/DocProject/buildhelp/
@@ -378,10 +427,20 @@ ComplementoRevit/DocProject/Help/*.hhp
 ComplementoRevit/DocProject/Help/Html2
 ComplementoRevit/DocProject/Help/html
 
+Plugin-de-registro/DocProject/buildhelp/
+Plugin-de-registro/DocProject/Help/*.HxT
+Plugin-de-registro/DocProject/Help/*.HxC
+Plugin-de-registro/DocProject/Help/*.hhc
+Plugin-de-registro/DocProject/Help/*.hhk
+Plugin-de-registro/DocProject/Help/*.hhp
+Plugin-de-registro/DocProject/Help/Html2
+Plugin-de-registro/DocProject/Help/html
+
 # Click-Once directory
 SeparadorDeSalas/publish/
 Servidor/publish/
 ComplementoRevit/publish/
+Plugin-de-registro/publish/
 
 # Publish Web Output
 *.[Pp]ublish.xml
@@ -397,6 +456,7 @@ ComplementoRevit/publish/
 SeparadorDeSalas/PublishScripts/
 Servidor/PublishScripts/
 ComplementoRevit/PublishScripts/
+Plugin-de-registro/PublishScripts/
 
 # NuGet Packages
 *.nupkg
@@ -406,6 +466,7 @@ ComplementoRevit/PublishScripts/
 Servidor/**/[Pp]ackages/*
 SeparadorDeSalas/**/[Pp]ackages/*
 ComplementoRevit/**/[Pp]ackages/*
+Plugin-de-registro/**/[Pp]ackages/*
 # except build/, which is used as an MSBuild target.
 !**/[Pp]ackages/build/
 # Uncomment if necessary however generally it will be regenerated when needed
@@ -418,6 +479,7 @@ ComplementoRevit/**/[Pp]ackages/*
 SeparadorDeSalas/csx/
 Servidor/csx/
 ComplementoRevit/csx/
+Plugin-de-registro/csx/
 *.build.csdef
 
 # Microsoft Azure Emulator
@@ -427,6 +489,8 @@ Servidor/ecf/
 Servidor/rcf/
 ComplementoRevit/ecf/
 ComplementoRevit/rcf/
+Plugin-de-registro/ecf/
+Plugin-de-registro/rcf/
 
 # Windows Store app package directories and files
 SeparadorDeSalas/AppPackages/
@@ -441,6 +505,10 @@ ComplementoRevit/AppPackages/
 ComplementoRevit/BundleArtifacts/
 ComplementoRevit/Package.StoreAssociation.xml
 ComplementoRevit/_pkginfo.txt
+Plugin-de-registro/AppPackages/
+Plugin-de-registro/BundleArtifacts/
+Plugin-de-registro/Package.StoreAssociation.xml
+Plugin-de-registro/_pkginfo.txt
 *.appx
 *.appxbundle
 *.appxupload
@@ -455,6 +523,7 @@ ComplementoRevit/_pkginfo.txt
 SeparadorDeSalas/ClientBin/
 Servidor/ClientBin/
 ComplementoRevit/ClientBin/
+Plugin-de-registro/ClientBin/
 ~$*
 *~
 *.dbmdl
@@ -465,6 +534,7 @@ ComplementoRevit/ClientBin/
 SeparadorDeSalas/orleans.codegen.cs
 Servidor/orleans.codegen.cs
 ComplementoRevit/orleans.codegen.cs
+Plugin-de-registro/orleans.codegen.cs
 
 # Including strong name files can present a security risk
 # (https://github.com/github/gitignore/pull/2483#issue-259490424)
@@ -478,6 +548,7 @@ ComplementoRevit/orleans.codegen.cs
 SeparadorDeSalas/Generated_Code/
 Servidor/Generated_Code/
 ComplementoRevit/Generated_Code/
+Plugin-de-registro/Generated_Code/
 
 # Backup & report files from converting an old project file
 # to a newer Visual Studio version. Backup files are not needed,
@@ -497,6 +568,11 @@ ComplementoRevit/Backup*/
 ComplementoRevit/UpgradeLog*.XML
 ComplementoRevit/UpgradeLog*.htm
 ComplementoRevit/ServiceFabricBackup/
+Plugin-de-registro/_UpgradeReport_Files/
+Plugin-de-registro/Backup*/
+Plugin-de-registro/UpgradeLog*.XML
+Plugin-de-registro/UpgradeLog*.htm
+Plugin-de-registro/ServiceFabricBackup/
 *.rptproj.bak
 
 # SQL Server files
@@ -517,6 +593,7 @@ ComplementoRevit/ServiceFabricBackup/
 SeparadorDeSalas/FakesAssemblies/
 Servidor/FakesAssemblies/
 ComplementoRevit/FakesAssemblies/
+Plugin-de-registro/FakesAssemblies/
 
 # GhostDoc plugin setting file
 *.GhostDoc.xml
@@ -528,6 +605,8 @@ Servidor/ntvs_analysis.dat
 Servidor/node_modules/
 ComplementoRevit/ntvs_analysis.dat
 ComplementoRevit/node_modules/
+Plugin-de-registro/ntvs_analysis.dat
+Plugin-de-registro/node_modules/
 
 # Visual Studio 6 workspace options file
 *.opt
@@ -555,6 +634,7 @@ ComplementoRevit/node_modules/
 SeparadorDeSalas/_Pvt_Extensions
 Servidor/_Pvt_Extensions
 ComplementoRevit/_Pvt_Extensions
+Plugin-de-registro/_Pvt_Extensions
 
 # Paket dependency manager
 SeparadorDeSalas/paket/paket.exe
@@ -563,21 +643,26 @@ Servidor/paket/paket.exe
 Servidor/paket-files/
 ComplementoRevit/paket/paket.exe
 ComplementoRevit/paket-files/
+Plugin-de-registro/paket/paket.exe
+Plugin-de-registro/paket-files/
 
 # FAKE - F# Make
 SeparadorDeSalas/fake/
 Servidor/fake/
 ComplementoRevit/fake/
+Plugin-de-registro/fake/
 
 # CodeRush personal settings
 SeparadorDeSalas/cr/personal
 Servidor/cr/personal
 ComplementoRevit/cr/personal
+Plugin-de-registro/cr/personal
 
 # Python Tools for Visual Studio (PTVS)
 SeparadorDeSalas/__pycache__/
 Servidor/__pycache__/
 ComplementoRevit/__pycache__/
+Plugin-de-registro/__pycache__/
 *.pyc
 
 # Cake - Uncomment if you are using it
@@ -600,11 +685,13 @@ ComplementoRevit/__pycache__/
 SeparadorDeSalas/OpenCover/
 Servidor/OpenCover/
 ComplementoRevit/OpenCover/
+Plugin-de-registro/OpenCover/
 
 # Azure Stream Analytics local run output
 SeparadorDeSalas/ASALocalRun/
 Servidor/ASALocalRun/
 ComplementoRevit/ASALocalRun/
+Plugin-de-registro/ASALocalRun/
 
 # MSBuild Binary and Structured Log
 *.binlog
@@ -616,35 +703,43 @@ ComplementoRevit/ASALocalRun/
 SeparadorDeSalas/mfractor/
 Servidor/mfractor/
 ComplementoRevit/mfractor/
+Plugin-de-registro/mfractor/
 
 # Local History for Visual Studio
 SeparadorDeSalas/localhistory/
 Servidor/localhistory/
 ComplementoRevit/localhistory/
+Plugin-de-registro/localhistory/
 
 # Visual Studio History (VSHistory) files
 SeparadorDeSalas/vshistory/
 Servidor/vshistory/
 ComplementoRevit/vshistory/
+Plugin-de-registro/vshistory/
 
 # BeatPulse healthcheck temp database
 SeparadorDeSalas/healthchecksdb
 Servidor/healthchecksdb
 ComplementoRevit/healthchecksdb
+Plugin-de-registro/healthchecksdb
 
 # Backup folder for Package Reference Convert tool in Visual Studio 2017
 SeparadorDeSalas/MigrationBackup/
 Servidor/MigrationBackup/
 ComplementoRevit/MigrationBackup/
+Plugin-de-registro/MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 SeparadorDeSalas/ionide/
 Servidor/ionide/
 ComplementoRevit/ionide/
+Plugin-de-registro/ionide/
 
 # Fody - auto-generated XML schema
 SeparadorDeSalas/FodyWeavers.xsd
 ComplementoRevit/FodyWeavers.xsd
+Servidor/FodyWeavers.xsd
+Plugin-de-registro/FodyWeavers.xsd
 
 # VS Code files for those working on multiple tools
 SeparadorDeSalas/.vscode/*
@@ -665,12 +760,19 @@ ComplementoRevit/.vscode/tasks.json
 ComplementoRevit/.vscode/launch.json
 ComplementoRevit/.vscode/extensions.json
 
+Plugin-de-registro/.vscode/*
+Plugin-de-registro/.vscode/settings.json
+Plugin-de-registro/.vscode/tasks.json
+Plugin-de-registro/.vscode/launch.json
+Plugin-de-registro/.vscode/extensions.json
+
 *.code-workspace
 
 # Local History for Visual Studio Code
 SeparadorDeSalas/history/
 Servidor/history/
 ComplementoRevit/history/
+Plugin-de-registro/history/
 
 # Windows Installer files from build outputs
 *.cab
