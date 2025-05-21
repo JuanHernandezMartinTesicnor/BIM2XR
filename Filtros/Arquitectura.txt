@@ -1,4 +1,4 @@
-Aberturas de agujeros
+Aberturas de agujero
 Aparcamiento
 Barandillas
 Cubiertas
@@ -11,7 +11,7 @@ Montantes de muro cortina
 Muebles de obra
 Muros
 Paneles de muro cortina
-Pavimiento
+Pavimento
 Piezas
 Puertas
 Rampas
