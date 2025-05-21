@@ -2,17 +2,18 @@
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
+using Microsoft.VisualBasic;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Reflection;
-using System.Windows.Media.Imaging;
-using Microsoft.VisualBasic;
 using System.Linq;
-using System.Windows.Forms;
-using System.Threading.Tasks;
-using System.Collections.Generic;
+using System.Reflection;
 using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Forms;
+using System.Windows.Media.Imaging;
 
 namespace Plug_in_Revit
 {
@@ -132,7 +133,11 @@ namespace Plug_in_Revit
             UIDocument uiDoc = commandData.Application.ActiveUIDocument;
             Document doc = uiDoc.Document;
 
-           // Obtener ruta de BIM2XR desde la variable estática
+            // =============================
+            // CREAR ESTRUCTURAS DE CARPETAS
+            // =============================
+
+            // Obtener ruta de BIM2XR desde la variable estática
             string bim2xrPath = Class1.bimFolderPath;
 
             // Obtener el nombre del proyecto (sin extensión)
@@ -173,20 +178,26 @@ namespace Plug_in_Revit
                 }
             }
 
+            // ============================
+            // DEFINIR VISTAS 3D A EXPORTAR
+            // ============================
+
             // 1. Solicitar nombres de vistas 3D dinámicamente
             List<View3D> selectedViews = new List<View3D>();
 
             while (true)
             {
                 string input = Interaction.InputBox(
-                    "Introduce el nombre de una vista 3D (o escribe 'c' para cancelar):",
+                    "Introduce el nombre de una vista 3D.Pulsa ACEPTAR cuando estén todas introducidas",
                     "Seleccionar vistas");
 
+                // Si se pulsa Cancelar (devuelve cadena vacía), salir del bucle
+                if (input == "")
+                    break;
+
+                // Si se pulsa Aceptar pero sin escribir nada, volver a pedir
                 if (string.IsNullOrWhiteSpace(input))
                     continue;
-
-                if (input.ToLower() == "c")
-                    break;
 
                 View3D view = new FilteredElementCollector(doc)
                     .OfClass(typeof(View3D))
@@ -231,6 +242,481 @@ namespace Plug_in_Revit
                 return Result.Failed;
             }
 
+            View3D vistaRealidad = selectedViews.FirstOrDefault(v => v.Name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase));
+
+            // =====================
+            // COPIA Y FILTRO "_Arq"
+            // =====================
+
+            // Copiar las vistas 3D con sufijo "_Arq"
+            List<View3D> copiedViews = new List<View3D>();
+
+            using (Transaction txCopy = new Transaction(doc, "Copiar vistas 3D con sufijo _Arq"))
+            {
+                txCopy.Start();
+
+                foreach (var originalView in selectedViews)
+                {
+                    string newViewName = originalView.Name + "_Arq";
+                    bool viewExists = new FilteredElementCollector(doc)
+                        .OfClass(typeof(View3D))
+                        .Cast<View3D>()
+                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
+
+                    if (viewExists)
+                    {
+                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
+                        continue;
+                    }
+
+                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
+
+                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
+                    {
+                        View3D newView = doc.GetElement(newViewId) as View3D;
+                        if (newView != null)
+                        {
+                            newView.Name = newViewName;
+                            copiedViews.Add(newView);
+                        }
+                    }
+                }
+
+                txCopy.Commit();
+            }
+
+
+
+            // Construimos la ruta al archivo de filtros
+            string filtrosFolder = Path.Combine(bim2xrPath, "Filtros");
+            string arquitecturaFilePath = Path.Combine(filtrosFolder, "Arquitectura.txt");
+
+            // 1. Leer las categorías permitidas desde el archivo
+            HashSet<string> categoriasPermitidas = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (File.Exists(arquitecturaFilePath))
+            {
+                foreach (string line in File.ReadAllLines(arquitecturaFilePath))
+                {
+                    string categoria = line.Trim();
+                    if (!string.IsNullOrEmpty(categoria))
+                        categoriasPermitidas.Add(categoria);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No se encontró el archivo {arquitecturaFilePath}");
+                return Result.Failed;
+            }
+
+            // 2. Aplicar el filtro a cada vista copiada
+            using (Transaction txFilter = new Transaction(doc, "Aplicar filtro categorías"))
+            {
+                txFilter.Start();
+
+                foreach (View3D view in copiedViews)
+                {
+                    // Ocultar todas las categorías de modelo que puedan ser ocultadas
+                    Categories allCategories = doc.Settings.Categories;
+                    foreach (Category cat in allCategories)
+                    {
+                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, true);
+                        }
+                    }
+
+                    // Mostrar solo las categorías indicadas en el archivo Arquitectura.txt
+                    foreach (string categoriaNombre in categoriasPermitidas)
+                    {
+                        Category cat = allCategories.get_Item(categoriaNombre);
+                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, false);
+                        }
+                    }
+                }
+
+                txFilter.Commit();
+            }
+
+
+            // =====================
+            // COPIA Y FILTRO "_Est"
+            // =====================
+
+            // Copiar las vistas 3D con sufijo "_Est"
+            List<View3D> copiedViewsEst = new List<View3D>();
+
+            using (Transaction txCopyEst = new Transaction(doc, "Copiar vistas 3D con sufijo _Est"))
+            {
+                txCopyEst.Start();
+
+                foreach (var originalView in selectedViews)
+                {
+                    string newViewName = originalView.Name + "_Est";
+                    bool viewExists = new FilteredElementCollector(doc)
+                        .OfClass(typeof(View3D))
+                        .Cast<View3D>()
+                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
+
+                    if (viewExists)
+                    {
+                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
+                        continue;
+                    }
+
+                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
+
+                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
+                    {
+                        View3D newView = doc.GetElement(newViewId) as View3D;
+                        if (newView != null)
+                        {
+                            newView.Name = newViewName;
+                            copiedViewsEst.Add(newView);
+                        }
+                    }
+                }
+
+                txCopyEst.Commit();
+            }
+
+            // Ruta al archivo de filtros Estructura.txt
+            string estructuraFilePath = Path.Combine(filtrosFolder, "Estructura.txt");
+
+            // Leer las categorías permitidas para estructura
+            HashSet<string> categoriasEstructura = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (File.Exists(estructuraFilePath))
+            {
+                foreach (string line in File.ReadAllLines(estructuraFilePath))
+                {
+                    string categoria = line.Trim();
+                    if (!string.IsNullOrEmpty(categoria))
+                        categoriasEstructura.Add(categoria);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No se encontró el archivo {estructuraFilePath}");
+                return Result.Failed;
+            }
+
+            // Aplicar el filtro a las vistas copiadas con sufijo _Est
+            using (Transaction txFilterEst = new Transaction(doc, "Aplicar filtro categorías estructura"))
+            {
+                txFilterEst.Start();
+
+                foreach (View3D view in copiedViewsEst)
+                {
+                    // Ocultar todas las categorías de modelo
+                    Categories allCategories = doc.Settings.Categories;
+                    foreach (Category cat in allCategories)
+                    {
+                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, true);
+                        }
+                    }
+
+                    // Mostrar solo las categorías indicadas en Estructura.txt
+                    foreach (string categoriaNombre in categoriasEstructura)
+                    {
+                        Category cat = allCategories.get_Item(categoriaNombre);
+                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, false);
+                        }
+                    }
+                }
+
+                txFilterEst.Commit();
+            }
+
+            // =====================
+            // COPIA Y FILTRO "_MEP"
+            // =====================
+
+            // Copiar las vistas 3D con sufijo "_MEP"
+            List<View3D> copiedViewsMEP = new List<View3D>();
+
+            using (Transaction txCopyMEP = new Transaction(doc, "Copiar vistas 3D con sufijo _MEP"))
+            {
+                txCopyMEP.Start();
+
+                foreach (var originalView in selectedViews)
+                {
+                    string newViewName = originalView.Name + "_MEP";
+                    bool viewExists = new FilteredElementCollector(doc)
+                        .OfClass(typeof(View3D))
+                        .Cast<View3D>()
+                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
+
+                    if (viewExists)
+                    {
+                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
+                        continue;
+                    }
+
+                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
+
+                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
+                    {
+                        View3D newView = doc.GetElement(newViewId) as View3D;
+                        if (newView != null)
+                        {
+                            newView.Name = newViewName;
+                            copiedViewsMEP.Add(newView);
+                        }
+                    }
+                }
+
+                txCopyMEP.Commit();
+            }
+
+            // Ruta al archivo de filtros MEP.txt
+            string MEPFilePath = Path.Combine(filtrosFolder, "MEP.txt");
+
+            // Leer las categorías permitidas para MEP
+            HashSet<string> categoriasMEP = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (File.Exists(MEPFilePath))
+            {
+                foreach (string line in File.ReadAllLines(MEPFilePath))
+                {
+                    string categoria = line.Trim();
+                    if (!string.IsNullOrEmpty(categoria))
+                        categoriasMEP.Add(categoria);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No se encontró el archivo {MEPFilePath}");
+                return Result.Failed;
+            }
+
+            // Aplicar el filtro a las vistas copiadas con sufijo _MEP
+            using (Transaction txFilterMEP = new Transaction(doc, "Aplicar filtro categorías MEP"))
+            {
+                txFilterMEP.Start();
+
+                foreach (View3D view in copiedViewsMEP)
+                {
+                    // Ocultar todas las categorías de modelo
+                    Categories allCategories = doc.Settings.Categories;
+                    foreach (Category cat in allCategories)
+                    {
+                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, true);
+                        }
+                    }
+
+                    // Mostrar solo las categorías indicadas en MEP.txt
+                    foreach (string categoriaNombre in categoriasMEP)
+                    {
+                        Category cat = allCategories.get_Item(categoriaNombre);
+                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, false);
+                        }
+                    }
+                }
+
+                txFilterMEP.Commit();
+            }
+
+            // =====================
+            // COPIA Y FILTRO "_Coord"
+            // =====================
+
+            // Copiar las vistas 3D con sufijo "_Coord"
+            List<View3D> copiedViewsCoord = new List<View3D>();
+
+            using (Transaction txCopyCoord = new Transaction(doc, "Copiar vistas 3D con sufijo _Coord"))
+            {
+                txCopyCoord.Start();
+
+                foreach (var originalView in selectedViews)
+                {
+                    string newViewName = originalView.Name + "_Coord";
+                    bool viewExists = new FilteredElementCollector(doc)
+                        .OfClass(typeof(View3D))
+                        .Cast<View3D>()
+                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
+
+                    if (viewExists)
+                    {
+                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
+                        continue;
+                    }
+
+                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
+
+                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
+                    {
+                        View3D newView = doc.GetElement(newViewId) as View3D;
+                        if (newView != null)
+                        {
+                            newView.Name = newViewName;
+                            copiedViewsCoord.Add(newView);
+                        }
+                    }
+                }
+
+                txCopyCoord.Commit();
+            }
+
+            // Ruta al archivo de filtros Coordinacion.txt
+            string coordFilePath = Path.Combine(filtrosFolder, "Coordinacion.txt");
+
+            // Leer las categorías permitidas para Coordinación
+            HashSet<string> categoriasCoord = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (File.Exists(coordFilePath))
+            {
+                foreach (string line in File.ReadAllLines(coordFilePath))
+                {
+                    string categoria = line.Trim();
+                    if (!string.IsNullOrEmpty(categoria))
+                        categoriasCoord.Add(categoria);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No se encontró el archivo {coordFilePath}");
+                return Result.Failed;
+            }
+
+            // Aplicar el filtro a las vistas copiadas con sufijo _Coord
+            using (Transaction txFilterCoord = new Transaction(doc, "Aplicar filtro categorías Coordinación"))
+            {
+                txFilterCoord.Start();
+
+                foreach (View3D view in copiedViewsCoord)
+                {
+                    // Ocultar todas las categorías de modelo
+                    Categories allCategories = doc.Settings.Categories;
+                    foreach (Category cat in allCategories)
+                    {
+                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, true);
+                        }
+                    }
+
+                    // Mostrar solo las categorías indicadas en Coordinacion.txt
+                    foreach (string categoriaNombre in categoriasCoord)
+                    {
+                        Category cat = allCategories.get_Item(categoriaNombre);
+                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, false);
+                        }
+                    }
+                }
+
+                txFilterCoord.Commit();
+            }
+
+
+            // =====================
+            // COPIA Y FILTRO "_Obra"
+            // =====================
+
+            // Copiar las vistas 3D con sufijo "_Obra"
+            List<View3D> copiedViewsObra = new List<View3D>();
+
+            using (Transaction txCopyObra = new Transaction(doc, "Copiar vistas 3D con sufijo _Obra"))
+            {
+                txCopyObra.Start();
+
+                foreach (var originalView in selectedViews)
+                {
+                    string newViewName = originalView.Name + "_Obra";
+                    bool viewExists = new FilteredElementCollector(doc)
+                        .OfClass(typeof(View3D))
+                        .Cast<View3D>()
+                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
+
+                    if (viewExists)
+                    {
+                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
+                        continue;
+                    }
+
+                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
+
+                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
+                    {
+                        View3D newView = doc.GetElement(newViewId) as View3D;
+                        if (newView != null)
+                        {
+                            newView.Name = newViewName;
+                            copiedViewsObra.Add(newView);
+                        }
+                    }
+                }
+
+                txCopyObra.Commit();
+            }
+
+            // Ruta al archivo de filtros Obra_Civil.txt
+            string obraFilePath = Path.Combine(filtrosFolder, "Obra_Civil.txt");
+
+            // Leer las categorías permitidas para Obra Civil
+            HashSet<string> categoriasObra = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (File.Exists(obraFilePath))
+            {
+                foreach (string line in File.ReadAllLines(obraFilePath))
+                {
+                    string categoria = line.Trim();
+                    if (!string.IsNullOrEmpty(categoria))
+                        categoriasObra.Add(categoria);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No se encontró el archivo {obraFilePath}");
+                return Result.Failed;
+            }
+
+            // Aplicar el filtro a las vistas copiadas con sufijo _Obra
+            using (Transaction txFilterObra = new Transaction(doc, "Aplicar filtro categorías Obra Civil"))
+            {
+                txFilterObra.Start();
+
+                foreach (View3D view in copiedViewsObra)
+                {
+                    // Ocultar todas las categorías de modelo
+                    Categories allCategories = doc.Settings.Categories;
+                    foreach (Category cat in allCategories)
+                    {
+                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, true);
+                        }
+                    }
+
+                    // Mostrar solo las categorías indicadas en Obra_Civil.txt
+                    foreach (string categoriaNombre in categoriasObra)
+                    {
+                        Category cat = allCategories.get_Item(categoriaNombre);
+                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, false);
+                        }
+                    }
+                }
+
+                txFilterObra.Commit();
+            }
+
+            // =====================
+            // COORDENADAS QR
+            // =====================
 
             // Preguntar al usuario si quiere introducir la ubicación del QR
             string respuestaQR = Microsoft.VisualBasic.Interaction.InputBox(
@@ -294,6 +780,10 @@ namespace Plug_in_Revit
             }
 
 
+            // ============
+            // GENERAR FBX
+            // ============
+
             // 1. Crear carpeta de destino
             string fbxDirectoryPath = Path.Combine(projectFolder, "FBXFiles");
 
@@ -301,63 +791,143 @@ namespace Plug_in_Revit
             {
                 Directory.CreateDirectory(fbxDirectoryPath);
             }
+            else
+            {
+                // Si ya existe, eliminar todos los archivos dentro
+                string[] existingFiles = Directory.GetFiles(fbxDirectoryPath);
+                foreach (string file in existingFiles)
+                {
+                    try
+                    {
+                        File.Delete(file);
+                    }
+                    catch (Exception ex)
+                    {
+                        TaskDialog.Show("Error", $"No se pudo eliminar el archivo {file}:\n{ex.Message}");
+                    }
+                }
+            }
 
-            // 2. Preparar las rutas de archivos y exportar
+            // Declarar lista para almacenar rutas FBX
             List<string> fbxFilePaths = new List<string>();
 
+            // Aquí exportas las vistas copias y la vista "realidad"
             using (Transaction tx = new Transaction(doc, "Exportar Vistas a FBX"))
             {
                 tx.Start();
 
                 FBXExportOptions exportOptions = new FBXExportOptions();
 
-                foreach (View3D view in selectedViews)
-                {
-                    string fbxFilePath = Path.Combine(fbxDirectoryPath, $"{view.Name}.fbx");
-                    ViewSet viewSet = new ViewSet();
-                    viewSet.Insert(view);
+                // Añadir todas las listas de vistas copiadas, incluida Obra y Coordinación
+                List<List<View3D>> allCopiedViews = new List<List<View3D>>
+                    {
+                        copiedViews,        // General
+                        copiedViewsEst,     // Estructura
+                        copiedViewsMEP,     // Instalaciones
+                        copiedViewsCoord,   // Coordinación
+                        copiedViewsObra     // Obra Civil
+                    };
 
-                    doc.Export(fbxDirectoryPath, $"{view.Name}.fbx", viewSet, exportOptions);
-                    fbxFilePaths.Add(fbxFilePath);
+                foreach (var viewGroup in allCopiedViews)
+                {
+                    foreach (View3D view in viewGroup)
+                    {
+                        string fileName = view.Name;
+                        string fbxFilePath = Path.Combine(fbxDirectoryPath, fileName + ".fbx");
+                        ViewSet viewSet = new ViewSet();
+                        viewSet.Insert(view);
+
+                        doc.Export(fbxDirectoryPath, fileName, viewSet, exportOptions);
+                        fbxFilePaths.Add(fbxFilePath);
+                    }
+                }
+
+                // Exportar la vista 3D más cercana a la realidad
+                if (vistaRealidad != null)
+                {
+                    string fbxFilePathRealidad = Path.Combine(fbxDirectoryPath, $"{vistaRealidad.Name}.fbx");
+                    ViewSet viewSetRealidad = new ViewSet();
+                    viewSetRealidad.Insert(vistaRealidad);
+
+                    doc.Export(fbxDirectoryPath, $"{vistaRealidad.Name}.fbx", viewSetRealidad, exportOptions);
+                    fbxFilePaths.Add(fbxFilePathRealidad);
+                }
+                else
+                {
+                    MessageBox.Show("No se ha definido la vista más cercana a la realidad (vistaRealidad).");
                 }
 
                 tx.Commit();
             }
 
             // 3. Convertir todos los FBX a GLB
-            ConvertFBXListToGLB(fbxFilePaths, projectFolder, closestToReality);
+            ConvertFBXListToGLB(doc, fbxFilePaths, projectFolder, closestToReality);
 
-            
+            // 4. Eliminar vistas copiadas
+            DeleteCopiedViews(doc, new List<List<View3D>> { copiedViews, copiedViewsEst, copiedViewsMEP, copiedViewsCoord, copiedViewsObra });
+
             TaskDialog.Show("Exportación", "Fases exportadas y convertidas a GLB.");
 
             return Result.Succeeded;
         }
-        
 
-        private async void ConvertFBXListToGLB(List<string> fbxPaths, string projectFolder, string closestToReality)
+
+        // =====================
+        // PASAR DE FBX A GLB
+        // =====================
+        List<View3D> copiedViews = new List<View3D>(); // Llenar con las vistas reales
+        List<View3D> copiedViewsEst = new List<View3D>();
+        List<View3D> copiedViewsMEP = new List<View3D>();
+        List<View3D> copiedViewsCoord = new List<View3D>();
+        List<View3D> copiedViewsObra = new List<View3D>();
+        private async void ConvertFBXListToGLB(Document doc, List<string> fbxPaths, string projectFolder, string closestToReality)
         {
             // Ruta del script Python
             string scriptPath = Path.Combine(Class1.bimFolderPath, "ComplementoRevit", "convert_fbx_to_glb.py");
 
-            // Crear carpeta de salida GLB si no existe
+            // Carpetas de salida GLB
             string glbDirectory = Path.Combine(projectFolder, "GLBFiles");
-            if (!Directory.Exists(glbDirectory))
+            string closerGLBDirectory = Path.Combine(projectFolder, "CloserGLBToReality");
+
+            // Asegurar que las carpetas están vacías y listas para usarse
+            EnsureCleanDirectory(glbDirectory);
+            EnsureCleanDirectory(closerGLBDirectory);
+
+            // Función auxiliar para limpiar o crear la carpeta
+            void EnsureCleanDirectory(string path)
             {
-                Directory.CreateDirectory(glbDirectory);
+                if (Directory.Exists(path))
+                {
+                    // Eliminar todos los archivos
+                    foreach (var file in Directory.GetFiles(path))
+                    {
+                        File.Delete(file);
+                    }
+
+                    // Eliminar todas las subcarpetas
+                    foreach (var dir in Directory.GetDirectories(path))
+                    {
+                        Directory.Delete(dir, true); // true = elimina recursivamente
+                    }
+                }
+                else
+                {
+                    Directory.CreateDirectory(path);
+                }
             }
 
-            // Crear la lista de argumentos para Blender
+            // Crear argumentos para Blender
             List<string> arguments = new List<string> { "-b", "-P", $"\"{scriptPath}\"", "--" };
-
-            // Diccionario para vincular FBX -> GLB
             Dictionary<string, string> fbxToGlb = new Dictionary<string, string>();
 
             foreach (string fbxPath in fbxPaths)
             {
                 string fbxName = Path.GetFileNameWithoutExtension(fbxPath);
-                string glbPath = Path.Combine(glbDirectory, $"{fbxName}.glb");
-                fbxToGlb[fbxPath] = glbPath;
+                string glbPath = fbxName.Equals(closestToReality, StringComparison.OrdinalIgnoreCase)
+                    ? Path.Combine(closerGLBDirectory, $"{fbxName}.glb")
+                    : Path.Combine(glbDirectory, $"{fbxName}.glb");
 
+                fbxToGlb[fbxPath] = glbPath;
                 arguments.Add($"\"{fbxPath}\"");
                 arguments.Add($"\"{glbPath}\"");
             }
@@ -391,39 +961,37 @@ namespace Plug_in_Revit
                     TaskDialog.Show("Error", $"Error al convertir FBX a GLB:\n{error}");
                     return;
                 }
-            }
+            }                        
+        }
 
-            // === Copiar el GLB correspondiente a la vista más cercana a la realidad ===
-            string sourceGLBToCopy = null;
-
-            foreach (var kvp in fbxToGlb)
+        // ==============================
+        // BORRAR COPIAS DE LAS VISTAS 3D
+        // ==============================
+        private void DeleteCopiedViews(Document doc, List<List<View3D>> viewGroups)
+        {
+            using (Transaction txDelete = new Transaction(doc, "Eliminar vistas copiadas"))
             {
-                string name = Path.GetFileNameWithoutExtension(kvp.Key);
-                if (name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase))
-                {
-                    sourceGLBToCopy = kvp.Value;
-                    break;
-                }
-            }
+                txDelete.Start();
 
-            if (!string.IsNullOrEmpty(sourceGLBToCopy))
-            {
-                string closerGLBDirectory = Path.Combine(projectFolder, "CloserGLBToReality");
-                if (!Directory.Exists(closerGLBDirectory))
+                foreach (var viewList in viewGroups)
                 {
-                    Directory.CreateDirectory(closerGLBDirectory);
+                    foreach (View3D view in viewList)
+                    {
+                        try
+                        {
+                            if (view != null && !view.IsTemplate)
+                            {
+                                doc.Delete(view.Id);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            TaskDialog.Show("Advertencia", $"No se pudo eliminar la vista '{view.Name}':\n{ex.Message}");
+                        }
+                    }
                 }
 
-                string destinationGLB = Path.Combine(closerGLBDirectory, $"{closestToReality}.glb");
-
-                try
-                {
-                    File.Copy(sourceGLBToCopy, destinationGLB, overwrite: true);
-                }
-                catch (Exception ex)
-                {
-                    TaskDialog.Show("Error", $"No se pudo copiar el archivo GLB más cercano a la realidad:\n{ex.Message}");
-                }
+                txDelete.Commit();
             }
         }
     }
