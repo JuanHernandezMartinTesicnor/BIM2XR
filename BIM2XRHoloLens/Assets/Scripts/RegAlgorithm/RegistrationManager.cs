@@ -235,6 +235,33 @@ public class RegistrationManager
         return BuildFinalMatrix(initICP, transformICP, regWatch);
     }
 
+    public Matrix4x4 LocalRegistration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9, float maxRotationAngle = 20.0f)
+    {
+        var regWatch = System.Diagnostics.Stopwatch.StartNew();
+
+        // Update target pcd in the plugin side
+        UpdateTargetPCD();
+
+        double[] transform = new double[16 * _candidateCount];
+        _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
+
+#if ENABLE_WINMD_SUPPORT
+                _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);
+#else
+        return Matrix4x4.identity;
+#endif
+
+        //FilterRotatedResults(transform, maxRotationAngle);
+        _selectedCandidate = FindBestFitness();
+        roomSelected = _selectedCandidate;
+        
+        double[] transformICP = new double[16];
+        double[] initICP = new double[16];
+        PrepareForIcp(transform, transformICP, initICP);
+
+        return BuildFinalMatrix(initICP, transformICP, regWatch);
+    }
+
 
     private void PrepareForIcp(double[] transform, double[] transformICP, double[] initICP)
     {

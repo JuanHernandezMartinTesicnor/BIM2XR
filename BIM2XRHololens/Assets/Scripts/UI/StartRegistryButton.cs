@@ -5,7 +5,8 @@ using Microsoft.MixedReality.Toolkit.UI;
 
 public class StartRegistryButton : MonoBehaviour
 {
-    public ButtonsManager buttonsManager;
+    public GameObject localRegButton;
+    public GameObject fullRegButton;
     public DataReceiver dataReceiver;
     public RegAlgorithmStateManager regAlgorythm; // Asigna aqu� tu RegAlgorythm
     public float maxRegistrationDuration = 60.0f;
@@ -13,8 +14,10 @@ public class StartRegistryButton : MonoBehaviour
     public Color scanningColor = Color.red;
     public Color registrationColor = Color.yellow;
 
-    private bool isScanning = false;
-    private bool isRegistrating = false;
+    [HideInInspector]
+    public bool isScanning = false;
+    [HideInInspector]
+    public bool isRegistrating = false;
     private ButtonConfigHelper buttonConfigHelper;
     private Material scanningIndicatorMat;
     private List<GameObject> activeModels = new List<GameObject>();
@@ -27,14 +30,6 @@ public class StartRegistryButton : MonoBehaviour
 
     public void StartRegistry()
     {
-        if (isRegistrating) return;
-
-        if (isScanning)
-        {
-            EndRegistry();
-            return;
-        }
-
         isScanning = true;
         scanningIndicator.SetActive(true);
         regAlgorythm.InitRegistration();
@@ -44,18 +39,19 @@ public class StartRegistryButton : MonoBehaviour
         activeModels = dataReceiver.HideModels();
     }
 
-    public async void EndRegistry()
+    public async void EndRegistry( bool islocal )
     {
         scanningIndicatorMat.color = registrationColor;
         buttonConfigHelper.MainLabelText = "Registrating";
         isRegistrating = true;
-        await regAlgorythm.StartRegistration();
+        await regAlgorythm.StartRegistration( islocal );
         dataReceiver.currentRoom = regAlgorythm.roomSelected;
         scanningIndicator.SetActive(false);
         buttonConfigHelper.MainLabelText = "Auto";
         isScanning = false;
         isRegistrating = false;
-        buttonsManager.roomChoosed = true;
+        localRegButton.SetActive(true);
+        fullRegButton.SetActive(true);
 
         if (activeModels.Count == 0)
         {
@@ -68,25 +64,5 @@ public class StartRegistryButton : MonoBehaviour
 
     }
 
-    public void StartLocalRegistry()
-    {
-        return;
-        
-        if (isRegistrating) return;
 
-        if (isScanning)
-        {
-            EndRegistry();
-            return;
-        }
-
-        isScanning = true;
-        scanningIndicator.SetActive(true);
-        //regAlgorythm.InitRegistration();
-        //regAlgorythm.InitLocalRegistration( dataReceiver.currentRoom );
-        //Invoke(nameof(EndRegistry), maxRegistrationDuration);
-        buttonConfigHelper.MainLabelText = "Scanning";
-        scanningIndicatorMat.color = scanningColor;
-        activeModels = dataReceiver.HideModels();
-    }
 }

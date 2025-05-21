@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class ButtonsManager : MonoBehaviour
 {
+    public GameObject LocalRegistryButton;
     public GameObject buttonsParent;
     public List<GameObject> buttons;
     public List<bool> toBeDeactivatedUntilRoomChoosed;
@@ -16,14 +17,19 @@ public class ButtonsManager : MonoBehaviour
 
     private bool buttonHiglighted = false;
     private float originalYPos = 0.0f;
+    private float originalRegYPos = 0.0f;
     private bool dataReceived = false;
     [HideInInspector]
     public bool roomChoosed;
+    private bool localRegButtonActive;
 
     public void Awake()
     {
+        originalRegYPos = LocalRegistryButton.transform.localPosition.y;
         originalYPos = buttons[0].transform.localPosition.y;
         DeactivateButtons();
+        HiglightButton(LocalRegistryButton, false);
+        localRegButtonActive = false;
     }
 
     public void ToggleButtons()
@@ -53,6 +59,7 @@ public class ButtonsManager : MonoBehaviour
 
     public void ChooseButton(GameObject chosenButton)
     {
+        CheckHiglightLocalRegBut();
         SlideButtons(chosenButton);
 
         foreach (GameObject btn in buttons)
@@ -148,7 +155,27 @@ public class ButtonsManager : MonoBehaviour
         int toHiglithAsInt = highlight ? 0 : 1;
         btnPos.y = originalYPos - yOffset * toHiglithAsInt;
         btnPos.z = zOffset * toHiglithAsInt;
-        btn.transform.DOLocalRotate(new Vector3(-xRotation*toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
+        btn.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
         btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
+    }
+
+    public void HiglightRegButton(GameObject btn, bool highlight = true)
+    {
+        Vector3 btnPos = btn.transform.localPosition;
+        btn.GetComponent<BoxCollider>().enabled = highlight;
+        int toHiglithAsInt = highlight ? 0 : 1;
+        btnPos.y = originalRegYPos - yOffset * toHiglithAsInt;
+        btnPos.z = zOffset * toHiglithAsInt;
+        btn.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
+        btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
+    }
+
+    public void CheckHiglightLocalRegBut()
+    {
+        if (roomChoosed && !localRegButtonActive)
+        {
+            localRegButtonActive = true;
+            HiglightRegButton(LocalRegistryButton, true);
+        }
     }
 }

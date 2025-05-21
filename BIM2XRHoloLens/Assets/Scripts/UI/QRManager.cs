@@ -18,7 +18,7 @@ public class QRManager : MonoBehaviour
 
         UI.SetActive(false);
         activeModels = model.HideModels();
-        holoCamera.SetActive(false);
+        //holoCamera.SetActive(false);
         qrCamera.SetActive(true);
         qrImage.SetActive(true);
 
@@ -30,7 +30,7 @@ public class QRManager : MonoBehaviour
     {
         qrCamera.SetActive(false);
         qrImage.SetActive(false);
-        holoCamera.SetActive(true);
+        //holoCamera.SetActive(true);
         UI.SetActive(true);
         CancelInvoke(nameof(EndQRScan));
 

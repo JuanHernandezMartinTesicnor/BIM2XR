@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 public class RegAlgorithmStateManager : MonoBehaviour
 {
     [HideInInspector]
-    public int roomSelected = -1;
+    public int roomSelected;
     [SerializeField]
     private GameObject _meshesParent;
     private Vector3 _initMeshesPos;
@@ -26,6 +26,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
 
     public void InitStateManager()
     {
+        roomSelected = -1;
         _cloudUpdater = new HL2CloudUpdater();
         _registrationManager = new RegistrationManager();
         _exportResults = new ExportResults();
@@ -74,7 +75,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
         //DrawPCD(ref points);
     }
 
-    public async Task StartRegistration()
+    public async Task StartRegistration( bool isLocal = false)
     {
         // Compute transform matrix
         Debug.Log(_registrationManager.GetCandidateCount());
