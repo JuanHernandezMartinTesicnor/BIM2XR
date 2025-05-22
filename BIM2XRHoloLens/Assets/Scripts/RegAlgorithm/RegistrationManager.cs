@@ -12,6 +12,7 @@ using BIM2XRUnityPlugin;
 
 public class RegistrationManager
 {
+    public bool isRegistrationLocal = false;
     public int roomSelected = -1;
     // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
     private float _regularGridSize = 0.1f;
@@ -219,7 +220,15 @@ public class RegistrationManager
         _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
 
 #if ENABLE_WINMD_SUPPORT
-                _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);
+        if(isLocal)
+        {
+            _fitnessRes = pcdRegistration.LocalRANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes, roomSelected);    
+        }
+        else
+        {
+            _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
+        }
+        
 #else
         return Matrix4x4.identity;
 #endif
@@ -227,7 +236,7 @@ public class RegistrationManager
         //FilterRotatedResults(transform, maxRotationAngle);
         _selectedCandidate = FindBestFitness();
         roomSelected = _selectedCandidate;
-        
+
         double[] transformICP = new double[16];
         double[] initICP = new double[16];
         PrepareForIcp(transform, transformICP, ref initICP);
@@ -254,7 +263,7 @@ public class RegistrationManager
         //FilterRotatedResults(transform, maxRotationAngle);
         _selectedCandidate = FindBestFitness();
         roomSelected = _selectedCandidate;
-        
+
         double[] transformICP = new double[16];
         double[] initICP = new double[16];
         PrepareForIcp(transform, transformICP, ref initICP);
