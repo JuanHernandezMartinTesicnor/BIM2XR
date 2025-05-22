@@ -33,6 +33,7 @@ namespace winrt::BIM2XRUnityPlugin::implementation
         void AddCandidatePCD(array_view<const double> vertices);
         com_array<float> GetCandidatePCD(int index);
         com_array<float> RANSAC(array_view<double> transform, double correspondenceEdgeLenght, array_view<UINT32> execTimes);
+        com_array<float> LocalRANSAC(array_view<double> transform, double correspondenceEdgeLenght, array_view<UINT32> execTimes, int roomIndex);
         float ICP(array_view<double> transform, array_view<const double> initTransform, int pcdID, double maxCorrespondenceDist, int maxIterations, array_view<UINT32> execTime);
 
     private:
