@@ -742,9 +742,10 @@ namespace Plug_in_Revit
                 string inputY = Microsoft.VisualBasic.Interaction.InputBox("Introduce la posición en Y:", "Coordenada Y", "0");
                 string inputZ = Microsoft.VisualBasic.Interaction.InputBox("Introduce la altura (Z):", "Coordenada Z", "0");
 
-                string inputRotX = Microsoft.VisualBasic.Interaction.InputBox("Introduce la rotación en X (grados):", "Rotación X", "0");
+                // RotX y RotZ se fijan a 0 automáticamente
+                string inputRotX = "0";
                 string inputRotY = Microsoft.VisualBasic.Interaction.InputBox("Introduce la rotación en Y (grados):", "Rotación Y", "0");
-                string inputRotZ = Microsoft.VisualBasic.Interaction.InputBox("Introduce la rotación en Z (grados):", "Rotación Z", "0");
+                string inputRotZ = "0";
 
                 // Crear una lista con los datos
                 List<string> qrDataLines = new List<string>
@@ -752,9 +753,9 @@ namespace Plug_in_Revit
                         inputX,
                         inputY,
                         inputZ,
-                        inputRotX,
-                        inputRotY,
-                        inputRotZ
+                        inputRotX, // Línea 4: Rotación en X = 0
+                        inputRotY, // Línea 5: Rotación en Y
+                        inputRotZ  // Línea 6: Rotación en Z = 0
                     };
 
                 // Escribir (sobrescribir) el archivo con los datos
