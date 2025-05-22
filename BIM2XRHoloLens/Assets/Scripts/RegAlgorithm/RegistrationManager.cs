@@ -230,7 +230,7 @@ public class RegistrationManager
         
         double[] transformICP = new double[16];
         double[] initICP = new double[16];
-        PrepareForIcp(transform, transformICP, initICP);
+        PrepareForIcp(transform, transformICP, ref initICP);
 
         return BuildFinalMatrix(initICP, transformICP, regWatch);
     }
