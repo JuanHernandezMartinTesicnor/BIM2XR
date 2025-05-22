@@ -257,13 +257,13 @@ public class RegistrationManager
         
         double[] transformICP = new double[16];
         double[] initICP = new double[16];
-        PrepareForIcp(transform, transformICP, initICP);
+        PrepareForIcp(transform, transformICP, ref initICP);
 
         return BuildFinalMatrix(initICP, transformICP, regWatch);
     }
 
 
-    private void PrepareForIcp(double[] transform, double[] transformICP, double[] initICP)
+    private void PrepareForIcp(double[] transform, double[] transformICP, ref double[] initICP)
     {
         for (int i = 0; i < 4; i++)
         {
