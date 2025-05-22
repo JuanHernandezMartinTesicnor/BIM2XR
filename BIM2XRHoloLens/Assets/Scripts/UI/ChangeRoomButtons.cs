@@ -51,6 +51,7 @@ public class ChangeRoomButtons : MonoBehaviour
         }
 
         modelsParent.position = Vector3.zero;   // Reset parent before getting the next position. 
+        modelsParent.rotation = Quaternion.identity;   // Reset parent rotation before getting the next position.
         Vector3 nextPosition = roomCenters[currentRoomIndex].transform.position;
         //nextPosition.y += userHeight;
         //cameraTransform.position = nextPosition;

@@ -20,6 +20,17 @@ public class ManualRoomSelector : MonoBehaviour
 
     public void ToggleRoomSelectorButtons()
     {
+        if (isFirstTime)
+        {
+            changeRoomButtons.CreateMaquete();
+            isFirstTime = false;
+
+            if (!dataReceiver.IsAnyModelActive())
+            {
+                dataReceiver.ShowAllModels();
+            }
+        }
+
         roomSelectorButtons.SetActive(!roomSelectorButtons.activeSelf);
         buttonsManager.ToggleHighlightButton(gameObject);
 
@@ -35,13 +46,6 @@ public class ManualRoomSelector : MonoBehaviour
                 changeRoomButtons.maquete.ChooseRoomCenter(dataReceiver.currentRoom);
                 changeRoomButtons.UpdateRoomName();
             }
-        }
-
-        if (isFirstTime)
-        {
-            dataReceiver.ShowAllModels();
-            changeRoomButtons.CreateMaquete();
-            isFirstTime = false;
         }
     }
 

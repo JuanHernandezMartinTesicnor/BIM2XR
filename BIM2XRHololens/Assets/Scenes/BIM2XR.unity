@@ -1590,6 +1590,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d930f55f949fb34facb092e0fa181a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  manualRoomSelector: {fileID: 1726674955}
+  dataReceiver: {fileID: 2001616940}
+  buttonsManager: {fileID: 220851643}
   model: {fileID: 2001616940}
   holoCamera: {fileID: 1906561523}
   UI: {fileID: 220851639}
@@ -6515,6 +6518,7 @@ MonoBehaviour:
   scanningColor: {r: 1, g: 0, b: 0, a: 1}
   registrationColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   isScanning: 0
+  isRegistrating: 0
 --- !u!1 &411738059
 GameObject:
   m_ObjectHideFlags: 0

@@ -174,7 +174,7 @@ public class DataReceiver : MonoBehaviour
         List<GameObject> currentlyActiveModels = new List<GameObject>();
         foreach (GameObject model in models)
         {
-            if( model.activeSelf )
+            if (model.activeSelf)
             {
                 currentlyActiveModels.Add(model);
             }
@@ -192,7 +192,7 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    public void ShowModels( List<GameObject> modelsToShow )
+    public void ShowModels(List<GameObject> modelsToShow)
     {
         foreach (GameObject model in models)
         {
@@ -208,6 +208,18 @@ public class DataReceiver : MonoBehaviour
     public List<GameObject> GetAllModels()
     {
         return models;
+    }
+
+    public bool IsAnyModelActive()
+    {
+        foreach (GameObject model in models)
+        {
+            if (model.activeSelf)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
 }
