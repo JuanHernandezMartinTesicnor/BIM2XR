@@ -13,9 +13,6 @@ public class MoveModel : MonoBehaviour
     [HideInInspector]
     public bool isPositioning = false;
 
-    [HideInInspector]
-    public bool isFirstTime = true;
-
     public void MoveModelButtonPressed()
     {   
         buttonsManager.ToggleHighlightButton(gameObject);
