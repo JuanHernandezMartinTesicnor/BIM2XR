@@ -12,6 +12,8 @@ namespace BIM2XRUnityPlugin
         void AddCandidatePCD(Double[] vertices);
         Single[] GetCandidatePCD(Int32 index);
         Single[] RANSAC(ref Double[] transform, Double correspondenceEdgeLenght, ref UInt32[] execTimes);
+        Single[] LocalRANSAC(ref Double[] transform, Double correspondenceEdgeLenght, ref UInt32[] execTimes, Int32 roomIndex);
+
         Single ICP(ref Double[] transform, Double[] initTransform, Int32 pcdID, Double maxCorrespondenceDist, Int32 maxIterations, ref UInt32[] execTime);
     }
 }

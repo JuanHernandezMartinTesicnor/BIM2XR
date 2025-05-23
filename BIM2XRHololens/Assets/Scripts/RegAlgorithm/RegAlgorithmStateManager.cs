@@ -81,16 +81,8 @@ public class RegAlgorithmStateManager : MonoBehaviour
         Debug.Log(_registrationManager.GetCandidateCount());
         _registrationManager.roomSelected = roomSelected;
         Matrix4x4 transformMatrix = Matrix4x4.identity;
-
-        if (isLocal)
-        {
-            transformMatrix = await Task.Run(() => _registrationManager.Registration());
-        }
-        else
-        {
-            transformMatrix = await Task.Run(() => _registrationManager.LocalRegistration());
-        }
-        
+        _registrationManager.isLocalRegistration = isLocal;
+        transformMatrix = await Task.Run(() => _registrationManager.Registration());
         roomSelected = _registrationManager.roomSelected;
 
         // Export registration result and time metrics

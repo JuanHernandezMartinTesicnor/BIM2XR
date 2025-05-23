@@ -12,6 +12,7 @@ using BIM2XRUnityPlugin;
 
 public class RegistrationManager
 {
+    public bool isLocalRegistration = false;
     public int roomSelected = -1;
     // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
     private float _regularGridSize = 0.1f;
@@ -218,39 +219,19 @@ public class RegistrationManager
         double[] transform = new double[16 * _candidateCount];
         _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
 
-    #if ENABLE_WINMD_SUPPORT
-        _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
-    #else
+#if ENABLE_WINMD_SUPPORT
+        if( isLocalRegistration)
+        {
+            _fitnessRes = pcdRegistration.LocalRANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes, roomSelected);
+        }
+        else
+        {
+            _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
+        }
+        
+#else
         return Matrix4x4.identity;
-    #endif
-
-        //FilterRotatedResults(transform, maxRotationAngle);
-        _selectedCandidate = FindBestFitness();
-        roomSelected = _selectedCandidate;
-
-        double[] transformICP = new double[16];
-        double[] initICP = new double[16];
-        PrepareForIcp(transform, transformICP, ref initICP);
-
-        return BuildFinalMatrix(initICP, transformICP, regWatch);
-    }
-
-    public Matrix4x4 LocalRegistration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9, float maxRotationAngle = 20.0f)
-    {
-        var regWatch = System.Diagnostics.Stopwatch.StartNew();
-
-        // Update target pcd in the plugin side
-        UpdateTargetPCD();
-
-        double[] transform = new double[16 * _candidateCount];
-        _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
-
-    #if ENABLE_WINMD_SUPPORT
-                return Matrix4x4.identity;
-                //_fitnessRes = pcdRegistration.LocalRANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes, roomSelected);  
-    #else
-        return Matrix4x4.identity;
-    #endif
+#endif
 
         //FilterRotatedResults(transform, maxRotationAngle);
         _selectedCandidate = FindBestFitness();
