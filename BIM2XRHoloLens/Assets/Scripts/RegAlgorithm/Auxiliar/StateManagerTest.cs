@@ -155,7 +155,7 @@ public class StateManagerTest : MonoBehaviour
         UpdateButtonText(ref _registrationText, "Registrando...");
 
         // Compute transform matrix
-        Matrix4x4 transformMatrix = await Task.Run(() => _registrationManager.Registration());
+        Matrix4x4 transformMatrix = await Task.Run(() => _registrationManager.FullRegistration());
 
         // Apply computed transform to the meshes parent.
         _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);

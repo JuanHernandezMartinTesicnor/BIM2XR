@@ -12,8 +12,11 @@ public class RegAlgorithmStateManager : MonoBehaviour
     public int roomSelected;
     [SerializeField]
     private GameObject _meshesParent;
-    private Vector3 _initMeshesPos;
-    private Quaternion _initMeshesRot;
+    [HideInInspector]
+    public Vector3 _initMeshesPos;
+    [HideInInspector]
+    public Quaternion _initMeshesRot;
+
     private RegistrationManager _registrationManager;
     private HL2CloudUpdater _cloudUpdater;
     // Use to debug and compare performance
@@ -75,14 +78,37 @@ public class RegAlgorithmStateManager : MonoBehaviour
         //DrawPCD(ref points);
     }
 
-    public async Task StartRegistration( bool isLocal = false)
+
+    public async Task StartLocalRegistration()
     {
         // Compute transform matrix
         Debug.Log(_registrationManager.GetCandidateCount());
         _registrationManager.roomSelected = roomSelected;
         Matrix4x4 transformMatrix = Matrix4x4.identity;
-        _registrationManager.isLocalRegistration = isLocal;
-        transformMatrix = await Task.Run(() => _registrationManager.Registration());
+        transformMatrix = await Task.Run(() => _registrationManager.LocalRegistration());
+        roomSelected = _registrationManager.roomSelected;
+
+        // Export registration result and time metrics
+        _exportResults.ExportRegistrationResult(ref _registrationManager);
+
+        // Apply computed transform to the meshes parent.
+        _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);
+        _meshesParent.transform.rotation = transformMatrix.rotation * _initMeshesRot;
+
+        // Clear target point cloud and point cloud renderer
+        _pcdR.Clear();
+        _registrationManager.CleanTarget();
+
+        _isRegistrationStarted = false;
+    }
+    
+    public async Task StartFullRegistration()
+    {
+        // Compute transform matrix
+        Debug.Log(_registrationManager.GetCandidateCount());
+        _registrationManager.roomSelected = roomSelected;
+        Matrix4x4 transformMatrix = Matrix4x4.identity;
+        transformMatrix = await Task.Run(() => _registrationManager.FullRegistration());
         roomSelected = _registrationManager.roomSelected;
 
         // Export registration result and time metrics

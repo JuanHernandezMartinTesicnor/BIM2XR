@@ -12,7 +12,8 @@ using BIM2XRUnityPlugin;
 
 public class RegistrationManager
 {
-    public bool isLocalRegistration = false;
+    public List<Matrix4x4> candidateTransforms = new List<Matrix4x4>();
+    public List<int> bestFitIndexes = new List<int>();
     public int roomSelected = -1;
     // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
     private float _regularGridSize = 0.1f;
@@ -209,49 +210,21 @@ public class RegistrationManager
     }
     */
 
-    public Matrix4x4 Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9, float maxRotationAngle = 20.0f)
+
+
+
+    private void PrepareForIcp(double[] transform, double[] transformICP, ref double[] initICP, int candidateIndex = -1)
     {
-        var regWatch = System.Diagnostics.Stopwatch.StartNew();
-
-        // Update target pcd in the plugin side
-        UpdateTargetPCD();
-
-        double[] transform = new double[16 * _candidateCount];
-        _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
-
-#if ENABLE_WINMD_SUPPORT
-        if( isLocalRegistration)
+        if (candidateIndex == -1)
         {
-            _fitnessRes = pcdRegistration.LocalRANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes, roomSelected);
+            candidateIndex = _selectedCandidate;
         }
-        else
-        {
-            _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
-        }
-        
-#else
-        return Matrix4x4.identity;
-#endif
 
-        //FilterRotatedResults(transform, maxRotationAngle);
-        _selectedCandidate = FindBestFitness();
-        roomSelected = _selectedCandidate;
-
-        double[] transformICP = new double[16];
-        double[] initICP = new double[16];
-        PrepareForIcp(transform, transformICP, ref initICP);
-
-        return BuildFinalMatrix(initICP, transformICP, regWatch);
-    }
-
-
-    private void PrepareForIcp(double[] transform, double[] transformICP, ref double[] initICP)
-    {
         for (int i = 0; i < 4; i++)
         {
             for (int j = 0; j < 4; j++)
             {
-                initICP[4 * i + j] = transform[(16 * _selectedCandidate) + (4 * i + j)];
+                initICP[4 * i + j] = transform[(16 * candidateIndex) + (4 * i + j)];
             }
         }
 
@@ -259,7 +232,7 @@ public class RegistrationManager
         _ICPExecTime = new UInt32[1];
 
 #if ENABLE_WINMD_SUPPORT
-        _ICPFitness = pcdRegistration.ICP(transformICP, initICP, _selectedCandidate, 0.5, 30, _ICPExecTime);
+        _ICPFitness = pcdRegistration.ICP(transformICP, initICP, candidateIndex, 0.5, 30, _ICPExecTime);
 #endif
     }
 
@@ -312,6 +285,32 @@ public class RegistrationManager
         return bestFitIndex;
     }
 
+    private List<int> FindBestFitnessGroup()
+    {
+        List<int> bestFitIndexes = new List<int>();
+        float bestFitValue = 0.0f;
+        float fitnesTolerance = 0.01f;
+
+        for (int i = 0; i < _fitnessRes.Length; i++)
+        {
+            Debug.Log(i + " result: " + _fitnessRes[i]);
+
+            if (_fitnessRes[i] > bestFitValue - fitnesTolerance && _fitnessRes[i] < bestFitValue + fitnesTolerance)
+            {
+                bestFitIndexes.Add(i);
+            }
+
+            if (_fitnessRes[i] > bestFitValue + fitnesTolerance)
+            {
+                bestFitValue = _fitnessRes[i];
+                bestFitIndexes.Clear();
+                bestFitIndexes.Add(i);
+            }
+        }
+
+        return bestFitIndexes;
+    }
+
 
     private Matrix4x4 BuildFinalMatrix(double[] initICP, double[] transformICP, System.Diagnostics.Stopwatch regWatch)
     {
@@ -332,5 +331,64 @@ public class RegistrationManager
         _RegistrationTime = (UInt32)regWatch.ElapsedMilliseconds;
 
         return transformMatrix;
+    }
+
+
+
+    public Matrix4x4 LocalRegistration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9, float maxRotationAngle = 20.0f)
+    {
+        var regWatch = System.Diagnostics.Stopwatch.StartNew();
+        // Update target pcd in the plugin side
+        UpdateTargetPCD();
+        double[] transform = new double[16 * _candidateCount];
+        _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
+
+#if ENABLE_WINMD_SUPPORT
+        _fitnessRes = pcdRegistration.LocalRANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes, roomSelected);
+#else
+        return Matrix4x4.identity;
+#endif
+
+        _selectedCandidate = FindBestFitness();
+        roomSelected = _selectedCandidate;
+        double[] transformICP = new double[16];
+        double[] initICP = new double[16];
+        PrepareForIcp(transform, transformICP, ref initICP);
+        return BuildFinalMatrix(initICP, transformICP, regWatch);
+    }
+
+
+
+
+    public Matrix4x4 FullRegistration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9, float maxRotationAngle = 20.0f)
+    {
+        var regWatch = System.Diagnostics.Stopwatch.StartNew();
+        // Update target pcd in the plugin side
+        UpdateTargetPCD();
+        double[] transform = new double[16 * _candidateCount];
+        _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
+
+#if ENABLE_WINMD_SUPPORT
+        _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
+#else
+        return Matrix4x4.identity;
+#endif
+
+        _selectedCandidate = FindBestFitness();
+        roomSelected = _selectedCandidate;
+
+        bestFitIndexes = FindBestFitnessGroup();
+        candidateTransforms = new List<Matrix4x4>();
+
+        for (int i = 0; i < bestFitIndexes.Count; i++)
+        {
+            double[] transformICP = new double[16];
+            double[] initICP = new double[16];
+            PrepareForIcp(transform, transformICP, ref initICP, bestFitIndexes[i]);
+
+            candidateTransforms.Add(BuildFinalMatrix(initICP, transformICP, regWatch));
+        }
+
+        return candidateTransforms[0];
     }
 }

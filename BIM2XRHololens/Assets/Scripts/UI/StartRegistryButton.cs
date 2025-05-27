@@ -44,7 +44,15 @@ public class StartRegistryButton : MonoBehaviour
         scanningIndicatorMat.color = registrationColor;
         buttonConfigHelper.MainLabelText = "Registrating";
         isRegistrating = true;
-        await regAlgorythm.StartRegistration( islocal );
+        if (islocal)
+        {
+            await regAlgorythm.StartLocalRegistration();
+        }
+        else
+        {
+            await regAlgorythm.StartFullRegistration();
+        }
+        
         dataReceiver.currentRoom = regAlgorythm.roomSelected;
         scanningIndicator.SetActive(false);
         buttonConfigHelper.MainLabelText = "Auto";
@@ -61,7 +69,6 @@ public class StartRegistryButton : MonoBehaviour
         {
             dataReceiver.ShowModels(activeModels);
         }
-
     }
 
 

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class AutoButton : MonoBehaviour
 {
+    public SimilarRegResults similarRegResults;
     public GameObject CompleteRegistryButton;
     public GameObject LocalRegistryButton;
     public ButtonsManager buttonsManager;
