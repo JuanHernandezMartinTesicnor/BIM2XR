@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Net.Sockets;
 using UnityEngine;
+using System.Globalization;
 
 public class QRDataReceiver
 {
@@ -32,14 +33,19 @@ public class QRDataReceiver
             string[] parts = data.Split(';');
 
             string positionString = parts[0];
-            QRPosition.x = float.Parse(positionString.Split(',')[0]);
-            QRPosition.y = float.Parse(positionString.Split(',')[1]);
-            QRPosition.z = float.Parse(positionString.Split(',')[2]);
+            string[] positionParts = positionString.Split(',');
+            QRPosition.x = float.Parse(positionParts[0], CultureInfo.InvariantCulture);
+            QRPosition.y = float.Parse(positionParts[1], CultureInfo.InvariantCulture);
+            QRPosition.z = float.Parse(positionParts[2], CultureInfo.InvariantCulture);
+            Debug.Log(QRPosition.x);
+            Debug.Log(QRPosition.y);
+            Debug.Log(QRPosition.z);
 
             string rotationString = parts[1];
-            QRRotation.x = float.Parse(rotationString.Split(',')[0]);
-            QRRotation.y = float.Parse(rotationString.Split(',')[1]);
-            QRRotation.z = float.Parse(rotationString.Split(',')[2]);
+            string[] rotationParts = rotationString.Split(',');
+            QRRotation.x = float.Parse(rotationParts[0], CultureInfo.InvariantCulture);
+            QRRotation.y = float.Parse(rotationParts[1], CultureInfo.InvariantCulture);
+            QRRotation.z = float.Parse(rotationParts[2], CultureInfo.InvariantCulture);
         }
         catch (System.Exception ex)
         {
