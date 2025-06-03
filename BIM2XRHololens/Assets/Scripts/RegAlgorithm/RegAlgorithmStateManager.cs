@@ -75,7 +75,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
         //DrawPCD(ref points);
     }
 
-    public async Task StartRegistration( bool isLocal = false)
+    public async Task StartRegistration(bool isLocal = false)
     {
         // Compute transform matrix
         Debug.Log(_registrationManager.GetCandidateCount());

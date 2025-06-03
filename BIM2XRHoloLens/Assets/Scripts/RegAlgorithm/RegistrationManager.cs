@@ -21,7 +21,7 @@ public class RegistrationManager
     private Matrix4x4 transformMatrix;
     private HashSet<UInt64> _regularGrid;
     private int _candidateCount = 0;
-    private UInt32[] _downsamplingSizes = { 100, 500, 1000 };
+    private UInt32[] _downsamplingSizes = { 10000 };
     private UInt32[] _RANSACExecTimes;
     private UInt32[] _ICPExecTime;
     private UInt32 _RegistrationTime = 0;
@@ -62,7 +62,7 @@ public class RegistrationManager
 
         for (int i = 0; i < candidate.Length; i++)
         {
-            candidate[i] = new Vector3(points[i + 0], points[i + 1], points[i + 2]);
+            candidate[i] = new Vector3(points[3 * i + 0], points[3 * i + 1], points[3 * i + 2]);
         }
 
         return candidate;
@@ -220,7 +220,7 @@ public class RegistrationManager
         _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
 
 #if ENABLE_WINMD_SUPPORT
-        if( isLocalRegistration)
+        if(isLocalRegistration)
         {
             _fitnessRes = pcdRegistration.LocalRANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes, roomSelected);
         }
@@ -239,13 +239,13 @@ public class RegistrationManager
 
         double[] transformICP = new double[16];
         double[] initICP = new double[16];
-        PrepareForIcp(transform, transformICP, ref initICP);
+        PrepareForIcp(transform, transformICP, initICP);
 
         return BuildFinalMatrix(initICP, transformICP, regWatch);
     }
 
 
-    private void PrepareForIcp(double[] transform, double[] transformICP, ref double[] initICP)
+    private void PrepareForIcp(double[] transform, double[] transformICP, double[] initICP)
     {
         for (int i = 0; i < 4; i++)
         {
