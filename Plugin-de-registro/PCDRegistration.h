@@ -8,17 +8,25 @@
 
 namespace winrt::BIM2XRUnityPlugin::implementation
 {
+    struct StructuralDescriptor
+    {
+        Eigen::Vector3d aspectRatio;
+        std::vector<float> distanceHistogram;
+    };
+
     struct PCD
     {
         open3d::geometry::PointCloud pcd;
-        open3d::pipelines::registration::Feature fpfh;
+        std::shared_ptr<open3d::pipelines::registration::Feature> fpfh;
         double estimatedSpacing;
+        StructuralDescriptor desc;
 
         PCD()
         {
             pcd = open3d::geometry::PointCloud();
-            fpfh = open3d::pipelines::registration::Feature();
+            fpfh = std::make_shared<open3d::pipelines::registration::Feature>();
             estimatedSpacing = 0.0;
+            desc = {};
         }
     };
     typedef std::vector<PCD> MultiPCD;
@@ -49,9 +57,13 @@ namespace winrt::BIM2XRUnityPlugin::implementation
         // Grid sizes
         std::vector<UINT32> m_DownsampleSizes;
 
-        std::vector<Eigen::Vector3d> ReducePoints(PCD& points, uint32_t maxPoints);
+        PCD ReducePoints(const PCD& points, uint32_t maxPoints);
         void DownsamplePCD(MultiPCD& pcds);
+        void ComputeSpacing(PCD& pcd);
+        void ComputeNormals(PCD& pcd);
         void ComputeFPFH(PCD& pcd);
+        void ComputeDescriptor(PCD& pcd, size_t numSamples, size_t histBins);
+        float CompareDescriptors(PCD& pcd1, PCD& pcd2);
     };
 }
 
