@@ -96,7 +96,7 @@ public class ExportResults
         for (int i = 0; i < pcd.Length; i++)
         {
             Vector3 point = transformMatrix.MultiplyPoint(pcd[i]);
-            string line = string.Format(CultureInfo.InvariantCulture, "{0} {1} {2}", point.x, point.y, point.z);
+            string line = string.Format(CultureInfo.InvariantCulture, "{0} {1} {2}", point.x, point.y, -point.z);
             writer.WriteLine(line);
         }
 
