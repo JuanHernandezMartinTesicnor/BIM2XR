@@ -14,7 +14,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private GameObject _meshesParent;
     private Vector3 _initMeshesPos;
     private Quaternion _initMeshesRot;
-    private RegistrationManager _registrationManager;
+    public RegistrationManager _registrationManager;
     private HL2CloudUpdater _cloudUpdater;
     // Use to debug and compare performance
     private ExportResults _exportResults;

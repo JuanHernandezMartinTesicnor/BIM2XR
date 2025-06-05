@@ -43,6 +43,13 @@ public class RegistrationManager
 
     #region Getters & Setters
 
+    public void SetDownsamplingSize(int size)
+    {
+#if ENABLE_WINMD_SUPPORT
+        _downsamplingSizes = new UInt32[] { (UInt32)size };
+#endif
+    }
+
     public Vector3[] GetTargetPCD()
     {
         return _targetPCD.ToArray();

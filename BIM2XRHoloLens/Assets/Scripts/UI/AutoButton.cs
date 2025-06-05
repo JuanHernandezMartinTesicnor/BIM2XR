@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class AutoButton : MonoBehaviour
 {
+    public GameObject ChangSamplingSizeButton;
     public GameObject CompleteRegistryButton;
     public GameObject LocalRegistryButton;
     public ButtonsManager buttonsManager;
@@ -18,6 +19,7 @@ public class AutoButton : MonoBehaviour
 
     public void AutoButtonPressed()
     {
+        
         if (startRegistryButton.isRegistrating)
         {
             return;
@@ -30,6 +32,7 @@ public class AutoButton : MonoBehaviour
             return;
         }
 
+        ChangSamplingSizeButton.SetActive(!ChangSamplingSizeButton.activeSelf);
         buttonsManager.ToggleHighlightButton(gameObject);
         CompleteRegistryButton.SetActive(!CompleteRegistryButton.activeSelf);
         LocalRegistryButton.SetActive(!LocalRegistryButton.activeSelf);
