@@ -15,7 +15,7 @@ public class RegistrationManager
     public bool isLocalRegistration = false;
     public int roomSelected = -1;
     // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
-    private float _regularGridSize = 0.1f;
+    private float _regularGridSize = 0.065f;
     private List<Vector3> _targetPCD;
     private int _selectedCandidate = -1;
     private Matrix4x4 transformMatrix;

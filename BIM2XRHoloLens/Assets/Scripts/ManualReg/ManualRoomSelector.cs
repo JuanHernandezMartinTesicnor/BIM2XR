@@ -18,11 +18,16 @@ public class ManualRoomSelector : MonoBehaviour
     private bool isFirstTime = true;
     private bool isRoomCentersCreated = false;
 
+    public void InitMaquete()
+    {
+        changeRoomButtons.CreateMaquete();
+    }
+
     public void ToggleRoomSelectorButtons()
     {
         if (isFirstTime)
         {
-            changeRoomButtons.CreateMaquete();
+            
             isFirstTime = false;
 
             if (!dataReceiver.IsAnyModelActive())
