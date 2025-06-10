@@ -47,6 +47,8 @@ public class RegistrationManager
     {
 #if ENABLE_WINMD_SUPPORT
         _downsamplingSizes = new UInt32[] { (UInt32)size };
+        pcdRegistration.SetDownsamplingSizes(_downsamplingSizes);
+        pcdRegistration.RecalculateDownsample();
 #endif
     }
 

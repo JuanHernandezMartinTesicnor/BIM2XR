@@ -99,6 +99,15 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		DownsamplePCD(m_CandidatePcdList.back());
 	}
 
+	void PCDRegistration::RecalculateDownsample()
+	{
+		// Recalculate downsampled versions of all candidate PCDs
+		for (auto& pcd : m_CandidatePcdList)
+		{
+			DownsamplePCD(pcd);
+		}
+	}
+
 	com_array<float> PCDRegistration::GetCandidatePCD(int index)
 	{
 		std::vector<float> pcd(m_CandidatePcdList[index][m_NumDownsamples].pcd.points_.size() * 3);
@@ -209,7 +218,7 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 	{
 		std::vector<float> fitness(m_CandidatePcdList.size(), 0.0f);
 		memset(execTimes.data(), 0, m_CandidatePcdList.size() * m_NumDownsamples - 1 * sizeof(UINT32));
-
+		
 		// Execute RANSAC for selected candidate poincloud
 		std::chrono::high_resolution_clock::time_point start, end;
 		start = std::chrono::high_resolution_clock::now();
