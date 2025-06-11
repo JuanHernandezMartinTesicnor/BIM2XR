@@ -148,7 +148,7 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		//std::vector<size_t> candidateIndices = std::vector<size_t>(m_CandidatePcdList.size());
 		//std::iota(candidateIndices.begin(), candidateIndices.end(), 0);
 
-		float minScore = 0.8f;
+		float minScore = 0.0f;
 		for (int i = 0; i < m_CandidatePcdList.size(); i++)
 		{
 			fitness[i] = CompareDescriptors(m_TargetPCD[m_NumDownsamples], m_CandidatePcdList[i][m_NumDownsamples]);
