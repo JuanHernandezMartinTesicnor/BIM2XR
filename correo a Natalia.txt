@@ -1,10 +1,25 @@
 Información del caso:
+
+    --explicar introduccion del proyecto
+
 Empresa
+    Tesicnor, I2con, Universidad rey Juan Carlos
+
 Sector de la empresa
+    I+D, XR, construccion
+
 Producto o solución
+    BIM2XR
+    -- desarrollar un poco
+
 Año del proyecto
+
+
 Departamento de Tesicnor
+    Ingenieria
+
 ubicación
+    Navarra, Valencia, Madrid, Huelva
  
 Preguntas a contestar por el responsable
 Explica cómo se implementó una solución.
