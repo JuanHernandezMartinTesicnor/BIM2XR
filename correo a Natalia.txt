@@ -23,8 +23,14 @@ ubicación
  
 Preguntas a contestar por el responsable
 Explica cómo se implementó una solución.
+    --explicar a nivel tecnico como funciona brevemente
+
 ¿Cumplió con las expectativas del cliente?
+
+
 ¿Cual fue su feedback?
+
+
 Preguntas a contestar por el cliente
 ¿Qué retos y objetivos te llevaron a buscar una solución?
 ¿Cómo le ayudara la solución a sus indicadores de Health and Safety y al bienestar de sus trabajadores?

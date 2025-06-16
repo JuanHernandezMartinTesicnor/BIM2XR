@@ -6801,7 +6801,7 @@ Transform:
   - {fileID: 893138704}
   - {fileID: 1150950384}
   m_Father: {fileID: 1696917079}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &409977300
 MonoBehaviour:
@@ -7297,7 +7297,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63141de27bf273d45a5968225a7d2ecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ChangSamplingSizeButton: {fileID: 1150950383}
   CompleteRegistryButton: {fileID: 251267152}
   LocalRegistryButton: {fileID: 1661942011}
   buttonsManager: {fileID: 220851643}
@@ -19664,7 +19663,7 @@ Transform:
   - {fileID: 252226777}
   - {fileID: 469109153}
   m_Father: {fileID: 1696917079}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1110722726
 MonoBehaviour:
@@ -32054,8 +32053,8 @@ Transform:
   - {fileID: 5106260528313153033}
   - {fileID: 1726674947}
   - {fileID: 1639166478}
-  - {fileID: 1110722725}
   - {fileID: 409977299}
+  - {fileID: 1110722725}
   m_Father: {fileID: 220851640}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

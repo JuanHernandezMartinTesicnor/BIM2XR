@@ -21,7 +21,7 @@ public class RegistrationManager
     private Matrix4x4 transformMatrix;
     private HashSet<UInt64> _regularGrid;
     private int _candidateCount = 0;
-    private UInt32[] _downsamplingSizes = { 10000 };
+    private UInt32[] _downsamplingSizes = { 2000 };
     private UInt32[] _RANSACExecTimes;
     private UInt32[] _ICPExecTime;
     private UInt32 _RegistrationTime = 0;
