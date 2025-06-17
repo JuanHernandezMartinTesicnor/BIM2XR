@@ -1689,7 +1689,7 @@ MonoBehaviour:
   dataReceiver: {fileID: 2001616940}
   buttonsManager: {fileID: 220851643}
   model: {fileID: 2001616940}
-  holoCamera: {fileID: 1906561523}
+  holoCamera: {fileID: 581886666}
   UI: {fileID: 220851639}
   qrCamera: {fileID: 1025018864}
   qrImage: {fileID: 1468104161}
