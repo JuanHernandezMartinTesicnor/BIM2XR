@@ -10,15 +10,17 @@
 int main(int argc, char* argv[])
 {
 	std::string exportPath;
+	uint32_t samplesPerProbe = 200;
 
 	// Control input arguments
-	if (argc < 2 || argc > 3)
+	if (argc < 2 || argc > 4)
 	{
 		std::cerr << "ERROR: Incorrect arguments\n";
 		std::cerr << "Usage: ";
-		std::cerr << "RoomDivision.exe Arg1 Arg2\n";
+		std::cerr << "RoomDivision.exe Arg1 Arg2 NSamples\n";
 		std::cerr << "\tArg1: Path to mesh file\n";
 		std::cerr << "\tArg2: (Optional) Path to save directory\n";
+		std::cerr << "\tNSamples: (Optional) Number of samples to raytrace per probe\n";
 
 		return -1;
 	}
@@ -26,14 +28,20 @@ int main(int argc, char* argv[])
 	{
 		exportPath = std::string(argv[2]);
 	}
+	else if (argc == 4)
+	{
+		exportPath = std::string(argv[2]);
+		samplesPerProbe = static_cast<uint32_t>(atoi(argv[3]));
+	}
 	else
 	{
 		if (std::string(argv[1]) == "-h" || std::string(argv[1]) == "--help")
 		{
 			std::cout << "Usage: ";
 			std::cout << "RoomDivision.exe Arg1 Arg2\n";
-			std::cout << "\tArg1: Path to mesh file\n";
-			std::cout << "\tArg2: (Optional) Path to save directory\n";
+			std::cerr << "\tArg1: Path to mesh file\n";
+			std::cerr << "\tArg2: (Optional) Path to save directory\n";
+			std::cerr << "\tNSamples: (Optional) Number of samples to raytrace per probe\n";
 			return 0;
 		}
 		else
@@ -56,7 +64,7 @@ int main(int argc, char* argv[])
 	_MM_SET_DENORMALS_ZERO_MODE(_MM_DENORMALS_ZERO_ON);
 
 	// Compute point clouds
-	std::vector<std::shared_ptr<Geometry::PCD>> pcds = RoomDivision(bimMesh, 0.5f, 200);
+	std::vector<std::shared_ptr<Geometry::PCD>> pcds = RoomDivision(bimMesh, 0.5f, samplesPerProbe);
 	
 	// Export point clouds
 	std::cout << "\nExporting point clouds...\n";
