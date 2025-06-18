@@ -1,6 +1,5 @@
-Información del caso:
-
-    --explicar introduccion del proyecto
+Información del caso:  BIM2XR
+   Este proyecto se centra en el desarrollo de una innovadora aplicación de Realidad Mixta (MR) que permite superponer modelos digitales de obras de construcción directamente sobre el terreno, a escala real, mediante el uso de dispositivos como las gafas HoloLens 2.
 
 Empresa
     Tesicnor, I2con, Universidad rey Juan Carlos
@@ -9,11 +8,13 @@ Sector de la empresa
     I+D, XR, construccion
 
 Producto o solución
-    BIM2XR
-    -- desarrollar un poco
+    BIM2XR facilita una visualización precisa del estado actual de una obra en comparación con su diseño digital, lo que permite detectar desviaciones o errores en tiempo real.
+    El objetivo principal es mejorar la eficiencia en el sector de la construcción, un ámbito que, pese a los avances tecnológicos, continúa enfrentando importantes retos en la coordinación de tareas y la gestión de materiales.
+    Gracias a la colaboración entre especialistas en informática gráfica, ingeniería y tecnología de la construcción, se ha logrado integrar modelos BIM (Building Information Modeling) con tecnologías de realidad aumentada.
+    Esta sinergia permite una comprensión más intuitiva y precisa del entorno construido, optimizando los procesos de supervisión y toma de decisiones durante la ejecución de una obra.
 
 Año del proyecto
-
+    2024
 
 Departamento de Tesicnor
     Ingenieria
@@ -23,12 +24,17 @@ ubicación
  
 Preguntas a contestar por el responsable
 Explica cómo se implementó una solución.
-    --explicar a nivel tecnico como funciona brevemente
+    El proyecto se divide en tres pasos, primero a traves de un plugin en el programa Revit se obtienen los modelos a partir de las vistas 3d.
+    Despues se prepocesan estos datos para preparar el registro dentro de las gafas, cuando todo esta listo se envia la informacion por red local a las hololens.
+    Por ultimo esta la aplicacion de MR en si dentro de las hololens, la cual permite escanear los alrededores para hacer coincidir el modelo virtual superpuesto a la realidad.
 
 ¿Cumplió con las expectativas del cliente?
-
+    La aplicacion todavia esta en una fase temprana pero a pesar de ello se consiguio hacer la superposicion de los modelos con el algoritmo Ransac, aunque todavia hay cosas que pulir, la base de la aplicacion ha sido validada.
 
 ¿Cual fue su feedback?
+    Nuestra visita a multiva para hacer pruebas con Abaigar ha sido mas que fructifera, nos ha dado una vision mucho mas clara de un caso de uso del software y que funciones deberia tener.
+    El feedback sirvio para darnos cuenta de que las caracteristicas clave dependen mucho de el cargo de la persona que las use, por ejemplo:
+    Un electricista encontrara lo mas util la interaccion con los elementos del modelo para resaltar instalaciones y detectar fallos, mientra que un albañil encontrara mas util la capacidad de medir distancias para asegurar que lo que se esta construyendo esta nivelado y en orden.
 
 
 Preguntas a contestar por el cliente
@@ -40,7 +46,13 @@ Por favor pedir una quote que resuma el éxito del proyecto
  
  
 que papel juega la universidad y el proyecto de investigacion aqui
- 
+    El grupo de investigación MSLAB, perteneciente a la Universidad Rey Juan Carlos, ha desempeñado un papel clave en la investigación y desarrollo de los algoritmos necesarios para el posicionamiento automático del modelo virtual sobre la realidad física.
+    Este trabajo ha supuesto un importante desafío técnico, al requerir soluciones que funcionen en tiempo real y con los recursos computacionales limitados del dispositivo HoloLens.
+    MSLAB no solo ha aportado conocimiento especializado en informática gráfica y visión por computador, sino que también ha demostrado su capacidad para transformar la investigación aplicada en soluciones prácticas para la industria.
+
 y que papel juega i2con
+    Gracias a la colaboracion con I2con se ha desarrollado un software que permite interactuar con los archivos revit que se usan en la industria de la construccion.
+    Esto es indispensable a la hora de integrar funciones que realmente necesitan los profesionales de la construccion en un entorno real
  
-conectame al sharepoint 
+conectame al sharepoint
+    https://i2consystem.sharepoint.com/sites/PCPP2021-BIM2XR
