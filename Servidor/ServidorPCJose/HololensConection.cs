@@ -43,7 +43,8 @@ internal class HololensConection
     {
         bool QRDataSent = false;
         bool numberOfModelsSent = false;
-        bool pointDataSent = false;
+        bool registryPointDataSent = false;
+        bool roomPointsDataSent = false;
         int glbFilesRemaining = fbxFiles.Count;
 
         while (!DNSConexion.stopBroadcasting)
@@ -62,7 +63,7 @@ internal class HololensConection
                 }
                 else if (!numberOfModelsSent)
                 {
-                    sendNumberOfModels(client, fbxFiles.Count);
+                    DNSConexion.SendInt(client, fbxFiles.Count);
                     numberOfModelsSent = true;
                 }
                 else if (glbFilesRemaining > 0)
@@ -76,12 +77,13 @@ internal class HololensConection
                     Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
                     glbFilesRemaining--;
                 }
-                else if (!pointDataSent)
+                else if (!registryPointDataSent)
                 {
                     sendPointDataAsArray(client, registryPointsPath);
-                    pointDataSent = true;
-                    Console.WriteLine("puntos enviados");
+                    registryPointDataSent = true;
+                    Console.WriteLine("puntos de registro enviados");
                 }
+                
 
 
                 client.Close();
@@ -92,7 +94,7 @@ internal class HololensConection
             }
 
             // Detener la difusión si toda la información ha sido enviada
-            if (pointDataSent)
+            if (registryPointDataSent)
             {
                 DNSConexion.stopBroadcasting = true;
             }
@@ -122,26 +124,6 @@ internal class HololensConection
             stream.Flush();
 
             Console.WriteLine($"Enviado nombre de modelo: {modelName} al cliente.");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error al enviar datos: {ex.Message}");
-        }
-    }
-
-    private static void sendNumberOfModels(TcpClient client, int numberOfModels)
-    {
-        try
-        {
-            NetworkStream stream = client.GetStream();
-
-            // Enviar numberOfModels (int = 4 bytes)
-            byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
-            Buffer.BlockCopy(BitConverter.GetBytes(numberOfModels), 0, sizeBuffer, 0, 4);
-            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
-            stream.Flush();
-
-            Console.WriteLine($"Enviado numero de modelos: {numberOfModels} al cliente.");
         }
         catch (Exception ex)
         {
