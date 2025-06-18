@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -26,7 +26,7 @@ class Program
         fbxFiles = GetAllFilesInFolder(fbxPath);
 
         List<string> QRDataFiles = GetAllFilesInFolder(QRDataPath);
-        string QRFilePath = QRDataFiles[0];	
+        string QRFilePath = QRDataFiles[0];
 
         // Muestra las rutas para verificar
         for (int i = 0; i < fbxFiles.Count; i++)
@@ -37,7 +37,7 @@ class Program
 
         // Configura la difusión UDP
         //Thread udpBroadcastThread = new Thread(() => HololensConection.SendBroadcast());
-        Thread udpBroadcastThread = new Thread(() => HololensConection.SendMDNS());
+        Thread udpBroadcastThread = new Thread(() => DNSConexion.SendMDNS());
         udpBroadcastThread.Start();
 
         // Inicia la conexión con el servidor TCP
@@ -115,14 +115,4 @@ class Program
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
 
