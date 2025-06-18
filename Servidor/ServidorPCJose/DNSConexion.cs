@@ -4,9 +4,12 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Net;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.IO;
-using System.Threading;
+using System.Security.Cryptography.X509Certificates;
+using System.Globalization;
+using System.Reflection;
 
 
 internal class DNSConexion
@@ -114,5 +117,42 @@ internal class DNSConexion
         }
         throw new Exception("No network adapters with an IPv4 address in the system!");
     }
+
+    public static void SendInt(TcpClient client, int intToSend)
+    {
+        try
+        {
+            NetworkStream stream = client.GetStream();
+
+            // Enviar filas y columnas primero (cada uno como un int = 4 bytes)
+            byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
+            Buffer.BlockCopy(BitConverter.GetBytes(intToSend), 0, sizeBuffer, 0, 4);
+            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
+            stream.Flush();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
+        }
+    }
+
+    public static void SendDouble(TcpClient client, double doubleToSend)
+    {
+        try
+        {
+            NetworkStream stream = client.GetStream();
+
+            // Un double ocupa 8 bytes (IEEE 754 de doble precisión)
+            byte[] doubleBuffer = new byte[8];
+            Buffer.BlockCopy(BitConverter.GetBytes(doubleToSend), 0, doubleBuffer, 0, 8);
+            stream.Write(doubleBuffer, 0, doubleBuffer.Length);
+            stream.Flush();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar double: {ex.Message}");
+        }
+    }
+
 }
 

@@ -39,7 +39,7 @@ internal class HololensConection
         }
     }
 
-    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string QRFilePath, string pointsPath)
+    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string QRFilePath, string registryPointsPath, string roomPointsPath)
     {
         bool QRDataSent = false;
         bool numberOfModelsSent = false;
@@ -78,7 +78,7 @@ internal class HololensConection
                 }
                 else if (!pointDataSent)
                 {
-                    sendPointDataAsArray(client, pointsPath);
+                    sendPointDataAsArray(client, registryPointsPath);
                     pointDataSent = true;
                     Console.WriteLine("puntos enviados");
                 }
@@ -151,7 +151,7 @@ internal class HololensConection
 
     private static void sendPointDataAsArray(TcpClient client, string pointsPath)
     {
-        List<string> pointFiles = Program.GetAllFilesInFolder(pointsPath);
+        List<string> pointFiles = FileReader.GetAllFilesInFolder(pointsPath);
         List<List<List<double>>> allPoints = new List<List<List<double>>>();
 
         for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
@@ -164,7 +164,7 @@ internal class HololensConection
 
         Console.WriteLine("puntos convertidos a array tamanio: " + pointsArrays.Count + " " + pointsArrays[0].Length + " " + pointsArrays[0][0].Length);
 
-        SendNumRooms(client, pointsArrays.Count);
+        //SendNumRooms(client, pointsArrays.Count);
         for (int currRoom = 0; currRoom < pointsArrays.Count; currRoom++)
         {
             SendRoomData(client, pointsArrays[currRoom]);

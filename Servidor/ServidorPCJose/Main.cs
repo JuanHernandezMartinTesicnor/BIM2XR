@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -11,7 +11,8 @@ using System.Threading;
 class Program
 {
     static string fbxPath;
-    static string pointsPath;
+    static string registryPointsPath;
+    static string roomPointsPath;
     static string QRDataPath;
     static string executablePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\SeparadorDeSalas\x64\Release\RoomDivision.exe"));
     static List<string> fbxFiles = new List<string>();
@@ -19,13 +20,14 @@ class Program
     static void Main(string[] args)
     {
         fbxPath = Path.GetFullPath(args[0]);
-        pointsPath = Path.GetFullPath(args[1]);
-        QRDataPath = Path.GetFullPath(args[2]);
+        roomPointsPath = Path.GetFullPath(args[1]);
+        registryPointsPath = Path.GetFullPath(args[2]);
+        QRDataPath = Path.GetFullPath(args[3]);
 
         // Rutas de los archivos GLB de las fases
-        fbxFiles = GetAllFilesInFolder(fbxPath);
+        fbxFiles = FileReader.GetAllFilesInFolder(fbxPath);
 
-        List<string> QRDataFiles = GetAllFilesInFolder(QRDataPath);
+        List<string> QRDataFiles = FileReader.GetAllFilesInFolder(QRDataPath);
         string QRFilePath = QRDataFiles[0];
 
         // Muestra las rutas para verificar
@@ -46,7 +48,7 @@ class Program
         Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...");
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
-        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, QRFilePath, pointsPath);
+        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, QRFilePath, registryPointsPath, roomPointsPath);
         //HololensConection.sendPointData(server, pointsPath);
     }
 
@@ -57,7 +59,7 @@ class Program
         System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
         startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
         startInfo.FileName = "powershell.exe";
-        startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{pointsPath}'\"";
+        startInfo.Arguments = $"-Command \"& '{executablePath}' '{glbFilePath}' '{registryPointsPath}'\"";
         process.StartInfo = startInfo;
         process.Start();
         process.WaitForExit();
@@ -66,33 +68,11 @@ class Program
         return process.ExitCode;
     }
 
-    public static List<string> GetAllFilesInFolder(string folder)
-    {
-        List<string> filesInFolder = new List<string>();
-
-
-        if (Directory.Exists(folder))
-        {
-            string[] files = Directory.GetFiles(folder, "*");
-            foreach (string file in files)
-            {
-                string newFilePath = file.Replace(folder, "").TrimStart(Path.DirectorySeparatorChar);
-                newFilePath = Path.Combine(folder, newFilePath);
-                filesInFolder.Add(newFilePath);
-            }
-        }
-        else
-        {
-            Console.WriteLine("The folder does not exist.");
-            Console.WriteLine(folder);
-        }
-
-        return filesInFolder;
-    }
+    
 
     public static string GetFavGLBPathFromQRData()
     {
-        List<string> QRDataFiles = GetAllFilesInFolder(QRDataPath);
+        List<string> QRDataFiles = FileReader.GetAllFilesInFolder(QRDataPath);
         string modelStudyPath = QRDataFiles[0];
 
         // Name of GLB file is in first line
@@ -108,7 +88,7 @@ class Program
 
     public static void DeletePrePointsData()
     {
-        string[] files = Directory.GetFiles(pointsPath, "*");
+        string[] files = Directory.GetFiles(registryPointsPath, "*");
         foreach (string file in files)
         {
             File.Delete(file);
