@@ -10,6 +10,7 @@ using System.IO;
 using System.Security.Cryptography.X509Certificates;
 using System.Globalization;
 using System.Reflection;
+using System.Diagnostics;
 
 
 internal class HololensConection
@@ -55,9 +56,9 @@ internal class HololensConection
                 TcpClient client = server.AcceptTcpClient();
                 Console.WriteLine("Cliente conectado.");
 
-                if( !QRDataSent)
+                if (!QRDataSent)
                 {
-                    SendQRData( client, QRFilePath);
+                    SendQRData(client, QRFilePath);
                     QRDataSent = true;
                     Console.WriteLine("Datos de posición y rotación enviados.");
                 }
@@ -86,11 +87,19 @@ internal class HololensConection
                 
 
 
+
                 client.Close();
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Error: " + ex.Message);
+            }
+
+            if (registryPointDataSent)
+            {
+                SendRoomCenters(roomPointsPath);
+                roomPointsDataSent = true;
+                Console.WriteLine("puntos de registro enviados");
             }
 
             // Detener la difusión si toda la información ha sido enviada
@@ -103,7 +112,7 @@ internal class HololensConection
         }
     }
 
-    private static void sendNameOfModels(TcpClient client, string modelPath )
+    private static void sendNameOfModels(TcpClient client, string modelPath)
     {
         string modelName = Path.GetFileNameWithoutExtension(modelPath);
 
@@ -227,24 +236,6 @@ internal class HololensConection
         return pointsArrays;
     }
 
-    private static void SendNumRooms(TcpClient client, int numRooms)
-    {
-        try
-        {
-            NetworkStream stream = client.GetStream();
-
-            // Enviar filas y columnas primero (cada uno como un int = 4 bytes)
-            byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
-            Buffer.BlockCopy(BitConverter.GetBytes(numRooms), 0, sizeBuffer, 0, 4);
-            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
-            stream.Flush();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error al enviar datos: {ex.Message}");
-        }
-    }
-
     private static void SendRoomData(TcpClient client, double[][] roomPoints)
     {
         try
@@ -308,6 +299,52 @@ internal class HololensConection
         {
             Console.WriteLine($"Error al enviar datos: {ex.Message}");
         }
+    }
+
+    private static void SendRoomCenters(string roomPointsPath)
+    {
+        List<string> pointFiles = FileReader.GetAllFilesInFolder(roomPointsPath);
+        List<List<List<double>>> allPoints = new List<List<List<double>>>();
+
+        for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
+        {
+            ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, pointFileIndex);
+            Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
+        }
+
+        int numRooms = pointFiles.Count;
+
+        //DNSConexion.SendInt(client, numRooms);
+        for (int currRoom = 0; currRoom < numRooms; currRoom++)
+        {
+            List<double> currRoomCenter = GetRoomCenter(allPoints[currRoom]);
+            //DNSConexion.SendDouble(client, currRoomCenter[0]);
+            //DNSConexion.SendDouble(client, currRoomCenter[1]);
+            //DNSConexion.SendDouble(client, currRoomCenter[2]);
+            Console.WriteLine("Enviando centro de la habitación " + currRoom + ": " + currRoomCenter[0] + ", " + currRoomCenter[1] + ", " + currRoomCenter[2]);
+        }
+    }
+
+
+    private static List<double> GetRoomCenter(List<List<double>> points)
+    {
+        List<double> roomCenter = new List<double>();
+
+        roomCenter.Add(0.0);
+        roomCenter.Add(0.0);
+        roomCenter.Add(0.0);
+
+        for (int i = 0; i < points.Count; i++)
+        {
+            roomCenter[0] += points[i][0];
+            roomCenter[1] += points[i][1];
+            roomCenter[2] -= points[i][2];
+        }
+        roomCenter[0] = roomCenter[0] / points.Count;
+        roomCenter[1] = roomCenter[1] / points.Count;
+        roomCenter[2] = roomCenter[2] / points.Count;
+
+        return roomCenter;
     }
 
 }
