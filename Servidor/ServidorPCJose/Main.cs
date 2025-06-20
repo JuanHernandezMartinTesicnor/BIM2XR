@@ -22,15 +22,11 @@ class Program
         fbxPath = Path.GetFullPath(args[0]);
         registryPointsPath = Path.GetFullPath(args[1]);
         QRDataPath = Path.GetFullPath(args[2]);
+        roomPointsPath = null;
         if (args.Length > 3)
         {
             roomPointsPath = Path.GetFullPath(args[3]);
         }
-
-        //Console.WriteLine("Ruta de los archivos GLB: " + fbxPath);
-        //Console.WriteLine("Ruta de los puntos de registro: " + registryPointsPath);
-        //Console.WriteLine("Ruta de los datos QR: " + QRDataPath);
-        //Console.WriteLine("Ruta de los puntos de la sala: " + roomPointsPath);
 
         // Rutas de los archivos GLB de las fases
         fbxFiles = FileReader.GetAllFilesInFolder(fbxPath);
@@ -50,13 +46,8 @@ class Program
         Thread udpBroadcastThread = new Thread(() => DNSConexion.SendMDNS());
         udpBroadcastThread.Start();
 
-        // Inicia la conexión con el servidor TCP
-        TcpListener server = new TcpListener(IPAddress.Any, 8888);
-        server.Start();
-        Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...");
-
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
-        HololensConection.AcceptConexionAndSendData(server, fbxFiles, fbxPath, QRFilePath, registryPointsPath, roomPointsPath);
+        HololensConection.AcceptConexionAndSendData(fbxFiles, fbxPath, QRFilePath, registryPointsPath, roomPointsPath);
         //HololensConection.sendPointData(server, pointsPath);
     }
 

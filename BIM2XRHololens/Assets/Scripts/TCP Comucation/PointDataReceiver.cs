@@ -25,8 +25,19 @@ public class PointDataReceiver
             client = new TcpClient(serverIP, serverPort);
             stream = client.GetStream();
 
-            Room room = new Room();
-            pointCloud.rooms.Add(ReadRoomPoints(stream, room));
+            int numRooms = ReadNumRooms(stream);
+            Debug.Log("Rooms: " + numRooms);
+
+            stream?.Close();
+            client?.Close();
+            client = new TcpClient(serverIP, serverPort);
+            stream = client.GetStream();
+            
+            for (int i = 0; i < numRooms; i++)
+            {
+                Room room = new Room();
+                pointCloud.rooms.Add(ReadRoomPoints(stream, room));
+            }
         }
         catch (System.Exception ex)
         {

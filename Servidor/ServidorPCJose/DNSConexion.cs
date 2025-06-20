@@ -118,8 +118,9 @@ internal class DNSConexion
         throw new Exception("No network adapters with an IPv4 address in the system!");
     }
 
-    public static void SendInt(TcpClient client, int intToSend)
+    public static void SendInt(TcpListener server, int intToSend)
     {
+        TcpClient client = server.AcceptTcpClient();
         try
         {
             NetworkStream stream = client.GetStream();
@@ -134,10 +135,12 @@ internal class DNSConexion
         {
             Console.WriteLine($"Error al enviar datos: {ex.Message}");
         }
+        client.Close();
     }
 
-    public static void SendDouble(TcpClient client, double doubleToSend)
+    public static void SendDouble(TcpListener server, double doubleToSend)
     {
+        TcpClient client = server.AcceptTcpClient();
         try
         {
             NetworkStream stream = client.GetStream();
@@ -152,6 +155,34 @@ internal class DNSConexion
         {
             Console.WriteLine($"Error al enviar double: {ex.Message}");
         }
+        client.Close();
+    }
+
+    public static void SendString(TcpListener server, string stringToSend)
+    {
+        TcpClient client = server.AcceptTcpClient();
+        try
+        {
+            NetworkStream stream = client.GetStream();
+
+            // Convertir el string a bytes
+            byte[] stringBytes = System.Text.Encoding.UTF8.GetBytes(stringToSend);
+            int length = stringBytes.Length;
+
+            // Enviar la longitud del string primero (int = 4 bytes)
+            byte[] lengthBuffer = BitConverter.GetBytes(length);
+            stream.Write(lengthBuffer, 0, lengthBuffer.Length);
+
+            // Enviar los datos del string
+            stream.Write(stringBytes, 0, stringBytes.Length);
+            stream.Flush();
+
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al enviar string: {ex.Message}");
+        }
+        client.Close();
     }
 
 }

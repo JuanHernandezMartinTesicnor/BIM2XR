@@ -16,8 +16,9 @@ using System.Diagnostics;
 internal class HololensConection
 {
     //Envía los archivos GLB a través del servidor.
-    public static void SendGLBFile(TcpClient client, string filePath)
+    public static void SendGLBFile(TcpListener server, string filePath)
     {
+        TcpClient client = server.AcceptTcpClient();
         try
         {
             // Leer el archivo GLB en bytes
@@ -38,109 +39,65 @@ internal class HololensConection
         {
             Console.WriteLine("Error al enviar el archivo GLB: " + ex.Message);
         }
+        client.Close();
     }
 
-    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string QRFilePath, string registryPointsPath, string roomPointsPath = null)
+    public static void AcceptConexionAndSendData(List<string> fbxFiles, string fbxPath, string QRFilePath, string registryPointsPath, string roomPointsPath = null)
     {
-        bool QRDataSent = false;
-        bool numberOfModelsSent = false;
-        bool registryPointDataSent = false;
-        bool roomPointsDataSent = false;
-        int glbFilesRemaining = fbxFiles.Count;
-
-        while (!DNSConexion.stopBroadcasting)
-        {
-            try
-            {
-                // Aceptar conexión entrante
-                TcpClient client = server.AcceptTcpClient();
-                Console.WriteLine("Cliente conectado.");
-
-                if (!QRDataSent)
-                {
-                    SendQRData(client, QRFilePath);
-                    QRDataSent = true;
-                    Console.WriteLine("Datos de posición y rotación enviados.");
-                }
-                else if (!numberOfModelsSent)
-                {
-                    DNSConexion.SendInt(client, fbxFiles.Count);
-                    numberOfModelsSent = true;
-                }
-                else if (glbFilesRemaining > 0)
-                {
-                    int nextGLBFileIndex = fbxFiles.Count - glbFilesRemaining;
-                    SendGLBFile(client, fbxFiles[nextGLBFileIndex]);
-                    client.Close();
-                    Thread.Sleep(100);
-                    client = server.AcceptTcpClient();
-                    sendNameOfModels(client, fbxFiles[nextGLBFileIndex]);
-                    Console.WriteLine(fbxFiles[nextGLBFileIndex] + " enviado");
-                    glbFilesRemaining--;
-                }
-                else if (!registryPointDataSent)
-                {
-                    sendPointDataAsArray(client, registryPointsPath);
-                    registryPointDataSent = true;
-                    Console.WriteLine("puntos de registro enviados");
-                }
-                
-
-
-
-                client.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-            }
-
-            if (registryPointDataSent && roomPointsPath != null)
-            {
-                SendRoomCenters(roomPointsPath);
-                roomPointsDataSent = true;
-                Console.WriteLine("puntos de registro enviados");
-            }
-
-            // Detener la difusión si toda la información ha sido enviada
-            if (registryPointDataSent)
-            {
-                DNSConexion.stopBroadcasting = true;
-            }
-
-            Thread.Sleep(500); // Esperar 0.5 segundos antes de aceptar la siguiente conexión
-        }
-    }
-
-    private static void sendNameOfModels(TcpClient client, string modelPath)
-    {
-        string modelName = Path.GetFileNameWithoutExtension(modelPath);
+        // Inicia la conexión con el servidor TCP
+        TcpListener server = new TcpListener(IPAddress.Any, 8888);
+        server.Start();
+        Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...");
 
         try
         {
-            NetworkStream stream = client.GetStream();
+            // send QR data
+            SendQRData(server, QRFilePath);
+            Console.WriteLine("Datos de posición y rotación enviados.");
+            Thread.Sleep(200); // Esperar 0.2 segundos antes de aceptar la siguiente conexión
 
-            // Convertir el string a bytes
-            byte[] stringBytes = System.Text.Encoding.UTF8.GetBytes(modelName);
-            int length = stringBytes.Length;
+            //send number of models
+            DNSConexion.SendInt(server, fbxFiles.Count);
+            Thread.Sleep(200);
 
-            // Enviar la longitud del string primero (int = 4 bytes)
-            byte[] lengthBuffer = BitConverter.GetBytes(length);
-            stream.Write(lengthBuffer, 0, lengthBuffer.Length);
+            //send glb files
+            for (int currGLBFileIndex = 0; currGLBFileIndex < fbxFiles.Count; currGLBFileIndex++)
+            {
+                SendGLBFile(server, fbxFiles[currGLBFileIndex]);
+                Thread.Sleep(100);
+                string modelName = Path.GetFileNameWithoutExtension(fbxFiles[currGLBFileIndex]);
+                DNSConexion.SendString(server, modelName);
+                Console.WriteLine(fbxFiles[currGLBFileIndex] + " enviado");
+            }
+            Thread.Sleep(200);
 
-            // Enviar los datos del string
-            stream.Write(stringBytes, 0, stringBytes.Length);
-            stream.Flush();
+            // send registry points
+            sendPointDataAsArray(server, registryPointsPath);
+            Console.WriteLine("puntos de registro enviados");
+            Thread.Sleep(200);
 
-            Console.WriteLine($"Enviado nombre de modelo: {modelName} al cliente.");
+            // send roomdata points ( opcional )
+            if (roomPointsPath != null)
+            {
+                Console.WriteLine("Enviando puntos de sala desde: " + roomPointsPath);
+                SendRoomCenters(roomPointsPath);
+                Console.WriteLine("puntos de sala enviados");
+            }
+
+            Console.WriteLine("Todos los datos enviados correctamente.");
+
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al enviar datos: {ex.Message}");
+            Console.WriteLine("Error: " + ex.Message);
         }
+
+        // Detener la difusión si toda la información ha sido enviada
+        DNSConexion.stopBroadcasting = true;
+        server.Stop();
     }
 
-    private static void sendPointDataAsArray(TcpClient client, string pointsPath)
+    private static void sendPointDataAsArray(TcpListener server, string pointsPath)
     {
         List<string> pointFiles = FileReader.GetAllFilesInFolder(pointsPath);
         List<List<List<double>>> allPoints = new List<List<List<double>>>();
@@ -152,14 +109,19 @@ internal class HololensConection
         }
 
         List<double[][]> pointsArrays = ConvertPointListToArray(allPoints);
-
         Console.WriteLine("puntos convertidos a array tamanio: " + pointsArrays.Count + " " + pointsArrays[0].Length + " " + pointsArrays[0][0].Length);
 
-        //SendNumRooms(client, pointsArrays.Count);
+        DNSConexion.SendInt(server, pointsArrays.Count);
+        Thread.Sleep(500);
+
+        TcpClient client = server.AcceptTcpClient();
         for (int currRoom = 0; currRoom < pointsArrays.Count; currRoom++)
         {
+            Console.WriteLine("Enviando puntos de la habitación " + currRoom + " con " + pointsArrays[currRoom].Length + " puntos.");
             SendRoomData(client, pointsArrays[currRoom]);
+            Console.WriteLine("Puntos de la habitación " + currRoom + " enviados correctamente.");
         }
+        client.Close();
     }
 
     private static string ReadAsciiLine(BinaryReader reader)
@@ -255,7 +217,7 @@ internal class HololensConection
             byte[] dataBuffer = new byte[numPoints * pointDimensions * sizeof(double)];
 
             int offset = 0;
-
+            Console.WriteLine("2");
             for (int i = 0; i < numPoints; i++)
             {
                 for (int j = 0; j < pointDimensions; j++)
@@ -265,7 +227,7 @@ internal class HololensConection
                     offset += sizeof(double);
                 }
             }
-
+            Console.WriteLine("3");
 
             stream.Write(dataBuffer, 0, dataBuffer.Length);
             stream.Flush();
@@ -278,8 +240,9 @@ internal class HololensConection
         }
     }
 
-    private static void SendQRData(TcpClient client, string QRFilePath)
+    private static void SendQRData(TcpListener server, string QRFilePath)
     {
+        TcpClient client = server.AcceptTcpClient();
         try
         {
             // Leer las posiciones y rotaciones desde el archivo
@@ -299,6 +262,7 @@ internal class HololensConection
         {
             Console.WriteLine($"Error al enviar datos: {ex.Message}");
         }
+        client.Close();
     }
 
     private static void SendRoomCenters(string roomPointsPath)

@@ -37,9 +37,6 @@ public class QRDataReceiver
             QRPosition.x = float.Parse(positionParts[0], CultureInfo.InvariantCulture);
             QRPosition.y = float.Parse(positionParts[1], CultureInfo.InvariantCulture);
             QRPosition.z = float.Parse(positionParts[2], CultureInfo.InvariantCulture);
-            Debug.Log(QRPosition.x);
-            Debug.Log(QRPosition.y);
-            Debug.Log(QRPosition.z);
 
             string rotationString = parts[1];
             string[] rotationParts = rotationString.Split(',');
