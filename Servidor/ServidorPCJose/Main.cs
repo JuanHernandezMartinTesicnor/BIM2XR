@@ -20,9 +20,17 @@ class Program
     static void Main(string[] args)
     {
         fbxPath = Path.GetFullPath(args[0]);
-        roomPointsPath = Path.GetFullPath(args[1]);
-        registryPointsPath = Path.GetFullPath(args[2]);
-        QRDataPath = Path.GetFullPath(args[3]);
+        registryPointsPath = Path.GetFullPath(args[1]);
+        QRDataPath = Path.GetFullPath(args[2]);
+        if (args.Length > 3)
+        {
+            roomPointsPath = Path.GetFullPath(args[3]);
+        }
+
+        //Console.WriteLine("Ruta de los archivos GLB: " + fbxPath);
+        //Console.WriteLine("Ruta de los puntos de registro: " + registryPointsPath);
+        //Console.WriteLine("Ruta de los datos QR: " + QRDataPath);
+        //Console.WriteLine("Ruta de los puntos de la sala: " + roomPointsPath);
 
         // Rutas de los archivos GLB de las fases
         fbxFiles = FileReader.GetAllFilesInFolder(fbxPath);

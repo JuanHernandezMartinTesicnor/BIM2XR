@@ -40,7 +40,7 @@ internal class HololensConection
         }
     }
 
-    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string QRFilePath, string registryPointsPath, string roomPointsPath)
+    public static void AcceptConexionAndSendData(TcpListener server, List<string> fbxFiles, string fbxPath, string QRFilePath, string registryPointsPath, string roomPointsPath = null)
     {
         bool QRDataSent = false;
         bool numberOfModelsSent = false;
@@ -95,7 +95,7 @@ internal class HololensConection
                 Console.WriteLine("Error: " + ex.Message);
             }
 
-            if (registryPointDataSent)
+            if (registryPointDataSent && roomPointsPath != null)
             {
                 SendRoomCenters(roomPointsPath);
                 roomPointsDataSent = true;
