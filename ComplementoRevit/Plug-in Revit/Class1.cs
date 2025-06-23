@@ -151,7 +151,7 @@ namespace Plug_in_Revit
             }
 
             // Crear subcarpetas dentro del proyecto
-            string[] subFolders = { "CloserGLBToReality", "GLBFiles", "QRData", "RoomsData" };
+            string[] subFolders = { "CloserGLBToReality", "GLBFiles", "QRData", "RoomsData", "GlbToCreateRoomData", "RegistryPoints" };
             foreach (string folder in subFolders)
             {
                 string subFolderPath = Path.Combine(projectFolder, folder);
@@ -243,6 +243,84 @@ namespace Plug_in_Revit
             }
 
             View3D vistaRealidad = selectedViews.FirstOrDefault(v => v.Name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase));
+
+            
+            if (vistaRealidad == null)
+            {
+                MessageBox.Show($"La fase '{closestToReality}' no coincide con ninguna de las vistas seleccionadas.");
+                return Result.Failed;
+            }
+
+            // Crear dos copias de la vista más cercana a la realidad
+            View3D vistaConPuertas = null;
+            View3D vistaSinPuertas = null;
+
+            using (Transaction tx = new Transaction(doc, "Duplicar vista realidad"))
+            {
+                tx.Start();
+
+                // Duplicar la vista original dos veces
+                ElementId conPuertasId = vistaRealidad.Duplicate(ViewDuplicateOption.Duplicate);
+                ElementId sinPuertasId = vistaRealidad.Duplicate(ViewDuplicateOption.Duplicate);
+
+                vistaConPuertas = doc.GetElement(conPuertasId) as View3D;
+                vistaSinPuertas = doc.GetElement(sinPuertasId) as View3D;
+
+                // Renombrar las nuevas vistas
+                if (vistaConPuertas != null)
+                    vistaConPuertas.Name = $"{vistaRealidad.Name}_ConPuertas";
+
+                if (vistaSinPuertas != null)
+                    vistaSinPuertas.Name = $"{vistaRealidad.Name}_SinPuertas";
+
+                tx.Commit();
+            }
+
+            using (Transaction tx = new Transaction(doc, "Ocultar categorías en vistas duplicadas"))
+            {
+                tx.Start();
+
+                // Categorías a ocultar en cada vista
+                List<BuiltInCategory> categoriasComunes = new List<BuiltInCategory>
+                {
+                    BuiltInCategory.OST_Furniture,               // Mobiliario
+                    BuiltInCategory.OST_Casework,               // Muebles de obra
+                    BuiltInCategory.OST_GenericModel           // Modelos genéricos
+                };
+
+                            List<BuiltInCategory> categoriasSinPuertas = new List<BuiltInCategory>(categoriasComunes)
+                {
+                    BuiltInCategory.OST_Doors                  // Puertas
+                };
+
+                // Ocultar categorías en la vista _ConPuertas
+                if (vistaConPuertas != null)
+                {
+                    foreach (BuiltInCategory cat in categoriasComunes)
+                    {
+                        Category category = doc.Settings.Categories.get_Item(cat);
+                        if (category != null && vistaConPuertas.CanCategoryBeHidden(category.Id))
+                        {
+                            vistaConPuertas.SetCategoryHidden(category.Id, true);
+                        }
+                    }
+                }
+
+                // Ocultar categorías en la vista _SinPuertas
+                if (vistaSinPuertas != null)
+                {
+                    foreach (BuiltInCategory cat in categoriasSinPuertas)
+                    {
+                        Category category = doc.Settings.Categories.get_Item(cat);
+                        if (category != null && vistaSinPuertas.CanCategoryBeHidden(category.Id))
+                        {
+                            vistaSinPuertas.SetCategoryHidden(category.Id, true);
+                        }
+                    }
+                }
+
+                tx.Commit();
+            }
 
             // =====================
             // COPIA Y FILTRO "_Arq"
@@ -714,6 +792,99 @@ namespace Plug_in_Revit
                 txFilterObra.Commit();
             }
 
+            // =======================
+            // COPIA Y FILTRO "_Mobiliario"
+            // =======================
+
+            // Copiar las vistas 3D con sufijo "_Mobiliario"
+            List<View3D> copiedViewsMobiliario = new List<View3D>();
+
+            using (Transaction txCopyMobiliario = new Transaction(doc, "Copiar vistas 3D con sufijo _Mobiliario"))
+            {
+                txCopyMobiliario.Start();
+
+                foreach (var originalView in selectedViews)
+                {
+                    string newViewName = originalView.Name + "_Mobiliario";
+                    bool viewExists = new FilteredElementCollector(doc)
+                        .OfClass(typeof(View3D))
+                        .Cast<View3D>()
+                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
+
+                    if (viewExists)
+                    {
+                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
+                        continue;
+                    }
+
+                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
+
+                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
+                    {
+                        View3D newView = doc.GetElement(newViewId) as View3D;
+                        if (newView != null)
+                        {
+                            newView.Name = newViewName;
+                            copiedViewsMobiliario.Add(newView);
+                        }
+                    }
+                }
+
+                txCopyMobiliario.Commit();
+            }
+
+            // Ruta al archivo de filtros Mobiliario.txt
+            string mobiliarioFilePath = Path.Combine(filtrosFolder, "Mobiliario.txt");
+
+            // Leer las categorías permitidas para Mobiliario
+            HashSet<string> categoriasMobiliario = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (File.Exists(mobiliarioFilePath))
+            {
+                foreach (string line in File.ReadAllLines(mobiliarioFilePath))
+                {
+                    string categoria = line.Trim();
+                    if (!string.IsNullOrEmpty(categoria))
+                        categoriasMobiliario.Add(categoria);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No se encontró el archivo {mobiliarioFilePath}");
+                return Result.Failed;
+            }
+
+            // Aplicar el filtro a las vistas copiadas con sufijo _Mobiliario
+            using (Transaction txFilterMobiliario = new Transaction(doc, "Aplicar filtro categorías Mobiliario"))
+            {
+                txFilterMobiliario.Start();
+
+                foreach (View3D view in copiedViewsMobiliario)
+                {
+                    // Ocultar todas las categorías de modelo
+                    Categories allCategories = doc.Settings.Categories;
+                    foreach (Category cat in allCategories)
+                    {
+                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, true);
+                        }
+                    }
+
+                    // Mostrar solo las categorías indicadas en Mobiliario.txt
+                    foreach (string categoriaNombre in categoriasMobiliario)
+                    {
+                        Category cat = allCategories.get_Item(categoriaNombre);
+                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, false);
+                        }
+                    }
+                }
+
+                txFilterMobiliario.Commit();
+            }
+
             // =====================
             // COORDENADAS QR
             // =====================
@@ -812,23 +983,25 @@ namespace Plug_in_Revit
             // Declarar lista para almacenar rutas FBX
             List<string> fbxFilePaths = new List<string>();
 
-            // Aquí exportas las vistas copias y la vista "realidad"
+            // Aquí exportas las vistas copiadas y las vistas con/sin puertas
             using (Transaction tx = new Transaction(doc, "Exportar Vistas a FBX"))
             {
                 tx.Start();
 
                 FBXExportOptions exportOptions = new FBXExportOptions();
 
-                // Añadir todas las listas de vistas copiadas, incluida Obra y Coordinación
+                // Añadir todas las listas de vistas copiadas
                 List<List<View3D>> allCopiedViews = new List<List<View3D>>
-                    {
-                        copiedViews,        // General
-                        copiedViewsEst,     // Estructura
-                        copiedViewsMEP,     // Instalaciones
-                        copiedViewsCoord,   // Coordinación
-                        copiedViewsObra     // Obra Civil
-                    };
+                {
+                    copiedViews,         // General
+                    copiedViewsEst,      // Estructura
+                    copiedViewsMEP,      // Instalaciones
+                    copiedViewsCoord,    // Coordinación
+                    copiedViewsObra,     // Obra Civil
+                    copiedViewsMobiliario // Mobiliario
+                };
 
+                // Exportar todas las vistas de las listas
                 foreach (var viewGroup in allCopiedViews)
                 {
                     foreach (View3D view in viewGroup)
@@ -843,29 +1016,59 @@ namespace Plug_in_Revit
                     }
                 }
 
-                // Exportar la vista 3D más cercana a la realidad
-                if (vistaRealidad != null)
+                // Exportar la vista _ConPuertas
+                if (vistaConPuertas != null)
                 {
-                    string fbxFilePathRealidad = Path.Combine(fbxDirectoryPath, $"{vistaRealidad.Name}.fbx");
-                    ViewSet viewSetRealidad = new ViewSet();
-                    viewSetRealidad.Insert(vistaRealidad);
+                    string fbxFilePathConPuertas = Path.Combine(fbxDirectoryPath, $"{vistaConPuertas.Name}.fbx");
+                    ViewSet viewSetConPuertas = new ViewSet();
+                    viewSetConPuertas.Insert(vistaConPuertas);
 
-                    doc.Export(fbxDirectoryPath, $"{vistaRealidad.Name}.fbx", viewSetRealidad, exportOptions);
-                    fbxFilePaths.Add(fbxFilePathRealidad);
+                    doc.Export(fbxDirectoryPath, vistaConPuertas.Name, viewSetConPuertas, exportOptions);
+                    fbxFilePaths.Add(fbxFilePathConPuertas);
                 }
-                else
+
+                // Exportar la vista _SinPuertas
+                if (vistaSinPuertas != null)
                 {
-                    MessageBox.Show("No se ha definido la vista más cercana a la realidad (vistaRealidad).");
+                    string fbxFilePathSinPuertas = Path.Combine(fbxDirectoryPath, $"{vistaSinPuertas.Name}.fbx");
+                    ViewSet viewSetSinPuertas = new ViewSet();
+                    viewSetSinPuertas.Insert(vistaSinPuertas);
+
+                    doc.Export(fbxDirectoryPath, vistaSinPuertas.Name, viewSetSinPuertas, exportOptions);
+                    fbxFilePaths.Add(fbxFilePathSinPuertas);
                 }
 
                 tx.Commit();
             }
 
-            // 3. Convertir todos los FBX a GLB
-            ConvertFBXListToGLB(doc, fbxFilePaths, projectFolder, closestToReality);
+            // 3. Crear la lista de nombres para los FBX que van a "CloserGLBToReality"
+            List<string> closestToRealityList = new List<string>();
 
-            // 4. Eliminar vistas copiadas
-            DeleteCopiedViews(doc, new List<List<View3D>> { copiedViews, copiedViewsEst, copiedViewsMEP, copiedViewsCoord, copiedViewsObra });
+            if (vistaConPuertas != null)
+                closestToRealityList.Add(vistaConPuertas.Name);
+
+            if (vistaSinPuertas != null)
+                closestToRealityList.Add(vistaSinPuertas.Name);
+
+            // Llamada a la función - dentro de tu código principal, justo después de generar FBX y preparar las listas
+            string nombreConPuertas = vistaConPuertas?.Name ?? "";
+            ConvertFBXListToGLB(doc, fbxFilePaths, projectFolder, closestToRealityList, nombreConPuertas);
+
+            // 4. Eliminar vistas copiadas, incluyendo las vistas con y sin puertas
+            List<View3D> listaConPuertas = vistaConPuertas != null ? new List<View3D> { vistaConPuertas } : new List<View3D>();
+            List<View3D> listaSinPuertas = vistaSinPuertas != null ? new List<View3D> { vistaSinPuertas } : new List<View3D>();
+
+            DeleteCopiedViews(doc, new List<List<View3D>>
+            {
+                copiedViews,
+                copiedViewsEst,
+                copiedViewsMEP,
+                copiedViewsCoord,
+                copiedViewsObra,
+                copiedViewsMobiliario,
+                listaConPuertas,  // Añadimos la lista con vistaConPuertas
+                listaSinPuertas   // Añadimos la lista con vistaSinPuertas
+            });
 
             TaskDialog.Show("Exportación", "Fases exportadas y convertidas a GLB.");
 
@@ -876,40 +1079,27 @@ namespace Plug_in_Revit
         // =====================
         // PASAR DE FBX A GLB
         // =====================
-        List<View3D> copiedViews = new List<View3D>(); // Llenar con las vistas reales
-        List<View3D> copiedViewsEst = new List<View3D>();
-        List<View3D> copiedViewsMEP = new List<View3D>();
-        List<View3D> copiedViewsCoord = new List<View3D>();
-        List<View3D> copiedViewsObra = new List<View3D>();
-        private async void ConvertFBXListToGLB(Document doc, List<string> fbxPaths, string projectFolder, string closestToReality)
+        private async void ConvertFBXListToGLB(Document doc, List<string> fbxPaths, string projectFolder, List<string> closestToRealityList, string nombreConPuertas)
         {
-            // Ruta del script Python
             string scriptPath = Path.Combine(Class1.bimFolderPath, "ComplementoRevit", "convert_fbx_to_glb.py");
 
-            // Carpetas de salida GLB
             string glbDirectory = Path.Combine(projectFolder, "GLBFiles");
             string closerGLBDirectory = Path.Combine(projectFolder, "CloserGLBToReality");
+            string createRoomDataDirectory = Path.Combine(projectFolder, "GlbToCreateRoomData");
 
-            // Asegurar que las carpetas están vacías y listas para usarse
             EnsureCleanDirectory(glbDirectory);
             EnsureCleanDirectory(closerGLBDirectory);
+            EnsureCleanDirectory(createRoomDataDirectory);
 
-            // Función auxiliar para limpiar o crear la carpeta
             void EnsureCleanDirectory(string path)
             {
                 if (Directory.Exists(path))
                 {
-                    // Eliminar todos los archivos
                     foreach (var file in Directory.GetFiles(path))
-                    {
                         File.Delete(file);
-                    }
 
-                    // Eliminar todas las subcarpetas
                     foreach (var dir in Directory.GetDirectories(path))
-                    {
-                        Directory.Delete(dir, true); // true = elimina recursivamente
-                    }
+                        Directory.Delete(dir, true);
                 }
                 else
                 {
@@ -917,23 +1107,34 @@ namespace Plug_in_Revit
                 }
             }
 
-            // Crear argumentos para Blender
             List<string> arguments = new List<string> { "-b", "-P", $"\"{scriptPath}\"", "--" };
             Dictionary<string, string> fbxToGlb = new Dictionary<string, string>();
 
             foreach (string fbxPath in fbxPaths)
             {
                 string fbxName = Path.GetFileNameWithoutExtension(fbxPath);
-                string glbPath = fbxName.Equals(closestToReality, StringComparison.OrdinalIgnoreCase)
-                    ? Path.Combine(closerGLBDirectory, $"{fbxName}.glb")
-                    : Path.Combine(glbDirectory, $"{fbxName}.glb");
+
+                string glbPath;
+
+                if (!string.IsNullOrEmpty(nombreConPuertas) && string.Equals(fbxName, nombreConPuertas, StringComparison.OrdinalIgnoreCase))
+                {
+                    // Guardar el modelo con puertas en GlbToCreateRoomData
+                    glbPath = Path.Combine(createRoomDataDirectory, $"{fbxName}.glb");
+                }
+                else if (closestToRealityList.Contains(fbxName, StringComparer.OrdinalIgnoreCase))
+                {
+                    glbPath = Path.Combine(closerGLBDirectory, $"{fbxName}.glb");
+                }
+                else
+                {
+                    glbPath = Path.Combine(glbDirectory, $"{fbxName}.glb");
+                }
 
                 fbxToGlb[fbxPath] = glbPath;
                 arguments.Add($"\"{fbxPath}\"");
                 arguments.Add($"\"{glbPath}\"");
             }
 
-            // Ejecutar Blender
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = Class1.blenderExecutablePath,
@@ -962,7 +1163,7 @@ namespace Plug_in_Revit
                     TaskDialog.Show("Error", $"Error al convertir FBX a GLB:\n{error}");
                     return;
                 }
-            }                        
+            }
         }
 
         // ==============================
