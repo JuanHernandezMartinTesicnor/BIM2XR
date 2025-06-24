@@ -62,7 +62,23 @@ public class ManualRoomSelector : MonoBehaviour
         }
 
         isRoomCentersCreated = true;
-        for (int i = 0; i < dataReceiver.pointCloud.rooms.Count; i++)
+
+        if (dataReceiver.roomCenterReceiver.thereAreRoomCenters)
+        {
+            Debug.Log("There are room centers received from the server. Creating them.");
+            for (int i = 0; i < dataReceiver.roomCenterReceiver.roomCenters.Count; i++)
+            {
+                Vector3 currRoomCenter = dataReceiver.roomCenterReceiver.roomCenters[i];
+                GameObject newRoomCenter = Instantiate(roomCenterPrefab, currRoomCenter, Quaternion.identity);
+                newRoomCenter.name = "RoomCenter_" + i;
+                //newRoomCenter.transform.SetParent(transform);
+                roomCenters.Add(newRoomCenter);
+                newRoomCenter.transform.SetParent(centerParent);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < dataReceiver.pointCloud.rooms.Count; i++)
         {
             if (!IsRoomValid(dataReceiver.pointCloud.rooms[i]))
             {
@@ -77,6 +93,8 @@ public class ManualRoomSelector : MonoBehaviour
             roomCenters.Add(newRoomCenter);
             newRoomCenter.transform.SetParent(centerParent);
         }
+        }
+        
         changeRoomButtons.roomCenters = roomCenters;
         changeRoomButtons.buttonsManager = buttonsManager;
         changeRoomButtons.dataReceiver = dataReceiver;

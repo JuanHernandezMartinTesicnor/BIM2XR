@@ -15,34 +15,7 @@ using System.Diagnostics;
 
 internal class HololensConection
 {
-    //Envía los archivos GLB a través del servidor.
-    public static void SendGLBFile(TcpListener server, string filePath)
-    {
-        TcpClient client = server.AcceptTcpClient();
-        try
-        {
-            // Leer el archivo GLB en bytes
-            byte[] fileData = File.ReadAllBytes(filePath);
-
-            if (fileData.Length == 0)
-            {
-                Console.WriteLine($"El archivo GLB ({Path.GetFileName(filePath)}) está vacío o no se pudo leer.");
-                return;
-            }
-
-            // Enviar el archivo al cliente
-            NetworkStream stream = client.GetStream();
-            stream.Write(fileData, 0, fileData.Length);
-            Console.WriteLine($"Datos del archivo GLB ({Path.GetFileName(filePath)}) enviados al cliente.");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine("Error al enviar el archivo GLB: " + ex.Message);
-        }
-        client.Close();
-    }
-
-    public static void AcceptConexionAndSendData(List<string> fbxFiles, string fbxPath, string QRFilePath, string registryPointsPath, string roomPointsPath = null)
+    public static void AcceptConexionAndSendData(List<string> fbxFiles, string QRFilePath, string registryPointsPath, string roomPointsPath = null)
     {
         // Inicia la conexión con el servidor TCP
         TcpListener server = new TcpListener(IPAddress.Any, 8888);
@@ -77,12 +50,8 @@ internal class HololensConection
             Thread.Sleep(200);
 
             // send roomdata points ( opcional )
-            if (roomPointsPath != null)
-            {
-                Console.WriteLine("Enviando puntos de sala desde: " + roomPointsPath);
-                SendRoomCenters(roomPointsPath);
-                Console.WriteLine("puntos de sala enviados");
-            }
+            SendRoomCenters(server, roomPointsPath);
+            Console.WriteLine("puntos de sala enviados");
 
             Console.WriteLine("Todos los datos enviados correctamente.");
 
@@ -102,8 +71,11 @@ internal class HololensConection
         List<string> pointFiles = FileReader.GetAllFilesInFolder(pointsPath);
         List<List<List<double>>> allPoints = new List<List<List<double>>>();
 
+        Console.WriteLine("\nLeyendo archivos PLY desde: " + pointsPath + " num: " + pointFiles.Count);
+
         for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
         {
+            Console.WriteLine("voy a leer de PLY: " + pointFiles[pointFileIndex]);
             ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, pointFileIndex);
             Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
         }
@@ -265,28 +237,52 @@ internal class HololensConection
         client.Close();
     }
 
-    private static void SendRoomCenters(string roomPointsPath)
+    private static void SendRoomCenters(TcpListener server, string roomPointsPath)
     {
-        List<string> pointFiles = FileReader.GetAllFilesInFolder(roomPointsPath);
-        List<List<List<double>>> allPoints = new List<List<List<double>>>();
-
-        for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
+        TcpClient client = server.AcceptTcpClient();
+        NetworkStream stream = client.GetStream();
+        try
         {
-            ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, pointFileIndex);
-            Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
+            if (roomPointsPath == null)
+            {
+                Console.WriteLine(client.Client.RemoteEndPoint + " no tiene puntos de sala, enviando 0 habitaciones");
+                int codeForNoRooms = 0;
+                Buffer.BlockCopy(BitConverter.GetBytes(codeForNoRooms), 0, new byte[4], 0, 4);
+                stream.Write(new byte[4], 0, new byte[4].Length);
+                stream.Flush();
+                return;
+            }
+
+            List<string> pointFiles = FileReader.GetAllFilesInFolder(roomPointsPath);
+            List<List<List<double>>> allPoints = new List<List<List<double>>>();
+
+            for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
+            {
+                ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, pointFileIndex);
+                Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
+            }
+
+            int numRooms = pointFiles.Count;
+            byte[] sizeBuffer = new byte[4]; // 1 int32 = 4 bytes
+            Buffer.BlockCopy(BitConverter.GetBytes(numRooms), 0, sizeBuffer, 0, 4);
+            stream.Write(sizeBuffer, 0, sizeBuffer.Length);
+            stream.Flush();
+
+            for (int currRoom = 0; currRoom < numRooms; currRoom++)
+            {
+                List<double> currRoomCenter = GetRoomCenter(allPoints[currRoom]);
+                DNSConexion.SendDouble(stream, currRoomCenter[0]);
+                DNSConexion.SendDouble(stream, currRoomCenter[1]);
+                DNSConexion.SendDouble(stream, currRoomCenter[2]);
+                Console.WriteLine("Enviando centro de la habitación " + currRoom + ": " + currRoomCenter[0] + ", " + currRoomCenter[1] + ", " + currRoomCenter[2]);
+            }
         }
-
-        int numRooms = pointFiles.Count;
-
-        //DNSConexion.SendInt(client, numRooms);
-        for (int currRoom = 0; currRoom < numRooms; currRoom++)
+        catch (Exception ex)
         {
-            List<double> currRoomCenter = GetRoomCenter(allPoints[currRoom]);
-            //DNSConexion.SendDouble(client, currRoomCenter[0]);
-            //DNSConexion.SendDouble(client, currRoomCenter[1]);
-            //DNSConexion.SendDouble(client, currRoomCenter[2]);
-            Console.WriteLine("Enviando centro de la habitación " + currRoom + ": " + currRoomCenter[0] + ", " + currRoomCenter[1] + ", " + currRoomCenter[2]);
+            Console.WriteLine($"Error al enviar datos: {ex.Message}");
         }
+        stream.Close();
+        client.Close();
     }
 
 
@@ -298,17 +294,51 @@ internal class HololensConection
         roomCenter.Add(0.0);
         roomCenter.Add(0.0);
 
+        double minYvalue = double.MaxValue;
+
         for (int i = 0; i < points.Count; i++)
         {
             roomCenter[0] += points[i][0];
-            roomCenter[1] += points[i][1];
+            //roomCenter[1] += points[i][1];
             roomCenter[2] -= points[i][2];
+
+            if (points[i][1] < minYvalue)
+            {
+                minYvalue = points[i][1];
+            }
         }
         roomCenter[0] = roomCenter[0] / points.Count;
-        roomCenter[1] = roomCenter[1] / points.Count;
+        roomCenter[1] = minYvalue;
         roomCenter[2] = roomCenter[2] / points.Count;
 
         return roomCenter;
+    }
+
+    //Envía los archivos GLB a través del servidor.
+    public static void SendGLBFile(TcpListener server, string filePath)
+    {
+        TcpClient client = server.AcceptTcpClient();
+        try
+        {
+            // Leer el archivo GLB en bytes
+            byte[] fileData = File.ReadAllBytes(filePath);
+
+            if (fileData.Length == 0)
+            {
+                Console.WriteLine($"El archivo GLB ({Path.GetFileName(filePath)}) está vacío o no se pudo leer.");
+                return;
+            }
+
+            // Enviar el archivo al cliente
+            NetworkStream stream = client.GetStream();
+            stream.Write(fileData, 0, fileData.Length);
+            Console.WriteLine($"Datos del archivo GLB ({Path.GetFileName(filePath)}) enviados al cliente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error al enviar el archivo GLB: " + ex.Message);
+        }
+        client.Close();
     }
 
 }

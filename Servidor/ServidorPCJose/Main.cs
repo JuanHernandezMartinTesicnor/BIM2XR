@@ -47,7 +47,7 @@ class Program
         udpBroadcastThread.Start();
 
         //Acepta la conexión y envia lo datos de entrada: archivos glb, posiciones y rotaciones.
-        HololensConection.AcceptConexionAndSendData(fbxFiles, fbxPath, QRFilePath, registryPointsPath, roomPointsPath);
+        HololensConection.AcceptConexionAndSendData(fbxFiles, QRFilePath, registryPointsPath, roomPointsPath);
         //HololensConection.sendPointData(server, pointsPath);
     }
 

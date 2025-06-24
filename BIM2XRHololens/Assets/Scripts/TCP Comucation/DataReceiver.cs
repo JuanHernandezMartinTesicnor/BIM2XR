@@ -82,6 +82,8 @@ public class DataReceiver : MonoBehaviour
     public QRDataReceiver qrDataReceiver = new QRDataReceiver();
     private PointDataReceiver pointDataReceiver = new PointDataReceiver();
     private MdnsReceiver mdnsReceiver = new MdnsReceiver();
+    //[HideInInspector]
+    public RoomCenterReceiver roomCenterReceiver = new RoomCenterReceiver();
 
     public void Start()
     {
@@ -144,6 +146,8 @@ public class DataReceiver : MonoBehaviour
         models = glbModelReceiver.models;
 
         yield return pointDataReceiver.ReceivePointsData();
+
+        yield return roomCenterReceiver.ReceiveRoomCenters(serverIP, serverPort);
 
         layerButtons.models = models;
         layerButtons.buttonsCreated = false;

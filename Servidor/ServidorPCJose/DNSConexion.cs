@@ -138,24 +138,13 @@ internal class DNSConexion
         client.Close();
     }
 
-    public static void SendDouble(TcpListener server, double doubleToSend)
+    public static void SendDouble(NetworkStream stream, double doubleToSend)
     {
-        TcpClient client = server.AcceptTcpClient();
-        try
-        {
-            NetworkStream stream = client.GetStream();
-
-            // Un double ocupa 8 bytes (IEEE 754 de doble precisión)
-            byte[] doubleBuffer = new byte[8];
-            Buffer.BlockCopy(BitConverter.GetBytes(doubleToSend), 0, doubleBuffer, 0, 8);
-            stream.Write(doubleBuffer, 0, doubleBuffer.Length);
-            stream.Flush();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error al enviar double: {ex.Message}");
-        }
-        client.Close();
+        // Un double ocupa 8 bytes (IEEE 754 de doble precisión)
+        byte[] doubleBuffer = new byte[8];
+        Buffer.BlockCopy(BitConverter.GetBytes(doubleToSend), 0, doubleBuffer, 0, 8);
+        stream.Write(doubleBuffer, 0, doubleBuffer.Length);
+        stream.Flush();
     }
 
     public static void SendString(TcpListener server, string stringToSend)
