@@ -75,13 +75,12 @@ public class RegAlgorithmStateManager : MonoBehaviour
         //DrawPCD(ref points);
     }
 
-    public async Task StartRegistration(bool isLocal = false)
+    public async Task StartRegistration()
     {
         // Compute transform matrix
-        Debug.Log(_registrationManager.GetCandidateCount());
+        //Debug.Log(_registrationManager.GetCandidateCount());
         _registrationManager.roomSelected = roomSelected;
         Matrix4x4 transformMatrix = Matrix4x4.identity;
-        _registrationManager.isLocalRegistration = isLocal;
         transformMatrix = await Task.Run(() => _registrationManager.Registration());
         roomSelected = _registrationManager.roomSelected;
 

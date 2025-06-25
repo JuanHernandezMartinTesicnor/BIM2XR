@@ -5,8 +5,7 @@ using Microsoft.MixedReality.Toolkit.UI;
 
 public class StartRegistryButton : MonoBehaviour
 {
-    public GameObject localRegButton;
-    public GameObject fullRegButton;
+    public ButtonsManager buttonsManager;
     public DataReceiver dataReceiver;
     public RegAlgorithmStateManager regAlgorythm; // Asigna aqu� tu RegAlgorythm
     public float maxRegistrationDuration = 60.0f;
@@ -39,19 +38,18 @@ public class StartRegistryButton : MonoBehaviour
         activeModels = dataReceiver.HideModels();
     }
 
-    public async void EndRegistry( bool islocal )
+    public async void EndRegistry()
     {
         scanningIndicatorMat.color = registrationColor;
         buttonConfigHelper.MainLabelText = "Registrating";
         isRegistrating = true;
-        await regAlgorythm.StartRegistration( islocal );
+        await regAlgorythm.StartRegistration();
         dataReceiver.currentRoom = regAlgorythm.roomSelected;
         scanningIndicator.SetActive(false);
         buttonConfigHelper.MainLabelText = "Auto";
         isScanning = false;
         isRegistrating = false;
-        localRegButton.SetActive(true);
-        fullRegButton.SetActive(true);
+        buttonsManager.ToggleHighlightButton(gameObject);
 
         if (activeModels.Count == 0)
         {
