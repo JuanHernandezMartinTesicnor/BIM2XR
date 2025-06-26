@@ -15,7 +15,8 @@ public class ButtonsManager : MonoBehaviour
     public float animTime = 0.1f;
 
     private bool buttonHiglighted = false;
-    private float originalYPos = 0.0f;
+    private float buttonOriginalYPos = 0.0f;
+    private float butonRelOriginalYPos = 0.0f;
     private float originalRegYPos = 0.0f;
     private bool dataReceived = false;
     [HideInInspector]
@@ -23,7 +24,8 @@ public class ButtonsManager : MonoBehaviour
 
     public void Awake()
     {
-        originalYPos = buttons[0].transform.localPosition.y;
+        buttonOriginalYPos = buttons[0].transform.localPosition.y;
+        butonRelOriginalYPos = buttonsParent.transform.localPosition.y;
         DeactivateButtons();
     }
 
@@ -110,18 +112,23 @@ public class ButtonsManager : MonoBehaviour
 
     private void SlideButtons(GameObject chosenButton, bool slideIn = true)
     {
-        Vector3 paretnsPos = buttonsParent.transform.position;
-        Vector3 chosenButtonPos = chosenButton.transform.position;
-        Vector3 offset = chosenButtonPos - paretnsPos;
-        offset.y = 0;
         if (slideIn)
         {
-            buttonsParent.transform.DOMove(buttonsParent.transform.position - offset, animTime).SetEase(Ease.OutBack);
+            //Vector3 paretnsPos = buttonsParent.transform.localPosition;
+            Vector3 offset = chosenButton.transform.localPosition;
+            //Vector3 offset = chosenButtonPos - paretnsPos;
+            offset.z = 0;
+            offset.y = -butonRelOriginalYPos;
+            buttonsParent.transform.DOLocalMove( - offset, animTime).SetEase(Ease.OutBack);
         }
         else
         {
-            buttonsParent.transform.DOMove(buttonsParent.transform.position + offset, animTime).SetEase(Ease.OutBack);
+            Vector3 newButtParentPos = Vector3.zero;
+            newButtParentPos.y = butonRelOriginalYPos;
+            buttonsParent.transform.DOLocalMove(newButtParentPos, animTime).SetEase(Ease.OutBack);
         }
+
+
     }
 
     public void DeactivateButtons()
@@ -147,18 +154,7 @@ public class ButtonsManager : MonoBehaviour
         Vector3 btnPos = btn.transform.localPosition;
         btn.GetComponent<BoxCollider>().enabled = highlight;
         int toHiglithAsInt = highlight ? 0 : 1;
-        btnPos.y = originalYPos - yOffset * toHiglithAsInt;
-        btnPos.z = zOffset * toHiglithAsInt;
-        btn.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
-        btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
-    }
-
-    public void HiglightRegButton(GameObject btn, bool highlight = true)
-    {
-        Vector3 btnPos = btn.transform.localPosition;
-        btn.GetComponent<BoxCollider>().enabled = highlight;
-        int toHiglithAsInt = highlight ? 0 : 1;
-        btnPos.y = originalRegYPos - yOffset * toHiglithAsInt;
+        btnPos.y = buttonOriginalYPos - yOffset * toHiglithAsInt;
         btnPos.z = zOffset * toHiglithAsInt;
         btn.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
         btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);

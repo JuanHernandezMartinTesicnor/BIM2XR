@@ -20,13 +20,13 @@ internal class HololensConection
         // Inicia la conexión con el servidor TCP
         TcpListener server = new TcpListener(IPAddress.Any, 8888);
         server.Start();
-        Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...");
+        Console.WriteLine("Servidor TCP iniciado. Esperando conexiones...\n");
 
         try
         {
             // send QR data
             SendQRData(server, QRFilePath);
-            Console.WriteLine("Datos de posición y rotación enviados.");
+            Console.WriteLine("Datos de posición y rotación enviados.\n");
             Thread.Sleep(200); // Esperar 0.2 segundos antes de aceptar la siguiente conexión
 
             //send number of models
@@ -46,14 +46,14 @@ internal class HololensConection
 
             // send registry points
             sendPointDataAsArray(server, registryPointsPath);
-            Console.WriteLine("puntos de registro enviados");
+            Console.WriteLine("puntos de registro enviados\n");
             Thread.Sleep(200);
 
             // send roomdata points ( opcional )
             SendRoomCenters(server, roomPointsPath);
-            Console.WriteLine("puntos de sala enviados");
+            Console.WriteLine("puntos de sala enviados\n");
 
-            Console.WriteLine("Todos los datos enviados correctamente.");
+            Console.WriteLine("Todos los datos enviados correctamente.\n");
 
         }
         catch (Exception ex)
@@ -189,7 +189,6 @@ internal class HololensConection
             byte[] dataBuffer = new byte[numPoints * pointDimensions * sizeof(double)];
 
             int offset = 0;
-            Console.WriteLine("2");
             for (int i = 0; i < numPoints; i++)
             {
                 for (int j = 0; j < pointDimensions; j++)
@@ -199,7 +198,6 @@ internal class HololensConection
                     offset += sizeof(double);
                 }
             }
-            Console.WriteLine("3");
 
             stream.Write(dataBuffer, 0, dataBuffer.Length);
             stream.Flush();

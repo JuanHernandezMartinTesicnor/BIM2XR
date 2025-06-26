@@ -2860,7 +2860,7 @@ MonoBehaviour:
   zOffset: 0.1
   yOffset: 0.02
   xRotation: 25
-  animTime: 0.1
+  animTime: 0.25
   roomChoosed: 0
 --- !u!21 &229314796
 Material:
