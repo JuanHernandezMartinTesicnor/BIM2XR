@@ -47,26 +47,27 @@ public class PointCloud
 [System.Serializable]
 public class PhaseMaterials
 {
-    public Material materialMuro;
+    public Material muroMat;
 
-    public Material materialSuelo;
-    public Material materialSueloPiedra;
-    public Material materialSueloMadera;
-    public Material materialSueloPorcelana;
+    public Material sueloMat;
+    public Material sueloPiedraMat;
+    public Material sueloMaderaMat;
+    public Material sueloPorcelanaMat;
 
-    public Material materialVentana;
-    public Material materialPuerta;
-    public Material materialTecho;
-    public Material materialCristal;
-    public Material materialBarandilla;
+    public Material ventanaMat;
+    public Material puertaMat;
+    public Material techoMat;
+    public Material cristalMat;
+    public Material barandillaMat;
 
     //MEP
-    public Material materialInodoro;
+    public Material inodoroMat;
 
     //MOBILIARIO
-    public Material materialCama;
-    public Material materialMesa;
-    public Material materialSilla;
+    public Material camaMat;
+    public Material mesaMat;
+    public Material sillaMat;
+    public Material sofaMat;
 }
 
 public class DataReceiver : MonoBehaviour

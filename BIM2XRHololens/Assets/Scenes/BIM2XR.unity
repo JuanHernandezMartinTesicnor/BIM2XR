@@ -34263,20 +34263,21 @@ MonoBehaviour:
     rooms: []
   regAlgorithmStateManager: {fileID: 1007769205}
   phaseMaterials:
-    materialMuro: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
-    materialSuelo: {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
-    materialSueloPiedra: {fileID: 0}
-    materialSueloMadera: {fileID: 0}
-    materialSueloPorcelana: {fileID: 0}
-    materialVentana: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    materialPuerta: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
-    materialTecho: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
-    materialCristal: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    materialBarandilla: {fileID: 0}
-    materialInodoro: {fileID: 0}
-    materialCama: {fileID: 0}
-    materialMesa: {fileID: 0}
-    materialSilla: {fileID: 0}
+    muroMat: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
+    sueloMat: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
+    sueloPiedraMat: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
+    sueloMaderaMat: {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
+    sueloPorcelanaMat: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
+    ventanaMat: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
+    puertaMat: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
+    techoMat: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
+    cristalMat: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
+    barandillaMat: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
+    inodoroMat: {fileID: 0}
+    camaMat: {fileID: 0}
+    mesaMat: {fileID: 0}
+    sillaMat: {fileID: 0}
+    sofaMat: {fileID: 0}
 --- !u!4 &2001616941
 Transform:
   m_ObjectHideFlags: 0

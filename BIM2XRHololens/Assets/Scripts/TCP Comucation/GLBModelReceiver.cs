@@ -133,36 +133,62 @@ public class GLBModelReceiver
 
         foreach (var renderer in renderers)
         {
-            string objectName = renderer.gameObject.name.ToLower();
+            string gameObjectName = renderer.gameObject.name.ToLower();
 
-            if ((objectName.Contains("muro") || objectName.Contains("pilar")) && !objectName.Contains("cristal"))
+            Material assignedMaterial = null;
+
+            switch (true)
             {
-                renderer.material = phaseMaterials.materialMuro;
+                case true when (gameObjectName.Contains("muro") || gameObjectName.Contains("pilar")) && !gameObjectName.Contains("cristal"):
+                    assignedMaterial = phaseMaterials.muroMat;
+                    break;
+
+                case true when gameObjectName.Contains("suelo"):
+                    assignedMaterial = phaseMaterials.sueloMat;
+                    InitialiceFloorColliders(renderer.gameObject);
+                    break;
+
+                case true when gameObjectName.Contains("ventana"):
+                    assignedMaterial = phaseMaterials.ventanaMat;
+                    break;
+
+                case true when gameObjectName.Contains("pu_") || gameObjectName.Contains("puerta"):
+                    assignedMaterial = phaseMaterials.puertaMat;
+                    break;
+
+                case true when gameObjectName.Contains("cubierta") || gameObjectName.Contains("techo"):
+                    assignedMaterial = phaseMaterials.techoMat;
+                    break;
+
+                case true when gameObjectName.Contains("cristal"):
+                    assignedMaterial = phaseMaterials.cristalMat;
+                    break;
+
+                case true when gameObjectName.Contains("barandilla") || gameObjectName.Contains("barandal"):
+                    assignedMaterial = phaseMaterials.barandillaMat;
+                    break;
+
+                // MOBILIARIO
+                case true when gameObjectName.Contains("cama"):
+                    assignedMaterial = phaseMaterials.camaMat;
+                    break;
+
+                case true when gameObjectName.Contains("mesa"):
+                    assignedMaterial = phaseMaterials.mesaMat;
+                    break;
+
+                case true when gameObjectName.Contains("silla"):
+                    assignedMaterial = phaseMaterials.sillaMat;
+                    break;
+
+                case true when gameObjectName.Contains("sofa"):
+                    assignedMaterial = phaseMaterials.sofaMat;
+                    break;
             }
-            else if (objectName.Contains("suelo"))
+
+            if (assignedMaterial != null)
             {
-                renderer.material = phaseMaterials.materialSuelo;
-                InitialiceFloorColliders(renderer.gameObject);
-            }
-            else if (objectName.Contains("ventana"))
-            {
-                renderer.material = phaseMaterials.materialVentana;
-            }
-            else if (objectName.Contains("pu_") || objectName.Contains("puerta"))
-            {
-                renderer.material = phaseMaterials.materialPuerta;
-            }
-            else if (objectName.Contains("cubierta"))
-            {
-                renderer.material = phaseMaterials.materialTecho;
-            }
-            else if (objectName.Contains("cristal"))
-            {
-                renderer.material = phaseMaterials.materialCristal;
-            }
-            else if (objectName.Contains("barandilla") || objectName.Contains("barandal"))
-            {
-                renderer.material = phaseMaterials.materialBarandilla;
+                renderer.material = assignedMaterial;
             }
         }
     }
