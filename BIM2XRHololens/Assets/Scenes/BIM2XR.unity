@@ -34262,21 +34262,21 @@ MonoBehaviour:
   pointCloud:
     rooms: []
   regAlgorithmStateManager: {fileID: 1007769205}
-  phaseMaterialsList:
-  - materialMuro: {fileID: 2100000, guid: 5c428b81e14dced4bb49d7c9aa91efcc, type: 2}
-    materialSuelo: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
-    materialVentana: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    materialPuerta: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
-    materialTecho: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
-    materialCristal: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    materialBarandilla: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
-  - materialMuro: {fileID: 2100000, guid: 725b5c092f1890b41bc18afa2c5eec62, type: 2}
+  phaseMaterials:
+    materialMuro: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
     materialSuelo: {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
+    materialSueloPiedra: {fileID: 0}
+    materialSueloMadera: {fileID: 0}
+    materialSueloPorcelana: {fileID: 0}
     materialVentana: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
     materialPuerta: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
-    materialTecho: {fileID: 2100000, guid: a03d063ac2abfd84c9e1731a260e8900, type: 2}
+    materialTecho: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
     materialCristal: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    materialBarandilla: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
+    materialBarandilla: {fileID: 0}
+    materialInodoro: {fileID: 0}
+    materialCama: {fileID: 0}
+    materialMesa: {fileID: 0}
+    materialSilla: {fileID: 0}
 --- !u!4 &2001616941
 Transform:
   m_ObjectHideFlags: 0

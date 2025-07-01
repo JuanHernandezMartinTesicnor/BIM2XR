@@ -10,7 +10,7 @@ using UnityEngine;
 public class GLBModelReceiver
 {
     public List<GameObject> models = new List<GameObject>();
-    public List<PhaseMaterials> phaseMaterialsList;
+    public PhaseMaterials phaseMaterials;
     public List<MeshCollider> floorColliders = new List<MeshCollider>();
     public string serverIP;
     public int serverPort;
@@ -116,7 +116,7 @@ public class GLBModelReceiver
         if (context.Root != null)
         {
             context.Root.transform.SetParent(parent.transform, false);
-            AssignMaterialsToModel(context.Root, phaseIndex);
+            AssignMaterialsToModel(context.Root);
 
             context.Root.name = phaseName;
             context.Root.transform.position = Vector3.zero;
@@ -127,21 +127,9 @@ public class GLBModelReceiver
         UnityEngine.Debug.Log($"Modelo GLB {phaseName} recibido y cargado con exito.");
     }
 
-    private void AssignMaterialsToModel(GameObject model, int phaseIndex)
+    private void AssignMaterialsToModel(GameObject model)
     {
-        string phaseName = "Fase " + (phaseIndex + 1);
         Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
-        if (phaseIndex >= phaseMaterialsList.Count)
-        {
-            phaseIndex = 0;
-        }
-        var phaseMaterials = phaseMaterialsList[phaseIndex];
-
-        if (phaseMaterials == null)
-        {
-            UnityEngine.Debug.LogError($"No se encontraron materiales para la fase: {phaseName}");
-            return;
-        }
 
         foreach (var renderer in renderers)
         {
@@ -160,7 +148,7 @@ public class GLBModelReceiver
             {
                 renderer.material = phaseMaterials.materialVentana;
             }
-            else if (objectName.Contains("puerta"))
+            else if (objectName.Contains("pu_") || objectName.Contains("puerta"))
             {
                 renderer.material = phaseMaterials.materialPuerta;
             }
@@ -172,7 +160,7 @@ public class GLBModelReceiver
             {
                 renderer.material = phaseMaterials.materialCristal;
             }
-            else if ((objectName.Contains("barandilla")) || objectName.Contains("barandal"))
+            else if (objectName.Contains("barandilla") || objectName.Contains("barandal"))
             {
                 renderer.material = phaseMaterials.materialBarandilla;
             }

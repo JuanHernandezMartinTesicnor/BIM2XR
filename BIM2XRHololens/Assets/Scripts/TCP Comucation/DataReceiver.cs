@@ -48,12 +48,25 @@ public class PointCloud
 public class PhaseMaterials
 {
     public Material materialMuro;
+
     public Material materialSuelo;
+    public Material materialSueloPiedra;
+    public Material materialSueloMadera;
+    public Material materialSueloPorcelana;
+
     public Material materialVentana;
     public Material materialPuerta;
     public Material materialTecho;
     public Material materialCristal;
     public Material materialBarandilla;
+
+    //MEP
+    public Material materialInodoro;
+
+    //MOBILIARIO
+    public Material materialCama;
+    public Material materialMesa;
+    public Material materialSilla;
 }
 
 public class DataReceiver : MonoBehaviour
@@ -74,7 +87,7 @@ public class DataReceiver : MonoBehaviour
     public PointCloud pointCloud;
     public RegAlgorithmStateManager regAlgorithmStateManager;
 
-    public List<PhaseMaterials> phaseMaterialsList;
+    public PhaseMaterials phaseMaterials;
     private List<GameObject> models = new List<GameObject>();
 
     private GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
@@ -162,7 +175,7 @@ public class DataReceiver : MonoBehaviour
     {
         glbModelReceiver.serverIP = serverIP;
         glbModelReceiver.serverPort = serverPort;
-        glbModelReceiver.phaseMaterialsList = phaseMaterialsList;
+        glbModelReceiver.phaseMaterials = phaseMaterials;
         glbModelReceiver.parent = gameObject;
 
         pointDataReceiver.serverIP = serverIP;
