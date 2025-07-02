@@ -45,6 +45,7 @@ public class ChangeRoomButtons : MonoBehaviour
     public void GoToRoom()
     {
         buttonsManager.roomChoosed = true;
+        buttonsManager.parentButtonsManager.roomChoosed = true;
         if (roomCenters.Count == 0)
         {
             return;

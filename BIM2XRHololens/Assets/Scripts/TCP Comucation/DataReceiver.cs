@@ -79,7 +79,7 @@ public class DataReceiver : MonoBehaviour
     public int serverPort = 8888;
     [HideInInspector]
     public int numberOfModels = 0;
-    public ButtonsManager buttonsManager;
+    public ServerText serverText;
     public ManualRoomSelector manualRoomSelector;
 
     private UdpClient udpClient;
@@ -165,7 +165,7 @@ public class DataReceiver : MonoBehaviour
 
         layerButtons.models = models;
         layerButtons.buttonsCreated = false;
-        buttonsManager.DataReceived();
+        serverText.DataReceived();
         manualRoomSelector.CreateRoomCenters();
         manualRoomSelector.InitMaquete();
         glbModelReceiver.SetModelsVisibility();

@@ -29,5 +29,6 @@ public class AutoButton : MonoBehaviour
         buttonsManager.ToggleHighlightButton(gameObject);
         startRegistryButton.StartRegistry();
         buttonsManager.roomChoosed = true;
+        buttonsManager.parentButtonsManager.roomChoosed = true;
     }
 }

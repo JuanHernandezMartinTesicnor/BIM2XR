@@ -8,7 +8,6 @@ public class ButtonsManager : MonoBehaviour
     public GameObject buttonsParent;
     public List<GameObject> buttons;
     public List<bool> toBeDeactivatedUntilRoomChoosed;
-    public GameObject serverText;
     public float zOffset = 0.05f;
     public float yOffset = 0.02f;
     public float xRotation = 10.0f;
@@ -17,13 +16,15 @@ public class ButtonsManager : MonoBehaviour
     private bool buttonHiglighted = false;
     private float buttonOriginalYPos = 0.0f;
     private float butonRelOriginalYPos = 0.0f;
-    private float originalRegYPos = 0.0f;
-    private bool dataReceived = false;
+
+    public ButtonsManager parentButtonsManager;
+
     [HideInInspector]
     public bool roomChoosed;
 
     public void Awake()
     {
+        roomChoosed = false;
         buttonOriginalYPos = buttons[0].transform.localPosition.y;
         butonRelOriginalYPos = buttonsParent.transform.localPosition.y;
         DeactivateButtons();
@@ -31,13 +32,17 @@ public class ButtonsManager : MonoBehaviour
 
     public void ToggleButtons()
     {
-        if (!dataReceived)
-        {
-            serverText.SetActive(!serverText.activeSelf);
-            return;
-        }
 
-        buttonsParent.SetActive(!buttonsParent.activeSelf);
+        if (!buttonsParent.activeSelf)
+        {
+            buttonsParent.SetActive(true);
+            ResetButtons();
+        }
+        else
+        {
+            TurnOffButtons();
+            StartCoroutine(DeactivateButtonParent());
+        }
     }
 
     public void ToggleHighlightButton(GameObject chosenButton)
@@ -45,9 +50,17 @@ public class ButtonsManager : MonoBehaviour
         if (!buttonHiglighted)
         {
             ChooseButton(chosenButton);
+            if( parentButtonsManager != null)
+            {
+                parentButtonsManager.HiglightButton(this.gameObject, false);
+            }
         }
         else
         {
+            if( parentButtonsManager != null)
+            {
+                parentButtonsManager.HiglightButton(this.gameObject, true);
+            }
             ResetButtons(chosenButton);
         }
         buttonHiglighted = !buttonHiglighted;
@@ -66,6 +79,10 @@ public class ButtonsManager : MonoBehaviour
             }
             else
             {
+                if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
+                {
+                    continue;
+                }
                 btn.GetComponent<BoxCollider>().enabled = false;
                 StartCoroutine(ReEnableChosenButtonColider(btn));
             }
@@ -78,6 +95,12 @@ public class ButtonsManager : MonoBehaviour
         chosenButton.GetComponent<BoxCollider>().enabled = true;
     }
 
+    private IEnumerator DeactivateButtonParent()
+    {
+        yield return new WaitForSeconds(animTime);
+        DeactivateButtons();
+    }
+
     public void ResetButtons(GameObject chosenButton)
     {
         SlideButtons(chosenButton, false);
@@ -85,13 +108,16 @@ public class ButtonsManager : MonoBehaviour
         foreach (GameObject btn in buttons)
         {
             btn.GetComponent<BoxCollider>().enabled = false;
+
+            if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
+            {
+                continue;
+            }
+
             StartCoroutine(ReEnableChosenButtonColider(btn));
             if (btn != chosenButton)
             {
-                if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
-                {
-                    continue;
-                }
+
                 HiglightButton(btn);
             }
         }
@@ -101,11 +127,25 @@ public class ButtonsManager : MonoBehaviour
     {
         foreach (GameObject btn in buttons)
         {
+            btn.gameObject.SetActive(true);
             if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
             {
                 continue;
             }
             HiglightButton(btn);
+        }
+    }
+
+    public void TurnOffButtons()
+    {
+        foreach (GameObject btn in buttons)
+        {
+            btn.gameObject.SetActive(true);
+            if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
+            {
+                continue;
+            }
+            HiglightButton(btn, false);
         }
     }
 
@@ -119,7 +159,7 @@ public class ButtonsManager : MonoBehaviour
             //Vector3 offset = chosenButtonPos - paretnsPos;
             offset.z = 0;
             offset.y = -butonRelOriginalYPos;
-            buttonsParent.transform.DOLocalMove( - offset, animTime).SetEase(Ease.OutBack);
+            buttonsParent.transform.DOLocalMove(-offset, animTime).SetEase(Ease.OutBack);
         }
         else
         {
@@ -127,8 +167,6 @@ public class ButtonsManager : MonoBehaviour
             newButtParentPos.y = butonRelOriginalYPos;
             buttonsParent.transform.DOLocalMove(newButtParentPos, animTime).SetEase(Ease.OutBack);
         }
-
-
     }
 
     public void DeactivateButtons()
@@ -139,14 +177,6 @@ public class ButtonsManager : MonoBehaviour
         {
             HiglightButton(btn, false);
         }
-    }
-
-    public void DataReceived()
-    {
-        dataReceived = true;
-        serverText.SetActive(false);
-        buttonsParent.SetActive(true);
-        ResetButtons();
     }
 
     public void HiglightButton(GameObject btn, bool highlight = true)

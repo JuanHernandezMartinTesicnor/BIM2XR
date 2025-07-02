@@ -184,6 +184,14 @@ public class GLBModelReceiver
                 case true when gameObjectName.Contains("sofa"):
                     assignedMaterial = phaseMaterials.sofaMat;
                     break;
+
+                case true when gameObjectName.Contains("puff"):
+                    assignedMaterial = phaseMaterials.sofaMat;
+                    break;
+                    
+                case true when gameObjectName.Contains("armario"):
+                    assignedMaterial = phaseMaterials.mesaMat;
+                    break;
             }
 
             if (assignedMaterial != null)

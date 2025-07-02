@@ -46,6 +46,7 @@ public class QRManager : MonoBehaviour
         model.transform.eulerAngles = model.qrDataReceiver.QRRotation;
         model.transform.position -= new Vector3(0.0f, 1.6f, 0.0f);
         buttonsManager.roomChoosed = true;
+        buttonsManager.parentButtonsManager.roomChoosed = true;
         buttonsManager.ResetButtons();
         int QRRoom = getQRCurrRoom();
         dataReceiver.currentRoom = QRRoom;
