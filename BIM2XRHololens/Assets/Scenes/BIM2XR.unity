@@ -63652,21 +63652,21 @@ MonoBehaviour:
     rooms: []
   regAlgorithmStateManager: {fileID: 39617863}
   phaseMaterials:
-    muroMat: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
-    sueloMat: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
-    sueloPiedraMat: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
-    sueloMaderaMat: {fileID: 2100000, guid: 0a90b1f010dbeda46b6b93b677346caf, type: 2}
-    sueloPorcelanaMat: {fileID: 2100000, guid: a1392d1029f16dd41934be87b955a4a0, type: 2}
+    muroMat: {fileID: 2100000, guid: 01deb8b0526a5e441b8b7e3e26be516a, type: 2}
+    sueloMat: {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
+    sueloPiedraMat: {fileID: 2100000, guid: d36a8f8c01703a944aed0808f7d715e5, type: 2}
+    sueloMaderaMat: {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
+    sueloPorcelanaMat: {fileID: 2100000, guid: 2dd7420ec94df0541ba14cb3d6f5bec2, type: 2}
     ventanaMat: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    puertaMat: {fileID: 2100000, guid: 06708b5d122b7314084a7692ab6c136d, type: 2}
-    techoMat: {fileID: 2100000, guid: b0783ee88e92e0c4b8eb86347837869b, type: 2}
+    puertaMat: {fileID: 2100000, guid: 695788fa68fae6f4da90b4022ed1dd58, type: 2}
+    techoMat: {fileID: 2100000, guid: 01deb8b0526a5e441b8b7e3e26be516a, type: 2}
     cristalMat: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    barandillaMat: {fileID: 2100000, guid: ced359936cd49c14d8cdf2e00709c4f1, type: 2}
-    inodoroMat: {fileID: 0}
+    barandillaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
+    inodoroMat: {fileID: 2100000, guid: 08ffc1cce80892d4394b9c2207f7338e, type: 2}
     camaMat: {fileID: 0}
-    mesaMat: {fileID: 0}
-    sillaMat: {fileID: 0}
-    sofaMat: {fileID: 0}
+    mesaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
+    sillaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
+    sofaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
 --- !u!114 &2005716501
 MonoBehaviour:
   m_ObjectHideFlags: 0

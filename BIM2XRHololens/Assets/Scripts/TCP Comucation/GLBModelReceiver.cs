@@ -139,8 +139,16 @@ public class GLBModelReceiver
 
             switch (true)
             {
-                case true when (gameObjectName.Contains("muro") || gameObjectName.Contains("pilar")) && !gameObjectName.Contains("cristal"):
+                case true when (gameObjectName.Contains("muro") || gameObjectName.Contains("pilar")) && !gameObjectName.Contains("cristal") && !gameObjectName.Contains("porce") && !gameObjectName.Contains("piedra") && !gameObjectName.Contains("barandilla"):
                     assignedMaterial = phaseMaterials.muroMat;
+                    break;
+
+                case true when gameObjectName.Contains("piedra"):
+                    assignedMaterial = phaseMaterials.sueloPiedraMat;
+                    break;
+                
+                case true when gameObjectName.Contains("porce"):
+                    assignedMaterial = phaseMaterials.sueloPorcelanaMat;
                     break;
 
                 case true when gameObjectName.Contains("suelo"):
@@ -166,6 +174,10 @@ public class GLBModelReceiver
 
                 case true when gameObjectName.Contains("barandilla") || gameObjectName.Contains("barandal"):
                     assignedMaterial = phaseMaterials.barandillaMat;
+                    break;
+
+                case true when gameObjectName.Contains("cama"):
+                    assignedMaterial = phaseMaterials.camaMat;
                     break;
 
                 // MOBILIARIO
