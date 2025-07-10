@@ -63654,19 +63654,19 @@ MonoBehaviour:
   phaseMaterials:
     muroMat: {fileID: 2100000, guid: 01deb8b0526a5e441b8b7e3e26be516a, type: 2}
     sueloMat: {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
-    sueloPiedraMat: {fileID: 2100000, guid: d36a8f8c01703a944aed0808f7d715e5, type: 2}
+    sueloPiedraMat: {fileID: 2100000, guid: 993233af078b7de40bd5e682028b35ef, type: 2}
     sueloMaderaMat: {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
     sueloPorcelanaMat: {fileID: 2100000, guid: 2dd7420ec94df0541ba14cb3d6f5bec2, type: 2}
     ventanaMat: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
-    puertaMat: {fileID: 2100000, guid: 695788fa68fae6f4da90b4022ed1dd58, type: 2}
+    puertaMat: {fileID: 2100000, guid: 94d1728a6dfedb04b8b898e9726b6e1d, type: 2}
     techoMat: {fileID: 2100000, guid: 01deb8b0526a5e441b8b7e3e26be516a, type: 2}
     cristalMat: {fileID: 2100000, guid: adbd418b93e0f4944878aff4a6565510, type: 2}
     barandillaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
-    inodoroMat: {fileID: 2100000, guid: 08ffc1cce80892d4394b9c2207f7338e, type: 2}
-    camaMat: {fileID: 0}
+    inodoroMat: {fileID: 2100000, guid: 993233af078b7de40bd5e682028b35ef, type: 2}
+    camaMat: {fileID: 2100000, guid: 9bd71f6d0bfe6b042a032f3110de2066, type: 2}
     mesaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
     sillaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
-    sofaMat: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
+    sofaMat: {fileID: 2100000, guid: 9bd71f6d0bfe6b042a032f3110de2066, type: 2}
 --- !u!114 &2005716501
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -135,76 +135,12 @@ public class GLBModelReceiver
         {
             string gameObjectName = renderer.gameObject.name.ToLower();
 
-            Material assignedMaterial = null;
-
-            switch (true)
+            if (gameObjectName.Contains("suelo"))
             {
-                case true when (gameObjectName.Contains("muro") || gameObjectName.Contains("pilar")) && !gameObjectName.Contains("cristal") && !gameObjectName.Contains("porce") && !gameObjectName.Contains("piedra") && !gameObjectName.Contains("barandilla"):
-                    assignedMaterial = phaseMaterials.muroMat;
-                    break;
-
-                case true when gameObjectName.Contains("piedra"):
-                    assignedMaterial = phaseMaterials.sueloPiedraMat;
-                    break;
-                
-                case true when gameObjectName.Contains("porce"):
-                    assignedMaterial = phaseMaterials.sueloPorcelanaMat;
-                    break;
-
-                case true when gameObjectName.Contains("suelo"):
-                    assignedMaterial = phaseMaterials.sueloMat;
-                    InitialiceFloorColliders(renderer.gameObject);
-                    break;
-
-                case true when gameObjectName.Contains("ventana"):
-                    assignedMaterial = phaseMaterials.ventanaMat;
-                    break;
-
-                case true when gameObjectName.Contains("pu_") || gameObjectName.Contains("puerta"):
-                    assignedMaterial = phaseMaterials.puertaMat;
-                    break;
-
-                case true when gameObjectName.Contains("cubierta") || gameObjectName.Contains("techo"):
-                    assignedMaterial = phaseMaterials.techoMat;
-                    break;
-
-                case true when gameObjectName.Contains("cristal"):
-                    assignedMaterial = phaseMaterials.cristalMat;
-                    break;
-
-                case true when gameObjectName.Contains("barandilla") || gameObjectName.Contains("barandal"):
-                    assignedMaterial = phaseMaterials.barandillaMat;
-                    break;
-
-                case true when gameObjectName.Contains("cama"):
-                    assignedMaterial = phaseMaterials.camaMat;
-                    break;
-
-                // MOBILIARIO
-                case true when gameObjectName.Contains("cama"):
-                    assignedMaterial = phaseMaterials.camaMat;
-                    break;
-
-                case true when gameObjectName.Contains("mesa"):
-                    assignedMaterial = phaseMaterials.mesaMat;
-                    break;
-
-                case true when gameObjectName.Contains("silla"):
-                    assignedMaterial = phaseMaterials.sillaMat;
-                    break;
-
-                case true when gameObjectName.Contains("sofa"):
-                    assignedMaterial = phaseMaterials.sofaMat;
-                    break;
-
-                case true when gameObjectName.Contains("puff"):
-                    assignedMaterial = phaseMaterials.sofaMat;
-                    break;
-                    
-                case true when gameObjectName.Contains("armario"):
-                    assignedMaterial = phaseMaterials.mesaMat;
-                    break;
+                InitialiceFloorColliders(renderer.gameObject);
             }
+
+            Material assignedMaterial = GetMaterialBasedOnName(gameObjectName);
 
             if (assignedMaterial != null)
             {
@@ -272,4 +208,91 @@ public class GLBModelReceiver
             meshCollider.enabled = false;
         }
     }
+
+    private Material GetMaterialBasedOnName(string gameObjectName)
+    {
+        //MOBILIARIO
+        if (gameObjectName.Contains("cama"))
+        {
+            return phaseMaterials.camaMat;
+        }
+
+        if (gameObjectName.Contains("sofa") || gameObjectName.Contains("puff"))
+        {
+            return phaseMaterials.sofaMat;
+        }
+
+        if (gameObjectName.Contains("mesa") || gameObjectName.Contains("escritorio") || gameObjectName.Contains("silla") || gameObjectName.Contains("armario") || gameObjectName.Contains("tv"))
+        {
+            return phaseMaterials.mesaMat;
+        }
+
+        // PAREDES
+        if (gameObjectName.Contains("madera"))
+        {
+            return phaseMaterials.sueloMaderaMat;
+        }
+
+        if (gameObjectName.Contains("piedra"))
+        {
+            return phaseMaterials.sueloPiedraMat;
+        }
+
+        if (gameObjectName.Contains("porce"))
+        {
+            return phaseMaterials.sueloPorcelanaMat;
+        }
+
+        if (gameObjectName.Contains("cristal")|| gameObjectName.Contains("mampara") || gameObjectName.Contains("balconera") || gameObjectName.Contains("ventana"))
+        {
+            return phaseMaterials.cristalMat;
+        }
+
+        if (gameObjectName.Contains("suelo"))
+        {
+            return phaseMaterials.sueloMat;
+        }
+
+        if (gameObjectName.Contains("muro") || gameObjectName.Contains("pared") || gameObjectName.Contains("pilar"))
+        {
+            return phaseMaterials.muroMat;
+        }
+
+        if (gameObjectName.Contains("ventana") || gameObjectName.Contains("window"))
+        {
+            return phaseMaterials.ventanaMat;
+        }
+
+        if (gameObjectName.Contains("puerta") || gameObjectName.Contains("pu_"))
+        {
+            return phaseMaterials.puertaMat;
+        }
+
+        if (gameObjectName.Contains("techo") || gameObjectName.Contains("cubierta"))
+        {
+            return phaseMaterials.techoMat;
+        }
+
+        if (gameObjectName.Contains("barandilla") || gameObjectName.Contains("barandal"))
+        {
+            return phaseMaterials.barandillaMat;
+        }
+
+        if (gameObjectName.Contains("inodoro") || gameObjectName.Contains("lavavo")|| gameObjectName.Contains("bañera")|| gameObjectName.Contains("baño") || gameObjectName.Contains("cocina") || gameObjectName.Contains("ducha"))
+        {
+            return phaseMaterials.inodoroMat;
+        }
+
+
+
+        return null; // Si no se encuentra un material adecuado, retornar null
+    }
+
+
+
+
+
+
+
+
 }
