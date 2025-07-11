@@ -24220,7 +24220,6 @@ MonoBehaviour:
   buttonOffset: 0.04
   buttonHeight: 0.04
   toggleMode: 1
-  buttonsCreated: 0
 --- !u!114 &754504167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59349,7 +59348,6 @@ MonoBehaviour:
   buttonOffset: 0.04
   buttonHeight: 0.04
   toggleMode: 1
-  buttonsCreated: 0
 --- !u!114 &1848878665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62713,7 +62711,6 @@ MonoBehaviour:
   buttonOffset: 0.04
   buttonHeight: 0.04
   toggleMode: 1
-  buttonsCreated: 0
 --- !u!114 &1947676014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62894,7 +62891,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1947676013}
         m_TargetAssemblyTypeName: LayerButtons, Assembly-CSharp
-        m_MethodName: CreatePhaseButtons
+        m_MethodName: ToogleShowPhaseButtons
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
