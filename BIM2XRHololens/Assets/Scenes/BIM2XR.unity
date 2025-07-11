@@ -62891,7 +62891,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1947676013}
         m_TargetAssemblyTypeName: LayerButtons, Assembly-CSharp
-        m_MethodName: ToogleShowPhaseButtons
+        m_MethodName: ToogleShowLayerButtons
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

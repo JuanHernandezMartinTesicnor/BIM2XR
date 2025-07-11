@@ -163,8 +163,7 @@ public class DataReceiver : MonoBehaviour
 
         yield return roomCenterReceiver.ReceiveRoomCenters(serverIP, serverPort);
 
-        layerButtons.models = models;
-        layerButtons.CreateLayerButtons();
+        layerButtons.CreateLayerButtons(models);
         serverText.DataReceived();
         manualRoomSelector.CreateRoomCenters();
         manualRoomSelector.InitMaquete();

@@ -9,16 +9,28 @@ public class LayerButtons : MonoBehaviour
     public GameObject layerButtonPrefab;
     [HideInInspector]
     public List<GameObject> models = new List<GameObject>();
-    public List<GameObject> layerButtons;
+    public List<GameObject> layerButtons = new List<GameObject>();
     public float buttonOffset = 0.04f;
     public float buttonHeight = 0.04f;
     public bool toggleMode = false;
 
 
-    public void CreateLayerButtons()
+    public void CreateLayerButtons(List<GameObject> iModels)
     {
+        models = iModels;
+
         float xOffsetToCenter = (models.Count - 1) * buttonOffset / 2.0f;
         print("xOffsetToCenter: " + xOffsetToCenter);
+
+        // Limpiar la lista de botones
+        if (layerButtons != null)
+        {
+            for (int i = 0; i < layerButtons.Count; i++)
+            {
+                Destroy(layerButtons[i]);
+            }
+            layerButtons.Clear();
+        }
 
         // Crear botones para cada fase
         for (int i = 0; i < models.Count; i++)
@@ -26,8 +38,6 @@ public class LayerButtons : MonoBehaviour
             Vector3 offset = new Vector3((i * buttonOffset) - xOffsetToCenter, buttonHeight, 0);
             CreateLayerButton(models[i], offset);
         }
-
-        //buttonsManager.ToggleHighlightButton(this.gameObject);
     }
 
     public void ToogleShowLayerButtons()
@@ -66,7 +76,7 @@ public class LayerButtons : MonoBehaviour
         {
             layerButton1.toggledIndicator.SetActive(false);
         }
-        
+
         layerButton.SetActive(false);
     }
 
