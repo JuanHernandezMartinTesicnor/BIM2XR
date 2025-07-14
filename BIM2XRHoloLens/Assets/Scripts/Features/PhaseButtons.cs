@@ -39,8 +39,8 @@ public class PhaseButtons : MonoBehaviour
             CreatePhaseButton(models[i], offset);
         }
 
-        ChooseLayer(models[models.Count - 1]);
-        phaseButtons[phaseButtons.Count - 1].GetComponent<PhaseButton>().toggledIndicator.SetActive(true);
+        ChooseLayer(phaseButtons[0].GetComponent<PhaseButton>().model);
+        phaseButtons[0].GetComponent<PhaseButton>().toggledIndicator.SetActive(true);
     }
 
     public void ToogleShowPhaseButtons()
@@ -68,8 +68,10 @@ public class PhaseButtons : MonoBehaviour
         phaseButton.GetComponent<ButtonConfigHelper>().MainLabelText = model.name;
 
         // Anadir el boton a la lista de botones
+        layerButton1.model.SetActive(false);
+        layerButton1.toggledIndicator.SetActive(false);
+
         phaseButtons.Add(phaseButton);
-        layerButton1.toggledIndicator.SetActive(layerButton1.model.activeSelf);
 
         phaseButton.SetActive(false);
     }

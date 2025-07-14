@@ -206,10 +206,7 @@ public class DataReceiver : MonoBehaviour
 
     public void ShowAllModels()
     {
-        foreach (GameObject model in models)
-        {
-            model.SetActive(true);
-        }
+        phaseButtons.ChooseLayer(glbModelReceiver.PhaseParents[glbModelReceiver.PhaseParents.Count - 1]);
     }
 
     public void ShowModels(List<GameObject> modelsToShow)
