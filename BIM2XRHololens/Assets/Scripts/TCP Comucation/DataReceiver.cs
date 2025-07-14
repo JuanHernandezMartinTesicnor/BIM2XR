@@ -76,6 +76,7 @@ public class DataReceiver : MonoBehaviour
     public int currentRoom;
 
     public LayerButtons layerButtons;
+    public PhaseButtons phaseButtons;
     public int serverPort = 8888;
     [HideInInspector]
     public int numberOfModels = 0;
@@ -157,13 +158,14 @@ public class DataReceiver : MonoBehaviour
         yield return qrDataReceiver.ReceiveQRData();
 
         yield return glbModelReceiver.ReceiveModels();
-        models = glbModelReceiver.models;
+        models = glbModelReceiver.PhaseParents;
 
         yield return pointDataReceiver.ReceivePointsData();
 
         yield return roomCenterReceiver.ReceiveRoomCenters(serverIP, serverPort);
 
-        layerButtons.CreateLayerButtons(models);
+        layerButtons.CreateLayerButtons(GetChildGameObjects(glbModelReceiver.PhaseParents[glbModelReceiver.PhaseParents.Count - 1]));
+        phaseButtons.CreatePhaseButtons(glbModelReceiver.PhaseParents);
         serverText.DataReceived();
         manualRoomSelector.CreateRoomCenters();
         manualRoomSelector.InitMaquete();
@@ -238,6 +240,16 @@ public class DataReceiver : MonoBehaviour
             }
         }
         return false;
+    }
+
+    List<GameObject> GetChildGameObjects(GameObject parent)
+    {
+        List<GameObject> children = new List<GameObject>();
+        for (int i = 0; i < parent.transform.childCount; i++)
+        {
+            children.Add(parent.transform.GetChild(i).gameObject);
+        }
+        return children;
     }
 
 }

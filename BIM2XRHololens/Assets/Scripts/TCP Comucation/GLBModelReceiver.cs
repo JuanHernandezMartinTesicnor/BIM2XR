@@ -9,6 +9,7 @@ using UnityEngine;
 
 public class GLBModelReceiver
 {
+    public List<GameObject> PhaseParents = new List<GameObject>();
     public List<GameObject> models = new List<GameObject>();
     public PhaseMaterials phaseMaterials;
     public List<MeshCollider> floorColliders = new List<MeshCollider>();
@@ -26,6 +27,8 @@ public class GLBModelReceiver
             yield return ReceiveAndProcessModel(i);
             yield return ReadNameOfModel(models[i]);
         }
+
+        BuildContructivePhases();
 
         //SetModelsVisibility();
         yield return null;
@@ -209,6 +212,66 @@ public class GLBModelReceiver
         }
     }
 
+    public void BuildContructivePhases()
+    {
+        GameObject phase1 = new GameObject("Fase 1");
+        phase1.transform.SetParent(parent.transform);
+        PhaseParents.Add(phase1);
+
+        for (int i = 0; i < models.Count; i++)
+        {
+            if (models[i].name.Contains("Fase 2"))
+            {
+                if (PhaseParents.Count < 2)
+                {
+                    GameObject phase2 = new GameObject("Fase 2");
+                    phase2.transform.SetParent(parent.transform);
+                    PhaseParents.Add(phase2);
+                }
+                models[i].transform.SetParent(PhaseParents[1].transform);
+                continue;
+            }
+
+            if (models[i].name.Contains("Fase 3"))
+            {
+                if (PhaseParents.Count < 3)
+                {
+                    GameObject phase3 = new GameObject("Fase 3");
+                    phase3.transform.SetParent(parent.transform);
+                    PhaseParents.Add(phase3);
+                }
+                models[i].transform.SetParent(PhaseParents[2].transform);
+                continue;
+            }
+
+            if (models[i].name.Contains("Fase 4"))
+            {
+                if (PhaseParents.Count < 4)
+                {
+                    GameObject phase4 = new GameObject("Fase 4");
+                    phase4.transform.SetParent(parent.transform);
+                    PhaseParents.Add(phase4);
+                }
+                models[i].transform.SetParent(PhaseParents[3].transform);
+                continue;
+            }
+
+            if (models[i].name.Contains("Fase 5"))
+            {
+                if (PhaseParents.Count < 5)
+                {
+                    GameObject phase5 = new GameObject("Fase 5");
+                    phase5.transform.SetParent(parent.transform);
+                    PhaseParents.Add(phase5);
+                }
+                models[i].transform.SetParent(PhaseParents[4].transform);
+                continue;
+            }
+
+            models[i].transform.SetParent(PhaseParents[0].transform); 
+        }
+    }
+
     private Material GetMaterialBasedOnName(string gameObjectName)
     {
         //MOBILIARIO
@@ -243,7 +306,7 @@ public class GLBModelReceiver
             return phaseMaterials.sueloPorcelanaMat;
         }
 
-        if (gameObjectName.Contains("cristal")|| gameObjectName.Contains("mampara") || gameObjectName.Contains("balconera") || gameObjectName.Contains("ventana"))
+        if (gameObjectName.Contains("cristal") || gameObjectName.Contains("mampara") || gameObjectName.Contains("balconera") || gameObjectName.Contains("ventana"))
         {
             return phaseMaterials.cristalMat;
         }
@@ -278,7 +341,7 @@ public class GLBModelReceiver
             return phaseMaterials.barandillaMat;
         }
 
-        if (gameObjectName.Contains("inodoro") || gameObjectName.Contains("lavavo")|| gameObjectName.Contains("bañera")|| gameObjectName.Contains("baño") || gameObjectName.Contains("cocina") || gameObjectName.Contains("ducha"))
+        if (gameObjectName.Contains("inodoro") || gameObjectName.Contains("lavavo") || gameObjectName.Contains("bañera") || gameObjectName.Contains("baño") || gameObjectName.Contains("cocina") || gameObjectName.Contains("ducha"))
         {
             return phaseMaterials.inodoroMat;
         }

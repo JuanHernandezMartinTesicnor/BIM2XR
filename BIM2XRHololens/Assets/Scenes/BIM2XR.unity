@@ -24210,16 +24210,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 754504164}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccf57f04e859b1948aa93c1565edf69b, type: 3}
+  m_Script: {fileID: 11500000, guid: 3f2486f373d5f3645800ba170d77cfbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layerButtons: {fileID: 1947676013}
   buttonsManager: {fileID: 1667241261}
-  layerButtonPrefab: {fileID: 6204683197778064664, guid: 707d71476f5594d4699377f27cda4861, type: 3}
+  phaseButtonPrefab: {fileID: 6204683197778064664, guid: 489b198c3f4ef7940b64652b8bcfe6f3, type: 3}
   models: []
-  layerButtons: []
+  phaseButtons: []
   buttonOffset: 0.04
   buttonHeight: 0.04
-  toggleMode: 1
 --- !u!114 &754504167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24399,8 +24399,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 754504166}
-        m_TargetAssemblyTypeName: LayerButtons, Assembly-CSharp
-        m_MethodName: CreatePhaseButtons
+        m_TargetAssemblyTypeName: PhaseButtons, Assembly-CSharp
+        m_MethodName: ToogleShowPhaseButtons
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -63685,6 +63685,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentRoom: 0
   layerButtons: {fileID: 1947676013}
+  phaseButtons: {fileID: 754504166}
   serverPort: 8888
   numberOfModels: 0
   serverText: {fileID: 1354236994}
