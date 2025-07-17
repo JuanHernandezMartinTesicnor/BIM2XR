@@ -47,6 +47,8 @@ public class PointCloud
 [System.Serializable]
 public class PhaseMaterials
 {
+    public List<Material> materialList;
+
     public Material muroMat;
 
     public Material sueloMat;
@@ -68,6 +70,29 @@ public class PhaseMaterials
     public Material mesaMat;
     public Material sillaMat;
     public Material sofaMat;
+
+    public void InitMaterialList()
+    {
+        materialList = new List<Material>
+        {
+            muroMat,
+            sueloMat,
+            sueloPiedraMat,
+            sueloMaderaMat,
+            sueloPorcelanaMat,
+            ventanaMat,
+            puertaMat,
+            techoMat,
+            cristalMat,
+            barandillaMat,
+            inodoroMat,
+            camaMat,
+            mesaMat,
+            sillaMat,
+            sofaMat
+        };
+    }
+
 }
 
 public class DataReceiver : MonoBehaviour
@@ -90,9 +115,10 @@ public class DataReceiver : MonoBehaviour
     public RegAlgorithmStateManager regAlgorithmStateManager;
 
     public PhaseMaterials phaseMaterials;
-    private List<GameObject> models = new List<GameObject>();
+    public List<GameObject> models = new List<GameObject>();
 
-    private GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
+    [HideInInspector]
+    public GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
     [HideInInspector]
     public QRDataReceiver qrDataReceiver = new QRDataReceiver();
     private PointDataReceiver pointDataReceiver = new PointDataReceiver();
@@ -155,6 +181,7 @@ public class DataReceiver : MonoBehaviour
     private IEnumerator ReceiveData()
     {
         InitReceivers();
+        phaseMaterials.InitMaterialList();
         yield return qrDataReceiver.ReceiveQRData();
 
         yield return glbModelReceiver.ReceiveModels();

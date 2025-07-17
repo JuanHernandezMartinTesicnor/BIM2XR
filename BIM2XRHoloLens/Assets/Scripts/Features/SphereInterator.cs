@@ -1,0 +1,37 @@
+using System.Collections;
+using System.Collections.Generic;
+using Microsoft.MixedReality.Toolkit.Input;
+using Microsoft.MixedReality.Toolkit.Utilities;
+using UnityEngine;
+
+public class SphereInterator : MonoBehaviour
+{
+    public bool isLeftHand = true;
+    public InteractionButton interactionButton;
+
+    void Update()
+    {
+        if (isLeftHand)
+        {
+            if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Left, out MixedRealityPose pose))
+            {
+                transform.position = pose.Position;
+                transform.rotation = pose.Rotation;
+            }
+        }
+        else
+        {
+            if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Right, out MixedRealityPose pose))
+            {
+                transform.position = pose.Position;
+                transform.rotation = pose.Rotation;
+            }
+        }
+    }
+
+    public void OnTriggerEnter(Collider other)
+    {
+        print("SphereInteractor OnTriggerEnter with: " + other.gameObject.name);
+        interactionButton.InteractWithObject(other.gameObject);
+    }
+}

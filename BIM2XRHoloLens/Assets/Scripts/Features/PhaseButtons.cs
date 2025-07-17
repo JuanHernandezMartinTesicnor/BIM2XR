@@ -81,7 +81,6 @@ public class PhaseButtons : MonoBehaviour
         // Ocultar todos los modelos
         for (int i = 0; i < models.Count; i++)
         {
-            print("Ocultando modelo: " + models[i].name);
             models[i].SetActive(false);
             phaseButtons[i].GetComponent<PhaseButton>().toggledIndicator.SetActive(false);
         }

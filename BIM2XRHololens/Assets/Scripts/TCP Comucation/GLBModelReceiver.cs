@@ -1,4 +1,5 @@
 using Microsoft.MixedReality.Toolkit;
+using Microsoft.MixedReality.Toolkit.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -120,6 +121,7 @@ public class GLBModelReceiver
         {
             context.Root.transform.SetParent(parent.transform, false);
             AssignMaterialsToModel(context.Root);
+            AssignCollidersToModel(context.Root);
 
             context.Root.name = phaseName;
             context.Root.transform.position = Vector3.zero;
@@ -130,7 +132,7 @@ public class GLBModelReceiver
         UnityEngine.Debug.Log($"Modelo GLB {phaseName} recibido y cargado con exito.");
     }
 
-    private void AssignMaterialsToModel(GameObject model)
+    public void AssignMaterialsToModel(GameObject model)
     {
         Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
 
@@ -148,6 +150,25 @@ public class GLBModelReceiver
             if (assignedMaterial != null)
             {
                 renderer.material = assignedMaterial;
+            }
+        }
+    }
+
+    private void AssignCollidersToModel(GameObject model)
+    {
+        Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
+
+        foreach (var renderer in renderers)
+        {
+            GameObject child = renderer.gameObject;
+            if (child.GetComponent<MeshCollider>() == null)
+            {
+                MeshCollider meshCollider = child.AddComponent<MeshCollider>();
+                meshCollider.convex = true; // Si es necesario, ajustar según el modelo
+                meshCollider.isTrigger = true; // Si es necesario, ajustar según el modelo
+                //meshCollider.enabled = false;
+
+                //modelInteraction.enabled = false;
             }
         }
     }
@@ -272,78 +293,83 @@ public class GLBModelReceiver
         }
     }
 
-    private Material GetMaterialBasedOnName(string gameObjectName)
+    public Material GetMaterialBasedOnName(string gameObjectName, PhaseMaterials curPhaseMat = null)
     {
+        if (curPhaseMat == null)
+        {
+            curPhaseMat = phaseMaterials;
+        }
+
         //MOBILIARIO
         if (gameObjectName.Contains("cama"))
         {
-            return phaseMaterials.camaMat;
+            return curPhaseMat.camaMat;
         }
 
         if (gameObjectName.Contains("sofa") || gameObjectName.Contains("puff"))
         {
-            return phaseMaterials.sofaMat;
+            return curPhaseMat.sofaMat;
         }
 
         if (gameObjectName.Contains("mesa") || gameObjectName.Contains("escritorio") || gameObjectName.Contains("silla") || gameObjectName.Contains("armario") || gameObjectName.Contains("tv"))
         {
-            return phaseMaterials.mesaMat;
+            return curPhaseMat.mesaMat;
         }
 
         // PAREDES
         if (gameObjectName.Contains("madera"))
         {
-            return phaseMaterials.sueloMaderaMat;
+            return curPhaseMat.sueloMaderaMat;
         }
 
         if (gameObjectName.Contains("piedra"))
         {
-            return phaseMaterials.sueloPiedraMat;
+            return curPhaseMat.sueloPiedraMat;
         }
 
         if (gameObjectName.Contains("porce"))
         {
-            return phaseMaterials.sueloPorcelanaMat;
+            return curPhaseMat.sueloPorcelanaMat;
         }
 
         if (gameObjectName.Contains("cristal") || gameObjectName.Contains("mampara") || gameObjectName.Contains("balconera") || gameObjectName.Contains("ventana"))
         {
-            return phaseMaterials.cristalMat;
+            return curPhaseMat.cristalMat;
         }
 
         if (gameObjectName.Contains("suelo"))
         {
-            return phaseMaterials.sueloMat;
+            return curPhaseMat.sueloMat;
         }
 
         if (gameObjectName.Contains("muro") || gameObjectName.Contains("pared") || gameObjectName.Contains("pilar"))
         {
-            return phaseMaterials.muroMat;
+            return curPhaseMat.muroMat;
         }
 
         if (gameObjectName.Contains("ventana") || gameObjectName.Contains("window"))
         {
-            return phaseMaterials.ventanaMat;
+            return curPhaseMat.ventanaMat;
         }
 
         if (gameObjectName.Contains("puerta") || gameObjectName.Contains("pu_"))
         {
-            return phaseMaterials.puertaMat;
+            return curPhaseMat.puertaMat;
         }
 
         if (gameObjectName.Contains("techo") || gameObjectName.Contains("cubierta"))
         {
-            return phaseMaterials.techoMat;
+            return curPhaseMat.techoMat;
         }
 
         if (gameObjectName.Contains("barandilla") || gameObjectName.Contains("barandal"))
         {
-            return phaseMaterials.barandillaMat;
+            return curPhaseMat.barandillaMat;
         }
 
         if (gameObjectName.Contains("inodoro") || gameObjectName.Contains("lavavo") || gameObjectName.Contains("bañera") || gameObjectName.Contains("baño") || gameObjectName.Contains("cocina") || gameObjectName.Contains("ducha"))
         {
-            return phaseMaterials.inodoroMat;
+            return curPhaseMat.inodoroMat;
         }
 
 

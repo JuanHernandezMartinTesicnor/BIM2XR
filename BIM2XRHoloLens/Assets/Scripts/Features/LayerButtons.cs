@@ -20,11 +20,10 @@ public class LayerButtons : MonoBehaviour
         models = iModels;
 
         float xOffsetToCenter = (models.Count - 1) * buttonOffset / 2.0f;
-        print("xOffsetToCenter: " + xOffsetToCenter);
 
         // Limpiar la lista de botones
         if (layerButtons != null)
-        {
+        { 
             for (int i = 0; i < layerButtons.Count; i++)
             {
                 Destroy(layerButtons[i]);
