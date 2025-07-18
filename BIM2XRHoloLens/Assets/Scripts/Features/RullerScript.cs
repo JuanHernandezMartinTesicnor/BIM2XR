@@ -41,6 +41,10 @@ public class RullerScript : MonoBehaviour
         // update the text with the distance between the handles
         float distance = Vector3.Distance(leftHandle.position, rightHandle.position);
         rullerText.MainLabelText = distance.ToString("F2") + " m";
+
+        // make the handles face each others
+        leftHandle.LookAt(rightHandle);
+        rightHandle.LookAt(leftHandle);
     }
 
     public void ResetHandles()
