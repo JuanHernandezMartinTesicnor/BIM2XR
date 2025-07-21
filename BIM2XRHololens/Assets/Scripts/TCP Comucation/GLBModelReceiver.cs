@@ -235,62 +235,87 @@ public class GLBModelReceiver
 
     public void BuildContructivePhases()
     {
-        GameObject phase1 = new GameObject("Fase 1");
-        phase1.transform.SetParent(parent.transform);
-        PhaseParents.Add(phase1);
 
-        for (int i = 0; i < models.Count; i++)
+        for (int curModelIndex = 0; curModelIndex < models.Count; curModelIndex++)
         {
-            if (models[i].name.Contains("Fase 2"))
+            string phaseName = GetPhaseName(models[curModelIndex].name);
+            models[curModelIndex].name = GetDisciplineName(models[curModelIndex].name);
+
+            bool phaseExists = false;
+            for (int currPhaseIndex = 0; currPhaseIndex < PhaseParents.Count; currPhaseIndex++)
             {
-                if (PhaseParents.Count < 2)
+                if (PhaseParents[currPhaseIndex].name == phaseName)
                 {
-                    GameObject phase2 = new GameObject("Fase 2");
-                    phase2.transform.SetParent(parent.transform);
-                    PhaseParents.Add(phase2);
+
+                    models[curModelIndex].transform.SetParent(PhaseParents[currPhaseIndex].transform);
+                    phaseExists = true;
                 }
-                models[i].transform.SetParent(PhaseParents[1].transform);
-                continue;
             }
 
-            if (models[i].name.Contains("Fase 3"))
+            if( !phaseExists)
             {
-                if (PhaseParents.Count < 3)
-                {
-                    GameObject phase3 = new GameObject("Fase 3");
-                    phase3.transform.SetParent(parent.transform);
-                    PhaseParents.Add(phase3);
-                }
-                models[i].transform.SetParent(PhaseParents[2].transform);
-                continue;
+                GameObject newPhase = new GameObject(phaseName);
+                newPhase.transform.SetParent(parent.transform);
+                PhaseParents.Add(newPhase);
+                models[curModelIndex].transform.SetParent(newPhase.transform);
             }
 
-            if (models[i].name.Contains("Fase 4"))
-            {
-                if (PhaseParents.Count < 4)
-                {
-                    GameObject phase4 = new GameObject("Fase 4");
-                    phase4.transform.SetParent(parent.transform);
-                    PhaseParents.Add(phase4);
-                }
-                models[i].transform.SetParent(PhaseParents[3].transform);
-                continue;
-            }
-
-            if (models[i].name.Contains("Fase 5"))
-            {
-                if (PhaseParents.Count < 5)
-                {
-                    GameObject phase5 = new GameObject("Fase 5");
-                    phase5.transform.SetParent(parent.transform);
-                    PhaseParents.Add(phase5);
-                }
-                models[i].transform.SetParent(PhaseParents[4].transform);
-                continue;
-            }
-
-            models[i].transform.SetParent(PhaseParents[0].transform); 
         }
+    }
+
+    private string GetPhaseName( string modelName)
+    {
+        if (modelName.Contains("_Arq"))
+        {
+            modelName = modelName.Replace("_Arq", "");
+            return modelName;
+        }
+
+        if (modelName.Contains("_Est"))
+        {
+            modelName = modelName.Replace("_Est", "");
+            return modelName;
+        }
+
+        if (modelName.Contains("_MEP"))
+        {
+            modelName = modelName.Replace("_MEP", "");
+            return modelName;
+        }
+
+        if (modelName.Contains("_Mobiliario"))
+        {
+            modelName = modelName.Replace("_Mobiliario", "");
+            return modelName;
+        }
+
+        return modelName;
+    }
+
+
+    private string GetDisciplineName(string modelName)
+    {
+        if (modelName.Contains("_Arq"))
+        {
+            return "Arquitectura";
+        }
+
+        if (modelName.Contains("_Est"))
+        {
+            return "Estructura";
+        }
+
+        if (modelName.Contains("_MEP"))
+        {
+            return "MEP";
+        }
+
+        if (modelName.Contains("_Mobiliario"))
+        {
+            return "Mobiliario";
+        }
+
+        return "Desconocido";   
     }
 
     public Material GetMaterialBasedOnName(string gameObjectName, PhaseMaterials curPhaseMat = null)
