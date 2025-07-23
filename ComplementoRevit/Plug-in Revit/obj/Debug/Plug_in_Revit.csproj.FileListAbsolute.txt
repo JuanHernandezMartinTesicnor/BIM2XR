@@ -16,3 +16,9 @@ C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.Assembly
 C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.CoreCompileInputs.cache
 C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.dll
 C:\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.pdb
+C:\Users\jhmartin\Desktop\misCosas\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.AssemblyReference.cache
+C:\Users\jhmartin\Desktop\misCosas\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.csproj.CoreCompileInputs.cache
+C:\Users\jhmartin\Desktop\misCosas\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.dll
+C:\Users\jhmartin\Desktop\misCosas\BIM2XR\ComplementoRevit\Plug-in Revit\bin\Debug\Plug_in_Revit.dll
+C:\Users\jhmartin\Desktop\misCosas\BIM2XR\ComplementoRevit\Plug-in Revit\bin\Debug\Plug_in_Revit.pdb
+C:\Users\jhmartin\Desktop\misCosas\BIM2XR\ComplementoRevit\Plug-in Revit\obj\Debug\Plug_in_Revit.pdb

@@ -244,7 +244,7 @@ namespace Plug_in_Revit
 
             View3D vistaRealidad = selectedViews.FirstOrDefault(v => v.Name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase));
 
-            
+
             if (vistaRealidad == null)
             {
                 MessageBox.Show($"La fase '{closestToReality}' no coincide con ninguna de las vistas seleccionadas.");
@@ -288,7 +288,7 @@ namespace Plug_in_Revit
                     BuiltInCategory.OST_GenericModel           // Modelos genéricos
                 };
 
-                            List<BuiltInCategory> categoriasSinPuertas = new List<BuiltInCategory>(categoriasComunes)
+                List<BuiltInCategory> categoriasSinPuertas = new List<BuiltInCategory>(categoriasComunes)
                 {
                     BuiltInCategory.OST_Doors                  // Puertas
                 };
@@ -322,568 +322,38 @@ namespace Plug_in_Revit
                 tx.Commit();
             }
 
-            // =====================
-            // COPIA Y FILTRO "_Arq"
-            // =====================
-
-            // Copiar las vistas 3D con sufijo "_Arq"
-            List<View3D> copiedViews = new List<View3D>();
-
-            using (Transaction txCopy = new Transaction(doc, "Copiar vistas 3D con sufijo _Arq"))
-            {
-                txCopy.Start();
-
-                foreach (var originalView in selectedViews)
-                {
-                    string newViewName = originalView.Name + "_Arq";
-                    bool viewExists = new FilteredElementCollector(doc)
-                        .OfClass(typeof(View3D))
-                        .Cast<View3D>()
-                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
-
-                    if (viewExists)
-                    {
-                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
-                        continue;
-                    }
-
-                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
-
-                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
-                    {
-                        View3D newView = doc.GetElement(newViewId) as View3D;
-                        if (newView != null)
-                        {
-                            newView.Name = newViewName;
-                            copiedViews.Add(newView);
-                        }
-                    }
-                }
-
-                txCopy.Commit();
-            }
-
-
-
             // Construimos la ruta al archivo de filtros
             string filtrosFolder = Path.Combine(bim2xrPath, "Filtros");
-            string arquitecturaFilePath = Path.Combine(filtrosFolder, "Arquitectura.txt");
 
-            // 1. Leer las categorías permitidas desde el archivo
-            HashSet<string> categoriasPermitidas = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            if (File.Exists(arquitecturaFilePath))
-            {
-                foreach (string line in File.ReadAllLines(arquitecturaFilePath))
-                {
-                    string categoria = line.Trim();
-                    if (!string.IsNullOrEmpty(categoria))
-                        categoriasPermitidas.Add(categoria);
-                }
-            }
-            else
-            {
-                MessageBox.Show($"No se encontró el archivo {arquitecturaFilePath}");
-                return Result.Failed;
-            }
-
-            // 2. Aplicar el filtro a cada vista copiada
-            using (Transaction txFilter = new Transaction(doc, "Aplicar filtro categorías"))
-            {
-                txFilter.Start();
-
-                foreach (View3D view in copiedViews)
-                {
-                    // Ocultar todas las categorías de modelo que puedan ser ocultadas
-                    Categories allCategories = doc.Settings.Categories;
-                    foreach (Category cat in allCategories)
-                    {
-                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, true);
-                        }
-                    }
-
-                    // Mostrar solo las categorías indicadas en el archivo Arquitectura.txt
-                    foreach (string categoriaNombre in categoriasPermitidas)
-                    {
-                        Category cat = allCategories.get_Item(categoriaNombre);
-                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, false);
-                        }
-                    }
-                }
-
-                txFilter.Commit();
-            }
-
-
-            // =====================
-            // COPIA Y FILTRO "_Est"
-            // =====================
-
-            // Copiar las vistas 3D con sufijo "_Est"
-            List<View3D> copiedViewsEst = new List<View3D>();
-
-            using (Transaction txCopyEst = new Transaction(doc, "Copiar vistas 3D con sufijo _Est"))
-            {
-                txCopyEst.Start();
-
-                foreach (var originalView in selectedViews)
-                {
-                    string newViewName = originalView.Name + "_Est";
-                    bool viewExists = new FilteredElementCollector(doc)
-                        .OfClass(typeof(View3D))
-                        .Cast<View3D>()
-                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
-
-                    if (viewExists)
-                    {
-                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
-                        continue;
-                    }
-
-                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
-
-                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
-                    {
-                        View3D newView = doc.GetElement(newViewId) as View3D;
-                        if (newView != null)
-                        {
-                            newView.Name = newViewName;
-                            copiedViewsEst.Add(newView);
-                        }
-                    }
-                }
-
-                txCopyEst.Commit();
-            }
-
-            // Ruta al archivo de filtros Estructura.txt
-            string estructuraFilePath = Path.Combine(filtrosFolder, "Estructura.txt");
-
-            // Leer las categorías permitidas para estructura
-            HashSet<string> categoriasEstructura = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            if (File.Exists(estructuraFilePath))
-            {
-                foreach (string line in File.ReadAllLines(estructuraFilePath))
-                {
-                    string categoria = line.Trim();
-                    if (!string.IsNullOrEmpty(categoria))
-                        categoriasEstructura.Add(categoria);
-                }
-            }
-            else
-            {
-                MessageBox.Show($"No se encontró el archivo {estructuraFilePath}");
-                return Result.Failed;
-            }
-
-            // Aplicar el filtro a las vistas copiadas con sufijo _Est
-            using (Transaction txFilterEst = new Transaction(doc, "Aplicar filtro categorías estructura"))
-            {
-                txFilterEst.Start();
-
-                foreach (View3D view in copiedViewsEst)
-                {
-                    // Ocultar todas las categorías de modelo
-                    Categories allCategories = doc.Settings.Categories;
-                    foreach (Category cat in allCategories)
-                    {
-                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, true);
-                        }
-                    }
-
-                    // Mostrar solo las categorías indicadas en Estructura.txt
-                    foreach (string categoriaNombre in categoriasEstructura)
-                    {
-                        Category cat = allCategories.get_Item(categoriaNombre);
-                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, false);
-                        }
-                    }
-                }
-
-                txFilterEst.Commit();
-            }
-
-            // =====================
-            // COPIA Y FILTRO "_MEP"
-            // =====================
-
-            // Copiar las vistas 3D con sufijo "_MEP"
-            List<View3D> copiedViewsMEP = new List<View3D>();
-
-            using (Transaction txCopyMEP = new Transaction(doc, "Copiar vistas 3D con sufijo _MEP"))
-            {
-                txCopyMEP.Start();
-
-                foreach (var originalView in selectedViews)
-                {
-                    string newViewName = originalView.Name + "_MEP";
-                    bool viewExists = new FilteredElementCollector(doc)
-                        .OfClass(typeof(View3D))
-                        .Cast<View3D>()
-                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
-
-                    if (viewExists)
-                    {
-                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
-                        continue;
-                    }
-
-                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
-
-                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
-                    {
-                        View3D newView = doc.GetElement(newViewId) as View3D;
-                        if (newView != null)
-                        {
-                            newView.Name = newViewName;
-                            copiedViewsMEP.Add(newView);
-                        }
-                    }
-                }
-
-                txCopyMEP.Commit();
-            }
-
-            // Ruta al archivo de filtros MEP.txt
-            string MEPFilePath = Path.Combine(filtrosFolder, "MEP.txt");
-
-            // Leer las categorías permitidas para MEP
-            HashSet<string> categoriasMEP = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            if (File.Exists(MEPFilePath))
-            {
-                foreach (string line in File.ReadAllLines(MEPFilePath))
-                {
-                    string categoria = line.Trim();
-                    if (!string.IsNullOrEmpty(categoria))
-                        categoriasMEP.Add(categoria);
-                }
-            }
-            else
-            {
-                MessageBox.Show($"No se encontró el archivo {MEPFilePath}");
-                return Result.Failed;
-            }
-
-            // Aplicar el filtro a las vistas copiadas con sufijo _MEP
-            using (Transaction txFilterMEP = new Transaction(doc, "Aplicar filtro categorías MEP"))
-            {
-                txFilterMEP.Start();
-
-                foreach (View3D view in copiedViewsMEP)
-                {
-                    // Ocultar todas las categorías de modelo
-                    Categories allCategories = doc.Settings.Categories;
-                    foreach (Category cat in allCategories)
-                    {
-                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, true);
-                        }
-                    }
-
-                    // Mostrar solo las categorías indicadas en MEP.txt
-                    foreach (string categoriaNombre in categoriasMEP)
-                    {
-                        Category cat = allCategories.get_Item(categoriaNombre);
-                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, false);
-                        }
-                    }
-                }
-
-                txFilterMEP.Commit();
-            }
-
-            // =====================
-            // COPIA Y FILTRO "_Coord"
-            // =====================
-
-            // Copiar las vistas 3D con sufijo "_Coord"
-            List<View3D> copiedViewsCoord = new List<View3D>();
-
-            using (Transaction txCopyCoord = new Transaction(doc, "Copiar vistas 3D con sufijo _Coord"))
-            {
-                txCopyCoord.Start();
-
-                foreach (var originalView in selectedViews)
-                {
-                    string newViewName = originalView.Name + "_Coord";
-                    bool viewExists = new FilteredElementCollector(doc)
-                        .OfClass(typeof(View3D))
-                        .Cast<View3D>()
-                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
-
-                    if (viewExists)
-                    {
-                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
-                        continue;
-                    }
-
-                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
-
-                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
-                    {
-                        View3D newView = doc.GetElement(newViewId) as View3D;
-                        if (newView != null)
-                        {
-                            newView.Name = newViewName;
-                            copiedViewsCoord.Add(newView);
-                        }
-                    }
-                }
-
-                txCopyCoord.Commit();
-            }
-
-            // Ruta al archivo de filtros Coordinacion.txt
-            string coordFilePath = Path.Combine(filtrosFolder, "Coordinacion.txt");
-
-            // Leer las categorías permitidas para Coordinación
-            HashSet<string> categoriasCoord = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            if (File.Exists(coordFilePath))
-            {
-                foreach (string line in File.ReadAllLines(coordFilePath))
-                {
-                    string categoria = line.Trim();
-                    if (!string.IsNullOrEmpty(categoria))
-                        categoriasCoord.Add(categoria);
-                }
-            }
-            else
-            {
-                MessageBox.Show($"No se encontró el archivo {coordFilePath}");
-                return Result.Failed;
-            }
-
-            // Aplicar el filtro a las vistas copiadas con sufijo _Coord
-            using (Transaction txFilterCoord = new Transaction(doc, "Aplicar filtro categorías Coordinación"))
-            {
-                txFilterCoord.Start();
-
-                foreach (View3D view in copiedViewsCoord)
-                {
-                    // Ocultar todas las categorías de modelo
-                    Categories allCategories = doc.Settings.Categories;
-                    foreach (Category cat in allCategories)
-                    {
-                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, true);
-                        }
-                    }
-
-                    // Mostrar solo las categorías indicadas en Coordinacion.txt
-                    foreach (string categoriaNombre in categoriasCoord)
-                    {
-                        Category cat = allCategories.get_Item(categoriaNombre);
-                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, false);
-                        }
-                    }
-                }
-
-                txFilterCoord.Commit();
-            }
-
-
-            // =====================
-            // COPIA Y FILTRO "_Obra"
-            // =====================
-
-            // Copiar las vistas 3D con sufijo "_Obra"
-            List<View3D> copiedViewsObra = new List<View3D>();
-
-            using (Transaction txCopyObra = new Transaction(doc, "Copiar vistas 3D con sufijo _Obra"))
-            {
-                txCopyObra.Start();
-
-                foreach (var originalView in selectedViews)
-                {
-                    string newViewName = originalView.Name + "_Obra";
-                    bool viewExists = new FilteredElementCollector(doc)
-                        .OfClass(typeof(View3D))
-                        .Cast<View3D>()
-                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
-
-                    if (viewExists)
-                    {
-                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
-                        continue;
-                    }
-
-                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
-
-                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
-                    {
-                        View3D newView = doc.GetElement(newViewId) as View3D;
-                        if (newView != null)
-                        {
-                            newView.Name = newViewName;
-                            copiedViewsObra.Add(newView);
-                        }
-                    }
-                }
-
-                txCopyObra.Commit();
-            }
-
-            // Ruta al archivo de filtros Obra_Civil.txt
-            string obraFilePath = Path.Combine(filtrosFolder, "Obra_Civil.txt");
-
-            // Leer las categorías permitidas para Obra Civil
-            HashSet<string> categoriasObra = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            if (File.Exists(obraFilePath))
-            {
-                foreach (string line in File.ReadAllLines(obraFilePath))
-                {
-                    string categoria = line.Trim();
-                    if (!string.IsNullOrEmpty(categoria))
-                        categoriasObra.Add(categoria);
-                }
-            }
-            else
-            {
-                MessageBox.Show($"No se encontró el archivo {obraFilePath}");
-                return Result.Failed;
-            }
-
-            // Aplicar el filtro a las vistas copiadas con sufijo _Obra
-            using (Transaction txFilterObra = new Transaction(doc, "Aplicar filtro categorías Obra Civil"))
-            {
-                txFilterObra.Start();
-
-                foreach (View3D view in copiedViewsObra)
-                {
-                    // Ocultar todas las categorías de modelo
-                    Categories allCategories = doc.Settings.Categories;
-                    foreach (Category cat in allCategories)
-                    {
-                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, true);
-                        }
-                    }
-
-                    // Mostrar solo las categorías indicadas en Obra_Civil.txt
-                    foreach (string categoriaNombre in categoriasObra)
-                    {
-                        Category cat = allCategories.get_Item(categoriaNombre);
-                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, false);
-                        }
-                    }
-                }
-
-                txFilterObra.Commit();
-            }
-
-            // =======================
-            // COPIA Y FILTRO "_Mobiliario"
-            // =======================
-
-            // Copiar las vistas 3D con sufijo "_Mobiliario"
-            List<View3D> copiedViewsMobiliario = new List<View3D>();
-
-            using (Transaction txCopyMobiliario = new Transaction(doc, "Copiar vistas 3D con sufijo _Mobiliario"))
-            {
-                txCopyMobiliario.Start();
-
-                foreach (var originalView in selectedViews)
-                {
-                    string newViewName = originalView.Name + "_Mobiliario";
-                    bool viewExists = new FilteredElementCollector(doc)
-                        .OfClass(typeof(View3D))
-                        .Cast<View3D>()
-                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
-
-                    if (viewExists)
-                    {
-                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
-                        continue;
-                    }
-
-                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
-
-                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
-                    {
-                        View3D newView = doc.GetElement(newViewId) as View3D;
-                        if (newView != null)
-                        {
-                            newView.Name = newViewName;
-                            copiedViewsMobiliario.Add(newView);
-                        }
-                    }
-                }
-
-                txCopyMobiliario.Commit();
-            }
-
-            // Ruta al archivo de filtros Mobiliario.txt
-            string mobiliarioFilePath = Path.Combine(filtrosFolder, "Mobiliario.txt");
-
-            // Leer las categorías permitidas para Mobiliario
-            HashSet<string> categoriasMobiliario = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            if (File.Exists(mobiliarioFilePath))
-            {
-                foreach (string line in File.ReadAllLines(mobiliarioFilePath))
-                {
-                    string categoria = line.Trim();
-                    if (!string.IsNullOrEmpty(categoria))
-                        categoriasMobiliario.Add(categoria);
-                }
-            }
-            else
-            {
-                MessageBox.Show($"No se encontró el archivo {mobiliarioFilePath}");
-                return Result.Failed;
-            }
-
-            // Aplicar el filtro a las vistas copiadas con sufijo _Mobiliario
-            using (Transaction txFilterMobiliario = new Transaction(doc, "Aplicar filtro categorías Mobiliario"))
-            {
-                txFilterMobiliario.Start();
-
-                foreach (View3D view in copiedViewsMobiliario)
-                {
-                    // Ocultar todas las categorías de modelo
-                    Categories allCategories = doc.Settings.Categories;
-                    foreach (Category cat in allCategories)
-                    {
-                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, true);
-                        }
-                    }
-
-                    // Mostrar solo las categorías indicadas en Mobiliario.txt
-                    foreach (string categoriaNombre in categoriasMobiliario)
-                    {
-                        Category cat = allCategories.get_Item(categoriaNombre);
-                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
-                        {
-                            view.SetCategoryHidden(cat.Id, false);
-                        }
-                    }
-                }
-
-                txFilterMobiliario.Commit();
-            }
+            // FILTRO "_Arq"
+            List<View3D> copiedViewsArq = CopyViews(doc, selectedViews, "_Arq");
+            HashSet<string> categoriasPermitidas = ReadCategoriesFromFile(filtrosFolder, "Arquitectura.txt");
+            ApplyFilterToViews(doc, copiedViewsArq, categoriasPermitidas);
+
+            // FILTRO "_Est"
+            List<View3D> copiedViewsEst = CopyViews(doc, selectedViews, "_Est");
+            HashSet<string> categoriasEstructura = ReadCategoriesFromFile(filtrosFolder, "Estructura.txt");
+            ApplyFilterToViews(doc, copiedViewsEst, categoriasEstructura);
+
+            // FILTRO "_MEP"
+            List<View3D> copiedViewsMEP = CopyViews(doc, selectedViews, "_MEP");
+            HashSet<string> categoriasMEP = ReadCategoriesFromFile(filtrosFolder, "MEP.txt");
+            ApplyFilterToViews(doc, copiedViewsMEP, categoriasMEP);
+
+            // FILTRO "_Coord"
+            List<View3D> copiedViewsCoord = CopyViews(doc, selectedViews, "_Coord");
+            HashSet<string> categoriasCoord = ReadCategoriesFromFile(filtrosFolder, "Coordinacion.txt");
+            ApplyFilterToViews(doc, copiedViewsCoord, categoriasCoord);
+
+            // FILTRO "_Obra"
+            List<View3D> copiedViewsObra = CopyViews(doc, selectedViews, "_Obra");
+            HashSet<string> categoriasObra = ReadCategoriesFromFile(filtrosFolder, "Obra_Civil.txt");
+            ApplyFilterToViews(doc, copiedViewsObra, categoriasObra);
+
+            // FILTRO "_Mobiliario"
+            List<View3D> copiedViewsMobiliario = CopyViews(doc, selectedViews, "_Mobiliario");
+            HashSet<string> categoriasMobiliario = ReadCategoriesFromFile(filtrosFolder, "Mobiliario.txt");
+            ApplyFilterToViews(doc, copiedViewsMobiliario, categoriasMobiliario);
 
             // =====================
             // COORDENADAS QR
@@ -993,7 +463,7 @@ namespace Plug_in_Revit
                 // Añadir todas las listas de vistas copiadas
                 List<List<View3D>> allCopiedViews = new List<List<View3D>>
                 {
-                    copiedViews,         // General
+                    copiedViewsArq,         // General
                     copiedViewsEst,      // Estructura
                     copiedViewsMEP,      // Instalaciones
                     copiedViewsCoord,    // Coordinación
@@ -1060,7 +530,7 @@ namespace Plug_in_Revit
 
             DeleteCopiedViews(doc, new List<List<View3D>>
             {
-                copiedViews,
+                copiedViewsArq,
                 copiedViewsEst,
                 copiedViewsMEP,
                 copiedViewsCoord,
@@ -1196,9 +666,107 @@ namespace Plug_in_Revit
                 txDelete.Commit();
             }
         }
+
+        private List<View3D> CopyViews(Document doc, List<View3D> selectedViews, string viewName)
+        {
+            List<View3D> copiedViews = new List<View3D>();
+
+            using (Transaction txCopy = new Transaction(doc, "Copiar vistas 3D con sufijo " + viewName))
+            {
+                txCopy.Start();
+
+                foreach (var originalView in selectedViews)
+                {
+                    string newViewName = originalView.Name + viewName;
+                    bool viewExists = new FilteredElementCollector(doc)
+                        .OfClass(typeof(View3D))
+                        .Cast<View3D>()
+                        .Any(v => v.Name.Equals(newViewName, StringComparison.OrdinalIgnoreCase));
+
+                    if (viewExists)
+                    {
+                        MessageBox.Show($"Ya existe una vista con el nombre '{newViewName}', se omitirá la copia para esta vista.");
+                        continue;
+                    }
+
+                    ElementId newViewId = doc.GetElement(originalView.Duplicate(ViewDuplicateOption.Duplicate))?.Id;
+
+                    if (newViewId != null && newViewId != ElementId.InvalidElementId)
+                    {
+                        View3D newView = doc.GetElement(newViewId) as View3D;
+                        if (newView != null)
+                        {
+                            newView.Name = newViewName;
+                            copiedViews.Add(newView);
+                        }
+                    }
+                }
+
+                txCopy.Commit();
+            }
+
+            return copiedViews;
+        }
+
+
+        private void ApplyFilterToViews(Document doc, List<View3D> viewsToApplyFilter, HashSet<string> categoriasPermitidas)
+        {
+            using (Transaction txFilter = new Transaction(doc, "Aplicar filtro categorías"))
+            {
+                txFilter.Start();
+
+                foreach (View3D view in viewsToApplyFilter)
+                {
+                    // Ocultar todas las categorías de modelo que puedan ser ocultadas
+                    Categories allCategories = doc.Settings.Categories;
+                    foreach (Category cat in allCategories)
+                    {
+                        if (cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, true);
+                        }
+                    }
+
+                    // Mostrar solo las categorías indicadas en el archivo Arquitectura.txt
+                    foreach (string categoriaNombre in categoriasPermitidas)
+                    {
+                        Category cat = allCategories.get_Item(categoriaNombre);
+                        if (cat != null && cat.CategoryType == CategoryType.Model && view.CanCategoryBeHidden(cat.Id))
+                        {
+                            view.SetCategoryHidden(cat.Id, false);
+                        }
+                    }
+                }
+
+                txFilter.Commit();
+            }
+        }
+
+
+        private HashSet<string> ReadCategoriesFromFile(string filtrosFolder, string filterFileName)
+        {
+            // Ruta al archivo de filtros
+            string filePath = Path.Combine(filtrosFolder, filterFileName);
+            HashSet<string> categoriasPermitidas = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (File.Exists(filePath))
+            {
+                foreach (string line in File.ReadAllLines(filePath))
+                {
+                    string categoria = line.Trim();
+                    if (!string.IsNullOrEmpty(categoria))
+                        categoriasPermitidas.Add(categoria);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No se encontró el archivo {filePath}");
+                return null;
+            }
+
+            return categoriasPermitidas;
+        }
     }
+
 }
-
-
-
 
