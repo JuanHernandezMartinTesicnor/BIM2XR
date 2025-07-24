@@ -397,16 +397,7 @@ public class GLBModelReceiver
             return curPhaseMat.inodoroMat;
         }
 
-
-
         return null; // Si no se encuentra un material adecuado, retornar null
     }
-
-
-
-
-
-
-
 
 }
