@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class ButtonsManager : MonoBehaviour
 {
+    public Material activeButtonMaterial;
+    public Material inactiveButtonMaterial;
     public GameObject buttonsParent;
     public List<GameObject> buttons;
     public List<bool> toBeDeactivatedUntilRoomChoosed;
@@ -188,5 +190,11 @@ public class ButtonsManager : MonoBehaviour
         btnPos.z = zOffset * toHiglithAsInt;
         btn.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
         btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
+
+        Renderer backPlateRenderer = btn.GetComponent<ReferenceToBackPlate>()?.backPlateRenderer;
+        if (backPlateRenderer != null)
+        {
+            backPlateRenderer.material = highlight ? activeButtonMaterial : inactiveButtonMaterial;
+        }
     }
 }
