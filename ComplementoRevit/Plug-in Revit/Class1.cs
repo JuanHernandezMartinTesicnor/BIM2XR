@@ -133,95 +133,15 @@ namespace Plug_in_Revit
             UIDocument uiDoc = commandData.Application.ActiveUIDocument;
             Document doc = uiDoc.Document;
 
-            // =============================
             // CREAR ESTRUCTURAS DE CARPETAS
-            // =============================
-
-            // Obtener ruta de BIM2XR desde la variable estática
             string bim2xrPath = Class1.bimFolderPath;
-
-            // Obtener el nombre del proyecto (sin extensión)
             string projectName = Path.GetFileNameWithoutExtension(doc.Title);
             string projectFolder = Path.Combine(bim2xrPath, "RevitData", projectName);
+            CreateFolderStructure(projectFolder, bim2xrPath);
 
-            // Crear la carpeta del proyecto si no existe
-            if (!Directory.Exists(projectFolder))
-            {
-                Directory.CreateDirectory(projectFolder);
-            }
-
-            // Crear subcarpetas dentro del proyecto
-            string[] subFolders = { "CloserGLBToReality", "GLBFiles", "QRData", "RoomsData", "GlbToCreateRoomData", "RegistryPoints" };
-            foreach (string folder in subFolders)
-            {
-                string subFolderPath = Path.Combine(projectFolder, folder);
-                if (!Directory.Exists(subFolderPath))
-                {
-                    Directory.CreateDirectory(subFolderPath);
-                }
-            }
-
-            // Copiar archivos .bat desde BIM2XR
-            string[] batFiles = { "generateRoomData.bat", "LaunchServer.bat" };
-            foreach (string batFile in batFiles)
-            {
-                string sourcePath = Path.Combine(bim2xrPath, batFile);
-                string destinationPath = Path.Combine(projectFolder, batFile);
-
-                if (File.Exists(sourcePath))
-                {
-                    File.Copy(sourcePath, destinationPath, overwrite: true);
-                }
-                else
-                {
-                    TaskDialog.Show("Error", $"No se encontró el archivo: {batFile} en la ruta BIM2XR.");
-                }
-            }
-
-            // ============================
             // DEFINIR VISTAS 3D A EXPORTAR
-            // ============================
-
             // 1. Solicitar nombres de vistas 3D dinámicamente
-            List<View3D> selectedViews = new List<View3D>();
-
-            while (true)
-            {
-                string input = Interaction.InputBox(
-                    "Introduce el nombre de una vista 3D.Pulsa ACEPTAR cuando estén todas introducidas",
-                    "Seleccionar vistas");
-
-                // Si se pulsa Cancelar (devuelve cadena vacía), salir del bucle
-                if (input == "")
-                    break;
-
-                // Si se pulsa Aceptar pero sin escribir nada, volver a pedir
-                if (string.IsNullOrWhiteSpace(input))
-                    continue;
-
-                View3D view = new FilteredElementCollector(doc)
-                    .OfClass(typeof(View3D))
-                    .Cast<View3D>()
-                    .FirstOrDefault(v => v.Name.Equals(input, StringComparison.OrdinalIgnoreCase));
-
-                if (view != null)
-                {
-                    if (selectedViews.Any(v => v.Name.Equals(view.Name, StringComparison.OrdinalIgnoreCase)))
-                    {
-                        MessageBox.Show($"Ya has añadido la vista '{view.Name}'.");
-                    }
-                    else
-                    {
-                        selectedViews.Add(view);
-                        MessageBox.Show($"Vista '{view.Name}' añadida correctamente.");
-                    }
-                }
-                else
-                {
-                    MessageBox.Show($"No se encontró la vista 3D con el nombre '{input}'. Asegúrate de que el nombre es correcto.");
-                }
-            }
-
+            List<View3D> selectedViews = AskForViewsToSelect(doc);
             if (selectedViews.Count < 1)
             {
                 MessageBox.Show("No se seleccionaron vistas. Operación cancelada.");
@@ -244,7 +164,6 @@ namespace Plug_in_Revit
 
             View3D vistaRealidad = selectedViews.FirstOrDefault(v => v.Name.Equals(closestToReality, StringComparison.OrdinalIgnoreCase));
 
-
             if (vistaRealidad == null)
             {
                 MessageBox.Show($"La fase '{closestToReality}' no coincide con ninguna de las vistas seleccionadas.");
@@ -252,75 +171,24 @@ namespace Plug_in_Revit
             }
 
             // Crear dos copias de la vista más cercana a la realidad
-            View3D vistaConPuertas = null;
-            View3D vistaSinPuertas = null;
+            View3D vistaConPuertas = DuplicateView(doc, vistaRealidad, "_ConPuertas");
+            View3D vistaSinPuertas = DuplicateView(doc, vistaRealidad, "_SinPuertas");
 
-            using (Transaction tx = new Transaction(doc, "Duplicar vista realidad"))
-            {
-                tx.Start();
-
-                // Duplicar la vista original dos veces
-                ElementId conPuertasId = vistaRealidad.Duplicate(ViewDuplicateOption.Duplicate);
-                ElementId sinPuertasId = vistaRealidad.Duplicate(ViewDuplicateOption.Duplicate);
-
-                vistaConPuertas = doc.GetElement(conPuertasId) as View3D;
-                vistaSinPuertas = doc.GetElement(sinPuertasId) as View3D;
-
-                // Renombrar las nuevas vistas
-                if (vistaConPuertas != null)
-                    vistaConPuertas.Name = $"{vistaRealidad.Name}_ConPuertas";
-
-                if (vistaSinPuertas != null)
-                    vistaSinPuertas.Name = $"{vistaRealidad.Name}_SinPuertas";
-
-                tx.Commit();
-            }
-
-            using (Transaction tx = new Transaction(doc, "Ocultar categorías en vistas duplicadas"))
-            {
-                tx.Start();
-
-                // Categorías a ocultar en cada vista
-                List<BuiltInCategory> categoriasComunes = new List<BuiltInCategory>
+            // Ocultar categorías en cada vista
+            List<BuiltInCategory> categoriasComunes = new List<BuiltInCategory>
                 {
                     BuiltInCategory.OST_Furniture,               // Mobiliario
                     BuiltInCategory.OST_Casework,               // Muebles de obra
                     BuiltInCategory.OST_GenericModel           // Modelos genéricos
                 };
+            HideCategoriesInView(vistaConPuertas, doc, categoriasComunes);
 
-                List<BuiltInCategory> categoriasSinPuertas = new List<BuiltInCategory>(categoriasComunes)
+            List<BuiltInCategory> categoriasSinPuertas = new List<BuiltInCategory>(categoriasComunes)
                 {
                     BuiltInCategory.OST_Doors                  // Puertas
                 };
+            HideCategoriesInView(vistaSinPuertas, doc, categoriasSinPuertas);
 
-                // Ocultar categorías en la vista _ConPuertas
-                if (vistaConPuertas != null)
-                {
-                    foreach (BuiltInCategory cat in categoriasComunes)
-                    {
-                        Category category = doc.Settings.Categories.get_Item(cat);
-                        if (category != null && vistaConPuertas.CanCategoryBeHidden(category.Id))
-                        {
-                            vistaConPuertas.SetCategoryHidden(category.Id, true);
-                        }
-                    }
-                }
-
-                // Ocultar categorías en la vista _SinPuertas
-                if (vistaSinPuertas != null)
-                {
-                    foreach (BuiltInCategory cat in categoriasSinPuertas)
-                    {
-                        Category category = doc.Settings.Categories.get_Item(cat);
-                        if (category != null && vistaSinPuertas.CanCategoryBeHidden(category.Id))
-                        {
-                            vistaSinPuertas.SetCategoryHidden(category.Id, true);
-                        }
-                    }
-                }
-
-                tx.Commit();
-            }
 
             // Construimos la ruta al archivo de filtros
             string filtrosFolder = Path.Combine(bim2xrPath, "Filtros");
@@ -355,10 +223,8 @@ namespace Plug_in_Revit
             HashSet<string> categoriasMobiliario = ReadCategoriesFromFile(filtrosFolder, "Mobiliario.txt");
             ApplyFilterToViews(doc, copiedViewsMobiliario, categoriasMobiliario);
 
-            // =====================
-            // COORDENADAS QR
-            // =====================
 
+            // COORDENADAS QR
             // Preguntar al usuario si quiere introducir la ubicación del QR
             string respuestaQR = Microsoft.VisualBasic.Interaction.InputBox(
                 "¿Quieres introducir la ubicación del QR? (S/N)", "Ubicación QR", "S");
@@ -372,11 +238,6 @@ namespace Plug_in_Revit
 
             if (respuestaQR == "S")
             {
-                // Asegurarse de que existe la carpeta QRData
-                if (!Directory.Exists(qrDataFolder))
-                {
-                    Directory.CreateDirectory(qrDataFolder);
-                }
 
                 // Pedir los valores al usuario
                 string inputX = Microsoft.VisualBasic.Interaction.InputBox("Introduce la posición en X:", "Coordenada X", "0");
@@ -404,28 +265,16 @@ namespace Plug_in_Revit
             }
             else
             {
-                // Si la carpeta o el archivo no existen, los crea y escribe 6 ceros
-                bool folderExists = Directory.Exists(qrDataFolder);
-                bool fileExists = File.Exists(qrDataFilePath);
-
-                if (!folderExists)
-                {
-                    Directory.CreateDirectory(qrDataFolder);
-                }
-
-                if (!fileExists)
+                // Si el usuario no quiere introducir la ubicación del QR, asegurarse de que el archivo existe con valores por defecto
+                if (!File.Exists(qrDataFilePath))
                 {
                     List<string> defaultData = Enumerable.Repeat("0", 6).ToList();
                     File.WriteAllLines(qrDataFilePath, defaultData);
                 }
-                // Si ambos existen, no hace nada
             }
 
-
-            // ============
+            
             // GENERAR FBX
-            // ============
-
             // 1. Crear carpeta de destino
             string fbxDirectoryPath = Path.Combine(projectFolder, "FBXFiles");
 
@@ -546,9 +395,7 @@ namespace Plug_in_Revit
         }
 
 
-        // =====================
         // PASAR DE FBX A GLB
-        // =====================
         private async void ConvertFBXListToGLB(Document doc, List<string> fbxPaths, string projectFolder, List<string> closestToRealityList, string nombreConPuertas)
         {
             string scriptPath = Path.Combine(Class1.bimFolderPath, "ComplementoRevit", "convert_fbx_to_glb.py");
@@ -636,9 +483,7 @@ namespace Plug_in_Revit
             }
         }
 
-        // ==============================
-        // BORRAR COPIAS DE LAS VISTAS 3D
-        // ==============================
+
         private void DeleteCopiedViews(Document doc, List<List<View3D>> viewGroups)
         {
             using (Transaction txDelete = new Transaction(doc, "Eliminar vistas copiadas"))
@@ -727,7 +572,7 @@ namespace Plug_in_Revit
                         }
                     }
 
-                    // Mostrar solo las categorías indicadas en el archivo Arquitectura.txt
+                    // Mostrar solo las categorías indicadas en el archivo categoriasPermitidas.txt
                     foreach (string categoriaNombre in categoriasPermitidas)
                     {
                         Category cat = allCategories.get_Item(categoriaNombre);
@@ -766,7 +611,133 @@ namespace Plug_in_Revit
 
             return categoriasPermitidas;
         }
-    }
 
+
+        private View3D DuplicateView(Document doc, View3D viewToDuplicate, string newViewName)
+        {
+            View3D dupicatedView = null;
+
+            using (Transaction tx = new Transaction(doc, "Duplicar vista realidad"))
+            {
+                tx.Start();
+
+                // Duplicar la vista original dos veces
+                ElementId dupicatedViewId = viewToDuplicate.Duplicate(ViewDuplicateOption.Duplicate);
+
+                dupicatedView = doc.GetElement(dupicatedViewId) as View3D;
+
+                // Renombrar las nuevas vistas
+                if (dupicatedView != null)
+                    dupicatedView.Name = viewToDuplicate.Name + newViewName;
+
+                tx.Commit();
+            }
+
+            return dupicatedView;
+        }
+
+        private void HideCategoriesInView(View3D view, Document doc, List<BuiltInCategory> categoriesToHide)
+        {
+            using (Transaction tx = new Transaction(doc, "Ocultar categorías en vistas duplicadas"))
+            {
+                tx.Start();
+
+                // Ocultar categorías en la vista _ConPuertas
+                if (view != null)
+                {
+                    foreach (BuiltInCategory cat in categoriesToHide)
+                    {
+                        Category category = doc.Settings.Categories.get_Item(cat);
+                        if (category != null && view.CanCategoryBeHidden(category.Id))
+                        {
+                            view.SetCategoryHidden(category.Id, true);
+                        }
+                    }
+                }
+
+                tx.Commit();
+            }
+        }
+        private void CreateFolderStructure( string projectFolder, string bim2xrPath)
+        {
+            // Crear la carpeta del proyecto si no existe
+            if (!Directory.Exists(projectFolder))
+            {
+                Directory.CreateDirectory(projectFolder);
+            }
+
+            // Crear subcarpetas dentro del proyecto
+            string[] subFolders = { "CloserGLBToReality", "GLBFiles", "QRData", "RoomsData", "GlbToCreateRoomData", "RegistryPoints" };
+            foreach (string folder in subFolders)
+            {
+                string subFolderPath = Path.Combine(projectFolder, folder);
+                if (!Directory.Exists(subFolderPath))
+                {
+                    Directory.CreateDirectory(subFolderPath);
+                }
+            }
+
+            // Copiar archivos .bat desde BIM2XR
+            string[] batFiles = { "generateRoomData.bat", "LaunchServer.bat" };
+            foreach (string batFile in batFiles)
+            {
+                string sourcePath = Path.Combine(bim2xrPath, batFile);
+                string destinationPath = Path.Combine(projectFolder, batFile);
+
+                if (File.Exists(sourcePath))
+                {
+                    File.Copy(sourcePath, destinationPath, overwrite: true);
+                }
+                else
+                {
+                    TaskDialog.Show("Error", $"No se encontró el archivo: {batFile} en la ruta BIM2XR.");
+                }
+            }
+        }
+
+        private List<View3D> AskForViewsToSelect(Document doc)
+        {
+            List<View3D> selectedViews = new List<View3D>();
+
+            while (true)
+            {
+                string input = Interaction.InputBox(
+                    "Introduce el nombre de una vista 3D.Pulsa ACEPTAR cuando estén todas introducidas",
+                    "Seleccionar vistas");
+
+                // Si se pulsa Cancelar (devuelve cadena vacía), salir del bucle
+                if (input == "")
+                    break;
+
+                // Si se pulsa Aceptar pero sin escribir nada, volver a pedir
+                if (string.IsNullOrWhiteSpace(input))
+                    continue;
+
+                View3D view = new FilteredElementCollector(doc)
+                    .OfClass(typeof(View3D))
+                    .Cast<View3D>()
+                    .FirstOrDefault(v => v.Name.Equals(input, StringComparison.OrdinalIgnoreCase));
+
+                if (view != null)
+                {
+                    if (selectedViews.Any(v => v.Name.Equals(view.Name, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        MessageBox.Show($"Ya has añadido la vista '{view.Name}'.");
+                    }
+                    else
+                    {
+                        selectedViews.Add(view);
+                        MessageBox.Show($"Vista '{view.Name}' añadida correctamente.");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"No se encontró la vista 3D con el nombre '{input}'. Asegúrate de que el nombre es correcto.");
+                }
+            }
+
+            return selectedViews;
+        }
+    }
 }
 
