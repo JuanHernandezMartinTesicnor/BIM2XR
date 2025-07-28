@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
+using TMPro;
 using UnityEngine;
 
 public class InteractionButton : MonoBehaviour
@@ -9,6 +10,9 @@ public class InteractionButton : MonoBehaviour
     public GameObject LsphereGameObject;
     public GameObject RsphereGameObject;
     public DataReceiver dataReceiver;
+
+    public GameObject objectTextGameObject;
+    public TextMeshPro objectText;
 
     private bool isAnyObjectInteracted = false;
     public GameObject objectInteracted;
@@ -50,12 +54,17 @@ public class InteractionButton : MonoBehaviour
             ResetMaterials();
             isAnyObjectInteracted = false;
             objectInteracted = null;
+
+            objectTextGameObject.SetActive(false);
             return;
         }
 
         isAnyObjectInteracted = true;
         objectInteracted = obj;
         ApplyInteractionMaterials(obj);
+
+        objectTextGameObject.SetActive(true);
+        objectText.SetText(obj.name);
     }
 
 
