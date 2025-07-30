@@ -3,7 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using TMPro;
+using Unity.XR.CoreUtils;
 using UnityEngine;
+
+public class MaterialsObjectInteracted
+{
+    public GameObject gameObject;
+    public Renderer objectRenderer;
+    public Material activeMaterial;
+}
 
 public class InteractionButton : MonoBehaviour
 {
@@ -17,8 +25,13 @@ public class InteractionButton : MonoBehaviour
     private bool isAnyObjectInteracted = false;
     public GameObject objectInteracted;
 
-    public Material interactionMat;
     public Material nonInteractionMat;
+
+    private List<MaterialsObjectInteracted> objectsInScene = new List<MaterialsObjectInteracted>();
+    private bool isObjectsInSceneInitialized = false;
+
+    public List<Material> materialPool;
+    public List<ChangeMatButton> changeMatButtons;
 
     public void Start()
     {
@@ -26,22 +39,24 @@ public class InteractionButton : MonoBehaviour
         RsphereGameObject.SetActive(false);
     }
 
-
-    void OnApplicationQuit()
-    {
-        ResetMaterials();
-    }
-
     public void OnButtonPressed()
     {
+        if (!isObjectsInSceneInitialized)
+        {
+            InitialiceObjectsInscene();
+            InitaliceChangeMatButtons();
+        }
+
         LsphereGameObject.SetActive(!LsphereGameObject.activeSelf);
         RsphereGameObject.SetActive(!RsphereGameObject.activeSelf);
 
         if (!RsphereGameObject.activeSelf)
         {
-            ResetMaterials();
+            ApplyActiveMaterials();
             isAnyObjectInteracted = false;
             objectInteracted = null;
+            objectTextGameObject.SetActive(false);
+            SetActiveMatButtons(false);
         }
     }
 
@@ -51,11 +66,12 @@ public class InteractionButton : MonoBehaviour
         if (isAnyObjectInteracted && objectInteracted == obj)
         {
             // If the same object is interacted again, reset interaction
-            ResetMaterials();
+            ApplyActiveMaterials();
             isAnyObjectInteracted = false;
             objectInteracted = null;
 
             objectTextGameObject.SetActive(false);
+            SetActiveMatButtons(false);
             return;
         }
 
@@ -65,20 +81,45 @@ public class InteractionButton : MonoBehaviour
 
         objectTextGameObject.SetActive(true);
         objectText.SetText(obj.name);
+        SetActiveMatButtons(true);
     }
 
 
-    public void ResetMaterials()
+    public void ApplyActiveMaterials()
     {
-        for (int currentModelIndex = 0; currentModelIndex < dataReceiver.models.Count; currentModelIndex++)
+        for (int i = 0; i < objectsInScene.Count; i++)
         {
-            GameObject model = dataReceiver.models[currentModelIndex];
-            dataReceiver.glbModelReceiver.AssignMaterialsToModel(model);
+            MaterialsObjectInteracted materialsObject = objectsInScene[i];
+            if (materialsObject.objectRenderer != null && materialsObject.activeMaterial != null)
+            {
+                materialsObject.objectRenderer.material = materialsObject.activeMaterial;
+            }
         }
     }
 
     public void ApplyInteractionMaterials(GameObject objectToInteract)
     {
+        for (int i = 0; i < objectsInScene.Count; i++)
+        {
+            MaterialsObjectInteracted materialsObject = objectsInScene[i];
+            if (materialsObject.objectRenderer != null && materialsObject.activeMaterial != null)
+            {
+                if (materialsObject.gameObject == objectToInteract)
+                {
+                    materialsObject.objectRenderer.material = materialsObject.activeMaterial;
+                }
+                else
+                {
+                    materialsObject.objectRenderer.material = nonInteractionMat;
+                }
+            }
+        }
+    }
+
+    public void InitialiceObjectsInscene()
+    {
+        isObjectsInSceneInitialized = true;
+
         List<GameObject> glbModels = dataReceiver.glbModelReceiver.models;
         for (int currentModelIndex = 0; currentModelIndex < glbModels.Count; currentModelIndex++)
         {
@@ -86,11 +127,48 @@ public class InteractionButton : MonoBehaviour
 
             foreach (var renderer in renderers)
             {
-                renderer.material = nonInteractionMat;
+                MaterialsObjectInteracted materialsObject = new MaterialsObjectInteracted
+                {
+                    gameObject = renderer.gameObject,
+                    objectRenderer = renderer,
+                    activeMaterial = renderer.material
+                };
+                objectsInScene.Add(materialsObject);
             }
         }
-
-        objectToInteract.GetComponent<Renderer>().material = interactionMat;
     }
 
+    public void SetActiveMatButtons(bool isActive)
+    {
+        for (int i = 0; i < changeMatButtons.Count; i++)
+        {
+            changeMatButtons[i].gameObject.SetActive(isActive);
+        }
+    }
+
+    public void InitaliceChangeMatButtons()
+    {
+        for (int i = 0; i < changeMatButtons.Count; i++)
+        {
+            ChangeMatButton changeMatButton = changeMatButtons[i];
+            changeMatButton.newMaterial = materialPool[i];
+            changeMatButton.buttonText = materialPool[i].name;
+        }
+    }
+
+    public void selectMaterialToAply(int indexMat)
+    {
+        if (isAnyObjectInteracted && objectInteracted != null && indexMat < materialPool.Count)
+        {
+            Material selectedMaterial = materialPool[indexMat];
+            MaterialsObjectInteracted materialsObject = objectsInScene.Find(obj => obj.gameObject == objectInteracted);
+
+            if (materialsObject != null)
+            {
+                materialsObject.activeMaterial = selectedMaterial;
+                ApplyInteractionMaterials(objectInteracted);
+                objectInteracted.GetComponent<Renderer>().material = selectedMaterial;
+            }
+        }
+    }
 }
