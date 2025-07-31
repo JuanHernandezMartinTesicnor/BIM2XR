@@ -8,9 +8,9 @@ public class ChangeMatButton : MonoBehaviour
     public Material newMaterial;
     public string buttonText;
 
-     
+
     private ButtonConfigHelper buttonConfigHelper;
-    private ReferenceToBackPlate referenceToBackPlate;
+    public ReferenceToBackPlate referenceToBackPlate;
 
     public void Start()
     {
@@ -19,11 +19,11 @@ public class ChangeMatButton : MonoBehaviour
         {
             buttonConfigHelper.MainLabelText = buttonText;
         }
+        referenceToBackPlate.backPlateRenderer.material = newMaterial;
+    }
 
-        referenceToBackPlate = GetComponent<ReferenceToBackPlate>();
-        if (referenceToBackPlate != null)
-        {
-            referenceToBackPlate.backPlateRenderer.material = newMaterial;
-        }
+    public void ApplyMatToBackPlate()
+    {
+        referenceToBackPlate.backPlateRenderer.material = newMaterial;
     }
 }

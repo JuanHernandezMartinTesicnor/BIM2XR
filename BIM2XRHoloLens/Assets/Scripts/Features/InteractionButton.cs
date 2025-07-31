@@ -11,6 +11,7 @@ public class MaterialsObjectInteracted
     public GameObject gameObject;
     public Renderer objectRenderer;
     public Material activeMaterial;
+    public Material originalMaterial;
 }
 
 public class InteractionButton : MonoBehaviour
@@ -43,6 +44,7 @@ public class InteractionButton : MonoBehaviour
     {
         if (!isObjectsInSceneInitialized)
         {
+            isObjectsInSceneInitialized = true;
             InitialiceObjectsInscene();
             InitaliceChangeMatButtons();
         }
@@ -77,6 +79,9 @@ public class InteractionButton : MonoBehaviour
 
         isAnyObjectInteracted = true;
         objectInteracted = obj;
+        changeMatButtons[0].newMaterial = getOriginalMaterial();
+        changeMatButtons[0].buttonText = "Material original";
+        changeMatButtons[0].ApplyMatToBackPlate();
         ApplyInteractionMaterials(obj);
 
         objectTextGameObject.SetActive(true);
@@ -118,8 +123,6 @@ public class InteractionButton : MonoBehaviour
 
     public void InitialiceObjectsInscene()
     {
-        isObjectsInSceneInitialized = true;
-
         List<GameObject> glbModels = dataReceiver.glbModelReceiver.models;
         for (int currentModelIndex = 0; currentModelIndex < glbModels.Count; currentModelIndex++)
         {
@@ -131,7 +134,8 @@ public class InteractionButton : MonoBehaviour
                 {
                     gameObject = renderer.gameObject,
                     objectRenderer = renderer,
-                    activeMaterial = renderer.material
+                    activeMaterial = renderer.material,
+                    originalMaterial = renderer.material
                 };
                 objectsInScene.Add(materialsObject);
             }
@@ -163,6 +167,11 @@ public class InteractionButton : MonoBehaviour
             Material selectedMaterial = materialPool[indexMat];
             MaterialsObjectInteracted materialsObject = objectsInScene.Find(obj => obj.gameObject == objectInteracted);
 
+            if (indexMat == 0)
+            {
+                selectedMaterial = materialsObject.originalMaterial;
+            }
+
             if (materialsObject != null)
             {
                 materialsObject.activeMaterial = selectedMaterial;
@@ -171,4 +180,18 @@ public class InteractionButton : MonoBehaviour
             }
         }
     }
+
+    public Material getOriginalMaterial()
+    {
+        if (isAnyObjectInteracted && objectInteracted != null)
+        {
+            MaterialsObjectInteracted materialsObject = objectsInScene.Find(obj => obj.gameObject == objectInteracted);
+            if (materialsObject != null)
+            {
+                return materialsObject.originalMaterial;
+            }
+        }
+        return null;
+    }
+
 }
