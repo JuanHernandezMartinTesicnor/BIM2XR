@@ -60898,6 +60898,10 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 807031757}
+    - target: {fileID: 4164632983660222031, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4913662032646753202, guid: 31c3d52fc7fc4144b9b65c593f9e386a, type: 3}
       propertyPath: m_RootOrder
       value: 6
