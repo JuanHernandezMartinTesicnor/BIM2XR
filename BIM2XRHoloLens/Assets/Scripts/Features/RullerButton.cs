@@ -12,6 +12,9 @@ public class RullerButton : MonoBehaviour
         rullerGameObject.SetActive(!rullerGameObject.activeSelf);
         if (rullerGameObject.activeSelf)
         {
+            rullerGameObject.transform.position = Vector3.zero;
+            rullerGameObject.transform.eulerAngles = Vector3.zero;
+            rullerGameObject.GetComponent<RullerScript>().ResetHandles();
             rullerGameObject.transform.position = rullerPosition.position;
             rullerGameObject.transform.rotation = rullerPosition.rotation;
         }
