@@ -48032,7 +48032,7 @@ Rigidbody:
   serializedVersion: 2
   m_Mass: 1
   m_Drag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0
   m_UseGravity: 1
   m_IsKinematic: 1
   m_Interpolate: 0
@@ -48052,6 +48052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isLeftHand: 0
   interactionButton: {fileID: 1848878672}
+  zOffset: 0.6
 --- !u!135 &1274917589
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -61069,6 +61070,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isLeftHand: 1
   interactionButton: {fileID: 1848878672}
+  zOffset: 0.6
 --- !u!135 &1606105042
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -61155,7 +61157,7 @@ Rigidbody:
   serializedVersion: 2
   m_Mass: 1
   m_Drag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0
   m_UseGravity: 1
   m_IsKinematic: 1
   m_Interpolate: 0

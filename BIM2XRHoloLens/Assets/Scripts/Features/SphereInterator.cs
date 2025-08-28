@@ -8,6 +8,7 @@ public class SphereInterator : MonoBehaviour
 {
     public bool isLeftHand = true;
     public InteractionButton interactionButton;
+    public float zOffset = 0.1f;
 
     void Update()
     {
@@ -15,7 +16,7 @@ public class SphereInterator : MonoBehaviour
         {
             if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Left, out MixedRealityPose pose))
             {
-                transform.position = pose.Position;
+                transform.position = pose.Position + pose.Forward * zOffset;
                 transform.rotation = pose.Rotation;
             }
         }
@@ -23,7 +24,7 @@ public class SphereInterator : MonoBehaviour
         {
             if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Right, out MixedRealityPose pose))
             {
-                transform.position = pose.Position;
+                transform.position = pose.Position + pose.Forward * zOffset;
                 transform.rotation = pose.Rotation;
             }
         }
