@@ -48052,7 +48052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isLeftHand: 0
   interactionButton: {fileID: 1848878672}
-  zOffset: 0.6
+  zOffset: 0.08
 --- !u!135 &1274917589
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -61070,7 +61070,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isLeftHand: 1
   interactionButton: {fileID: 1848878672}
-  zOffset: 0.6
+  zOffset: 0.08
 --- !u!135 &1606105042
 SphereCollider:
   m_ObjectHideFlags: 0
