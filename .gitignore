@@ -81,6 +81,32 @@ BIM2XRHoloLens/[Aa]ssets/[Ss]treamingAssets/aa/*
 
 
 
+# -----------------------------------------------------------------
+# UNITY QUEST3 PROYECT
+#------------------------------------------------------------------
+BIM2XR2Quest/BIM2XR2unity/[Ll]ibrary/
+BIM2XR2Quest/BIM2XR2unity/[Tt]emp/
+BIM2XR2Quest/BIM2XR2unity/[Oo]bj/
+BIM2XR2Quest/BIM2XR2unity/[Bb]uild/
+BIM2XR2Quest/BIM2XR2unity/[Bb]uilds/
+BIM2XR2Quest/BIM2XR2unity/[Ll]ogs/
+BIM2XR2Quest/BIM2XR2unity/[Uu]ser[Ss]ettings/
+BIM2XR2Quest/BIM2XR2unity/[Mm]emoryCaptures/
+BIM2XR2Quest/BIM2XR2unity/[Rr]ecordings/
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/Plugins/Editor/JetBrains*
+BIM2XR2Quest/BIM2XR2unity/ExportedObj/
+BIM2XR2Quest/BIM2XR2unity/consulo/
+BIM2XR2Quest/BIM2XR2unity/ServerData
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/StreamingAssets/aa*
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/AddressableAssetsData/link.xml*
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/Addressables_Temp*
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/AddressableAssetsData/*/*.bin*
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db.meta
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers.meta
+BIM2XR2Quest/BIM2XR2unity/[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
 
 # -----------------------------------------------------------------
 # VISUAL STUDIO PROYECTS
