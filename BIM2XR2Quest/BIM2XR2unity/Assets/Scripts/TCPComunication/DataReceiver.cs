@@ -209,7 +209,6 @@ public class DataReceiver : MonoBehaviour
                 child.gameObject.layer = LayerMask.NameToLayer("3Dmodels");
             }
         }
-        qrCodeDetection.qrCodeOffset = qrDataReceiver.QRPosition;
     }
 
     public void InitReceivers()

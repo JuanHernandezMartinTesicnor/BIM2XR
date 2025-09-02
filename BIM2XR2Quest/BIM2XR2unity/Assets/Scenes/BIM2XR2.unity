@@ -16264,8 +16264,12 @@ MonoBehaviour:
   webCamManager: {fileID: 836864752}
   scanFrameFrequency: 10
   raycastManager: {fileID: 1649678749}
+  manualRoomSelector: {fileID: 1920381787}
+  dataReceiver: {fileID: 613506148}
+  buttonsManager: {fileID: 372669319}
+  model: {fileID: 613506148}
+  holoCamera: {fileID: 2082959809}
   stifness: 0.3
-  qrCodeOffset: {x: 0, y: 0, z: 0}
   qrCodeTargets:
   - QrCodeContent: http://en.m.wikipedia.org
     Object: {fileID: 613506147}

@@ -10,8 +10,21 @@ public class QrCodeDetection : MonoBehaviour
     [SerializeField] private WebCamTextureManager webCamManager;
     [SerializeField] private int scanFrameFrequency = 10;
     [SerializeField] private EnvironmentRaycastManager raycastManager;
+
+
+
+
+
+    public ManualRoomSelector manualRoomSelector;
+    public DataReceiver dataReceiver;
+    public ButtonsManager buttonsManager;
+    public DataReceiver model;
+    public GameObject holoCamera;
     public float stifness = 0.1f;
-    [HideInInspector] public Vector3 qrCodeOffset = Vector3.zero;
+    private List<GameObject> activeModels = new List<GameObject>();
+
+
+
 
     private BarcodeReader barcodeReader = new BarcodeReader();
     private bool isCameraReady;
@@ -58,25 +71,49 @@ public class QrCodeDetection : MonoBehaviour
 
             Result result = barcodeReader.Decode(camPixels, webCamTexture.width, webCamTexture.height);
 
-            if(result != null) 
+            if (result != null)
             {
                 if (qrCodeTargetsDic.TryGetValue(result.Text, out Transform obj))
                 {
+                    //model.transform.position = Vector3.zero;   // Reset parent before getting the next position. 
+                    Vector3 nextPosition = model.qrDataReceiver.QRPosition;
+                    //model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
+                    model.transform.DOMove(holoCamera.transform.position - nextPosition, stifness);
+                    model.transform.eulerAngles = model.qrDataReceiver.QRRotation;
+                    model.transform.position -= new Vector3(0.0f, 1.6f, 0.0f);
+                    buttonsManager.roomChoosed = true;
+                    buttonsManager.parentButtonsManager.roomChoosed = true;
+                    buttonsManager.ResetButtons();
+                    int QRRoom = getQRCurrRoom();
+                    dataReceiver.currentRoom = QRRoom;
+
+
+                    if (activeModels.Count == 0)
+                    {
+                        model.ShowAllModels();
+                    }
+                    else
+                    {
+                        model.ShowModels(activeModels);
+                    }
+
+                    /*
                     Vector2Int qrCodeCenter = GetQrCodeCenter(result.ResultPoints, webCamTexture.height);
                     Pose pose = ConvertScreenPointToWorldPoint(qrCodeCenter);
                     Vector3 qrPos = pose.position + qrCodeOffset;
                     obj.DOMove(qrPos, stifness);
                     obj.DORotateQuaternion(pose.rotation, stifness);
-                    
+                    */
+
                     //obj.SetPositionAndRotation(pose.position, pose.rotation);
                 }
             }
         }
     }
 
-    private Vector2Int GetQrCodeCenter(ResultPoint[] resultPoints, int textureHeight) 
+    private Vector2Int GetQrCodeCenter(ResultPoint[] resultPoints, int textureHeight)
     {
-        if(resultPoints == null || resultPoints.Length == 0) 
+        if (resultPoints == null || resultPoints.Length == 0)
         {
             return Vector2Int.zero;
         }
@@ -99,14 +136,33 @@ public class QrCodeDetection : MonoBehaviour
         return new Vector2Int(centerX, centerY);
     }
 
-    private Pose ConvertScreenPointToWorldPoint(Vector2Int screenPoint) 
+    private Pose ConvertScreenPointToWorldPoint(Vector2Int screenPoint)
     {
         Ray ray = PassthroughCameraUtils.ScreenPointToRayInWorld(webCamManager.Eye, screenPoint);
-        if(raycastManager.Raycast(ray, out EnvironmentRaycastHit hitInfo)) 
+        if (raycastManager.Raycast(ray, out EnvironmentRaycastHit hitInfo))
         {
             Pose pose = new Pose(hitInfo.point, Quaternion.FromToRotation(Vector3.up, hitInfo.normal));
             return pose;
         }
         return Pose.identity;
+    }
+
+
+    private int getQRCurrRoom()
+    {
+        int closestRoomIndex = -1;
+        float minDistance = float.MaxValue;
+        for (int roomCntrIndx = 0; roomCntrIndx < manualRoomSelector.roomCenters.Count; roomCntrIndx++)
+        {
+            float distance = Vector3.Distance(manualRoomSelector.roomCenters[roomCntrIndx].transform.position, model.transform.position);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                closestRoomIndex = roomCntrIndx;
+            }
+        }
+
+        print("Closest room index: " + closestRoomIndex);
+        return closestRoomIndex;
     }
 }
