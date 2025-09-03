@@ -5,14 +5,13 @@ using PassthroughCameraSamples;
 using ZXing;
 using Meta.XR;
 using DG.Tweening;
+using Oculus.Interaction;
+using UnityEngine.UI;
 public class QrCodeDetection : MonoBehaviour
 {
     [SerializeField] private WebCamTextureManager webCamManager;
     [SerializeField] private int scanFrameFrequency = 10;
     [SerializeField] private EnvironmentRaycastManager raycastManager;
-
-
-
 
 
     public ManualRoomSelector manualRoomSelector;
@@ -23,8 +22,12 @@ public class QrCodeDetection : MonoBehaviour
     public float stifness = 0.1f;
     private List<GameObject> activeModels = new List<GameObject>();
 
-
-
+    public GameObject founQRBtutton;
+    public float zOffset = 0.05f;
+    public float yOffset = 0.02f;
+    public float xRotation = 10.0f;
+    public float animTime = 0.1f;
+    private float buttonOriginalYPos = 0.0f;
 
     private BarcodeReader barcodeReader = new BarcodeReader();
     private bool isCameraReady;
@@ -42,6 +45,7 @@ public class QrCodeDetection : MonoBehaviour
     // Start is called before the first frame update
     IEnumerator Start()
     {
+        buttonOriginalYPos = founQRBtutton.transform.localPosition.y;
         foreach (var qrCodeTarget in qrCodeTargets)
         {
             qrCodeTargetsDic.Add(qrCodeTarget.QrCodeContent, qrCodeTarget.Object);
@@ -75,38 +79,16 @@ public class QrCodeDetection : MonoBehaviour
             {
                 if (qrCodeTargetsDic.TryGetValue(result.Text, out Transform obj))
                 {
-                    //model.transform.position = Vector3.zero;   // Reset parent before getting the next position. 
-                    Vector3 nextPosition = model.qrDataReceiver.QRPosition;
-                    //model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
-                    model.transform.DOMove(holoCamera.transform.position - nextPosition, stifness);
-                    model.transform.eulerAngles = model.qrDataReceiver.QRRotation;
-                    model.transform.position -= new Vector3(0.0f, 1.6f, 0.0f);
-                    buttonsManager.roomChoosed = true;
-                    buttonsManager.parentButtonsManager.roomChoosed = true;
-                    buttonsManager.ResetButtons();
-                    int QRRoom = getQRCurrRoom();
-                    dataReceiver.currentRoom = QRRoom;
-
-
-                    if (activeModels.Count == 0)
-                    {
-                        model.ShowAllModels();
-                    }
-                    else
-                    {
-                        model.ShowModels(activeModels);
-                    }
-
-                    /*
-                    Vector2Int qrCodeCenter = GetQrCodeCenter(result.ResultPoints, webCamTexture.height);
-                    Pose pose = ConvertScreenPointToWorldPoint(qrCodeCenter);
-                    Vector3 qrPos = pose.position + qrCodeOffset;
-                    obj.DOMove(qrPos, stifness);
-                    obj.DORotateQuaternion(pose.rotation, stifness);
-                    */
-
-                    //obj.SetPositionAndRotation(pose.position, pose.rotation);
+                    HiglightFoundQRButton(true);
                 }
+                else
+                {
+                    HiglightFoundQRButton(false);
+                }
+            }
+            else
+            {
+                HiglightFoundQRButton(false);
             }
         }
     }
@@ -164,5 +146,60 @@ public class QrCodeDetection : MonoBehaviour
 
         print("Closest room index: " + closestRoomIndex);
         return closestRoomIndex;
+    }
+
+
+    public void HiglightFoundQRButton(bool highlight = true)
+    {
+        Vector3 btnPos = founQRBtutton.transform.localPosition;
+        founQRBtutton.GetComponent<PokeInteractable>().enabled = highlight;
+        int toHiglithAsInt = highlight ? 0 : 1;
+        btnPos.y = buttonOriginalYPos - yOffset * toHiglithAsInt;
+        btnPos.z = zOffset * toHiglithAsInt;
+        founQRBtutton.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
+        founQRBtutton.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
+
+
+
+        ButtonElements buttonsElem = founQRBtutton.GetComponent<ButtonElements>();
+        Image butonImage = buttonsElem.BackplateImage;
+        butonImage.color = highlight ? buttonsElem.activeColor : buttonsElem.inactiveColor;
+
+    }
+
+
+    public void QRFound()
+    {
+        //model.transform.position = Vector3.zero;   // Reset parent before getting the next position. 
+        Vector3 nextPosition = model.qrDataReceiver.QRPosition;
+        //model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
+        model.transform.DOMove(holoCamera.transform.position - nextPosition, stifness);
+        model.transform.eulerAngles = model.qrDataReceiver.QRRotation;
+        model.transform.position -= new Vector3(0.0f, 1.6f, 0.0f);
+        buttonsManager.roomChoosed = true;
+        buttonsManager.parentButtonsManager.roomChoosed = true;
+        buttonsManager.ResetButtons();
+        int QRRoom = getQRCurrRoom();
+        dataReceiver.currentRoom = QRRoom;
+
+
+        if (activeModels.Count == 0)
+        {
+            model.ShowAllModels();
+        }
+        else
+        {
+            model.ShowModels(activeModels);
+        }
+
+        /*
+        Vector2Int qrCodeCenter = GetQrCodeCenter(result.ResultPoints, webCamTexture.height);
+        Pose pose = ConvertScreenPointToWorldPoint(qrCodeCenter);
+        Vector3 qrPos = pose.position + qrCodeOffset;
+        obj.DOMove(qrPos, stifness);
+        obj.DORotateQuaternion(pose.rotation, stifness);
+        */
+
+        //obj.SetPositionAndRotation(pose.position, pose.rotation);
     }
 }

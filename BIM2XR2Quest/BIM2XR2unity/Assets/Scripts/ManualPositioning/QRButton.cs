@@ -1,13 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public class QRButton : MonoBehaviour
 {
+    public GameObject QRAimReticle;
     public Transform dataGrabber;
     public GameObject dataObejct;
     public GameObject qrObject;
+    
     public bool isOpen = true;
+
 
     public void OpenClose()
     {
@@ -19,7 +21,11 @@ public class QRButton : MonoBehaviour
             dataObejct.transform.position = new Vector3(0, 0, 0);
             dataObejct.transform.rotation = Quaternion.Euler(0, 0, 0);
         }
-        
+
         qrObject.SetActive(isOpen);
+        QRAimReticle.SetActive(isOpen);
     }
+
+
+
 }
