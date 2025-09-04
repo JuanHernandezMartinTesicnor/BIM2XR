@@ -7,6 +7,7 @@ using Meta.XR;
 using DG.Tweening;
 using Oculus.Interaction;
 using UnityEngine.UI;
+using TMPro;
 public class QrCodeDetection : MonoBehaviour
 {
     [SerializeField] private WebCamTextureManager webCamManager;
@@ -20,6 +21,9 @@ public class QrCodeDetection : MonoBehaviour
     public DataReceiver model;
     public GameObject holoCamera;
     public float stifness = 0.1f;
+    public TextMeshPro qRText;
+    public string scaningText = "Buscando codigo QR...";
+    public string foundText = "Codigo QR encontrado, centralo y presiona el boton";
     private List<GameObject> activeModels = new List<GameObject>();
 
     public GameObject founQRBtutton;
@@ -28,6 +32,9 @@ public class QrCodeDetection : MonoBehaviour
     public float xRotation = 10.0f;
     public float animTime = 0.1f;
     private float buttonOriginalYPos = 0.0f;
+
+    public float timeToDetectQR = 1.0f;
+    private float qRTimer = 0.0f;
 
     private BarcodeReader barcodeReader = new BarcodeReader();
     private bool isCameraReady;
@@ -62,6 +69,7 @@ public class QrCodeDetection : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        qRTimer += Time.deltaTime;
         if (isCameraReady && Time.frameCount % scanFrameFrequency == 0)
         {
             WebCamTexture webCamTexture = webCamManager.WebCamTexture;
@@ -75,20 +83,24 @@ public class QrCodeDetection : MonoBehaviour
 
             Result result = barcodeReader.Decode(camPixels, webCamTexture.width, webCamTexture.height);
 
+            bool qrDetected = false;
+
             if (result != null)
             {
                 if (qrCodeTargetsDic.TryGetValue(result.Text, out Transform obj))
                 {
                     HiglightFoundQRButton(true);
+                    qRTimer = 0.0f;
+                    qrDetected = true;
+                    qRText.text = foundText;
                 }
-                else
-                {
-                    HiglightFoundQRButton(false);
-                }
+
             }
-            else
+
+            if (!qrDetected && qRTimer >= timeToDetectQR)
             {
                 HiglightFoundQRButton(false);
+                qRText.text = scaningText;
             }
         }
     }
