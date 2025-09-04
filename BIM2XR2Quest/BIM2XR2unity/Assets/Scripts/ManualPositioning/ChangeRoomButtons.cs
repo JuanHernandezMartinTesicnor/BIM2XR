@@ -57,6 +57,7 @@ public class ChangeRoomButtons : MonoBehaviour
         //cameraTransform.position = nextPosition;
         modelsParent.position = cameraTransform.position - nextPosition;   // Move the models to our position (camera position)
         modelsParent.position -= new Vector3(0.0f, userHeight, 0.0f);
+        modelsParent.RotateAround(cameraTransform.position, Vector3.up, cameraTransform.eulerAngles.y);
         maquete.ChooseRoomCenter(currentRoomIndex);
         dataReceiver.currentRoom = currentRoomIndex;
         UpdateRoomName();

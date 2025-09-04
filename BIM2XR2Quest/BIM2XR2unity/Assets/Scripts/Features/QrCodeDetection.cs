@@ -182,6 +182,7 @@ public class QrCodeDetection : MonoBehaviour
 
     public void QRFound()
     {
+        /*
         //model.transform.position = Vector3.zero;   // Reset parent before getting the next position. 
         Vector3 nextPosition = model.qrDataReceiver.QRPosition;
         //model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
@@ -203,6 +204,7 @@ public class QrCodeDetection : MonoBehaviour
         {
             model.ShowModels(activeModels);
         }
+        */
 
         /*
         Vector2Int qrCodeCenter = GetQrCodeCenter(result.ResultPoints, webCamTexture.height);
@@ -213,5 +215,26 @@ public class QrCodeDetection : MonoBehaviour
         */
 
         //obj.SetPositionAndRotation(pose.position, pose.rotation);
+
+
+        model.transform.position = Vector3.zero;   // Reset parent before getting the next position. 
+        model.transform.rotation = Quaternion.identity;   // Reset parent rotation before getting the next position.
+        Vector3 nextPosition = model.qrDataReceiver.QRPosition;
+        //nextPosition.y += userHeight;
+        //cameraTransform.position = nextPosition;
+        model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
+                                                                                   //model.transform.position -= new Vector3(0.0f, userHeight, 0.0f);
+        model.transform.RotateAround(holoCamera.transform.position, Vector3.up, holoCamera.transform.eulerAngles.y);
+        
+
+        if (activeModels.Count == 0)
+        {
+            model.ShowAllModels();
+        }
+        else
+        {
+            model.ShowModels(activeModels);
+        }
+        
     }
 }
