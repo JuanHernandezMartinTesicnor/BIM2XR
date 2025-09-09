@@ -92,7 +92,10 @@ public class QrCodeDetection : MonoBehaviour
                     HiglightFoundQRButton(true);
                     qRTimer = 0.0f;
                     qrDetected = true;
-                    qRText.text = foundText;
+                    if (qRText.text != foundText)
+                    {
+                        qRText.text = foundText;
+                    }
                 }
 
             }
@@ -100,7 +103,11 @@ public class QrCodeDetection : MonoBehaviour
             if (!qrDetected && qRTimer >= timeToDetectQR)
             {
                 HiglightFoundQRButton(false);
-                qRText.text = scaningText;
+
+                if (qRText.text != scaningText)
+                {
+                    qRText.text = scaningText;
+                }
             }
         }
     }
@@ -225,7 +232,7 @@ public class QrCodeDetection : MonoBehaviour
         model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
                                                                                    //model.transform.position -= new Vector3(0.0f, userHeight, 0.0f);
         model.transform.RotateAround(holoCamera.transform.position, Vector3.up, holoCamera.transform.eulerAngles.y);
-        
+
 
         if (activeModels.Count == 0)
         {
@@ -235,6 +242,6 @@ public class QrCodeDetection : MonoBehaviour
         {
             model.ShowModels(activeModels);
         }
-        
+
     }
 }
