@@ -14,7 +14,7 @@ public class QrCodeDetection : MonoBehaviour
     [SerializeField] private int scanFrameFrequency = 10;
     [SerializeField] private EnvironmentRaycastManager raycastManager;
 
-
+    
     public ManualRoomSelector manualRoomSelector;
     public DataReceiver dataReceiver;
     public ButtonsManager buttonsManager;
@@ -163,7 +163,7 @@ public class QrCodeDetection : MonoBehaviour
             }
         }
 
-        print("Closest room index: " + closestRoomIndex);
+        //print("Closest room index: " + closestRoomIndex);
         return closestRoomIndex;
     }
 
@@ -232,6 +232,10 @@ public class QrCodeDetection : MonoBehaviour
         model.transform.position = holoCamera.transform.position - nextPosition;   // Move the models to our position (camera position)
                                                                                    //model.transform.position -= new Vector3(0.0f, userHeight, 0.0f);
         model.transform.RotateAround(holoCamera.transform.position, Vector3.up, holoCamera.transform.eulerAngles.y);
+
+        dataReceiver.currentRoom = getQRCurrRoom();
+        buttonsManager.roomChoosed = true;
+        buttonsManager.parentButtonsManager.roomChoosed = true;
 
 
         if (activeModels.Count == 0)
