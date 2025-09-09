@@ -5,10 +5,7 @@ Cubiertas
 Emplazamiento
 Entorno
 Escaleras
-Mobiliario
-Modelos genéricos
 Montantes de muro cortina
-Muebles de obra
 Muros
 Paneles de muro cortina
 Pavimento
