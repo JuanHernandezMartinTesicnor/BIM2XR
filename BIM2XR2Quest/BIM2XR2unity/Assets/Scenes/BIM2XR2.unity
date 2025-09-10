@@ -1607,6 +1607,7 @@ GameObject:
   - component: {fileID: 149352522}
   - component: {fileID: 149352521}
   - component: {fileID: 149352520}
+  - component: {fileID: 149352527}
   m_Layer: 0
   m_Name: LeftRullerHandle
   m_TagString: Untagged
@@ -1629,8 +1630,8 @@ MonoBehaviour:
   _transferOnSecondSelection: 0
   _addNewPointsToFront: 0
   _forwardElement: {fileID: 0}
-  _oneGrabTransformer: {fileID: 0}
-  _twoGrabTransformer: {fileID: 0}
+  _oneGrabTransformer: {fileID: 149352527}
+  _twoGrabTransformer: {fileID: 149352527}
   _targetTransform: {fileID: 149352526}
   _maxGrabPoints: -1
   _rigidbody: {fileID: 149352521}
@@ -1769,6 +1770,69 @@ Transform:
   - {fileID: 1339420528}
   m_Father: {fileID: 1036709578}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &149352527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149352519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb7085c111fcb44493d57d4e336d3fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _positionConstraints:
+    ConstraintsAreRelative: 0
+    XAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+    YAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+    ZAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+  _rotationConstraints:
+    XAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 0
+        Max: 0
+    YAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 0
+        Max: 0
+    ZAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 0
+        Max: 0
+  _scaleConstraints:
+    ConstraintsAreRelative: 1
+    XAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 1
+        Max: 1
+    YAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 1
+        Max: 1
+    ZAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 1
+        Max: 1
+  _resetScaleResponsivenessOnConstraintOvershoot: 0
 --- !u!1 &151384203
 GameObject:
   m_ObjectHideFlags: 0
@@ -4775,6 +4839,7 @@ GameObject:
   - component: {fileID: 389436979}
   - component: {fileID: 389436977}
   - component: {fileID: 389436978}
+  - component: {fileID: 389436983}
   m_Layer: 0
   m_Name: RightRullerHandle
   m_TagString: Untagged
@@ -4841,8 +4906,8 @@ MonoBehaviour:
   _transferOnSecondSelection: 0
   _addNewPointsToFront: 0
   _forwardElement: {fileID: 0}
-  _oneGrabTransformer: {fileID: 0}
-  _twoGrabTransformer: {fileID: 0}
+  _oneGrabTransformer: {fileID: 389436983}
+  _twoGrabTransformer: {fileID: 389436983}
   _targetTransform: {fileID: 389436976}
   _maxGrabPoints: -1
   _rigidbody: {fileID: 389436977}
@@ -4937,6 +5002,69 @@ MonoBehaviour:
   installationRoutineCheckpoint:
     _installationRoutineId: 
     _installationVariants: []
+--- !u!114 &389436983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389436975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb7085c111fcb44493d57d4e336d3fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _positionConstraints:
+    ConstraintsAreRelative: 0
+    XAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+    YAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+    ZAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+  _rotationConstraints:
+    XAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 0
+        Max: 0
+    YAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 0
+        Max: 0
+    ZAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 0
+        Max: 0
+  _scaleConstraints:
+    ConstraintsAreRelative: 1
+    XAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 1
+        Max: 1
+    YAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 1
+        Max: 1
+    ZAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: 1
+        Max: 1
+  _resetScaleResponsivenessOnConstraintOvershoot: 0
 --- !u!1 &392292240 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2507163340346641116, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
@@ -6043,13 +6171,13 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1607670807801183166, guid: 011edeea49782464b89899c5fb5ab17b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 1607670807801183166, guid: 011edeea49782464b89899c5fb5ab17b, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 441475032}
     - targetCorrespondingSourceObject: {fileID: 1607670807801183166, guid: 011edeea49782464b89899c5fb5ab17b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 441475031}
+    - targetCorrespondingSourceObject: {fileID: 1607670807801183166, guid: 011edeea49782464b89899c5fb5ab17b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 011edeea49782464b89899c5fb5ab17b, type: 3}
 --- !u!4 &441475027 stripped
 Transform:
