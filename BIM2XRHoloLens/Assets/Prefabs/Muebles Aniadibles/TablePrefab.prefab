@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6581503527845640025}
   m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 0, y: 0.297, z: 0}
+  m_LocalPosition: {x: 0, y: 0.697, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8727007294329658429}
@@ -145,4 +145,4 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 0.8153529, y: 0.7805066, z: 1.296662}
-  m_Center: {x: 0.028596044, y: -0.009655669, z: 0.03000325}
+  m_Center: {x: 0.028596044, y: 0.37, z: 0.03000325}

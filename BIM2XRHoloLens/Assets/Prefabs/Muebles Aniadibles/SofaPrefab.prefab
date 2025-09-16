@@ -44,7 +44,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 2.1201425, y: 0.69355583, z: 0.96149963}
-  m_Center: {x: 0.026257277, y: -0.053131044, z: 0.077025086}
+  m_Center: {x: 0.026257277, y: 0.4, z: 0.077025086}
 --- !u!1 &2763634034306540238
 GameObject:
   m_ObjectHideFlags: 0
@@ -72,7 +72,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2763634034306540238}
   m_LocalRotation: {x: 0.000000030908623, y: 0.7071068, z: 0.7071068, w: -0.000000030908623}
-  m_LocalPosition: {x: 0.491, y: -0.069, z: 0}
+  m_LocalPosition: {x: 0.491, y: 0.318, z: -0}
   m_LocalScale: {x: 1.0494257, y: 1, z: 1.1126077}
   m_Children: []
   m_Father: {fileID: 223337982064835221}
