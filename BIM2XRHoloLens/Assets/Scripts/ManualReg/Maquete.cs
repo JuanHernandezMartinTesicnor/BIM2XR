@@ -15,31 +15,31 @@ public class Maquete : MonoBehaviour
 
     public void CreateMaquete(GameObject model, List<GameObject> inRoomCenters)
     {
-        model.SetActive(false);
+        //model.SetActive(false);
         maqueteGameOBject = Instantiate(model, model.transform.position, Quaternion.identity);
-        model.SetActive(true);
+        //model.SetActive(true);
 
         // Desactivar scripts de lógica en la maqueta
         foreach (var script in maqueteGameOBject.GetComponentsInChildren<MonoBehaviour>())
         {
             script.enabled = false;
         }
-        maqueteGameOBject.SetActive(true);
+        //maqueteGameOBject.SetActive(true);
 
         CreateRoomCenters(inRoomCenters, maqueteGameOBject.transform);
         maqueteGameOBject.transform.position = new Vector3(0, 0, 0);
         maqueteGameOBject.transform.SetParent(transform);
         MoveMqueteToCenter();
         
-        maqueteGameOBject.SetActive(true);
+        //maqueteGameOBject.SetActive(true);
         ChangeMaqueteMaterial();
 
-        maqueteGameOBject.SetActive(true);
+        //maqueteGameOBject.SetActive(true);
     }
 
     public void ChangeMaqueteMaterial()
     {
-        SetMaqueteActive(maqueteGameOBject, true);
+        //SetMaqueteActive(maqueteGameOBject, true);
         Renderer[] renderers = maqueteGameOBject.GetComponentsInChildren<Renderer>();
         print("Renderers count: " + renderers.Length);
         foreach (Renderer renderer in renderers)
@@ -50,7 +50,7 @@ public class Maquete : MonoBehaviour
                 continue;
             }
 
-            renderer.gameObject.SetActive(true);
+            //renderer.gameObject.SetActive(true);
             if (renderer.material != null)
             {
                 renderer.material = maqueteMaterial;

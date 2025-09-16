@@ -193,6 +193,7 @@ public class DataReceiver : MonoBehaviour
 
         layerButtons.CreateLayerButtons(GetChildGameObjects(glbModelReceiver.PhaseParents[glbModelReceiver.PhaseParents.Count - 1]));
         phaseButtons.CreatePhaseButtons(glbModelReceiver.PhaseParents);
+        phaseButtons.ChooseLayer(glbModelReceiver.PhaseParents[glbModelReceiver.PhaseParents.Count - 1]);
         serverText.DataReceived();
         manualRoomSelector.CreateRoomCenters();
         manualRoomSelector.InitMaquete();
