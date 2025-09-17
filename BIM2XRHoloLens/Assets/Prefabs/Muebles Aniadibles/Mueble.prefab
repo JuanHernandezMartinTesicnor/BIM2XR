@@ -106,8 +106,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2013289616235566491}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: -0.423, z: 0}
+  m_LocalScale: {x: 1, y: 0.7, z: 1}
   m_Children:
   - {fileID: 2013289616235373413}
   - {fileID: 2013289616235413347}
@@ -227,6 +227,7 @@ GameObject:
   - component: {fileID: 771215014410778446}
   - component: {fileID: 7066002909251365325}
   - component: {fileID: 4956235148084547856}
+  - component: {fileID: -6331607588122050901}
   m_Layer: 0
   m_Name: Mueble
   m_TagString: Untagged
@@ -260,8 +261,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 2.5156262, y: 2.3626966, z: 0.46280128}
-  m_Center: {x: -0.058434844, y: 1.12, z: -0.005856663}
+  m_Size: {x: 2.5156262, y: 1.641451, z: 0.46280128}
+  m_Center: {x: -0.058434844, y: 0.34, z: -0.005856663}
 --- !u!114 &771215014410778446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337,3 +338,20 @@ MonoBehaviour:
   scaleMinimum: 1
   scaleMaximum: 1
   relativeToInitialState: 1
+--- !u!114 &-6331607588122050901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2591932208803126136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3e6359c9750ad4fb8a05c9b8704d7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handType: 3
+  proximityType: 3
+  executionOrder: 0
+  constraintOnRotation: 5
+  useLocalSpaceForConstraint: 0

@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: 7659144080766449001}
   - component: {fileID: 5101139901871836767}
   - component: {fileID: 9143113027396873419}
+  - component: {fileID: 6170560306499033424}
   m_Layer: 0
   m_Name: Lampara de pared
   m_TagString: Untagged
@@ -224,3 +225,20 @@ MonoBehaviour:
   scaleMinimum: 1
   scaleMaximum: 1
   relativeToInitialState: 1
+--- !u!114 &6170560306499033424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7365521429365231863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3e6359c9750ad4fb8a05c9b8704d7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handType: 3
+  proximityType: 3
+  executionOrder: 0
+  constraintOnRotation: 5
+  useLocalSpaceForConstraint: 0

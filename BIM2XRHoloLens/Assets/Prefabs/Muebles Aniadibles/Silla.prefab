@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8406779630215558768}
   - component: {fileID: 7170453913444234567}
   - component: {fileID: 6206572486504554248}
+  - component: {fileID: -1324777014189251287}
   m_Layer: 0
   m_Name: Silla
   m_TagString: Untagged
@@ -123,6 +124,23 @@ MonoBehaviour:
   scaleMinimum: 1
   scaleMaximum: 1
   relativeToInitialState: 1
+--- !u!114 &-1324777014189251287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6062930271148161824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3e6359c9750ad4fb8a05c9b8704d7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handType: 3
+  proximityType: 3
+  executionOrder: 0
+  constraintOnRotation: 5
+  useLocalSpaceForConstraint: 0
 --- !u!1 &8316096801145598861
 GameObject:
   m_ObjectHideFlags: 0

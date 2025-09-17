@@ -227,6 +227,7 @@ GameObject:
   - component: {fileID: 7739927181133095553}
   - component: {fileID: 3311285388411159150}
   - component: {fileID: 1530896472273951738}
+  - component: {fileID: -3931242889167770255}
   m_Layer: 0
   m_Name: Cama
   m_TagString: Untagged
@@ -337,3 +338,20 @@ MonoBehaviour:
   scaleMinimum: 1
   scaleMaximum: 1
   relativeToInitialState: 1
+--- !u!114 &-3931242889167770255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7578030495349221235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3e6359c9750ad4fb8a05c9b8704d7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handType: 3
+  proximityType: 3
+  executionOrder: 0
+  constraintOnRotation: 5
+  useLocalSpaceForConstraint: 0

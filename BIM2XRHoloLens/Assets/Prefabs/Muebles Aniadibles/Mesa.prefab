@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: 8994139584201702154}
   - component: {fileID: 2979791717272544338}
   - component: {fileID: 2372235343870488293}
+  - component: {fileID: -9097975343538137299}
   m_Layer: 0
   m_Name: Mesa
   m_TagString: Untagged
@@ -224,3 +225,20 @@ MonoBehaviour:
   scaleMinimum: 1
   scaleMaximum: 1
   relativeToInitialState: 1
+--- !u!114 &-9097975343538137299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8727007294329658431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3e6359c9750ad4fb8a05c9b8704d7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handType: 3
+  proximityType: 3
+  executionOrder: 0
+  constraintOnRotation: 5
+  useLocalSpaceForConstraint: 0
