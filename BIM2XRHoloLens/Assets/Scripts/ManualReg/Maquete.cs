@@ -15,26 +15,24 @@ public class Maquete : MonoBehaviour
 
     public void CreateMaquete(GameObject model, List<GameObject> inRoomCenters)
     {
-        //model.SetActive(false);
         maqueteGameOBject = Instantiate(model, model.transform.position, Quaternion.identity);
-        //model.SetActive(true);
 
-        // Desactivar scripts de lógica en la maqueta
         foreach (var script in maqueteGameOBject.GetComponentsInChildren<MonoBehaviour>())
         {
             script.enabled = false;
         }
-        //maqueteGameOBject.SetActive(true);
+        
+        foreach (var collider in maqueteGameOBject.GetComponentsInChildren<Collider>())
+        {
+            collider.enabled = false;
+        }
 
         CreateRoomCenters(inRoomCenters, maqueteGameOBject.transform);
         maqueteGameOBject.transform.position = new Vector3(0, 0, 0);
         maqueteGameOBject.transform.SetParent(transform);
         MoveMqueteToCenter();
         
-        //maqueteGameOBject.SetActive(true);
         ChangeMaqueteMaterial();
-
-        //maqueteGameOBject.SetActive(true);
     }
 
     public void ChangeMaqueteMaterial()
