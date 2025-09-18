@@ -30,6 +30,13 @@ public class PrefabInstanciator : MonoBehaviour
             icon3D.transform.SetParent(iconPos);
             //icon3D.transform.rotation = Quaternion.Euler(30, -45, 0);
 
+            // RemoveAssetOptions objectManipulator first if exists
+            var manipulator = icon3D.GetComponent<Microsoft.MixedReality.Toolkit.UI.ObjectManipulator>();
+            if (manipulator != null)
+            {
+                Destroy(manipulator);
+            }
+
             //remove scripts and coliders from icon3D
             foreach (var comp in icon3D.GetComponentsInChildren<MonoBehaviour>())
             {
