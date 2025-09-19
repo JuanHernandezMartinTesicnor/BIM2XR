@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class PrefabInstanciator : MonoBehaviour
 {
+    public Material backgroundMaterial;
     public GameObject prefab;
     public TextMeshPro buttonText;
     public Transform instancePos;
@@ -13,9 +14,34 @@ public class PrefabInstanciator : MonoBehaviour
 
     private GameObject icon3D;
     private Transform iconPos;
+    private bool isEmpty = false;
 
     public void Start()
     {
+        InicialicePrefab(prefab);
+
+        if (backgroundMaterial != null)
+        {
+            ReferenceToBackPlate backPlate = GetComponent<ReferenceToBackPlate>();
+            var renderer = backPlate.backPlateRenderer;
+            if (renderer != null)
+            {
+                renderer.material = backgroundMaterial;
+            }
+        }
+    }
+
+    public void InicialicePrefab( GameObject newPrefab )
+    {
+        if (newPrefab == null)
+        {
+            buttonText.text = "";
+            isEmpty = true;
+            Destroy(icon3D);
+            return;
+        }
+
+        isEmpty = false;
         if (buttonText != null && prefab != null)
         {
             buttonText.text = prefab.name;
@@ -25,6 +51,10 @@ public class PrefabInstanciator : MonoBehaviour
 
         if (iconPos != null && prefab != null)
         {
+            if (icon3D != null)
+            {
+                Destroy(icon3D);
+            }
             icon3D = Instantiate(prefab, iconPos.position, Quaternion.identity);
             icon3D.transform.localScale = Vector3.one * iconScale;
             icon3D.transform.SetParent(iconPos);
@@ -60,6 +90,7 @@ public class PrefabInstanciator : MonoBehaviour
 
     public void OnButtonPress()
     {
+        if( !isEmpty )
         Instantiate(prefab, instancePos.position, Quaternion.identity);
     }
 }
