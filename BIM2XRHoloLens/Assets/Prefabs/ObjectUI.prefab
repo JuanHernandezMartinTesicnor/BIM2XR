@@ -29426,6 +29426,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonsParent: {fileID: 8331471799605495178}
+  selectedObjectText: {fileID: 8331471800593863103}
+  dataRoot: {fileID: 0}
 --- !u!1 &8331471799949250471
 GameObject:
   m_ObjectHideFlags: 0
@@ -38811,6 +38813,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8331471800284109787}
   - component: {fileID: 358872093}
+  - component: {fileID: 9182376821175280941}
   m_Layer: 0
   m_Name: ObjectUI
   m_TagString: Untagged
@@ -38862,6 +38865,18 @@ MonoBehaviour:
   nonInteractionMat: {fileID: 2100000, guid: 66b359b9f382cff45bb12b9576fd8325, type: 2}
   materialPool: []
   changeMatButtons: []
+--- !u!114 &9182376821175280941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331471800284109786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c0995380de63354598a87fb930fa403, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8331471800286608871
 GameObject:
   m_ObjectHideFlags: 0
