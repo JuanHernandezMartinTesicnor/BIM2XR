@@ -18652,6 +18652,10 @@ PrefabInstance:
       propertyPath: RsphereGameObject
       value: 
       objectReference: {fileID: 1274917586}
+    - target: {fileID: 8331471799944318124, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: dataRoot
+      value: 
+      objectReference: {fileID: 2005716499}
     - target: {fileID: 8331471800284109786, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: m_Name
       value: ObjectUI
