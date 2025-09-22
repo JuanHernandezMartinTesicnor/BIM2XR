@@ -59,7 +59,7 @@ public class InteractionButton : MonoBehaviour
             ApplyActiveMaterials();
             isAnyObjectInteracted = false;
             objectInteracted = null;
-            objectTextGameObject.SetActive(false);
+            //objectTextGameObject.SetActive(false);
             SetActiveMatButtons(false);
         }
     }
@@ -67,8 +67,10 @@ public class InteractionButton : MonoBehaviour
 
     public void InteractWithObject(GameObject obj, Vector3 contactPoint)
     {
+        print("hoila1" + obj.name);
         if (isAnyObjectInteracted && objectInteracted == obj)
         {
+            print("hoila2" + obj.name);
             // If the same object is interacted again, reset interaction
             ApplyActiveMaterials();
             isAnyObjectInteracted = false;
@@ -81,17 +83,18 @@ public class InteractionButton : MonoBehaviour
 
         isAnyObjectInteracted = true;
         objectInteracted = obj;
-        changeMatButtons[0].newMaterial = GetOriginalMaterial();
-        changeMatButtons[0].buttonText = "Material original";
-        changeMatButtons[0].ApplyMatToBackPlate();
-        ApplyInteractionMaterials(obj);
+        //changeMatButtons[0].newMaterial = GetOriginalMaterial();
+        //changeMatButtons[0].buttonText = "Material original";
+        //changeMatButtons[0].ApplyMatToBackPlate();
+        //ApplyInteractionMaterials(obj);
 
-        objectTextGameObject.SetActive(true);
+        //objectTextGameObject.SetActive(true);
+        print("hoila3" + obj.name);
         objectText.SetText(obj.name);
-        SetActiveMatButtons(true);
+        //SetActiveMatButtons(true);
 
         transform.position = contactPoint;
-        transform.rotation = Quaternion.LookRotation(objectTextGameObject.transform.position - Camera.main.transform.position);
+        transform.rotation = Quaternion.LookRotation(transform.position - Camera.main.transform.position);
         transform.position -= transform.forward * zOffset;
         transform.position += Vector3.up * yOffset;
     }

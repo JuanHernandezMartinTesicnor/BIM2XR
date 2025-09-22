@@ -1792,7 +1792,6 @@ GameObject:
   - component: {fileID: 8331471798930483354}
   - component: {fileID: 8331471798930483353}
   - component: {fileID: 8331471798930483352}
-  - component: {fileID: 8331471798930483359}
   m_Layer: 0
   m_Name: MaterialGroup
   m_TagString: Untagged
@@ -1991,7 +1990,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8331471798930483359}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
         m_MethodName: OpenCloseButtons
         m_Mode: 1
@@ -2301,24 +2300,6 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
---- !u!114 &8331471798930483359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331471798930483357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2468adf469a0aa74e9f503fee5ca5c62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonToOpenClose:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  isOpen: 1
 --- !u!1 &8331471798933154447
 GameObject:
   m_ObjectHideFlags: 0
@@ -2640,7 +2621,6 @@ GameObject:
   - component: {fileID: 8331471798950569765}
   - component: {fileID: 8331471798950569764}
   - component: {fileID: 8331471798950569771}
-  - component: {fileID: 8331471798950569770}
   m_Layer: 0
   m_Name: CloseObjectUI
   m_TagString: Untagged
@@ -2839,7 +2819,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8331471798950569770}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
         m_MethodName: OpenCloseButtons
         m_Mode: 1
@@ -3149,24 +3129,6 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
---- !u!114 &8331471798950569770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331471798950569768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2468adf469a0aa74e9f503fee5ca5c62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonToOpenClose:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  isOpen: 1
 --- !u!1 &8331471798951453245
 GameObject:
   m_ObjectHideFlags: 0
@@ -28846,7 +28808,6 @@ GameObject:
   - component: {fileID: 8331471799934109159}
   - component: {fileID: 8331471799934109158}
   - component: {fileID: 8331471799934109157}
-  - component: {fileID: 8331471799934109156}
   m_Layer: 0
   m_Name: AddText
   m_TagString: Untagged
@@ -29045,7 +29006,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8331471799934109156}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
         m_MethodName: OpenCloseButtons
         m_Mode: 1
@@ -29355,24 +29316,6 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
---- !u!114 &8331471799934109156
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331471799934109162}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2468adf469a0aa74e9f503fee5ca5c62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonToOpenClose:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  isOpen: 1
 --- !u!1 &8331471799935120992
 GameObject:
   m_ObjectHideFlags: 0
@@ -37966,7 +37909,6 @@ GameObject:
   - component: {fileID: 8331471800253494051}
   - component: {fileID: 8331471800253494050}
   - component: {fileID: 8331471800253494049}
-  - component: {fileID: 8331471800253494048}
   m_Layer: 0
   m_Name: ChangeMaterial
   m_TagString: Untagged
@@ -38166,7 +38108,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8331471800253494048}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
         m_MethodName: OpenCloseButtons
         m_Mode: 1
@@ -38476,24 +38418,6 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
---- !u!114 &8331471800253494048
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331471800253494054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2468adf469a0aa74e9f503fee5ca5c62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonToOpenClose:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  isOpen: 1
 --- !u!1 &8331471800253655900
 GameObject:
   m_ObjectHideFlags: 0
@@ -38932,8 +38856,8 @@ MonoBehaviour:
   LsphereGameObject: {fileID: 0}
   RsphereGameObject: {fileID: 0}
   dataReceiver: {fileID: 0}
-  objectTextGameObject: {fileID: 0}
-  objectText: {fileID: 0}
+  objectTextGameObject: {fileID: 8331471800593863101}
+  objectText: {fileID: 8331471800593863103}
   objectInteracted: {fileID: 0}
   nonInteractionMat: {fileID: 2100000, guid: 66b359b9f382cff45bb12b9576fd8325, type: 2}
   materialPool: []
@@ -41237,7 +41161,6 @@ GameObject:
   - component: {fileID: 8331471800419747305}
   - component: {fileID: 8331471800419747304}
   - component: {fileID: 8331471800419747311}
-  - component: {fileID: 8331471800419747310}
   m_Layer: 0
   m_Name: DeleteObject
   m_TagString: Untagged
@@ -41436,7 +41359,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8331471800419747310}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
         m_MethodName: OpenCloseButtons
         m_Mode: 1
@@ -41746,24 +41669,6 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
---- !u!114 &8331471800419747310
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331471800419747308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2468adf469a0aa74e9f503fee5ca5c62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonToOpenClose:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  isOpen: 1
 --- !u!1 &8331471800420071268
 GameObject:
   m_ObjectHideFlags: 0
@@ -54689,7 +54594,6 @@ GameObject:
   - component: {fileID: 8331471800937197612}
   - component: {fileID: 8331471800937197587}
   - component: {fileID: 8331471800937197586}
-  - component: {fileID: 8331471800937197585}
   m_Layer: 0
   m_Name: Move
   m_TagString: Untagged
@@ -54888,7 +54792,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8331471800937197585}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
         m_MethodName: OpenCloseButtons
         m_Mode: 1
@@ -55198,24 +55102,6 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
---- !u!114 &8331471800937197585
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331471800937197591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2468adf469a0aa74e9f503fee5ca5c62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonToOpenClose:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  isOpen: 1
 --- !u!1 &8331471800940341734
 GameObject:
   m_ObjectHideFlags: 0
