@@ -2656,7 +2656,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8331471798950569768}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.135, y: 0.022, z: 0}
+  m_LocalPosition: {x: 0.12, y: 0.022, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 8331471800182770016}
@@ -9009,7 +9009,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8331471799198093263}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.048099995, z: 0}
+  m_LocalPosition: {x: -0.02, y: 0.05, z: 0}
   m_LocalScale: {x: 2.7275999, y: 2.7275999, z: 1.8183999}
   m_Children:
   - {fileID: 8331471800026262121}
@@ -29451,7 +29451,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8331471799944318099
 Transform:
   m_ObjectHideFlags: 0
@@ -38886,6 +38886,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8331471800284109787}
+  - component: {fileID: 358872093}
   m_Layer: 0
   m_Name: ObjectUI
   m_TagString: Untagged
@@ -38914,6 +38915,29 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &358872093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331471800284109786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c75d91c7b5ba2c8468049b3b26968595, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yOffset: 0.2
+  zOffset: 0.2
+  LsphereGameObject: {fileID: 0}
+  RsphereGameObject: {fileID: 0}
+  dataReceiver: {fileID: 0}
+  objectTextGameObject: {fileID: 0}
+  objectText: {fileID: 0}
+  objectInteracted: {fileID: 0}
+  nonInteractionMat: {fileID: 2100000, guid: 66b359b9f382cff45bb12b9576fd8325, type: 2}
+  materialPool: []
+  changeMatButtons: []
 --- !u!1 &8331471800286608871
 GameObject:
   m_ObjectHideFlags: 0
