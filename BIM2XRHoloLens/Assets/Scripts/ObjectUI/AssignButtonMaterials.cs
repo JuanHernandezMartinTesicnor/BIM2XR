@@ -1,10 +1,19 @@
-using UnityEngine;
+using Microsoft.MixedReality.Toolkit.UI;
 using TMPro;
+using UnityEngine;
 
 public class AssignButtonMaterials : MonoBehaviour
 {
     [Header("Objeto padre que contiene los botones (PrefabsButtons)")]
     public Transform buttonsParent; // Asigna aquí PrefabsButtons en el inspector
+
+    [Header("Objeto Text donde está el nombre seleccionado")]
+    public TextMeshPro selectedObjectText; // Asigna aquí ObjectUI > ObjectText > IconAndText > TextMeshPro
+
+    [Header("Nodo raíz donde están los GLB importados (Data)")]
+    public Transform dataRoot; // Asigna aquí el objeto "Data"
+
+    private Transform lastSelectedButton = null;
 
     void Start()
     {
@@ -16,42 +25,165 @@ public class AssignButtonMaterials : MonoBehaviour
 
         foreach (Transform button in buttonsParent)
         {
-            // Buscar el TextMeshPro dentro de IconAndText
-            var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
-            if (textMesh == null)
+            // 1. Asignar textura al Quad del BackPlate según TextMeshPro
+            AssignBackPlateMaterial(button);
+
+            // 2. Escuchar click en el botón
+            var interactable = button.GetComponent<Interactable>();
+            if (interactable != null)
             {
-                Debug.LogWarning($"[AssignButtonMaterials] No se encontró TextMeshPro en {button.name}");
-                continue;
+                interactable.OnClick.AddListener(() => OnButtonClicked(button));
             }
-
-            string materialName = textMesh.text.Trim();
-            if (string.IsNullOrEmpty(materialName))
+            else
             {
-                Debug.LogWarning($"[AssignButtonMaterials] El botón {button.name} no tiene texto válido.");
-                continue;
+                Debug.LogWarning($"[AssignButtonMaterials] El botón {button.name} no tiene Interactable.");
             }
-
-            // Cargar el material desde Resources/Materiales
-            Material mat = Resources.Load<Material>("Materiales/" + materialName);
-            if (mat == null)
-            {
-                Debug.LogError($"[AssignButtonMaterials] No se encontró el material '{materialName}' en Resources/Materiales");
-                continue;
-            }
-
-            // Buscar el Quad dentro de BackPlate
-            var quad = button.Find("BackPlate/Quad")?.GetComponent<Renderer>();
-            if (quad == null)
-            {
-                Debug.LogWarning($"[AssignButtonMaterials] No se encontró BackPlate/Quad en {button.name}");
-                continue;
-            }
-
-            // Asignar material
-            quad.sharedMaterial = mat;
-
-            Debug.Log($"[AssignButtonMaterials] Asignado material '{materialName}' al botón {button.name}");
         }
     }
+
+    private void AssignBackPlateMaterial(Transform button)
+    {
+        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
+        if (textMesh == null) return;
+
+        string label = textMesh.text;
+        if (string.IsNullOrEmpty(label)) return;
+
+        Material mat = Resources.Load<Material>("Materiales/" + label);
+        if (mat == null)
+        {
+            Debug.LogWarning($"[AssignButtonMaterials] No se encontró material con el nombre: {label}");
+            return;
+        }
+
+        Transform quadT = button.Find("BackPlate/Quad");
+        if (quadT == null)
+        {
+            foreach (Transform child in button.GetComponentsInChildren<Transform>(true))
+            {
+                if (child.name.ToLower().Contains("quad"))
+                {
+                    quadT = child;
+                    break;
+                }
+            }
+        }
+
+        if (quadT != null)
+        {
+            var renderer = quadT.GetComponent<Renderer>();
+            if (renderer != null)
+            {
+                var mats = renderer.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                    mats[i] = mat;
+                renderer.sharedMaterials = mats;
+            }
+        }
+    }
+
+    private void OnButtonClicked(Transform button)
+    {
+        if (lastSelectedButton != null)
+        {
+            RestoreButton(lastSelectedButton);
+        }
+
+        HighlightButton(button);
+        AssignMaterialToSelectedObject(button);
+
+        lastSelectedButton = button;
+    }
+
+    private void HighlightButton(Transform button)
+    {
+        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
+        if (textMesh != null)
+        {
+            textMesh.color = Color.red;
+        }
+
+        var icon = button.Find("IconAndText/UIButtonSquareIcon")?.GetComponent<MeshRenderer>();
+        if (icon != null)
+        {
+            icon.enabled = false;
+        }
+    }
+
+    private void RestoreButton(Transform button)
+    {
+        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
+        if (textMesh != null)
+        {
+            textMesh.color = Color.white;
+        }
+
+        var icon = button.Find("IconAndText/UIButtonSquareIcon")?.GetComponent<MeshRenderer>();
+        if (icon != null)
+        {
+            icon.enabled = true;
+        }
+    }
+
+    private void AssignMaterialToSelectedObject(Transform button)
+    {
+        if (selectedObjectText == null || dataRoot == null)
+        {
+            Debug.LogWarning("[AssignButtonMaterials] Falta asignar selectedObjectText o dataRoot.");
+            return;
+        }
+
+        // Obtener nombre del objeto seleccionado
+        string objectName = selectedObjectText.text;
+        if (string.IsNullOrEmpty(objectName))
+        {
+            Debug.LogWarning("[AssignButtonMaterials] El TextMeshPro de ObjectText está vacío.");
+            return;
+        }
+
+        // Obtener material desde el botón
+        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
+        if (textMesh == null) return;
+
+        Material mat = Resources.Load<Material>("Materiales/" + textMesh.text);
+        if (mat == null)
+        {
+            Debug.LogWarning($"[AssignButtonMaterials] No se encontró el material: {textMesh.text}");
+            return;
+        }
+
+        // Buscar recursivamente el objeto dentro de Data
+        Transform targetObject = FindChildRecursive(dataRoot, objectName);
+        if (targetObject == null)
+        {
+            Debug.LogWarning($"[AssignButtonMaterials] No se encontró el objeto con nombre: {objectName}");
+            return;
+        }
+
+        // Asignar material
+        var renderer = targetObject.GetComponent<Renderer>();
+        if (renderer != null)
+        {
+            var mats = renderer.sharedMaterials;
+            for (int i = 0; i < mats.Length; i++)
+                mats[i] = mat;
+            renderer.sharedMaterials = mats;
+        }
+    }
+
+    private Transform FindChildRecursive(Transform parent, string name)
+    {
+        foreach (Transform child in parent)
+        {
+            if (child.name == name)
+                return child;
+
+            Transform found = FindChildRecursive(child, name);
+            if (found != null)
+                return found;
+        }
+        return null;
+    }
 }
+
 
