@@ -229,7 +229,9 @@ public class GLBModelReceiver
     {
         foreach (MeshCollider meshCollider in floorColliders)
         {
-            meshCollider.enabled = false;
+            //meshCollider.enabled = false;
+            meshCollider.convex = true;
+            meshCollider.isTrigger = true;
         }
     }
 

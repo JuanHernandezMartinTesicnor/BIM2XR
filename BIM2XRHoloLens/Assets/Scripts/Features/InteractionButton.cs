@@ -16,6 +16,8 @@ public class MaterialsObjectInteracted
 
 public class InteractionButton : MonoBehaviour
 {
+    public float yOffset;
+    public float zOffset;
     public GameObject LsphereGameObject;
     public GameObject RsphereGameObject;
     public DataReceiver dataReceiver;
@@ -40,7 +42,7 @@ public class InteractionButton : MonoBehaviour
         RsphereGameObject.SetActive(false);
     }
 
-    public void OnButtonPressed()
+    public void ToogleInteraction()
     {
         if (!isObjectsInSceneInitialized)
         {
@@ -63,7 +65,7 @@ public class InteractionButton : MonoBehaviour
     }
 
 
-    public void InteractWithObject(GameObject obj)
+    public void InteractWithObject(GameObject obj, Vector3 contactPoint)
     {
         if (isAnyObjectInteracted && objectInteracted == obj)
         {
@@ -79,7 +81,7 @@ public class InteractionButton : MonoBehaviour
 
         isAnyObjectInteracted = true;
         objectInteracted = obj;
-        changeMatButtons[0].newMaterial = getOriginalMaterial();
+        changeMatButtons[0].newMaterial = GetOriginalMaterial();
         changeMatButtons[0].buttonText = "Material original";
         changeMatButtons[0].ApplyMatToBackPlate();
         ApplyInteractionMaterials(obj);
@@ -87,6 +89,11 @@ public class InteractionButton : MonoBehaviour
         objectTextGameObject.SetActive(true);
         objectText.SetText(obj.name);
         SetActiveMatButtons(true);
+
+        transform.position = contactPoint;
+        transform.rotation = Quaternion.LookRotation(objectTextGameObject.transform.position - Camera.main.transform.position);
+        transform.position -= transform.forward * zOffset;
+        transform.position += Vector3.up * yOffset;
     }
 
 
@@ -160,7 +167,7 @@ public class InteractionButton : MonoBehaviour
         }
     }
 
-    public void selectMaterialToAply(int indexMat)
+    public void SelectMaterialToAply(int indexMat)
     {
         if (isAnyObjectInteracted && objectInteracted != null && indexMat < materialPool.Count)
         {
@@ -181,7 +188,7 @@ public class InteractionButton : MonoBehaviour
         }
     }
 
-    public Material getOriginalMaterial()
+    public Material GetOriginalMaterial()
     {
         if (isAnyObjectInteracted && objectInteracted != null)
         {

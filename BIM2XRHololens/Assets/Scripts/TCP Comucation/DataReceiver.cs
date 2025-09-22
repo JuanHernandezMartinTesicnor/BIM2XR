@@ -100,6 +100,7 @@ public class DataReceiver : MonoBehaviour
     [HideInInspector]
     public int currentRoom;
 
+    public InteractionButton interactionButton;
     public LayerButtons layerButtons;
     public PhaseButtons phaseButtons;
     public int serverPort = 8888;
@@ -199,6 +200,7 @@ public class DataReceiver : MonoBehaviour
         manualRoomSelector.InitMaquete();
         glbModelReceiver.SetModelsVisibility();
         glbModelReceiver.DisableFloorColliders();
+        interactionButton.ToogleInteraction();
     }
 
     public void InitReceivers()
