@@ -5660,11 +5660,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!23 &77783864 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8331471799168369577, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-  m_PrefabInstance: {fileID: 358872091}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &83788342
 GameObject:
   m_ObjectHideFlags: 0
@@ -18669,22 +18664,6 @@ PrefabInstance:
       propertyPath: RsphereGameObject
       value: 
       objectReference: {fileID: 1274917586}
-    - target: {fileID: 8331471799560467005, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-      propertyPath: iconMeshRenderer
-      value: 
-      objectReference: {fileID: 77783864}
-    - target: {fileID: 8331471799944318098, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8331471799944318124, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-      propertyPath: materials.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8331471800162996284, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8331471800284109786, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: m_Name
       value: ObjectUI
@@ -18733,18 +18712,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8331471800615379161, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-      propertyPath: iconMeshRenderer
-      value: 
-      objectReference: {fileID: 1629604549}
-    - target: {fileID: 8331471800716184982, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-      propertyPath: iconMeshRenderer
-      value: 
-      objectReference: {fileID: 826871667}
-    - target: {fileID: 8331471800942684297, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-      propertyPath: iconMeshRenderer
-      value: 
-      objectReference: {fileID: 1419019697}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
 --- !u!114 &358872093 stripped
@@ -46965,11 +46932,6 @@ MonoBehaviour:
   instancePos: {fileID: 1596714146}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
---- !u!23 &826871667 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8331471800162996286, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-  m_PrefabInstance: {fileID: 358872091}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &828066880
 GameObject:
   m_ObjectHideFlags: 0
@@ -77942,11 +77904,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1411841851}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &1419019697 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8331471799859690659, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-  m_PrefabInstance: {fileID: 358872091}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1423135183
 GameObject:
   m_ObjectHideFlags: 0
@@ -89953,11 +89910,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1629586681}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &1629604549 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8331471799836580037, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
-  m_PrefabInstance: {fileID: 358872091}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1631301402
 GameObject:
   m_ObjectHideFlags: 0
