@@ -14,7 +14,7 @@ public class OpenMaterialGruoup : MonoBehaviour
 
         if (isVisible)
         {
-            materialList.GetComponent<AssignMaterialsToGroup>();
+            materialList.GetComponent<AssignMaterialsToGroup>().SetOriginalMatButton();
         }
     }
 }
