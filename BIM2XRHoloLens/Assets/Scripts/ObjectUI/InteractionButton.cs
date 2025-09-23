@@ -205,4 +205,9 @@ public class InteractionButton : MonoBehaviour
         return null;
     }
 
+    public void CloseUi()
+    {
+        InteractWithObject(objectInteracted, Vector3.zero);
+    }
+
 }
