@@ -11,6 +11,11 @@ public class OpenMaterial : MonoBehaviour
     {
         isVisible = !isVisible;
         materialList.SetActive(isVisible);
+
+        if (isVisible)
+        {
+            materialList.GetComponent<AssignButtonMaterials>().SetOriginalMatButton();
+        }
     }
 }
 

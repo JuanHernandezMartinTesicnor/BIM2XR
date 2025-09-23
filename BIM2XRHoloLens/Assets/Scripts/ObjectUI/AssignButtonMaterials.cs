@@ -10,74 +10,76 @@ public class AssignButtonMaterials : MonoBehaviour
 
     public InteractionButton interactionButton;
 
-    private Transform lastSelectedButton = null;
+    private GameObject lastSelectedButton = null;
 
     void Start()
     {
         int matIndex = 0;
-        foreach (GameObject matButton in materialButtons)
+        for (int currButIndex = 1; currButIndex < materialButtons.Count; currButIndex++)
         {
-            // 1. Asignar textura al backplate
+            GameObject matButton = materialButtons[currButIndex];
             ReferenceToBackPlate buttonConfig = matButton.GetComponent<ReferenceToBackPlate>();
             buttonConfig.backPlateRenderer.material = materials[matIndex];
             buttonConfig.buttonText.text = materials[matIndex].name;
             matIndex++;
             Interactable interactable = matButton.GetComponent<Interactable>();
-            interactable.OnClick.AddListener(() => OnButtonClicked(matButton.transform));
+            interactable.OnClick.AddListener(() => OnButtonClicked(matButton));
+            RestoreButton(matButton);
         }
     }
 
-    public void OnButtonClicked(Transform buttonTransform)
+    public void SetOriginalMatButton()
     {
-        if (lastSelectedButton != null)
+        GameObject firstButton = materialButtons[0];
+        ReferenceToBackPlate firstButtonfig = firstButton.GetComponent<ReferenceToBackPlate>();
+        firstButtonfig.backPlateRenderer.material = interactionButton.objectInteracted.GetComponent<Renderer>().material;
+        firstButtonfig.buttonText.text = interactionButton.objectInteracted.GetComponent<Renderer>().material.name;
+        Interactable firstButtoninteractable = firstButton.GetComponent<Interactable>();
+        firstButtoninteractable.OnClick.AddListener(() => OnButtonClicked(firstButton));
+    }
+
+    public void OnButtonClicked(GameObject button)
+    {
+        for (int i = 0; i < materialButtons.Count; i++)
         {
-            RestoreButton(lastSelectedButton);
+            RestoreButton(materialButtons[i]);
         }
-
-        HighlightButton(buttonTransform);
-
-        int buttonIndex = materialButtons.IndexOf(buttonTransform.gameObject);
+        HighlightButton(button);
+        int buttonIndex = materialButtons.IndexOf(button);
         AssignMaterialToSelectedObject(buttonIndex);
 
-        lastSelectedButton = buttonTransform;
+        lastSelectedButton = button;
     }
 
-    private void RestoreButton(Transform button)
+    private void RestoreButton(GameObject button)
     {
-        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
-        if (textMesh != null)
-        {
-            textMesh.color = Color.white;
-        }
-
-        var icon = button.Find("IconAndText/UIButtonSquareIcon")?.GetComponent<MeshRenderer>();
-        if (icon != null)
-        {
-            icon.enabled = true;
-        }
+        ReferenceToBackPlate buttonConfig = button.GetComponent<ReferenceToBackPlate>();
+        buttonConfig.iconMeshRenderer.enabled = false;
     }
 
-    private void HighlightButton(Transform button)
+    private void HighlightButton(GameObject button)
     {
-        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
-        if (textMesh != null)
-        {
-            textMesh.color = Color.red;
-        }
-
-        var icon = button.Find("IconAndText/UIButtonSquareIcon")?.GetComponent<MeshRenderer>();
-        if (icon != null)
-        {
-            icon.enabled = false;
-        }
+        ReferenceToBackPlate buttonConfig = button.GetComponent<ReferenceToBackPlate>();
+        buttonConfig.iconMeshRenderer.enabled = true;
     }
 
     private void AssignMaterialToSelectedObject(int buttonIndex)
     {
-        Material mat = materials[buttonIndex];
-        GameObject targetObject = interactionButton.objectInteracted;
-        interactionButton.objectsInScene.Find(m => m.gameObject == targetObject).activeMaterial = mat;
-        targetObject.GetComponent<Renderer>().material = mat;
+        if (buttonIndex == 0)
+        {
+            Material originalMat = interactionButton.objectsInScene.Find(m => m.gameObject == interactionButton.objectInteracted).originalMaterial;
+            GameObject targetObject = interactionButton.objectInteracted;
+            interactionButton.objectsInScene.Find(m => m.gameObject == targetObject).activeMaterial = originalMat;
+            targetObject.GetComponent<Renderer>().material = originalMat;
+            return;
+        }
+        else
+        {
+            Material mat = materials[buttonIndex - 1];
+            GameObject targetObject = interactionButton.objectInteracted;
+            interactionButton.objectsInScene.Find(m => m.gameObject == targetObject).activeMaterial = mat;
+            targetObject.GetComponent<Renderer>().material = mat;
+        }
     }
 
 }

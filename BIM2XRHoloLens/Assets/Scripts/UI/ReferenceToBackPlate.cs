@@ -7,4 +7,5 @@ public class ReferenceToBackPlate : MonoBehaviour
 {
     public Renderer backPlateRenderer;
     public TextMeshPro buttonText;
+    public MeshRenderer iconMeshRenderer;
 }
