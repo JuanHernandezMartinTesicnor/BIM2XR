@@ -31,7 +31,8 @@ public class InteractionButton : MonoBehaviour
 
     public Material nonInteractionMat;
 
-    private List<MaterialsObjectInteracted> objectsInScene = new List<MaterialsObjectInteracted>();
+    [HideInInspector]
+    public List<MaterialsObjectInteracted> objectsInScene = new List<MaterialsObjectInteracted>();
     private bool isObjectsInSceneInitialized = false;
 
     public List<Material> materialPool;

@@ -1235,9 +1235,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f499814440940b4c9c9e6b3d3e89c58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonsParent: {fileID: 2052329216003301970}
-  selectedObjectText: {fileID: 8331471800593863103}
-  dataRoot: {fileID: 0}
+  materials: []
+  materialButtons: []
+  interactionButton: {fileID: 0}
 --- !u!1 &292521064003848943
 GameObject:
   m_ObjectHideFlags: 0
@@ -2254,6 +2254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 2660167212904427449}
+  buttonText: {fileID: 0}
 --- !u!114 &3313957093703085080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4345,6 +4346,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 4065918329147482259}
+  buttonText: {fileID: 0}
 --- !u!114 &8742173066603557719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5780,6 +5782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 5097633812731490493}
+  buttonText: {fileID: 0}
 --- !u!114 &6766010928100791320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6499,6 +6502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 7924013853906644175}
+  buttonText: {fileID: 0}
 --- !u!114 &2212534949522197885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7942,6 +7946,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 4497193969708472719}
+  buttonText: {fileID: 0}
 --- !u!114 &4153092163593306459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12125,6 +12130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 5643326081063806867}
+  buttonText: {fileID: 0}
 --- !u!1 &2658408857203718267
 GameObject:
   m_ObjectHideFlags: 0
@@ -12778,6 +12784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 6453468507787037711}
+  buttonText: {fileID: 0}
 --- !u!114 &964658453650708318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13862,6 +13869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 2324282115130651780}
+  buttonText: {fileID: 0}
 --- !u!114 &6962778150022849329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15811,6 +15819,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8384952682316801294}
+  buttonText: {fileID: 0}
 --- !u!1 &3492232487534722490
 GameObject:
   m_ObjectHideFlags: 0
@@ -17280,6 +17289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 3343824577961035318}
+  buttonText: {fileID: 0}
 --- !u!114 &7129115705116544507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19265,6 +19275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 5099441537245040341}
+  buttonText: {fileID: 0}
 --- !u!1 &4285652742786979252
 GameObject:
   m_ObjectHideFlags: 0
@@ -20415,6 +20426,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 2569267768438666309}
+  buttonText: {fileID: 0}
 --- !u!114 &3469654250739526526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21325,6 +21337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 6142126268249268415}
+  buttonText: {fileID: 0}
 --- !u!114 &7997714383441113230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24195,6 +24208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1671664082072154981}
+  buttonText: {fileID: 0}
 --- !u!1 &5171003610109273225
 GameObject:
   m_ObjectHideFlags: 0
@@ -24766,6 +24780,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 7003475661730319966}
+  buttonText: {fileID: 0}
 --- !u!114 &6914191754267985579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25658,6 +25673,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 354190669563470022}
+  buttonText: {fileID: 0}
 --- !u!114 &8226803546555702802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26814,6 +26830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 6360442630128294612}
+  buttonText: {fileID: 0}
 --- !u!1 &5558060272577830554
 GameObject:
   m_ObjectHideFlags: 0
@@ -29087,6 +29104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1829673915582077677}
+  buttonText: {fileID: 0}
 --- !u!114 &456676268647721363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30547,6 +30565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8852494591203660198}
+  buttonText: {fileID: 0}
 --- !u!114 &175742794153899558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31473,6 +31492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 2177459047635947922}
+  buttonText: {fileID: 0}
 --- !u!114 &841144332858696460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34349,6 +34369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 4006860775539527420}
+  buttonText: {fileID: 0}
 --- !u!114 &3233006766175439993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37746,6 +37767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 5741161967712345421}
+  buttonText: {fileID: 0}
 --- !u!114 &8006535281667347553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42899,6 +42921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799805446483}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471798987822469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43849,6 +43872,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799966659044}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471798999959385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46016,6 +46040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471800071095796}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799096708681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48767,6 +48792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799509391960}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799209293832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49669,6 +49695,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799174211549}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799231852215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52745,6 +52772,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471800770823124}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799376155860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53957,6 +53985,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471800792804297}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799408561230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57303,19 +57332,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 087b16002c2b0b445baa3ed3beae44a9, type: 2}
   OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PrefabInstanciator, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Events:
   - Event:
       m_PersistentCalls:
@@ -57627,6 +57644,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799989217430}
+  buttonText: {fileID: 8331471799463112093}
 --- !u!1 &8331471799564103268
 GameObject:
   m_ObjectHideFlags: 0
@@ -58648,6 +58666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471800127798148}
+  buttonText: {fileID: 0}
 --- !u!1 &8331471799573776377
 GameObject:
   m_ObjectHideFlags: 0
@@ -59443,6 +59462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799567551025}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799593997334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61028,6 +61048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799166460262}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799620727428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68169,9 +68190,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f499814440940b4c9c9e6b3d3e89c58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonsParent: {fileID: 8331471799605495178}
-  selectedObjectText: {fileID: 8331471800593863103}
-  dataRoot: {fileID: 0}
+  materials:
+  - {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
+  - {fileID: 2100000, guid: 9bd71f6d0bfe6b042a032f3110de2066, type: 2}
+  - {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
+  - {fileID: 2100000, guid: d36a8f8c01703a944aed0808f7d715e5, type: 2}
+  materialButtons:
+  - {fileID: 8331471800716184987}
+  - {fileID: 8331471800942684302}
+  - {fileID: 8331471799560466978}
+  - {fileID: 8331471800615379166}
+  interactionButton: {fileID: 358872093}
 --- !u!1 &8331471799949250471
 GameObject:
   m_ObjectHideFlags: 0
@@ -69360,6 +69389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471798891572139}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471799965114134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71349,6 +71379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799453214437}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800027504477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76036,6 +76067,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471800735351545}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800213434648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81543,6 +81575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471798866138271}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800447613580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82355,6 +82388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799958401921}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800463522744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83858,6 +83892,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799859513750}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800555514530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84686,6 +84721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799327035628}
+  buttonText: {fileID: 0}
 --- !u!1 &8331471800576762782
 GameObject:
   m_ObjectHideFlags: 0
@@ -85587,7 +85623,7 @@ GameObject:
   - component: {fileID: 8331471800615379162}
   - component: {fileID: 8331471800615379161}
   m_Layer: 0
-  m_Name: AddPrefab (4)
+  m_Name: addMaterial (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -86107,6 +86143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799712791145}
+  buttonText: {fileID: 8331471799023450356}
 --- !u!1 &8331471800617157463
 GameObject:
   m_ObjectHideFlags: 0
@@ -88198,19 +88235,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 087b16002c2b0b445baa3ed3beae44a9, type: 2}
   OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PrefabInstanciator, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Events:
   - Event:
       m_PersistentCalls:
@@ -88522,6 +88547,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471800416083930}
+  buttonText: {fileID: 8331471800220435969}
 --- !u!1 &8331471800719218870
 GameObject:
   m_ObjectHideFlags: 0
@@ -90654,6 +90680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799617931434}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800850390896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92466,6 +92493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799884172786}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800912068205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93105,6 +93133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799922481237}
+  buttonText: {fileID: 0}
 --- !u!114 &8331471800921136283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94147,19 +94176,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 087b16002c2b0b445baa3ed3beae44a9, type: 2}
   OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PrefabInstanciator, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Events:
   - Event:
       m_PersistentCalls:
@@ -94471,6 +94488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 8331471799919730302}
+  buttonText: {fileID: 8331471799226121877}
 --- !u!1 &8331471800948383681
 GameObject:
   m_ObjectHideFlags: 0
@@ -95824,6 +95842,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 4559282444467545143}
+  buttonText: {fileID: 0}
 --- !u!1 &8524051700890028733
 GameObject:
   m_ObjectHideFlags: 0
@@ -99018,6 +99037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 4050564160790549116}
+  buttonText: {fileID: 0}
 --- !u!114 &5733299109324860523
 MonoBehaviour:
   m_ObjectHideFlags: 0
