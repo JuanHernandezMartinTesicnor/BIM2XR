@@ -65,7 +65,6 @@ public class ManualRoomSelector : MonoBehaviour
 
         if (dataReceiver.roomCenterReceiver.thereAreRoomCenters)
         {
-            Debug.Log("There are room centers received from the server. Creating them.");
             for (int i = 0; i < dataReceiver.roomCenterReceiver.roomCenters.Count; i++)
             {
                 Vector3 currRoomCenter = dataReceiver.roomCenterReceiver.roomCenters[i];

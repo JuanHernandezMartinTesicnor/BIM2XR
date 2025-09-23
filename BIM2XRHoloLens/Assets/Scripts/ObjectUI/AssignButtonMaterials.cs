@@ -5,13 +5,13 @@ using UnityEngine;
 public class AssignButtonMaterials : MonoBehaviour
 {
     [Header("Objeto padre que contiene los botones (PrefabsButtons)")]
-    public Transform buttonsParent; // Asigna aquí PrefabsButtons en el inspector
+    public Transform buttonsParent; // Asigna aqui PrefabsButtons en el inspector
 
-    [Header("Objeto Text donde está el nombre seleccionado")]
-    public TextMeshPro selectedObjectText; // Asigna aquí ObjectUI > ObjectText > IconAndText > TextMeshPro
+    [Header("Objeto Text donde esta el nombre seleccionado")]
+    public TextMeshPro selectedObjectText; // Asigna aqui ObjectUI > ObjectText > IconAndText > TextMeshPro
 
-    [Header("Nodo raíz donde están los GLB importados (Data)")]
-    public Transform dataRoot; // Asigna aquí el objeto "Data"
+    [Header("Nodo raiz donde esten los GLB importados (Data)")]
+    public Transform dataRoot; // Asigna aqui el objeto "Data"
 
     private Transform lastSelectedButton = null;
 
@@ -19,16 +19,16 @@ public class AssignButtonMaterials : MonoBehaviour
     {
         if (buttonsParent == null)
         {
-            Debug.LogError("[AssignButtonMaterials] No se asignó buttonsParent.");
+            Debug.LogError("[AssignButtonMaterials] No se asigno buttonsParent.");
             return;
         }
 
         foreach (Transform button in buttonsParent)
         {
-            // 1. Asignar textura al Quad del BackPlate según TextMeshPro
+            // 1. Asignar textura al Quad del BackPlate segun TextMeshPro
             AssignBackPlateMaterial(button);
 
-            // 2. Escuchar click en el botón
+            // 2. Escuchar click en el boton
             var interactable = button.GetComponent<Interactable>();
             if (interactable != null)
             {
@@ -36,7 +36,7 @@ public class AssignButtonMaterials : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning($"[AssignButtonMaterials] El botón {button.name} no tiene Interactable.");
+                Debug.LogWarning($"[AssignButtonMaterials] El boton {button.name} no tiene Interactable.");
             }
         }
     }
@@ -52,7 +52,7 @@ public class AssignButtonMaterials : MonoBehaviour
         Material mat = Resources.Load<Material>("Materiales/" + label);
         if (mat == null)
         {
-            Debug.LogWarning($"[AssignButtonMaterials] No se encontró material con el nombre: {label}");
+            Debug.LogWarning($"[AssignButtonMaterials] No se encontro material con el nombre: {label}");
             return;
         }
 
@@ -137,18 +137,18 @@ public class AssignButtonMaterials : MonoBehaviour
         string objectName = selectedObjectText.text;
         if (string.IsNullOrEmpty(objectName))
         {
-            Debug.LogWarning("[AssignButtonMaterials] El TextMeshPro de ObjectText está vacío.");
+            Debug.LogWarning("[AssignButtonMaterials] El TextMeshPro de ObjectText estï¿½ vacï¿½o.");
             return;
         }
 
-        // Obtener material desde el botón
+        // Obtener material desde el botï¿½n
         var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
         if (textMesh == null) return;
 
         Material mat = Resources.Load<Material>("Materiales/" + textMesh.text);
         if (mat == null)
         {
-            Debug.LogWarning($"[AssignButtonMaterials] No se encontró el material: {textMesh.text}");
+            Debug.LogWarning($"[AssignButtonMaterials] No se encontrï¿½ el material: {textMesh.text}");
             return;
         }
 
@@ -156,7 +156,7 @@ public class AssignButtonMaterials : MonoBehaviour
         Transform targetObject = FindChildRecursive(dataRoot, objectName);
         if (targetObject == null)
         {
-            Debug.LogWarning($"[AssignButtonMaterials] No se encontró el objeto con nombre: {objectName}");
+            Debug.LogWarning($"[AssignButtonMaterials] No se encontrï¿½ el objeto con nombre: {objectName}");
             return;
         }
 

@@ -26,7 +26,6 @@ public class PointDataReceiver
             stream = client.GetStream();
 
             int numRooms = ReadNumRooms(stream);
-            Debug.Log("Rooms: " + numRooms);
 
             stream?.Close();
             client?.Close();

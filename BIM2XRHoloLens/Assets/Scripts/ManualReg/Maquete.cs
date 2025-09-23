@@ -39,7 +39,6 @@ public class Maquete : MonoBehaviour
     {
         //SetMaqueteActive(maqueteGameOBject, true);
         Renderer[] renderers = maqueteGameOBject.GetComponentsInChildren<Renderer>();
-        print("Renderers count: " + renderers.Length);
         foreach (Renderer renderer in renderers)
         {
             if (renderer.gameObject.name.Contains("RoomCenter"))

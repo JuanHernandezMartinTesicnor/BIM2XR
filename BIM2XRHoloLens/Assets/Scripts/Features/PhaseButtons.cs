@@ -20,7 +20,6 @@ public class PhaseButtons : MonoBehaviour
         models = iModels;
 
         float xOffsetToCenter = (models.Count - 1) * buttonOffset / 2.0f;
-        print("xOffsetToCenter: " + xOffsetToCenter);
 
         // Limpiar la lista de botones
         if (layerButtons != null)

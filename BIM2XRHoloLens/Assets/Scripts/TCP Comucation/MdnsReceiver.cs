@@ -15,7 +15,7 @@ public class MdnsReceiver
 
     // Nombre del servicio que esperamos recibir.
     private string expectedServiceName = "BIM2XR._server._udp.local";
-    // Variable pública para almacenar la IP del servidor.
+    // Variable pï¿½blica para almacenar la IP del servidor.
     private string serverIPAddress = "";
 
     public async Task ListenForService(string name)
@@ -75,7 +75,7 @@ public class MdnsReceiver
         }
     }
 
-    // Esta función parsea el paquete mDNS y verifica si en alguna de las respuestas se
+    // Esta funciï¿½n parsea el paquete mDNS y verifica si en alguna de las respuestas se
     // encuentra el nombre de servicio que esperamos.
     bool CheckServiceName(byte[] buffer)
     {
@@ -93,7 +93,7 @@ public class MdnsReceiver
                 reader.ReadUInt16();
                 reader.ReadUInt16();
 
-                // Procesar el nombre del servicio de la sección de preguntas
+                // Procesar el nombre del servicio de la secciï¿½n de preguntas
                 for (int i = 0; i < questionCount; i++)
                 {
                     string name = ReadDnsName(reader, buffer);
@@ -118,14 +118,14 @@ public class MdnsReceiver
         return false;
     }
 
-    // Función auxiliar para leer un entero de 16 bits en big-endian
+    // Funciï¿½n auxiliar para leer un entero de 16 bits en big-endian
     private ushort ReadUInt16LittleEndian(BinaryReader reader)
     {
         byte[] bytes = reader.ReadBytes(2);
         return BitConverter.ToUInt16(bytes, 0);
     }
 
-    // Función para leer un nombre DNS desde el stream.
+    // Funciï¿½n para leer un nombre DNS desde el stream.
     private string ReadDnsName(BinaryReader reader, byte[] fullBuffer)
     {
         StringBuilder name = new StringBuilder();
@@ -153,7 +153,7 @@ public class MdnsReceiver
         return name.ToString();
     }
 
-    // Función auxiliar para leer un nombre DNS a partir de un arreglo de bytes dado un offset.
+    // Funciï¿½n auxiliar para leer un nombre DNS a partir de un arreglo de bytes dado un offset.
     private string ReadNameFromBytes(byte[] buffer, int offset, byte[] fullBuffer)
     {
         StringBuilder name = new StringBuilder();

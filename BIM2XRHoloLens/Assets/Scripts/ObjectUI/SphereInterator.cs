@@ -32,7 +32,6 @@ public class SphereInterator : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
-        print("SphereInteractor OnTriggerEnter with: " + other.gameObject.name);
         Vector3 colisionPoint = other.ClosestPoint(transform.position);
         interactionButton.InteractWithObject(other.gameObject, colisionPoint);
     }

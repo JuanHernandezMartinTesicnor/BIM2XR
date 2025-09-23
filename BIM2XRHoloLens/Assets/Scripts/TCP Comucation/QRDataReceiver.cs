@@ -29,7 +29,6 @@ public class QRDataReceiver
             reader = new StreamReader(stream);
 
             string data = reader.ReadLine();
-            UnityEngine.Debug.Log($"Datos de posicion y rotacion recibidos: {data}");
             string[] parts = data.Split(';');
 
             string positionString = parts[0];

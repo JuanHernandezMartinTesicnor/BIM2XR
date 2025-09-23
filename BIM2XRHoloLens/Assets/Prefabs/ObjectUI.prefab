@@ -1,5 +1,42 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &56580557
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 56580558}
+  m_Layer: 0
+  m_Name: ObjectUIElements
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &56580558
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56580557}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 8331471800253494055}
+  - {fileID: 8331471798930483358}
+  - {fileID: 8331471800937197584}
+  - {fileID: 8331471799934109163}
+  - {fileID: 8331471800419747309}
+  - {fileID: 8331471799198093256}
+  - {fileID: 8331471798950569769}
+  m_Father: {fileID: 8331471800284109787}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8331471798810207621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1815,7 +1852,7 @@ Transform:
   - {fileID: 8331471799956649556}
   - {fileID: 8331471799457074041}
   - {fileID: 8331471799631596082}
-  m_Father: {fileID: 8331471800284109787}
+  m_Father: {fileID: 56580558}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8331471798930483350
@@ -2644,7 +2681,7 @@ Transform:
   - {fileID: 8331471798859383566}
   - {fileID: 8331471800621745508}
   - {fileID: 8331471800286608864}
-  m_Father: {fileID: 8331471800284109787}
+  m_Father: {fileID: 56580558}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8331471798950569761
@@ -8979,7 +9016,7 @@ Transform:
   - {fileID: 8331471800394870128}
   - {fileID: 8331471800712594139}
   - {fileID: 8331471800048708516}
-  m_Father: {fileID: 8331471800284109787}
+  m_Father: {fileID: 56580558}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8331471799198093255
@@ -28831,7 +28868,7 @@ Transform:
   - {fileID: 8331471799573776378}
   - {fileID: 8331471799514062606}
   - {fileID: 8331471800019523696}
-  m_Father: {fileID: 8331471800284109787}
+  m_Father: {fileID: 56580558}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8331471799934109155
@@ -37935,7 +37972,7 @@ Transform:
   - {fileID: 8331471799630952241}
   - {fileID: 8331471799702886046}
   - {fileID: 8331471799944318099}
-  m_Father: {fileID: 8331471800284109787}
+  m_Father: {fileID: 56580558}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8331471800253494079
@@ -38110,9 +38147,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
-        m_MethodName: OpenCloseButtons
+      - m_Target: {fileID: 9182376821175280941}
+        m_TargetAssemblyTypeName: OpenMaterial, Assembly-CSharp
+        m_MethodName: ToggleMaterialList
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -38832,13 +38869,7 @@ Transform:
   m_LocalPosition: {x: -0.012959847, y: 0.067765795, z: 0.4385656}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 8331471800253494055}
-  - {fileID: 8331471798930483358}
-  - {fileID: 8331471800937197584}
-  - {fileID: 8331471799934109163}
-  - {fileID: 8331471800419747309}
-  - {fileID: 8331471799198093256}
-  - {fileID: 8331471798950569769}
+  - {fileID: 56580558}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -38854,7 +38885,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75d91c7b5ba2c8468049b3b26968595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  yOffset: 0.2
+  interactorUI: {fileID: 56580557}
+  yOffset: 0.15
   zOffset: 0.2
   LsphereGameObject: {fileID: 0}
   RsphereGameObject: {fileID: 0}
@@ -38877,6 +38909,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c0995380de63354598a87fb930fa403, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialList: {fileID: 8331471799944318098}
+  changeMaterialInteractable: {fileID: 8331471800253494076}
 --- !u!1 &8331471800286608871
 GameObject:
   m_ObjectHideFlags: 0
@@ -41199,7 +41233,7 @@ Transform:
   - {fileID: 8331471799869933348}
   - {fileID: 8331471799217908832}
   - {fileID: 8331471799824114970}
-  m_Father: {fileID: 8331471800284109787}
+  m_Father: {fileID: 56580558}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8331471800419747301
@@ -54632,7 +54666,7 @@ Transform:
   - {fileID: 8331471800234551348}
   - {fileID: 8331471800559606430}
   - {fileID: 8331471800074658172}
-  m_Father: {fileID: 8331471800284109787}
+  m_Father: {fileID: 56580558}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8331471800937197608

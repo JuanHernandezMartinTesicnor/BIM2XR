@@ -37,8 +37,6 @@ public class RoomCenterReceiver
                 float y = ReadFloat(stream);
                 float z = ReadFloat(stream);
 
-                Debug.Log($"Recibido centro de habitacion {i}: ({x}, {y}, {z})");
-
                 Vector3 center = new Vector3(x, y, z);
                 roomCenters.Add(center);
             }

@@ -128,8 +128,6 @@ public class GLBModelReceiver
             context.Root.transform.rotation = Quaternion.identity;
             models.Add(context.Root);
         }
-
-        UnityEngine.Debug.Log($"Modelo GLB {phaseName} recibido y cargado con exito.");
     }
 
     public void AssignMaterialsToModel(GameObject model)
