@@ -2658,6 +2658,7 @@ GameObject:
   - component: {fileID: 8331471798950569765}
   - component: {fileID: 8331471798950569764}
   - component: {fileID: 8331471798950569771}
+  - component: {fileID: 224835662}
   m_Layer: 0
   m_Name: CloseObjectUI
   m_TagString: Untagged
@@ -2856,9 +2857,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
-        m_MethodName: OpenCloseButtons
+      - m_Target: {fileID: 224835662}
+        m_TargetAssemblyTypeName: EliminateObject, Assembly-CSharp
+        m_MethodName: OnMouseDown
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3166,6 +3167,19 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
+--- !u!114 &224835662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331471798950569768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 647472434ca975f4aad4e3c1e3b32263, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactionButton: {fileID: 358872093}
 --- !u!1 &8331471798951453245
 GameObject:
   m_ObjectHideFlags: 0
