@@ -4,15 +4,12 @@ using UnityEngine;
 
 public class EliminateObject : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public InteractionButton interactionButton;
 
-    // Update is called once per frame
-    void Update()
+    public void OnMouseDown()
     {
-        
+        interactionButton.objectInteracted.GetComponent<Renderer>().enabled = false;
+        interactionButton.objectInteracted.GetComponent<Collider>().enabled = false;
+        interactionButton.InteractWithObject(interactionButton.objectInteracted, Vector3.zero);
     }
 }

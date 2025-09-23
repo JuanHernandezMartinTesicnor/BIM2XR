@@ -13077,6 +13077,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 224368081}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &224835653 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8331471798950569768, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+  m_PrefabInstance: {fileID: 358872091}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &224835662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224835653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 647472434ca975f4aad4e3c1e3b32263, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactionButton: {fileID: 358872093}
 --- !u!1 &227192408
 GameObject:
   m_ObjectHideFlags: 0
@@ -18652,6 +18670,18 @@ PrefabInstance:
       propertyPath: RsphereGameObject
       value: 
       objectReference: {fileID: 1274917586}
+    - target: {fileID: 8331471798950569766, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 224835662}
+    - target: {fileID: 8331471798950569766, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnMouseDown
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331471798950569766, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: EliminateObject, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8331471799944318124, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: dataRoot
       value: 
