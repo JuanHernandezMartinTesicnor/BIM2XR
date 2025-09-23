@@ -455,6 +455,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1075924621}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &6957082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1796,6 +1798,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1257344171}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &13413923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7203,6 +7207,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1835601496}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &123696518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8108,6 +8114,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 670428730}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &132976931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11624,6 +11632,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1023887582}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &201721648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14114,6 +14124,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 2047230054}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &245756783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20744,6 +20756,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 797937578}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &377890692
 GameObject:
   m_ObjectHideFlags: 0
@@ -20832,6 +20846,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 152092152}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &379703528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22133,6 +22149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 931643036}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &396948452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32034,6 +32052,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1479660517}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &624924874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35500,6 +35520,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 260638787}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &681351102
 GameObject:
   m_ObjectHideFlags: 0
@@ -37234,6 +37256,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   consoleText: {fileID: 1430314710}
+--- !u!114 &703640789 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8331471800253494076, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+  m_PrefabInstance: {fileID: 2121236728}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1410eac1ae94b4d4492a09cc368e152c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &713471333
 GameObject:
   m_ObjectHideFlags: 0
@@ -38703,6 +38736,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1435816172}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &730285594
 GameObject:
   m_ObjectHideFlags: 0
@@ -40913,6 +40948,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1822887395}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &759188738
 GameObject:
   m_ObjectHideFlags: 0
@@ -41934,6 +41971,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1881182216}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &774599515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43483,6 +43522,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1652157071}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &796357409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45032,6 +45073,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1843177882}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &800376954
 GameObject:
   m_ObjectHideFlags: 0
@@ -46318,6 +46361,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 450032890}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &825715912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47005,6 +47050,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1855901561}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &836183699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47899,6 +47946,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 780159533}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &837820155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56235,6 +56284,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1815802218}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &1018185610
 GameObject:
   m_ObjectHideFlags: 0
@@ -59447,6 +59498,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1117019775}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1061400433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66003,6 +66056,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1068241314}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1217971764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68892,6 +68947,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 566006875}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1263451285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71321,6 +71378,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1745493434}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1300517477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78150,6 +78209,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 529122416}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1433233103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79609,6 +79670,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 848334343}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1455721684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82412,6 +82475,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 2134189853}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &1491384480
 GameObject:
   m_ObjectHideFlags: 0
@@ -82984,6 +83049,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1333430408}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1517582146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90409,6 +90476,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 2114400403}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1646897383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93003,6 +93072,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 475267495}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &1667479731
 GameObject:
   m_ObjectHideFlags: 0
@@ -93235,6 +93306,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 403456010}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1668587443
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101890,6 +101963,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 507088335}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &1870361998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106553,6 +106628,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1411841853}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!1 &1959728627
 GameObject:
   m_ObjectHideFlags: 0
@@ -107418,6 +107495,25 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1996552864 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8331471798930483357, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+  m_PrefabInstance: {fileID: 2121236728}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1996552873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1996552864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f50d6058dac84004bb784a053e31eb48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialList: {fileID: 2121236731}
+  changeMaterialInteractable: {fileID: 703640789}
 --- !u!1 &2001138382
 GameObject:
   m_ObjectHideFlags: 0
@@ -111809,6 +111905,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1091342346}
+  buttonText: {fileID: 0}
+  iconMeshRenderer: {fileID: 0}
 --- !u!114 &2114527376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112777,6 +112875,18 @@ PrefabInstance:
       propertyPath: dataRoot
       value: 
       objectReference: {fileID: 2005716499}
+    - target: {fileID: 8331471798930483355, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1996552873}
+    - target: {fileID: 8331471798930483355, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleMaterialList
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331471798930483355, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: OpenMaterialGruoup, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8331471799944318124, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: dataRoot
       value: 

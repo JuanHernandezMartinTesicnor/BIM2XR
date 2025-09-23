@@ -1197,7 +1197,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4863423560058593832}
-  - component: {fileID: 3103482325801745071}
+  - component: {fileID: 2121236732}
   m_Layer: 0
   m_Name: MaterialList
   m_TagString: Untagged
@@ -1223,7 +1223,7 @@ Transform:
   m_Father: {fileID: 8331471798930483358}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3103482325801745071
+--- !u!114 &2121236732
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1232,12 +1232,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 256191149436169418}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f499814440940b4c9c9e6b3d3e89c58, type: 3}
+  m_Script: {fileID: 11500000, guid: e7d437af20af39f43af75e2d25506def, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  materials: []
-  materialButtons: []
-  interactionButton: {fileID: 0}
+  buttonsParent: {fileID: 2052329216003301970}
+  selectedObjectText: {fileID: 8331471800593863103}
+  dataRoot: {fileID: 0}
 --- !u!1 &292521064003848943
 GameObject:
   m_ObjectHideFlags: 0
@@ -40579,6 +40579,7 @@ GameObject:
   - component: {fileID: 8331471798930483354}
   - component: {fileID: 8331471798930483353}
   - component: {fileID: 8331471798930483352}
+  - component: {fileID: 1996552873}
   m_Layer: 0
   m_Name: MaterialGroup
   m_TagString: Untagged
@@ -40778,9 +40779,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
-        m_MethodName: OpenCloseButtons
+      - m_Target: {fileID: 1996552873}
+        m_TargetAssemblyTypeName: OpenMaterialGruoup, Assembly-CSharp
+        m_MethodName: ToggleMaterialList
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -41088,6 +41089,20 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
+--- !u!114 &1996552873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331471798930483357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f50d6058dac84004bb784a053e31eb48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialList: {fileID: 256191149436169418}
+  changeMaterialInteractable: {fileID: 8331471800253494076}
 --- !u!1 &8331471798933154447
 GameObject:
   m_ObjectHideFlags: 0

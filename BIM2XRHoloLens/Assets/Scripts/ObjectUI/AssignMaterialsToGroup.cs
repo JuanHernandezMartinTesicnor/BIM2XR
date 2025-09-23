@@ -104,14 +104,7 @@ public class AssignMaterialsToGroup : MonoBehaviour
 
     private void HighlightButton(Transform button)
     {
-        // Cambiar texto a rojo
-        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
-        if (textMesh != null)
-        {
-            textMesh.color = Color.red;
-        }
-
-        // Mostrar MeshRenderer del icono
+        // Solo mostrar MeshRenderer del icono
         var icon = button.Find("IconAndText/UIButtonSquareIcon")?.GetComponent<MeshRenderer>();
         if (icon != null)
         {
@@ -121,14 +114,7 @@ public class AssignMaterialsToGroup : MonoBehaviour
 
     private void RestoreButton(Transform button)
     {
-        // Restaurar texto a blanco
-        var textMesh = button.Find("IconAndText/TextMeshPro")?.GetComponent<TextMeshPro>();
-        if (textMesh != null)
-        {
-            textMesh.color = Color.white;
-        }
-
-        // Ocultar MeshRenderer del icono
+        // Solo ocultar MeshRenderer del icono
         var icon = button.Find("IconAndText/UIButtonSquareIcon")?.GetComponent<MeshRenderer>();
         if (icon != null)
         {
@@ -207,4 +193,5 @@ public class AssignMaterialsToGroup : MonoBehaviour
         }
     }
 }
+
 
