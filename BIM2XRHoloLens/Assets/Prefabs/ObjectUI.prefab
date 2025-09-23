@@ -37948,6 +37948,7 @@ GameObject:
   - component: {fileID: 8331471800253494051}
   - component: {fileID: 8331471800253494050}
   - component: {fileID: 8331471800253494049}
+  - component: {fileID: 8045548075924148495}
   m_Layer: 0
   m_Name: ChangeMaterial
   m_TagString: Untagged
@@ -38147,7 +38148,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9182376821175280941}
+      - m_Target: {fileID: 8045548075924148495}
         m_TargetAssemblyTypeName: OpenMaterial, Assembly-CSharp
         m_MethodName: ToggleMaterialList
         m_Mode: 1
@@ -38457,6 +38458,20 @@ MonoBehaviour:
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
+--- !u!114 &8045548075924148495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331471800253494054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c0995380de63354598a87fb930fa403, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialList: {fileID: 8331471799944318098}
+  changeMaterialInteractable: {fileID: 8331471800253494076}
 --- !u!1 &8331471800253655900
 GameObject:
   m_ObjectHideFlags: 0
@@ -38850,7 +38865,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8331471800284109787}
   - component: {fileID: 358872093}
-  - component: {fileID: 9182376821175280941}
   m_Layer: 0
   m_Name: ObjectUI
   m_TagString: Untagged
@@ -38897,20 +38911,6 @@ MonoBehaviour:
   nonInteractionMat: {fileID: 2100000, guid: 66b359b9f382cff45bb12b9576fd8325, type: 2}
   materialPool: []
   changeMatButtons: []
---- !u!114 &9182376821175280941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331471800284109786}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c0995380de63354598a87fb930fa403, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialList: {fileID: 8331471799944318098}
-  changeMaterialInteractable: {fileID: 8331471800253494076}
 --- !u!1 &8331471800286608871
 GameObject:
   m_ObjectHideFlags: 0
