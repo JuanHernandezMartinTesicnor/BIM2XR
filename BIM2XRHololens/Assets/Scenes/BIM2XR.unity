@@ -44615,6 +44615,8 @@ MonoBehaviour:
   xRotation: 25
   animTime: 0.25
   parentButtonsManager: {fileID: 1578531229}
+  deactivateOnAwake: 1
+  horizontalMoment: 1
   roomChoosed: 0
 --- !u!4 &799477652
 Transform:
@@ -87157,6 +87159,8 @@ MonoBehaviour:
   xRotation: 25
   animTime: 0.25
   parentButtonsManager: {fileID: 0}
+  deactivateOnAwake: 1
+  horizontalMoment: 1
   roomChoosed: 0
 --- !u!4 &1578531230
 Transform:
@@ -92603,6 +92607,8 @@ MonoBehaviour:
   xRotation: 25
   animTime: 0.25
   parentButtonsManager: {fileID: 1578531229}
+  deactivateOnAwake: 1
+  horizontalMoment: 1
   roomChoosed: 0
 --- !u!114 &1667241262
 MonoBehaviour:

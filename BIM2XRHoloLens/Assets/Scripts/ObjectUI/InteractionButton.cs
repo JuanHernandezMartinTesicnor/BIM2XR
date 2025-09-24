@@ -38,6 +38,8 @@ public class InteractionButton : MonoBehaviour
     public List<Material> materialPool;
     public List<ChangeMatButton> changeMatButtons;
 
+    private ButtonsManager buttonsManager;
+
     public void Start()
     {
         LsphereGameObject.SetActive(false);
@@ -46,6 +48,8 @@ public class InteractionButton : MonoBehaviour
 
     public void ToogleInteraction()
     {
+        buttonsManager = GetComponent<ButtonsManager>();
+
         if (!isObjectsInSceneInitialized)
         {
             isObjectsInSceneInitialized = true;
@@ -69,6 +73,8 @@ public class InteractionButton : MonoBehaviour
 
     public void InteractWithObject(GameObject obj, Vector3 contactPoint)
     {
+        buttonsManager.ResetButtons();
+
         if (isAnyObjectInteracted && objectInteracted == obj)
         {
             // If the same object is interacted again, reset interaction

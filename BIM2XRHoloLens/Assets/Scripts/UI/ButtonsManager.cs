@@ -21,11 +21,15 @@ public class ButtonsManager : MonoBehaviour
 
     public ButtonsManager parentButtonsManager;
 
+    public bool deactivateOnAwake = true;
+    public bool horizontalMoment = true;
+
     [HideInInspector]
     public bool roomChoosed;
 
     public void Awake()
     {
+        if (!deactivateOnAwake) { return; }
         roomChoosed = false;
         buttonOriginalYPos = buttons[0].transform.localPosition.y;
         butonRelOriginalYPos = buttonsParent.transform.localPosition.y;
@@ -52,14 +56,14 @@ public class ButtonsManager : MonoBehaviour
         if (!buttonHiglighted)
         {
             ChooseButton(chosenButton);
-            if( parentButtonsManager != null)
+            if (parentButtonsManager != null)
             {
                 parentButtonsManager.HiglightButton(this.gameObject, false);
             }
         }
         else
         {
-            if( parentButtonsManager != null)
+            if (parentButtonsManager != null)
             {
                 parentButtonsManager.HiglightButton(this.gameObject, true);
             }
@@ -71,7 +75,11 @@ public class ButtonsManager : MonoBehaviour
 
     public void ChooseButton(GameObject chosenButton)
     {
-        SlideButtons(chosenButton);
+        if (horizontalMoment)
+        {
+            SlideButtons(chosenButton);
+        }
+
 
         foreach (GameObject btn in buttons)
         {
@@ -105,7 +113,11 @@ public class ButtonsManager : MonoBehaviour
 
     public void ResetButtons(GameObject chosenButton)
     {
-        SlideButtons(chosenButton, false);
+        if (horizontalMoment)
+        {
+            SlideButtons(chosenButton, false);
+        }
+
 
         foreach (GameObject btn in buttons)
         {
