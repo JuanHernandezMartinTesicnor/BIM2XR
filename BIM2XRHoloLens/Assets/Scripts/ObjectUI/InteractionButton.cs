@@ -16,6 +16,9 @@ public class MaterialsObjectInteracted
 
 public class InteractionButton : MonoBehaviour
 {
+    public OpenMaterial openMaterial;
+    public OpenMaterialGruoup openMaterialGroup;
+
     public GameObject interactorUI;
     public float yOffset;
     public float zOffset;
@@ -73,18 +76,13 @@ public class InteractionButton : MonoBehaviour
 
     public void InteractWithObject(GameObject obj, Vector3 contactPoint)
     {
+        openMaterial.materialList.SetActive(false);
+        openMaterialGroup.materialList.SetActive(false);
         buttonsManager.ResetButtons();
 
         if (isAnyObjectInteracted && objectInteracted == obj)
         {
-            // If the same object is interacted again, reset interaction
-            ApplyActiveMaterials();
-            isAnyObjectInteracted = false;
-            objectInteracted = null;
-
-            //objectTextGameObject.SetActive(false);
-            SetActiveMatButtons(false);
-            interactorUI.SetActive(false);
+            CloseUI();
             return;
         }
 
@@ -211,9 +209,18 @@ public class InteractionButton : MonoBehaviour
         return null;
     }
 
-    public void CloseUi()
+    public void CloseUiButtonPressed()
     {
         InteractWithObject(objectInteracted, Vector3.zero);
+    }
+
+    public void CloseUI()
+    {
+        ApplyActiveMaterials();
+        isAnyObjectInteracted = false;
+        objectInteracted = null;
+        SetActiveMatButtons(false);
+        interactorUI.SetActive(false);
     }
 
 }

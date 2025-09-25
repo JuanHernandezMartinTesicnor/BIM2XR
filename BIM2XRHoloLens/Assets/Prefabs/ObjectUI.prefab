@@ -77507,6 +77507,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   materialList: {fileID: 8331471799944318098}
   changeMaterialInteractable: {fileID: 8331471800253494076}
+  isVisible: 0
 --- !u!114 &80377119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77964,6 +77965,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75d91c7b5ba2c8468049b3b26968595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  openMaterial: {fileID: 8045548075924148495}
+  openMaterialGroup: {fileID: 1996552873}
   interactorUI: {fileID: 56580557}
   yOffset: 0.05
   zOffset: 0.2
