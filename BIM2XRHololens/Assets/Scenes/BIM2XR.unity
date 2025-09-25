@@ -18664,6 +18664,82 @@ PrefabInstance:
       propertyPath: RsphereGameObject
       value: 
       objectReference: {fileID: 1274917586}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: defaultMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: d29c6acdef9d4ba4b85a148fa77818d0, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.size
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 66b359b9f382cff45bb12b9576fd8325, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: c3d06c24a701afa4ea4a5a42118d5586, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[2]
+      value: 
+      objectReference: {fileID: 2100000, guid: dc29ec6d87c0ddb4d8e913fca96febce, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[3]
+      value: 
+      objectReference: {fileID: 2100000, guid: 8361cba132f0e7149837aaf609446da9, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[4]
+      value: 
+      objectReference: {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[5]
+      value: 
+      objectReference: {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[6]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9bd71f6d0bfe6b042a032f3110de2066, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[7]
+      value: 
+      objectReference: {fileID: 2100000, guid: d36a8f8c01703a944aed0808f7d715e5, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[8]
+      value: 
+      objectReference: {fileID: 2100000, guid: 2dd7420ec94df0541ba14cb3d6f5bec2, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[9]
+      value: 
+      objectReference: {fileID: 2100000, guid: fe7af276b01a01e4e827ef6f967a3d47, type: 2}
+    - target: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: materials.Array.data[10]
+      value: 
+      objectReference: {fileID: 2100000, guid: fe7af276b01a01e4e827ef6f967a3d47, type: 2}
+    - target: {fileID: 3020884356824743969, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1927722266}
+    - target: {fileID: 3020884356824743969, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RefreshLeft
+      objectReference: {fileID: 0}
+    - target: {fileID: 3020884356824743969, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AssignMaterialsToGroup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6770782413989204542, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1927722266}
+    - target: {fileID: 6770782413989204542, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RefreshRight
+      objectReference: {fileID: 0}
+    - target: {fileID: 6770782413989204542, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AssignMaterialsToGroup, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8331471800284109786, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: m_Name
       value: ObjectUI
@@ -104991,6 +105067,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1927722266 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2121236732, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+  m_PrefabInstance: {fileID: 358872091}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7d437af20af39f43af75e2d25506def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1930532416
 GameObject:
   m_ObjectHideFlags: 0

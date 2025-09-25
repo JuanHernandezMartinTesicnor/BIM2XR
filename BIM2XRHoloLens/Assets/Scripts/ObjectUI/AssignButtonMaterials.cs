@@ -88,6 +88,7 @@ public class AssignButtonMaterials : MonoBehaviour
         {
             if( buttonIndex >= materials.Count )
             {
+                RestoreButton(materialButtons[buttonIndex]);
                 return;
             }
             Material mat = materials[buttonIndex];

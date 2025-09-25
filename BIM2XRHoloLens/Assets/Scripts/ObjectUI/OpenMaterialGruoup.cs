@@ -7,6 +7,11 @@ public class OpenMaterialGruoup : MonoBehaviour
     public Interactable changeMaterialInteractable;
     private bool isVisible = false;
 
+    public void Start()
+    {
+        materialList.GetComponent<AssignMaterialsToGroup>().Initialice();
+    }
+
     public void ToggleMaterialList()
     {
         isVisible = !isVisible;
@@ -14,7 +19,7 @@ public class OpenMaterialGruoup : MonoBehaviour
 
         if (isVisible)
         {
-            materialList.GetComponent<AssignMaterialsToGroup>().SetOriginalMatButton();
+            materialList.GetComponent<AssignMaterialsToGroup>().RefreshReset();
         }
     }
 }
