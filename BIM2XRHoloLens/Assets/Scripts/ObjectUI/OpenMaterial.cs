@@ -7,6 +7,11 @@ public class OpenMaterial : MonoBehaviour
     public Interactable changeMaterialInteractable;
     private bool isVisible = false;
 
+    public void Start()
+    {
+        materialList.GetComponent<AssignButtonMaterials>().Initialice();
+    }
+
     public void ToggleMaterialList()
     {
         isVisible = !isVisible;
@@ -14,7 +19,7 @@ public class OpenMaterial : MonoBehaviour
 
         if (isVisible)
         {
-            materialList.GetComponent<AssignButtonMaterials>().SetOriginalMatButton();
+            materialList.GetComponent<AssignButtonMaterials>().RefreshReset();
         }
     }
 }

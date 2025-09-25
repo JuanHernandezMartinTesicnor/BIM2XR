@@ -1,21 +1,30 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Microsoft.MixedReality.Toolkit.UI;
 using TMPro;
 using UnityEngine;
 
 public class AssignButtonMaterials : MonoBehaviour
 {
+    public Material defaultMaterial;
     public List<Material> materials;
     public List<GameObject> materialButtons;
 
     public InteractionButton interactionButton;
 
     private GameObject lastSelectedButton = null;
+    private int currentPrefabView = 1;
+    private int totalViews;
 
-    void Start()
+    public void Initialice()
     {
+        totalViews = materials.Count / materialButtons.Count;
+        if (materials.Count % materialButtons.Count > 0)
+        {
+            totalViews++;
+        }
         int matIndex = 0;
-        for (int currButIndex = 1; currButIndex < materialButtons.Count; currButIndex++)
+        for (int currButIndex = 0; currButIndex < materialButtons.Count; currButIndex++)
         {
             GameObject matButton = materialButtons[currButIndex];
             ReferenceToBackPlate buttonConfig = matButton.GetComponent<ReferenceToBackPlate>();
@@ -32,8 +41,9 @@ public class AssignButtonMaterials : MonoBehaviour
     {
         GameObject firstButton = materialButtons[0];
         ReferenceToBackPlate firstButtonfig = firstButton.GetComponent<ReferenceToBackPlate>();
-        firstButtonfig.backPlateRenderer.material = interactionButton.objectInteracted.GetComponent<Renderer>().material;
-        firstButtonfig.buttonText.text = interactionButton.objectInteracted.GetComponent<Renderer>().material.name;
+        MaterialsObjectInteracted matsOfObject = interactionButton.objectsInScene.Find(m => m.gameObject == interactionButton.objectInteracted);
+        firstButtonfig.backPlateRenderer.material = matsOfObject.originalMaterial;
+        firstButtonfig.buttonText.text = matsOfObject.originalMaterial.name;
         Interactable firstButtoninteractable = firstButton.GetComponent<Interactable>();
         firstButtoninteractable.OnClick.AddListener(() => OnButtonClicked(firstButton));
     }
@@ -65,6 +75,7 @@ public class AssignButtonMaterials : MonoBehaviour
 
     private void AssignMaterialToSelectedObject(int buttonIndex)
     {
+        buttonIndex = buttonIndex + (currentPrefabView - 1) * materialButtons.Count;
         if (buttonIndex == 0)
         {
             Material originalMat = interactionButton.objectsInScene.Find(m => m.gameObject == interactionButton.objectInteracted).originalMaterial;
@@ -75,13 +86,85 @@ public class AssignButtonMaterials : MonoBehaviour
         }
         else
         {
-            Material mat = materials[buttonIndex - 1];
+            if( buttonIndex >= materials.Count )
+            {
+                return;
+            }
+            Material mat = materials[buttonIndex];
             GameObject targetObject = interactionButton.objectInteracted;
             interactionButton.objectsInScene.Find(m => m.gameObject == targetObject).activeMaterial = mat;
             targetObject.GetComponent<Renderer>().material = mat;
         }
     }
 
+
+    public void RefreshRight()
+    {
+        if (currentPrefabView < totalViews)
+        {
+            currentPrefabView++;
+        }
+        else
+        {
+            currentPrefabView = 1;
+        }
+
+        UpdateButons();
+
+    }
+
+    public void RefreshLeft()
+    {
+        if (currentPrefabView > 1)
+        {
+            currentPrefabView--;
+        }
+        else
+        {
+            currentPrefabView = totalViews;
+        }
+
+        UpdateButons();
+
+    }
+
+    public void RefreshReset()
+    {
+        currentPrefabView = 1;
+        UpdateButons();
+    }
+
+    private void UpdateButons()
+    {
+        int prefabIndex = 0;
+        foreach (var matButton in materialButtons)
+        {
+            RestoreButton(matButton);
+
+            if (prefabIndex == 0 && currentPrefabView == 1)
+            {
+                SetOriginalMatButton();
+                prefabIndex++;
+                continue;
+            }
+
+            if (prefabIndex + (currentPrefabView - 1) * materialButtons.Count > materials.Count - 1)
+            {
+                ReferenceToBackPlate buttonConfig = matButton.GetComponent<ReferenceToBackPlate>();
+                buttonConfig.backPlateRenderer.material = defaultMaterial;
+                buttonConfig.buttonText.text = "";
+                prefabIndex++;
+                continue;
+            }
+            ReferenceToBackPlate buttonConfig2 = matButton.GetComponent<ReferenceToBackPlate>();
+            buttonConfig2.backPlateRenderer.material = materials[prefabIndex + (currentPrefabView - 1) * materialButtons.Count];
+            buttonConfig2.buttonText.text = materials[prefabIndex + (currentPrefabView - 1) * materialButtons.Count].name;
+            prefabIndex++;
+        }
+    }
+
 }
+
+
 
 

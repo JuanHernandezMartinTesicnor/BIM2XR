@@ -58561,8 +58561,8 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PrefabManager, Assembly-CSharp
+      - m_Target: {fileID: 8331471799944318124}
+        m_TargetAssemblyTypeName: AssignButtonMaterials, Assembly-CSharp
         m_MethodName: RefreshRight
         m_Mode: 1
         m_Arguments:
@@ -68454,10 +68454,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f499814440940b4c9c9e6b3d3e89c58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultMaterial: {fileID: 2100000, guid: d29c6acdef9d4ba4b85a148fa77818d0, type: 2}
   materials:
-  - {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
-  - {fileID: 2100000, guid: 9bd71f6d0bfe6b042a032f3110de2066, type: 2}
   - {fileID: 2100000, guid: 3cae9c66f1000114ba0bfbd6e3fa16ee, type: 2}
+  - {fileID: 2100000, guid: c3d06c24a701afa4ea4a5a42118d5586, type: 2}
+  - {fileID: 2100000, guid: dc29ec6d87c0ddb4d8e913fca96febce, type: 2}
+  - {fileID: 2100000, guid: f69538d312d38664b98849471a8e9f63, type: 2}
+  - {fileID: 2100000, guid: 8361cba132f0e7149837aaf609446da9, type: 2}
+  - {fileID: 2100000, guid: 9bd71f6d0bfe6b042a032f3110de2066, type: 2}
+  - {fileID: 2100000, guid: d36a8f8c01703a944aed0808f7d715e5, type: 2}
+  - {fileID: 2100000, guid: ec765a9d81501be41b8d57b0e1b282a3, type: 2}
+  - {fileID: 2100000, guid: 2dd7420ec94df0541ba14cb3d6f5bec2, type: 2}
+  - {fileID: 2100000, guid: 993233af078b7de40bd5e682028b35ef, type: 2}
   materialButtons:
   - {fileID: 8331471800716184987}
   - {fileID: 8331471800942684302}
@@ -84772,8 +84780,8 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PrefabManager, Assembly-CSharp
+      - m_Target: {fileID: 8331471799944318124}
+        m_TargetAssemblyTypeName: AssignButtonMaterials, Assembly-CSharp
         m_MethodName: RefreshLeft
         m_Mode: 1
         m_Arguments:
