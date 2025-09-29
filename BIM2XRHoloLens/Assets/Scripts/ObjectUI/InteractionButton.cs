@@ -223,4 +223,16 @@ public class InteractionButton : MonoBehaviour
         interactorUI.SetActive(false);
     }
 
+    public void AddObjectToScene(GameObject newObject, Renderer newObjectRenderer)
+    {
+        MaterialsObjectInteracted materialsObject = new MaterialsObjectInteracted
+        {
+            gameObject = newObject,
+            objectRenderer = newObjectRenderer,
+            activeMaterial = newObjectRenderer.material,
+            originalMaterial = newObjectRenderer.material
+        };
+        objectsInScene.Add(materialsObject);
+    }
+
 }

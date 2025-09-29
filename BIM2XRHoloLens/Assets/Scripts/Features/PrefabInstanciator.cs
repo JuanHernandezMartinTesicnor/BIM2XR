@@ -97,6 +97,8 @@ public class PrefabInstanciator : MonoBehaviour
         {
             prefabManager.DeactivateObjectManipulator();
             prefabManager.currentPrefab = Instantiate(prefab, instancePos.position, Quaternion.identity);
+            Renderer prefabRender = prefabManager.currentPrefab.GetComponent<PrefabReferences>().prefabRenderer;
+            prefabManager.interactorButton.AddObjectToScene(prefabManager.currentPrefab, prefabRender);
         }
         
     }

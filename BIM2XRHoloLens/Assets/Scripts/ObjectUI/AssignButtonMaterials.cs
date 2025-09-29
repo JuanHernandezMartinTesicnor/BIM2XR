@@ -78,23 +78,24 @@ public class AssignButtonMaterials : MonoBehaviour
         buttonIndex = buttonIndex + (currentPrefabView - 1) * materialButtons.Count;
         if (buttonIndex == 0)
         {
-            Material originalMat = interactionButton.objectsInScene.Find(m => m.gameObject == interactionButton.objectInteracted).originalMaterial;
+            MaterialsObjectInteracted materialsObject = interactionButton.objectsInScene.Find(m => m.gameObject == interactionButton.objectInteracted);
+            Material originalMat = materialsObject.originalMaterial;
             GameObject targetObject = interactionButton.objectInteracted;
-            interactionButton.objectsInScene.Find(m => m.gameObject == targetObject).activeMaterial = originalMat;
-            targetObject.GetComponent<Renderer>().material = originalMat;
+            materialsObject.activeMaterial = originalMat;
+            materialsObject.objectRenderer.material = originalMat;
             return;
         }
         else
         {
-            if( buttonIndex >= materials.Count )
+            if (buttonIndex >= materials.Count)
             {
                 RestoreButton(materialButtons[buttonIndex]);
                 return;
             }
             Material mat = materials[buttonIndex];
-            GameObject targetObject = interactionButton.objectInteracted;
-            interactionButton.objectsInScene.Find(m => m.gameObject == targetObject).activeMaterial = mat;
-            targetObject.GetComponent<Renderer>().material = mat;
+            MaterialsObjectInteracted materialsObject = interactionButton.objectsInScene.Find(m => m.gameObject == interactionButton.objectInteracted);
+            materialsObject.activeMaterial = mat;
+            materialsObject.objectRenderer.material = mat;
         }
     }
 

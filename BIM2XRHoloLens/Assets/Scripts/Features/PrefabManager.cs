@@ -8,6 +8,8 @@ public class PrefabManager : MonoBehaviour
     public List<GameObject> prefabs;
     public List<GameObject> prefabButtons;
 
+    public InteractionButton interactorButton;
+
     private List<PrefabInstanciator> prefabInstanciators;
     private int currentPrefabView = 1;
     private int totalViews;

@@ -2407,6 +2407,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &383211054883639942
 GameObject:
   m_ObjectHideFlags: 0
@@ -4158,6 +4159,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &837258030182577222
 GameObject:
   m_ObjectHideFlags: 0
@@ -5749,6 +5751,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &1089482485929934667
 GameObject:
   m_ObjectHideFlags: 0
@@ -6389,6 +6392,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &1246069362914179753
 GameObject:
   m_ObjectHideFlags: 0
@@ -7561,6 +7565,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &1695663455071279489
 GameObject:
   m_ObjectHideFlags: 0
@@ -12256,6 +12261,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &2743956812510047867
 GameObject:
   m_ObjectHideFlags: 0
@@ -13719,6 +13725,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &2947361844779716879
 GameObject:
   m_ObjectHideFlags: 0
@@ -16952,6 +16959,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &3863115230920920707
 GameObject:
   m_ObjectHideFlags: 0
@@ -20089,6 +20097,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &4456354620501931226
 GameObject:
   m_ObjectHideFlags: 0
@@ -21083,6 +21092,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &4564203623384206469
 GameObject:
   m_ObjectHideFlags: 0
@@ -24253,6 +24263,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &5202201857299319193
 GameObject:
   m_ObjectHideFlags: 0
@@ -25053,6 +25064,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &5247778102650201512
 GameObject:
   m_ObjectHideFlags: 0
@@ -28503,6 +28515,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &5876944970409599384
 GameObject:
   m_ObjectHideFlags: 0
@@ -30257,6 +30270,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &6249390042538217473
 GameObject:
   m_ObjectHideFlags: 0
@@ -31104,6 +31118,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &6371004273795270617
 GameObject:
   m_ObjectHideFlags: 0
@@ -34420,6 +34435,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &7066632164272426289
 GameObject:
   m_ObjectHideFlags: 0
@@ -37977,6 +37993,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &7997560957184417455
 GameObject:
   m_ObjectHideFlags: 0
@@ -41805,7 +41822,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 358872093}
         m_TargetAssemblyTypeName: InteractionButton, Assembly-CSharp
-        m_MethodName: CloseUi
+        m_MethodName: CloseUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -43159,6 +43176,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471798988485169
 GameObject:
   m_ObjectHideFlags: 0
@@ -44111,6 +44129,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799001287749
 GameObject:
   m_ObjectHideFlags: 0
@@ -46280,6 +46299,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799100705251
 GameObject:
   m_ObjectHideFlags: 0
@@ -49033,6 +49053,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799217908839
 GameObject:
   m_ObjectHideFlags: 0
@@ -49937,6 +49958,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799233014886
 GameObject:
   m_ObjectHideFlags: 0
@@ -53015,6 +53037,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799388649008
 GameObject:
   m_ObjectHideFlags: 0
@@ -54229,6 +54252,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799417371085
 GameObject:
   m_ObjectHideFlags: 0
@@ -59709,6 +59733,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799594384083
 GameObject:
   m_ObjectHideFlags: 0
@@ -61296,6 +61321,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799622981651
 GameObject:
   m_ObjectHideFlags: 0
@@ -69688,6 +69714,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471799965384246
 GameObject:
   m_ObjectHideFlags: 0
@@ -71679,6 +71706,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800041577745
 GameObject:
   m_ObjectHideFlags: 0
@@ -76368,6 +76396,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800218297946
 GameObject:
   m_ObjectHideFlags: 0
@@ -81985,6 +82014,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800450268537
 GameObject:
   m_ObjectHideFlags: 0
@@ -82799,6 +82829,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800470045690
 GameObject:
   m_ObjectHideFlags: 0
@@ -84304,6 +84335,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800555590295
 GameObject:
   m_ObjectHideFlags: 0
@@ -91096,6 +91128,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800854403780
 GameObject:
   m_ObjectHideFlags: 0
@@ -92910,6 +92943,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800914833011
 GameObject:
   m_ObjectHideFlags: 0
@@ -93551,6 +93585,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &8331471800926574478
 GameObject:
   m_ObjectHideFlags: 0
@@ -99339,6 +99374,7 @@ MonoBehaviour:
   instancePos: {fileID: 0}
   iconScale: 0.02
   iconRotation: {x: 0, y: -10, z: 0}
+  prefabManager: {fileID: 0}
 --- !u!1 &9179515166680284021
 GameObject:
   m_ObjectHideFlags: 0
