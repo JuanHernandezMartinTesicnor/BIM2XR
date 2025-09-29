@@ -8,8 +8,7 @@ public class EliminateObject : MonoBehaviour
 
     public void OnMouseDown()
     {
-        interactionButton.objectInteracted.GetComponent<Renderer>().enabled = false;
-        interactionButton.objectInteracted.GetComponent<Collider>().enabled = false;
+        interactionButton.objectInteracted.SetActive(false);
         interactionButton.InteractWithObject(interactionButton.objectInteracted, Vector3.zero);
     }
 }

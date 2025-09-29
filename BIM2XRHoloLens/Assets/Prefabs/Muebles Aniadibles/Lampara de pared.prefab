@@ -115,6 +115,7 @@ GameObject:
   - component: {fileID: 5101139901871836767}
   - component: {fileID: 9143113027396873419}
   - component: {fileID: 6170560306499033424}
+  - component: {fileID: -6265329772660875447}
   m_Layer: 0
   m_Name: Lampara de pared
   m_TagString: Untagged
@@ -193,7 +194,7 @@ MonoBehaviour:
   rotateLerpTime: 0.001
   scaleLerpTime: 0.001
   enableConstraints: 1
-  constraintsManager: {fileID: 2583431874853083823, guid: b03674eb652054f428f8b2897c96d2e2, type: 3}
+  constraintsManager: {fileID: 7659144080766449001}
   elasticsManager: {fileID: 0}
   onManipulationStarted:
     m_PersistentCalls:
@@ -242,3 +243,16 @@ MonoBehaviour:
   executionOrder: 0
   constraintOnRotation: 5
   useLocalSpaceForConstraint: 0
+--- !u!114 &-6265329772660875447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7365521429365231863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 691c06e304e277c41bf03236adb5f860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabRenderer: {fileID: 1726727209257110371}

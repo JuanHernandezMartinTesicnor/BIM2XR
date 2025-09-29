@@ -115,6 +115,7 @@ GameObject:
   - component: {fileID: 2739884775734546099}
   - component: {fileID: 2680237272368727370}
   - component: {fileID: -7607402409698990367}
+  - component: {fileID: 4608504452612772031}
   m_Layer: 0
   m_Name: Mesa Ovalada
   m_TagString: Untagged
@@ -193,7 +194,7 @@ MonoBehaviour:
   rotateLerpTime: 0.001
   scaleLerpTime: 0.001
   enableConstraints: 1
-  constraintsManager: {fileID: 2583431874853083823, guid: b03674eb652054f428f8b2897c96d2e2, type: 3}
+  constraintsManager: {fileID: 5115558581301632836}
   elasticsManager: {fileID: 0}
   onManipulationStarted:
     m_PersistentCalls:
@@ -242,3 +243,16 @@ MonoBehaviour:
   executionOrder: 0
   constraintOnRotation: 5
   useLocalSpaceForConstraint: 0
+--- !u!114 &4608504452612772031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4736211568987097507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 691c06e304e277c41bf03236adb5f860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabRenderer: {fileID: 4245388159154233294}

@@ -12,6 +12,9 @@ public class PrefabInstanciator : MonoBehaviour
     public float iconScale = 0.5f;
     public Vector3 iconRotation = new Vector3(0, -20, 0);
 
+    [HideInInspector]
+    public PrefabManager prefabManager;
+
     private GameObject icon3D;
     private Transform iconPos;
     private bool isEmpty = false;
@@ -90,7 +93,11 @@ public class PrefabInstanciator : MonoBehaviour
 
     public void OnButtonPress()
     {
-        if( !isEmpty )
-        Instantiate(prefab, instancePos.position, Quaternion.identity);
+        if (!isEmpty)
+        {
+            prefabManager.DeactivateObjectManipulator();
+            prefabManager.currentPrefab = Instantiate(prefab, instancePos.position, Quaternion.identity);
+        }
+        
     }
 }

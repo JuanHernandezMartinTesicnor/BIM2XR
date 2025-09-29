@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6668818019650382267}
   - component: {fileID: 4088890479606603102}
   - component: {fileID: 7678580241745337499}
+  - component: {fileID: -2731183110595365606}
   m_Layer: 0
   m_Name: Sofa
   m_TagString: Untagged
@@ -92,7 +93,7 @@ MonoBehaviour:
   rotateLerpTime: 0.001
   scaleLerpTime: 0.001
   enableConstraints: 1
-  constraintsManager: {fileID: 2583431874853083823, guid: b03674eb652054f428f8b2897c96d2e2, type: 3}
+  constraintsManager: {fileID: 3074976163275773992}
   elasticsManager: {fileID: 0}
   onManipulationStarted:
     m_PersistentCalls:
@@ -141,6 +142,19 @@ MonoBehaviour:
   executionOrder: 0
   constraintOnRotation: 5
   useLocalSpaceForConstraint: 0
+--- !u!114 &-2731183110595365606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223337982064835243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 691c06e304e277c41bf03236adb5f860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabRenderer: {fileID: 2763634034308609344}
 --- !u!1 &2763634034306540238
 GameObject:
   m_ObjectHideFlags: 0

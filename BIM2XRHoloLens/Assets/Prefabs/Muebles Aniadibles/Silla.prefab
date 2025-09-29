@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7170453913444234567}
   - component: {fileID: 6206572486504554248}
   - component: {fileID: -1324777014189251287}
+  - component: {fileID: -7588935982293524030}
   m_Layer: 0
   m_Name: Silla
   m_TagString: Untagged
@@ -92,7 +93,7 @@ MonoBehaviour:
   rotateLerpTime: 0.001
   scaleLerpTime: 0.001
   enableConstraints: 1
-  constraintsManager: {fileID: 2583431874853083823, guid: b03674eb652054f428f8b2897c96d2e2, type: 3}
+  constraintsManager: {fileID: 8406779630215558768}
   elasticsManager: {fileID: 0}
   onManipulationStarted:
     m_PersistentCalls:
@@ -141,6 +142,19 @@ MonoBehaviour:
   executionOrder: 0
   constraintOnRotation: 5
   useLocalSpaceForConstraint: 0
+--- !u!114 &-7588935982293524030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6062930271148161824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 691c06e304e277c41bf03236adb5f860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabRenderer: {fileID: 8316096801147594245}
 --- !u!1 &8316096801145598861
 GameObject:
   m_ObjectHideFlags: 0

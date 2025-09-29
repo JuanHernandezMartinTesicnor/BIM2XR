@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Microsoft.MixedReality.Toolkit.UI;
 using UnityEngine;
 
 public class PrefabManager : MonoBehaviour
@@ -11,10 +12,13 @@ public class PrefabManager : MonoBehaviour
     private int currentPrefabView = 1;
     private int totalViews;
 
+    [HideInInspector]
+    public GameObject currentPrefab;
+
     public void Start()
     {
         totalViews = prefabs.Count / prefabButtons.Count;
-        if( prefabs.Count % prefabButtons.Count > 0 )
+        if (prefabs.Count % prefabButtons.Count > 0)
         {
             totalViews++;
         }
@@ -26,6 +30,7 @@ public class PrefabManager : MonoBehaviour
             prefabInstanciators.Add(instanciator);
             instanciator.prefab = prefabs[prefaIndex];
             instanciator.InicialicePrefab(prefabs[prefaIndex]);
+            instanciator.prefabManager = this;
             prefaIndex++;
         }
     }
@@ -83,5 +88,13 @@ public class PrefabManager : MonoBehaviour
             prefabIndex++;
         }
 
+    }
+
+    public void DeactivateObjectManipulator()
+    {
+        if (currentPrefab != null)
+        {
+            currentPrefab.GetComponent<ObjectManipulator>().enabled = false;
+        }
     }
 }

@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 1360741102428107407}
   - component: {fileID: 2040683568872727191}
   - component: {fileID: -2805486181508149398}
+  - component: {fileID: 2813462788787987818}
   m_Layer: 0
   m_Name: Television
   m_TagString: Untagged
@@ -258,3 +259,16 @@ MonoBehaviour:
   executionOrder: 0
   constraintOnRotation: 5
   useLocalSpaceForConstraint: 0
+--- !u!114 &2813462788787987818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8419672165357577530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 691c06e304e277c41bf03236adb5f860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabRenderer: {fileID: 3012502067333349622}
