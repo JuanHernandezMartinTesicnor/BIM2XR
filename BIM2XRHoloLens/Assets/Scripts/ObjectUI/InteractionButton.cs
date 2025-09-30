@@ -77,7 +77,9 @@ public class InteractionButton : MonoBehaviour
     public void InteractWithObject(GameObject obj, Vector3 contactPoint)
     {
         openMaterial.materialList.SetActive(false);
+        openMaterial.isVisible = false;
         openMaterialGroup.materialList.SetActive(false);
+        openMaterialGroup.isVisible = false;
         buttonsManager.ResetButtons();
 
         if (isAnyObjectInteracted && objectInteracted == obj)

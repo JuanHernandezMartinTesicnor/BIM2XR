@@ -5,7 +5,8 @@ public class OpenMaterialGruoup : MonoBehaviour
 {
     public GameObject materialList;
     public Interactable changeMaterialInteractable;
-    private bool isVisible = false;
+    [HideInInspector]
+    public bool isVisible = false;
 
     public void Start()
     {
