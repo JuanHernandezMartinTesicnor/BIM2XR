@@ -41272,6 +41272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   materialList: {fileID: 256191149436169418}
   changeMaterialInteractable: {fileID: 8331471800253494076}
+  isVisible: 0
 --- !u!114 &207604266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67830,6 +67831,7 @@ GameObject:
   - component: {fileID: 8331471799934109157}
   - component: {fileID: 2032309192}
   - component: {fileID: 2032309193}
+  - component: {fileID: 603205850}
   m_Layer: 0
   m_Name: AddText
   m_TagString: Untagged
@@ -68028,9 +68030,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
-        m_MethodName: OpenCloseButtons
+      - m_Target: {fileID: 603205850}
+        m_TargetAssemblyTypeName: OpenKeyboard, Assembly-CSharp
+        m_MethodName: ShowKeyboard
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -68379,6 +68381,19 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 8331471800819516870}
   buttonText: {fileID: 8331471798984515988}
   iconMeshRenderer: {fileID: 8331471800578972579}
+--- !u!114 &603205850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331471799934109162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff998fc9b2f4f7149a234f111420a730, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectNotePrefab: {fileID: 7046730954938600122, guid: 00d46fd688786bc488ab05eeb55068fc, type: 3}
 --- !u!1 &8331471799935120992
 GameObject:
   m_ObjectHideFlags: 0
