@@ -32,7 +32,7 @@ public class OpenKeyboard : MonoBehaviour
             if (noteText == null)
                 Debug.LogWarning("[OpenKeyboard] No se encontró TextMeshPro dentro de AddNoteToObject.");
             else
-                noteText.text = "Escribe aquí..."; // Texto inicial
+                noteText.text = "Escribe un comentario..."; // Texto inicial
         }
         else
         {
@@ -43,15 +43,15 @@ public class OpenKeyboard : MonoBehaviour
         if (keyboard == null)
             keyboard = gameObject.AddComponent<MixedRealityKeyboard>();
 
-        keyboard.ShowKeyboard("Escribe aquí...");
+        keyboard.ShowKeyboard("Escribe un comentario...");
     }
 
     private void Update()
     {
         if (keyboard != null && noteText != null)
         {
-            // Borrar texto inicial "Escribe aquí..." si el usuario empieza a escribir
-            if (noteText.text == "Escribe aquí..." && !string.IsNullOrEmpty(keyboard.Text))
+            // Borrar texto inicial "Escribe un comentario..." si el usuario empieza a escribir
+            if (noteText.text == "Escribe un comentario..." && !string.IsNullOrEmpty(keyboard.Text))
             {
                 noteText.text = "";
             }
