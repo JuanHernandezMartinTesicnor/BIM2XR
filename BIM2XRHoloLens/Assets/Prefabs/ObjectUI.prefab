@@ -78011,6 +78011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   openMaterial: {fileID: 8045548075924148495}
   openMaterialGroup: {fileID: 1996552873}
+  moveObjectButton: {fileID: 1611214715}
   interactorUI: {fileID: 56580557}
   yOffset: 0.05
   zOffset: 0.2
@@ -78049,6 +78050,7 @@ MonoBehaviour:
   yOffset: 0
   xRotation: 0
   animTime: 0.25
+  buttonHiglighted: 0
   parentButtonsManager: {fileID: 0}
   deactivateOnAwake: 0
   horizontalMoment: 0
@@ -93844,6 +93846,7 @@ GameObject:
   - component: {fileID: 8331471800937197586}
   - component: {fileID: 789904571}
   - component: {fileID: 789904572}
+  - component: {fileID: 1611214715}
   m_Layer: 0
   m_Name: Move
   m_TagString: Untagged
@@ -94042,9 +94045,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: OpenCloseButton, Assembly-CSharp
-        m_MethodName: OpenCloseButtons
+      - m_Target: {fileID: 1611214715}
+        m_TargetAssemblyTypeName: MoveObjectButton, Assembly-CSharp
+        m_MethodName: ToggleMoveObject
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -94393,6 +94396,21 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 8331471799531802260}
   buttonText: {fileID: 8331471800640301758}
   iconMeshRenderer: {fileID: 8331471800011615073}
+--- !u!114 &1611214715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331471800937197591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa0c77760f2778f458e61415e0427180, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactionButton: {fileID: 358872093}
+  leftSphere: {fileID: 0}
+  rightSphere: {fileID: 0}
 --- !u!1 &8331471800940341734
 GameObject:
   m_ObjectHideFlags: 0

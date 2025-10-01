@@ -18,6 +18,7 @@ public class InteractionButton : MonoBehaviour
 {
     public OpenMaterial openMaterial;
     public OpenMaterialGruoup openMaterialGroup;
+    public MoveObjectButton moveObjectButton;
 
     public GameObject interactorUI;
     public float yOffset;
@@ -80,6 +81,7 @@ public class InteractionButton : MonoBehaviour
         openMaterial.isVisible = false;
         openMaterialGroup.materialList.SetActive(false);
         openMaterialGroup.isVisible = false;
+        moveObjectButton.DisableMovement();
         buttonsManager.ResetButtons();
         buttonsManager.buttonHiglighted = false;
 
