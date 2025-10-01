@@ -81,6 +81,7 @@ public class InteractionButton : MonoBehaviour
         openMaterialGroup.materialList.SetActive(false);
         openMaterialGroup.isVisible = false;
         buttonsManager.ResetButtons();
+        buttonsManager.buttonHiglighted = false;
 
         if (isAnyObjectInteracted && objectInteracted == obj)
         {

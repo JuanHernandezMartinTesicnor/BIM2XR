@@ -15,7 +15,8 @@ public class ButtonsManager : MonoBehaviour
     public float xRotation = 10.0f;
     public float animTime = 0.1f;
 
-    private bool buttonHiglighted = false;
+    [HideInInspector]
+    public bool buttonHiglighted = false;
     private float buttonOriginalYPos = 0.0f;
     private float butonRelOriginalYPos = 0.0f;
 
