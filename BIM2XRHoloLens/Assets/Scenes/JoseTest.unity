@@ -3321,6 +3321,14 @@ PrefabInstance:
       propertyPath: RsphereGameObject
       value: 
       objectReference: {fileID: 1274917586}
+    - target: {fileID: 1611214715, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: leftSphere
+      value: 
+      objectReference: {fileID: 1606105040}
+    - target: {fileID: 1611214715, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: rightSphere
+      value: 
+      objectReference: {fileID: 1274917586}
     - target: {fileID: 8331471800284109786, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: m_Name
       value: ObjectUI
@@ -44613,6 +44621,7 @@ MonoBehaviour:
   yOffset: 0.02
   xRotation: 25
   animTime: 0.25
+  buttonHiglighted: 0
   parentButtonsManager: {fileID: 1578531229}
   deactivateOnAwake: 1
   horizontalMoment: 1
@@ -70215,7 +70224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isLeftHand: 0
-  interactionButton: {fileID: 0}
+  interactionButton: {fileID: 1763854883}
   zOffset: 0.08
 --- !u!135 &1274917589
 SphereCollider:
@@ -87168,6 +87177,7 @@ MonoBehaviour:
   yOffset: 0.02
   xRotation: 25
   animTime: 0.25
+  buttonHiglighted: 0
   parentButtonsManager: {fileID: 0}
   deactivateOnAwake: 1
   horizontalMoment: 1
@@ -88903,7 +88913,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isLeftHand: 1
-  interactionButton: {fileID: 0}
+  interactionButton: {fileID: 1763854883}
   zOffset: 0.08
 --- !u!135 &1606105042
 SphereCollider:
@@ -92617,6 +92627,7 @@ MonoBehaviour:
   yOffset: 0.02
   xRotation: 25
   animTime: 0.25
+  buttonHiglighted: 0
   parentButtonsManager: {fileID: 1578531229}
   deactivateOnAwake: 1
   horizontalMoment: 1

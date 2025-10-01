@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7046730953313677293}
   - component: {fileID: 7046730953313677292}
   - component: {fileID: 1118573501}
+  - component: {fileID: 1523741565}
   m_Layer: 0
   m_Name: AddNoteToObject
   m_TagString: Untagged
@@ -527,6 +528,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShowTetherWhenManipulating: 0
   IsBoundsHandles: 0
+--- !u!114 &1523741565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7046730953313677295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de10e7f02f5f32c4caa778e1850a4c4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7046730953374718030
 GameObject:
   m_ObjectHideFlags: 0
@@ -1359,7 +1372,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Escribe una nota para el objeto seleccionado
+  m_text: Escribe un comentario...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6a84f857bec7e7345843ae29404c57ce, type: 2}
   m_sharedMaterial: {fileID: 21202819797275496, guid: 6a84f857bec7e7345843ae29404c57ce, type: 2}
