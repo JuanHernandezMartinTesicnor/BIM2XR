@@ -43,9 +43,11 @@ public class MoveObjectButton : MonoBehaviour
         if (objectMover != null)
         {
             objectMover.enabled = false;
-            isMoving = false;
-            leftSphere.SetActive(true);
-            rightSphere.SetActive(true);
+
         }
+
+        isMoving = false;
+        leftSphere.SetActive(true);
+        rightSphere.SetActive(true);
     }
 }
