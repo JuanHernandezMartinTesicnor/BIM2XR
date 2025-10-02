@@ -38,14 +38,14 @@ public class MoveObjectButton : MonoBehaviour
 
     public void DisableMovement()
     {
-        if (interactionButton.objectInteracted == null) { return; }
-        ObjectManipulator objectMover = interactionButton.objectInteracted.GetComponent<ObjectManipulator>();
-        if (objectMover != null)
+        if (interactionButton.objectInteracted != null)
         {
-            objectMover.enabled = false;
-
+            ObjectManipulator objectMover = interactionButton.objectInteracted.GetComponent<ObjectManipulator>();
+            if (objectMover != null)
+            {
+                objectMover.enabled = false;
+            }
         }
-
         isMoving = false;
         leftSphere.SetActive(true);
         rightSphere.SetActive(true);

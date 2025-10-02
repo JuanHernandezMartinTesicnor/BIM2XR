@@ -226,6 +226,7 @@ public class InteractionButton : MonoBehaviour
         objectInteracted = null;
         SetActiveMatButtons(false);
         interactorUI.SetActive(false);
+        moveObjectButton.DisableMovement();
     }
 
     public void AddObjectToScene(GameObject newObject, Renderer newObjectRenderer)
