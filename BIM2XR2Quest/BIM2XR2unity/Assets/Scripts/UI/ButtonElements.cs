@@ -13,4 +13,5 @@ public class ButtonElements : MonoBehaviour
     public Color activeColor;
     public Color inactiveColor;
     public InteractableUnityEventWrapper buttonEvents;
+    public Renderer iconRenderer;
 }
