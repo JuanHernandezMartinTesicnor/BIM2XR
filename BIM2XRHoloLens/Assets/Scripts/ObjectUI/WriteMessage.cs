@@ -1,78 +1,62 @@
-using Microsoft.MixedReality.Toolkit.Experimental.UI;
+Ôªøusing Microsoft.MixedReality.Toolkit.Experimental.UI;
 using Microsoft.MixedReality.Toolkit.UI;
 using TMPro;
 using UnityEngine;
 
 public class WriteMessage : MonoBehaviour
 {
-    private TMP_Text noteText;
-    private MixedRealityKeyboard keyboard;
-    private bool firstClick = true;
+    [Tooltip("Texto marcador que se borrar√° en el primer click.")]
+    public string placeholder = "Escribe un comentario...";
 
-    void Awake()
+    private TMP_Text inputField;
+    private MixedRealityKeyboard keyboard;
+
+    // Esta funci√≥n la llamas directamente desde el bot√≥n (OnClick en el Inspector)
+    public void OnNoteClicked()
     {
-        // 1. Buscar el TMP_Text dentro de AddNoteToObject/IconAndText
-        Transform textTransform = transform.Find("AddNoteToObject/IconAndText/TextMeshPro");
+        // 1) Buscar el AddNoteToObject
+        Transform addNote = transform.Find("AddNoteToObject");
+        if (addNote == null)
+        {
+            Debug.LogError("[WriteMessage] No se encontr√≥ AddNoteToObject en el prefab.");
+            return;
+        }
+
+        // 2) Buscar el TMP_Text en AddNoteToObject/IconAndText/TextMeshPro
+        Transform textTransform = addNote.Find("IconAndText/TextMeshPro");
         if (textTransform != null)
         {
-            noteText = textTransform.GetComponent<TMP_Text>();
-            if (noteText == null)
-                Debug.LogWarning("[WriteMessage] No se encontrÛ TMP_Text en IconAndText/TextMeshPro");
-        }
-        else
-        {
-            Debug.LogWarning("[WriteMessage] No se encontrÛ la ruta AddNoteToObject/IconAndText/TextMeshPro");
+            inputField = textTransform.GetComponent<TMP_Text>();
         }
 
-        // 2. Configurar Interactable para abrir teclado al pulsar AddNoteToObject
-        Transform addNoteTransform = transform.Find("AddNoteToObject");
-        if (addNoteTransform != null)
+        if (inputField == null)
         {
-            var interactable = addNoteTransform.GetComponent<Interactable>();
-            if (interactable != null)
-            {
-                interactable.OnClick.AddListener(OnAddNoteClicked);
-            }
-            else
-            {
-                Debug.LogWarning("[WriteMessage] No se encontrÛ Interactable en AddNoteToObject");
-            }
-        }
-        else
-        {
-            Debug.LogWarning("[WriteMessage] No se encontrÛ AddNoteToObject");
-        }
-    }
-
-    private void OnAddNoteClicked()
-    {
-        if (noteText == null) return;
-
-        // 3. Borrar texto inicial si es la primera vez
-        if (firstClick)
-        {
-            noteText.text = "";
-            firstClick = false;
+            Debug.LogError("[WriteMessage] No se encontr√≥ TMP_Text en la ruta AddNoteToObject/IconAndText/TextMeshPro.");
+            return;
         }
 
-        // 4. Abrir teclado si no est· activo
+        // 3) Borrar placeholder si es la primera vez
+        if (inputField.text == placeholder)
+        {
+            inputField.text = "";
+            Debug.Log("[WriteMessage] Placeholder borrado.");
+        }
+
+        // 4) Mostrar el teclado nativo
         if (keyboard == null)
         {
             keyboard = gameObject.AddComponent<MixedRealityKeyboard>();
         }
 
-        // Mostrar teclado con el texto actual, sin borrar nada
-        keyboard.ShowKeyboard(noteText.text);
+        keyboard.ShowKeyboard(inputField.text);
     }
 
     void Update()
     {
-        if (keyboard != null && noteText != null)
+        // Mientras el teclado est√© abierto, actualizamos el texto
+        if (keyboard != null && inputField != null)
         {
-            // 5. Actualizar en tiempo real mientras se escribe
-            noteText.text = keyboard.Text;
+            inputField.text = keyboard.Text;
         }
     }
 }
-
-
