@@ -1,36 +1,28 @@
-using Microsoft.MixedReality.Toolkit.Experimental.UI;
-using Microsoft.MixedReality.Toolkit.UI; // Para usar Interactable
+﻿using Microsoft.MixedReality.Toolkit.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class OpenKeyboard : MonoBehaviour
 {
-    [Header("Prefab de la nota")]
     public GameObject objectNotePrefab; // Asignar prefab desde Assets/Prefabs
-
-    private TMP_Text noteText; // Texto actualmente activo
-    private MixedRealityKeyboard keyboard;
-
+    private GameObject currentNoteInstance = null;
+    private bool toggle = true; // Alternador de pulsaciones
+  
     public void ShowKeyboard()
-    {
-        if (objectNotePrefab == null)
-        {
-            Debug.LogError("[OpenKeyboard] No se ha asignado objectNotePrefab.");
-            return;
+    { 
+        if (toggle)
+        {        
+           Vector3 pos = transform.position;
+           pos.y -= 0.027f;
+           currentNoteInstance = Instantiate(objectNotePrefab, pos, transform.rotation);
+           
+           toggle = !toggle; // Cambiar de estado en cada click
+
         }
-
-        // 1. Instanciar siempre un nuevo ObjectNote debajo del ObjectUI
-        Vector3 pos = transform.position;
-        pos.y -= 0.027f;
-        GameObject currentNote = Instantiate(objectNotePrefab, pos, transform.rotation);
-                
-    }    
+        else
+        {
+            toggle = !toggle; // Cambiar de estado en cada click
+        }
+    }
 }
-
-
-
-
-
-
-
-
