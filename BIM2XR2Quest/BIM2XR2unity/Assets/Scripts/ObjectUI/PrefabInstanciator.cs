@@ -19,13 +19,13 @@ public class PrefabInstanciator : MonoBehaviour
     private Transform iconPos;
     private bool isEmpty = false;
 
-    public void Start()
+    public void Awake()
     {
+        buttElems = GetComponent<ButtonElements>();
         InicialicePrefab(prefab);
 
         if (backgroundMaterial != null)
         {
-            buttElems = GetComponent<ButtonElements>();
             buttElems.BackplateImage.material = backgroundMaterial;
         }
     }
@@ -55,6 +55,7 @@ public class PrefabInstanciator : MonoBehaviour
             icon3D = Instantiate(prefab, iconPos.position, Quaternion.identity);
             icon3D.transform.localScale = Vector3.one * iconScale;
             icon3D.transform.SetParent(iconPos);
+            icon3D.GetComponent<PrefabReferences>().Interactor.SetActive(false);
             //icon3D.transform.rotation = Quaternion.Euler(30, -45, 0);
 
             // RemoveAssetOptions objectManipulator first if exists
