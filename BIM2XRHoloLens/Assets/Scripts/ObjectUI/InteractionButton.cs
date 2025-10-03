@@ -19,6 +19,7 @@ public class InteractionButton : MonoBehaviour
     public OpenMaterial openMaterial;
     public OpenMaterialGruoup openMaterialGroup;
     public MoveObjectButton moveObjectButton;
+    public OpenKeyboard openKeyboard;
 
     public GameObject interactorUI;
     public float yOffset;
@@ -84,6 +85,7 @@ public class InteractionButton : MonoBehaviour
         moveObjectButton.DisableMovement();
         buttonsManager.ResetButtons();
         buttonsManager.buttonHiglighted = false;
+        openKeyboard.toggle = true;
 
         if (isAnyObjectInteracted && objectInteracted == obj)
         {

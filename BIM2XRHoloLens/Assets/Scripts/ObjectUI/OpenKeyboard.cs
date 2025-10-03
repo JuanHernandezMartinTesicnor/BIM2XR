@@ -7,7 +7,7 @@ public class OpenKeyboard : MonoBehaviour
 {
     public GameObject objectNotePrefab; // Asignar prefab desde Assets/Prefabs
     private GameObject currentNoteInstance = null;
-    private bool toggle = true; // Alternador de pulsaciones
+    public bool toggle = true; // Alternador de pulsaciones
   
     public void ShowKeyboard()
     { 
