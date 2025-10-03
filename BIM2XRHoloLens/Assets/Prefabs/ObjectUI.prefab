@@ -68394,6 +68394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectNotePrefab: {fileID: 7046730954938600122, guid: 00d46fd688786bc488ab05eeb55068fc, type: 3}
+  toggle: 1
 --- !u!1 &8331471799935120992
 GameObject:
   m_ObjectHideFlags: 0
@@ -78014,6 +78015,7 @@ MonoBehaviour:
   openMaterial: {fileID: 8045548075924148495}
   openMaterialGroup: {fileID: 1996552873}
   moveObjectButton: {fileID: 1611214715}
+  openKeyboard: {fileID: 603205850}
   interactorUI: {fileID: 56580557}
   yOffset: 0.05
   zOffset: 0.2
