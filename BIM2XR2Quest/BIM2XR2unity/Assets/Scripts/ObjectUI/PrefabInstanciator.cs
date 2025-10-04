@@ -52,10 +52,11 @@ public class PrefabInstanciator : MonoBehaviour
             {
                 Destroy(icon3D);
             }
-            icon3D = Instantiate(prefab, iconPos.position, Quaternion.identity);
+            GameObject prefabIcon = prefab.GetComponent<PrefabReferences>().prefabIcon;
+            icon3D = Instantiate(prefabIcon, iconPos.position, Quaternion.identity);
             icon3D.transform.localScale = Vector3.one * iconScale;
             icon3D.transform.SetParent(iconPos);
-            icon3D.GetComponent<PrefabReferences>().Interactor.SetActive(false);
+
             //icon3D.transform.rotation = Quaternion.Euler(30, -45, 0);
 
             // RemoveAssetOptions objectManipulator first if exists

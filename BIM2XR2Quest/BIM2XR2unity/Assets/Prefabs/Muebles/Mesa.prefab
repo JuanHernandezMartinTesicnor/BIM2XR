@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabRenderer: {fileID: 5010122269988632338}
-  Interactor: {fileID: 3556678203694423271}
+  prefabIcon: {fileID: 98681525924454962, guid: 4f96e6ee51289e54dace6d32e0d06225, type: 3}
 --- !u!114 &130646979493217624
 MonoBehaviour:
   m_ObjectHideFlags: 0
