@@ -208,6 +208,14 @@ public class GLBModelReceiver
         yield return null;
     }
 
+    public void SetModelsVisibility()
+    {
+        for (int i = 0; i < parent.transform.childCount; i++)
+        {
+            parent.transform.GetChild(i).gameObject.SetActive(false);
+        }
+    }
+
 
 
     private void InitialiceFloorColliders(GameObject model)

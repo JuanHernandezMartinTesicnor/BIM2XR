@@ -199,6 +199,7 @@ public class DataReceiver : MonoBehaviour
         manualRoomSelector.CreateRoomCenters();
         manualRoomSelector.InitMaquete();
         manualRoomSelector.roomCenters[0].transform.parent.gameObject.SetActive(false);
+        glbModelReceiver.SetModelsVisibility();
         glbModelReceiver.DisableFloorColliders();
         //change layer of all models to 3Dmodels and their children
         foreach (GameObject model in models)
