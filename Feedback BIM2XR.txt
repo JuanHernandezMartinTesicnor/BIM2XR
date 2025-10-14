@@ -1,0 +1,48 @@
+A corto plazo:
+- Poner más distancia a la UI de objeto (al clicar las opciones de la UI vuelves a pulsar el elemento) diría unos 7cm respecto del objeto.
+- Hacer la lógica para obtener el modelo del servidor en la nube (aunque solo haya uno precargado).
+- Pasar la función de crear notas a la UI del usuario en vez de la de objeto.
+- Botón de volver en las interfaces.
+- Que desaparezcan el resto de botones que no se utilicen (simplificar UI).
+- Al inicio a veces hay un bug en el que se pone el edificio transparente porque colisionas con algún elemento accidentalmente antes de que se posicione con las herramientas de posicionar. (Igual se puede solucionar importándolo pero oculto).
+- Pensar solución para un ajuste de 2-5 cm (botones/gesto con las dos manos pero con movimientos cortos).
+- Quitar la función de girar el modelo con la cabeza.
+- Bug de far interaction (parábola roja en el dedo).
+- Hacer la UI de objeto manejable o con far touch (cuando cambias el suelo es muy incómodo agacharte todo el rato para probar varios materiales).
+- Al "medir", si colisionas con objetos salta su UI.
+- Que el generador de salas (.bat) borre los FBX.
+- Modificar el servidor para pasar GLB con puertas de la vista closer to reality y que se ponga en el mini mapa.
+- Corrutina en Unity-server (para que Unity no se quede colgado).
+- Mensaje de importando modelos (además del que ya hay de conectando con el servidor) para que se entienda qué está pasando.
+
+
+A corto plazo en Quest:
+- Quitar la restricción de espacio de juego.
+- Hacer más opacos los hologramas. (Un poco solo).
+- Abrir el menú con un gesto (mano hacia arriba/hacia abajo) y que no esté todo el rato en la mano izquierda.
+- Bug al mantener pulsado un botón.
+
+
+A medio plazo:
+- Hacer la lógica para que de el servidor te muestre todos los edificios disponibles, es decir, disponer de una interfaz más.
+- Hacer la lógica para entrar al servidor con un usuario/contraseña.
+- Medir en 3 dimensiones + calcular área.
+- Poder visualizar planos o archivos relevantes para consulta.
+
+
+A largo plazo:
+- Hacer que las notas que se escriban se guarden en el servidor, con trazabilidad y potencialmente que se manden correos a los interesados de forma automática. El objetivo es resolver incidencias.
+	- Las anotaciones deben incluir fecha, hora y autor.
+	- Debe existir trazabilidad temporal: las notas deben poder ampliarse o actualizarse con un histórico tipo chat o hilo.
+	- Incorporar estados de incidencia: pendiente / en curso / corregido.
+	- Generar informes automáticos con la evolución de las incidencias.
+	- Disponer de servidor o backend permanente.
+	- Asociar las notas a capas (estructura, fontanería, electricidad, etc.) o seleccionarlas en un desplegable.
+	- Permitir personalizar colores y apariencia de las anotaciones.
+	- Interfaz de comentarios tipo chat o lista cronológica.
+- Generar directamente informes de obra.
+- Ampliar el catálogo de prefabs (cuadros de tensión, extinción de incendios, etc).
+- Ampliar el catálogo de texturas.
+- Implementar que varios usuarios se conecten simultáneamente.
+- Adaptar el softwares para visitas virtuales (tanto para jefes de obra como para preventa de clientes que entren a ver la casa).
+- Hacer video guías para enseñar a los usuarios a utilizar la aplicación.
