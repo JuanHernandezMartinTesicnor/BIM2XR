@@ -18658,6 +18658,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 358872093, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: zOffset
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 358872093, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: dataReceiver
       value: 
       objectReference: {fileID: 2005716500}
