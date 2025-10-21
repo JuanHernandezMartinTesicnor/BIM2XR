@@ -134,7 +134,7 @@
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">$(ProjectDir)Dependencies\eigen-3.4.0\;$(ProjectDir)Dependencies\qhull\src\;$(ProjectDir)Dependencies\tomasakeninemoeller\include\;%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\rply-vs\src\</AdditionalIncludeDirectories>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)Dependencies\eigen-3.4.0\;$(ProjectDir)Dependencies\qhull\src\;$(ProjectDir)Dependencies\tomasakeninemoeller\include\;%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\rply-vs\src\</AdditionalIncludeDirectories>
       <OpenMPSupport Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</OpenMPSupport>
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">$(ProjectDir);$(GeneratedFilesDir);$(IntDir);%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\dirent\include\;$(ProjectDir)Dependencies\rply\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\rply\;$(ProjectDir)Dependencies\eigen-3.4.0;$(ProjectDir)Dependencies\tomasakeninemoeller\include\;$(ProjectDir)Dependencies\qhull\src\</AdditionalIncludeDirectories>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir);$(GeneratedFilesDir);$(IntDir);%(AdditionalIncludeDirectories);$(ProjectDir)Dependencies\dirent\include\;$(ProjectDir)Dependencies\rply\</AdditionalIncludeDirectories>
       <EnableEnhancedInstructionSet Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">CPUExtensionRequirementsARMv80</EnableEnhancedInstructionSet>
       <FloatingPointModel Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Precise</FloatingPointModel>
@@ -143,13 +143,13 @@
     <Link>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">qhullstatic.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">qhullstatic_r.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">$(ProjectDir)Dependencies\qhull\build-arm64\Release\;%(AdditionalLibraryDirectories);$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
       <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">qhullstatic.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)Dependencies\qhull\build-x64\Release\;%(AdditionalLibraryDirectories);$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
-      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">;$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\;$(ProjectDir)Dependencies\qhull\build-arm\Release\</AdditionalLibraryDirectories>
       <AdditionalLibraryDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">;$(ProjectDir)Dependencies\rply-vs\$(Platform)\Release\</AdditionalLibraryDirectories>
-      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">$(CoreLibraryDependencies);%(AdditionalDependencies), rply-vs.lib</AdditionalDependencies>
+      <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">$(CoreLibraryDependencies);qhullstatic_r.lib;qhullcpp.lib;rply-vs.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(CoreLibraryDependencies);%(AdditionalDependencies), rply-vs.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
