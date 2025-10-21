@@ -630,7 +630,7 @@ PlayerSettings:
   metroCertificatePassword: 
   metroCertificateSubject: DefaultCompany
   metroCertificateIssuer: DefaultCompany
-  metroCertificateNotAfter: 80bc2f2567a6dc01
+  metroCertificateNotAfter: 00e1dc04a761dd01
   metroApplicationDescription: Template_3D
   wsaImages: {}
   metroTileShortName: HologramOficce

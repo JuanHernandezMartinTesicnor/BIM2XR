@@ -16,6 +16,9 @@
 #include "open3d/utility/Parallel.h"
 #include "open3d/utility/Random.h"
 
+// BIM2XR pluging log
+#include "log.h"
+
 namespace open3d {
 namespace pipelines {
 namespace registration {
@@ -68,7 +71,7 @@ static RegistrationResult GetRegistrationResultAndCorrespondences(
         size_t corres_number = result.correspondence_set_.size();
         result.fitness_ = (double)corres_number / (double)source.points_.size();
         result.inlier_rmse_ = std::sqrt(error2 / (double)corres_number);
-
+        /*
         // === FILTRO DE ROTACIÓN EN X Y Z ===
         // Extraemos la submatriz 3x3 de rotación
         Eigen::Matrix3d R = transformation.block<3, 3>(0, 0);
@@ -86,7 +89,7 @@ static RegistrationResult GetRegistrationResultAndCorrespondences(
         {
             // opcionalmente: result.inlier_rmse_ = std::numeric_limits<double>::infinity();
             result.fitness_ = 0.0;
-        }
+        }*/
     }
     return result;
 }
@@ -319,10 +322,8 @@ RegistrationResult RegistrationRANSACBasedOnFeatureMatching(
     if (ransac_n < 3 || max_correspondence_distance <= 0.0) {
         return RegistrationResult();
     }
-
     CorrespondenceSet corres = CorrespondencesFromFeatures(
             source_features, target_features, mutual_filter);
-
     return RegistrationRANSACBasedOnCorrespondence(
             source, target, corres, max_correspondence_distance, estimation,
             ransac_n, checkers, criteria);

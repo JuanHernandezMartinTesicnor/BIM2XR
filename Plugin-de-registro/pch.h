@@ -8,6 +8,16 @@
 #include <algorithm>	// std::sort, std::stable_sort
 #include <random>		// std::mt19937, std::uniform_int_distribution
 
+// Log
+#include <winrt/Windows.Storage.h>
+#include <winrt/Windows.Foundation.h>
+#include <fstream>
+#include <mutex>
+#include <chrono>
+#include <iomanip>
+#include <sstream>
+
+
 #define M_E        2.71828182845904523536   // e
 #define M_LOG2E    1.44269504088896340736   // log2(e)
 #define M_LOG10E   0.434294481903251827651  // log10(e)

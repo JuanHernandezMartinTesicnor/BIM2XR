@@ -16,6 +16,9 @@
 #include "open3d/utility/Logging.h"
 #include "open3d/utility/Parallel.h"
 
+// BIM2XR plugin log
+#include "log.h"
+
 namespace open3d {
 namespace pipelines {
 namespace registration {
@@ -163,7 +166,7 @@ CorrespondenceSet CorrespondencesFromFeatures(const Feature &source_features,
 #pragma omp parallel for num_threads(kOuterThreads)
     for (int k = 0; k < num_searches; ++k) {
         geometry::KDTreeFlann kdtree(features[1 - k]);
-
+        
         int num_pts_k = num_pts[k];
         corres[k] = CorrespondenceSet(num_pts_k);
 #pragma omp parallel for num_threads(kInnerThreads)
@@ -198,6 +201,9 @@ CorrespondenceSet CorrespondencesFromFeatures(const Feature &source_features,
                           corres_mutual.size());
         return corres_mutual;
     }
+
+    LogToFile(L"\t\t\tToo few correspondences after mutual filter, fall back to original correspondences.");
+
     utility::LogWarning(
             "Too few correspondences ({:d}) after mutual filter, fall back to "
             "original correspondences.",

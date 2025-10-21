@@ -60,7 +60,7 @@ void Geometry::PCDOpen3D::Export(std::string& filename)
 		o3dPcd.colors_[i][1] = (double)GetColors()[i][1];
 		o3dPcd.colors_[i][2] = (double)GetColors()[i][2];
 	}
-
+#if 0
 #pragma omp parallel for
 	for (int i = 0; i < GetNormals().size(); i++)
 	{
@@ -68,6 +68,28 @@ void Geometry::PCDOpen3D::Export(std::string& filename)
 		o3dPcd.normals_[i][1] = (double)GetNormals()[i][1];
 		o3dPcd.normals_[i][2] = (double)GetNormals()[i][2];
 	}
+#else
+	// Compute normals with Open3D for better registration results
+	// FIX ME: This should NOT be hardcoded
+	const double radiusNormal = 0.075 * 2.5;
+	const int maxNN = 50;
+	o3dPcd.EstimateNormals(open3d::geometry::KDTreeSearchParamHybrid(radiusNormal, maxNN));
+	//o3dPcd.OrientNormalsConsistentTangentPlane((size_t)maxNN);
+
+	// Orient computed normals with ground truth normals
+#pragma omp parallel for
+	for (int i = 0; i < GetNormals().size(); i++)
+	{
+		Eigen::Vector3d normal;
+		normal[0] = (double)GetNormals()[i][0];
+		normal[1] = (double)GetNormals()[i][1];
+		normal[2] = (double)GetNormals()[i][2];
+
+		double dotProd = normal.dot(o3dPcd.normals_[i]);
+
+		if (dotProd < 0.0)	o3dPcd.normals_[i] *= -1.0;
+	}
+#endif
 
 	open3d::io::WritePointCloud(filename, o3dPcd);
 }

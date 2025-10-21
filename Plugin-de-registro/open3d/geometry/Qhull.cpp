@@ -18,6 +18,9 @@
 #include "open3d/geometry/TriangleMesh.h"
 #include "open3d/utility/Logging.h"
 
+// BIM2XR plugin log
+#include "log.h"
+
 namespace open3d {
 namespace geometry {
 
@@ -112,7 +115,6 @@ Qhull::ComputeDelaunayTetrahedralization(
     typedef decltype(TetraMesh::tetras_)::value_type Vector4i;
     auto delaunay_triangulation = std::make_shared<TetraMesh>();
     std::vector<size_t> pt_map;
-
     if (points.size() < 4) {
         utility::LogError("Not enough points to create a tetrahedral mesh.");
     }

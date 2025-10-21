@@ -36,6 +36,8 @@
     <ClCompile Include="open3d\geometry\Qhull.cpp" />
     <ClCompile Include="open3d\geometry\IntersectionTest.cpp" />
     <ClCompile Include="open3d\geometry\Line3D.cpp" />
+    <ClCompile Include="log.cpp" />
+    <ClCompile Include="open3d\geometry\TetraMeshFactory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -71,6 +73,7 @@
     <ClInclude Include="open3d\geometry\Qhull.h" />
     <ClInclude Include="open3d\geometry\IntersectionTest.h" />
     <ClInclude Include="open3d\geometry\Line3D.h" />
+    <ClInclude Include="log.h" />
   </ItemGroup>
   <ItemGroup>
     <Midl Include="PCDRegistration.idl" />

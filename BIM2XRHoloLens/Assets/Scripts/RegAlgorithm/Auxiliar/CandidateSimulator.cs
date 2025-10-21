@@ -100,7 +100,8 @@ public class CandidateSimulator : MonoBehaviour
                 pluginPoints[3 * i + 2] = pcd[i].z;
             }
 
-            manager.SetCandidate(ref pluginPoints);
+            // FIX ME: Should be points and normals not 2x points
+            manager.SetCandidate(ref pluginPoints, ref pluginPoints);
         }
     }
 }

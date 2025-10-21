@@ -99,6 +99,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
     std::cout << "Step: " << probeStep << " m\n";
     std::cout << "Total visibility probes: " << probes.size() << "\n";
+    std::cout << "Samples per probe: " << numRaysPerProbe << "\n";
 
     // 5. Visibility. Cluster probes together given their visibility.
     Raytracer rt;
@@ -246,7 +247,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
     }
 
     filteredPCDs.shrink_to_fit();
-
+    /*
     // 9. Extract edges 
     #pragma omp parallel for
     for (int i = 0; i < filteredPCDs.size(); i++)
@@ -294,13 +295,13 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
 
         filteredPCDs[i] = edgePcd;
     }
-
+    */
     // 10. Reduce cloud density
     const size_t maxPoints = 5000;
     #pragma omp parallel for
     for (int i = 0; i < filteredPCDs.size(); i++)
     {
-        filteredPCDs[i]->DownSample(0.01f);
+        filteredPCDs[i]->DownSample(0.075f);
         /*
         if (filteredPCDs[i]->GetPoints().size() > maxPoints)
         {

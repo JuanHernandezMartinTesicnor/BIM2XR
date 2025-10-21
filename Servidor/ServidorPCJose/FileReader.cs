@@ -43,7 +43,7 @@ internal class FileReader
         return System.Text.Encoding.ASCII.GetString(bytes.ToArray());
     }
 
-    public static void ReadBinaryPlyFile(string filePath, List<List<double>> allPoints)
+    public static void ReadBinaryPlyFile(string filePath, List<List<double>> allPoints, List<List<double>> allNormals)
     {
         using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
         using (var reader = new BinaryReader(stream))
@@ -71,15 +71,16 @@ internal class FileReader
                 double y = reader.ReadDouble();
                 double z = reader.ReadDouble();
 
-                reader.ReadDouble(); // nx
-                reader.ReadDouble(); // ny
-                reader.ReadDouble(); // nz
+                double nx = reader.ReadDouble(); // nx
+                double ny = reader.ReadDouble(); // ny
+                double nz = reader.ReadDouble(); // nz
 
                 reader.ReadByte(); // red
                 reader.ReadByte(); // green
                 reader.ReadByte(); // blue
 
                 allPoints.Add(new List<double> { x, y, z });
+                allNormals.Add(new List<double> { nx, ny, nz });
             }
         }
     }

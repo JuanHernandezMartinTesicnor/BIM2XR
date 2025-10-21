@@ -20,13 +20,15 @@ public class ExportResults
         string candidatePath = Application.persistentDataPath + "/candidate-" + date + ".ply";
         string performancePath = Application.persistentDataPath + "/performance-" + date + ".csv";
 
-        Vector3[] targetPCD = manager.GetTargetPCD();
-        Vector3[] candidatePCD = manager.GetCandidatePCD(selectedCandidate);
+        Vector3[] targetPoints, targetNormals, candidatePoints, candidateNormals;
+
+        manager.GetTargetPCD(out targetPoints, out targetNormals);
+        manager.GetCandidatePCD(selectedCandidate, out candidatePoints, out candidateNormals);
         Matrix4x4 transformMatrix = manager.GetTransformMatrix();
 
-        ExportPointCloud(ref targetPCD, targetPath, Matrix4x4.identity);
+        ExportPointCloud(ref targetPoints, ref targetNormals, targetPath, Matrix4x4.identity);
 
-        ExportPointCloud(ref candidatePCD, candidatePath, transformMatrix);
+        ExportPointCloud(ref candidatePoints, ref candidateNormals, candidatePath, transformMatrix);
 
         ExportPerformanceMetrics(ref manager, performancePath);
 
@@ -40,7 +42,7 @@ public class ExportResults
         UInt32[] RANSACTimes = manager.GetRANSACExecTimes();
         UInt32 ICPTime = manager.GetICPExecTime();
         float[] fitness = manager.GetFitnessResults();
-        UInt32[] downsampleSizes = manager.GetDownsamplingSizes();
+        double[] downsampleSizes = manager.GetDownsamplingSizes();
         string zero = (0.0f).ToString();
         int candidateCount = manager.GetCandidateCount();
         UInt32 timeSum = ICPTime;
@@ -57,7 +59,7 @@ public class ExportResults
 
         for (int i = 0; i < candidateCount; i++)
         {
-            writer.Write($"{i};{manager.GetCandidatePCD(i).Length};");
+            writer.Write($"{i};{manager.GetCandidateSize(i)};");
 
             for (int j = 0; j < downsampleSizes.Length; j++)
             {
@@ -78,7 +80,7 @@ public class ExportResults
 
         speedUp = (float)timeSum / (float)manager.GetRegistrationTime();
 
-        writer.WriteLine($"Target PCD;{manager.GetTargetPCD().Length}");
+        writer.WriteLine($"Target PCD;{manager.GetTargetSize()}");
         writer.WriteLine($"Regular grid size (m);{manager.GetGridSize()}");
         writer.WriteLine($"Total time (ms);{manager.GetRegistrationTime()}");
         writer.WriteLine($"Sum of all times (ms);{timeSum}");
@@ -87,16 +89,24 @@ public class ExportResults
         writer.Close();
     }
 
-    private void ExportPointCloud(ref Vector3[] pcd, string filePath, Matrix4x4 transformMatrix)
+    private void ExportPointCloud(ref Vector3[] points, ref Vector3[] normals, string filePath, Matrix4x4 transformMatrix)
     {
-        StreamWriter writer = new StreamWriter(filePath, false, System.Text.Encoding.UTF8);
+        var utf8WithoutBom = new System.Text.UTF8Encoding(false);
+        StreamWriter writer = new StreamWriter(filePath, false, utf8WithoutBom);
+        int pcdSize = points.Length;
+        Matrix4x4 flipZ = Matrix4x4.identity;
+        flipZ.m22 = -1;
+        transformMatrix = flipZ * transformMatrix;
+        Matrix4x4 normalTransform = transformMatrix.inverse.transpose;
         
-        WritePLYHeader(ref writer, pcd.Length);
+        WritePLYHeader(ref writer, pcdSize);
 
-        for (int i = 0; i < pcd.Length; i++)
+        for (int i = 0; i < pcdSize; i++)
         {
-            Vector3 point = transformMatrix.MultiplyPoint(pcd[i]);
-            string line = string.Format(CultureInfo.InvariantCulture, "{0} {1} {2}", point.x, point.y, -point.z);
+            Vector3 point = transformMatrix.MultiplyPoint(points[i]);
+            Vector3 normal = normalTransform.MultiplyVector(normals[i]).normalized;
+            string line = string.Format(CultureInfo.InvariantCulture, "{0} {1} {2} {3} {4} {5}", 
+                                        point.x, point.y, point.z, normal.x, normal.y, normal.z);
             writer.WriteLine(line);
         }
 
@@ -117,6 +127,9 @@ public class ExportResults
         writer.WriteLine("property float x");
         writer.WriteLine("property float y");
         writer.WriteLine("property float z");
+        writer.WriteLine("property float nx");
+        writer.WriteLine("property float ny");
+        writer.WriteLine("property float nz");
         // End header
         writer.WriteLine("end_header");
     }

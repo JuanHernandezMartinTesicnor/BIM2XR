@@ -31,6 +31,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\boundingBox.h" />
+    <ClInclude Include="src\boundingBoxGrid.h" />
     <ClInclude Include="src\mesh.h" />
     <ClInclude Include="src\mesh_Open3D.h" />
     <ClInclude Include="src\pcd.h" />

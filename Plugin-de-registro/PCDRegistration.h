@@ -35,15 +35,19 @@ namespace winrt::BIM2XRUnityPlugin::implementation
     {
         PCDRegistration() = default;
 
-        void SetDownsamplingSizes(array_view<const UINT32> downsampleSizes);
-        void SetTargetPCD(array_view<const double> vertices);
-        void GetTargetPCD(array_view<double> vertices);
-        void AddCandidatePCD(array_view<const double> vertices);
+        void SetBaseSize(double sampleSize);
+        void SetDownsamplingSizes(array_view<const double> downsampleSizes);
+        void SetTargetPCD(array_view<const double> vertices, array_view<const double> normals);
+        void GetTargetPCD(com_array<float>& vertices, com_array<float>& normals);
+        UINT32 GetTargetSize();
+        void AddCandidatePCD(array_view<const double> vertices, array_view<const double> normals);
         void RecalculateDownsample();
-        com_array<float> GetCandidatePCD(int index);
+        void GetCandidatePCD(int index, com_array<float>& vertices, com_array<float>& normals);
+        UINT32 GetCandidateSize(int index);
         com_array<float> RANSAC(array_view<double> transform, double correspondenceEdgeLenght, array_view<UINT32> execTimes);
         com_array<float> LocalRANSAC(array_view<double> transform, double correspondenceEdgeLenght, array_view<UINT32> execTimes, int roomIndex);
-        float ICP(array_view<double> transform, array_view<const double> initTransform, int pcdID, double maxCorrespondenceDist, int maxIterations, array_view<UINT32> execTime);
+        float ICP_Point(array_view<double> transform, array_view<const double> initTransform, int pcdID, double maxCorrespondenceDist, int maxIterations, array_view<UINT32> execTime);
+        float ICP_Plane(array_view<double> transform, array_view<const double> initTransform, int pcdID, double maxCorrespondenceDist, int maxIterations, array_view<UINT32> execTime);
 
     private:
         // Target PCD
@@ -56,11 +60,12 @@ namespace winrt::BIM2XRUnityPlugin::implementation
         UINT32 m_NumDownsamples;
 
         // Grid sizes
-        std::vector<UINT32> m_DownsampleSizes;
+        double m_BaseSize;
+        std::vector<double> m_DownsampleSizes;
 
-        PCD ReducePoints(const PCD& points, uint32_t maxPoints);
+        void ExtractEdges(PCD& pcd);
+        PCD ReducePoints(const PCD& points, double precision);
         void DownsamplePCD(MultiPCD& pcds);
-        void ComputeSpacing(PCD& pcd);
         void ComputeNormals(PCD& pcd);
         void ComputeFPFH(PCD& pcd);
         void ComputeDescriptor(PCD& pcd, size_t numSamples, size_t histBins);

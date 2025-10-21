@@ -342,11 +342,11 @@ std::shared_ptr<TriangleMesh> TetraMesh::ExtractTriangleMesh(
 
     return triangle_mesh;
 }
-
+/*
 std::tuple<std::shared_ptr<TetraMesh>, std::vector<size_t>> TetraMesh::CreateFromPointCloud(const PointCloud& point_cloud)
 {
     return std::tuple<std::shared_ptr<TetraMesh>, std::vector<size_t>>();
 }
-
+*/
 }  // namespace geometry
 }  // namespace open3d

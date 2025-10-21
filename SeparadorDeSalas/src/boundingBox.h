@@ -21,9 +21,9 @@ public:
 	inline const Eigen::Vector3f& GetMinCoord() const { return minCoord; }
 	inline const Eigen::Vector3f& GetMaxCoord() const { return maxCoord; }
 	inline Eigen::Vector3f GetExtent() const { return maxCoord - minCoord; }
-	inline const uint32_t GetXLength() const { return maxCoord.x() - minCoord.x(); }
-	inline const uint32_t GetYLength() const { return maxCoord.y() - minCoord.y(); }
-	inline const uint32_t GetZLength() const { return maxCoord.z() - minCoord.z(); }
+	inline const float GetXLength() const { return maxCoord.x() - minCoord.x(); }
+	inline const float GetYLength() const { return maxCoord.y() - minCoord.y(); }
+	inline const float GetZLength() const { return maxCoord.z() - minCoord.z(); }
 
 private:
 	Eigen::Vector3f minCoord;

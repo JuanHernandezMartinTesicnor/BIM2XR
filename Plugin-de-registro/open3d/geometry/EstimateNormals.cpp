@@ -18,6 +18,9 @@
 #include "open3d/utility/Logging.h"
 #include "open3d/utility/Parallel.h"
 
+// Log for BIM2XR
+#include "log.h"
+
 namespace open3d {
 
 namespace {
@@ -377,6 +380,7 @@ void PointCloud::OrientNormalsConsistentTangentPlane(
     std::tie(delaunay_mesh, pt_map) = TetraMesh::CreateFromPointCloud(*this);
     std::vector<WeightedEdge> delaunay_graph;
     std::unordered_set<size_t> graph_edges;
+
     auto EdgeIndex = [&](size_t v0, size_t v1) -> size_t {
         return std::min(v0, v1) * points_.size() + std::max(v0, v1);
     };

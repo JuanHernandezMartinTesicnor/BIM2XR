@@ -70,17 +70,20 @@ internal class HololensConection
     {
         List<string> pointFiles = FileReader.GetAllFilesInFolder(pointsPath);
         List<List<List<double>>> allPoints = new List<List<List<double>>>();
+        List<List<List<double>>> allNormals = new List<List<List<double>>>();
 
         Console.WriteLine("\nLeyendo archivos PLY desde: " + pointsPath + " num: " + pointFiles.Count);
 
         for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
         {
             Console.WriteLine("voy a leer de PLY: " + pointFiles[pointFileIndex]);
-            ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, pointFileIndex);
+            ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, allNormals, pointFileIndex);
             Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
         }
 
         List<double[][]> pointsArrays = ConvertPointListToArray(allPoints);
+        List<double[][]> normalsArrays = ConvertPointListToArray(allNormals);
+
         Console.WriteLine("puntos convertidos a array tamanio: " + pointsArrays.Count + " " + pointsArrays[0].Length + " " + pointsArrays[0][0].Length);
 
         DNSConexion.SendInt(server, pointsArrays.Count);
@@ -90,7 +93,7 @@ internal class HololensConection
         for (int currRoom = 0; currRoom < pointsArrays.Count; currRoom++)
         {
             Console.WriteLine("Enviando puntos de la habitación " + currRoom + " con " + pointsArrays[currRoom].Length + " puntos.");
-            SendRoomData(client, pointsArrays[currRoom]);
+            SendRoomData(client, pointsArrays[currRoom], normalsArrays[currRoom]);
             Console.WriteLine("Puntos de la habitación " + currRoom + " enviados correctamente.");
         }
         client.Close();
@@ -107,9 +110,10 @@ internal class HololensConection
         return System.Text.Encoding.ASCII.GetString(bytes.ToArray());
     }
 
-    private static void ReadBinaryPlyFile(string filePath, List<List<List<double>>> allPoints, int pointFileIndex)
+    private static void ReadBinaryPlyFile(string filePath, List<List<List<double>>> allPoints, List<List<List<double>>> allNormals, int pointFileIndex)
     {
         allPoints.Add(new List<List<double>>());
+        allNormals.Add(new List<List<double>>());
         using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
         using (var reader = new BinaryReader(stream))
         {
@@ -136,15 +140,16 @@ internal class HololensConection
                 double y = reader.ReadDouble();
                 double z = reader.ReadDouble();
 
-                reader.ReadDouble(); // nx
-                reader.ReadDouble(); // ny
-                reader.ReadDouble(); // nz
+                double nx = reader.ReadDouble(); // nx
+                double ny = reader.ReadDouble(); // ny
+                double nz = reader.ReadDouble(); // nz
 
                 reader.ReadByte(); // red
                 reader.ReadByte(); // green
                 reader.ReadByte(); // blue
 
                 allPoints[pointFileIndex].Add(new List<double> { x, y, z });
+                allNormals[pointFileIndex].Add(new List<double> { nx, ny, nz });
             }
         }
     }
@@ -170,7 +175,7 @@ internal class HololensConection
         return pointsArrays;
     }
 
-    private static void SendRoomData(TcpClient client, double[][] roomPoints)
+    private static void SendRoomData(TcpClient client, double[][] roomPoints, double[][] roomNormals)
     {
         try
         {
@@ -188,7 +193,9 @@ internal class HololensConection
             // Enviar el contenido del array (double = 8 bytes cada uno)
             byte[] dataBuffer = new byte[numPoints * pointDimensions * sizeof(double)];
 
+            // Send points
             int offset = 0;
+
             for (int i = 0; i < numPoints; i++)
             {
                 for (int j = 0; j < pointDimensions; j++)
@@ -198,6 +205,24 @@ internal class HololensConection
                     offset += sizeof(double);
                 }
             }
+
+
+            stream.Write(dataBuffer, 0, dataBuffer.Length);
+            stream.Flush();
+
+            // Send normals
+            offset = 0;
+
+            for (int i = 0; i < numPoints; i++)
+            {
+                for (int j = 0; j < pointDimensions; j++)
+                {
+                    byte[] doubleBytes = BitConverter.GetBytes(roomNormals[i][j]);
+                    Buffer.BlockCopy(doubleBytes, 0, dataBuffer, offset, sizeof(double));
+                    offset += sizeof(double);
+                }
+            }
+
 
             stream.Write(dataBuffer, 0, dataBuffer.Length);
             stream.Flush();
@@ -253,10 +278,11 @@ internal class HololensConection
 
             List<string> pointFiles = FileReader.GetAllFilesInFolder(roomPointsPath);
             List<List<List<double>>> allPoints = new List<List<List<double>>>();
+            List<List<List<double>>> allNormals = new List<List<List<double>>>(); 
 
             for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
             {
-                ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, pointFileIndex);
+                ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, allNormals, pointFileIndex);
                 Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
             }
 

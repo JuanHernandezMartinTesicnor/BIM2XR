@@ -255,13 +255,13 @@ problems due to floating point arithmetic. For example, it
 implements the identity function for extreme points (see <a
 href="qh-impre.htm">Imprecision in Qhull</a>). </p>
 
-<p>Qhull does not handle all precision problems (<a href="qh-impre.htm#limit">Limitations of merged facets</a>).
+<p>Qhull does not handle all precision problems (<a href="../html/qh-impre.htm#limit">Limitations of merged facets</a>).
 For example, errors may occur for the 4-D Delaunay triangulation of nearly adjacent points in the unit cube.  If every
 input site has a nearly adjacent point within a 10^-13 ball, precision errors and topological errors are likely to
 occur.  A bounding box may alleviate these errors.  Nearly adjacent points within substantially smaller or larger balls
 are OK.</p>
 
-<p>Joggled input, option '<a href="qh-optq.htm#QJn">QJn</a>', is an alternative to merged facets (<a href="qh-impre.htm#limit">Merged facets or joggled input</a>).
+<p>Joggled input, option '<a href="qh-optq.htm#QJn">QJn</a>', is an alternative to merged facets (<a href="../html/qh-impre.htm#limit">Merged facets or joggled input</a>).
 It randomly perturbs the input.  If precision problems occur, Qhull restarts with a larger, random perturbation.  Joggled input
 is a simple solution without the limitations of merged facets.  For example, Qhull constructs a convex hull even if all of the input points
 are identical.</p>
