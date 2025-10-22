@@ -28,7 +28,7 @@ public:
 	void SetTargetPcd(const std::shared_ptr<open3d::geometry::PointCloud> pcd, const double voxel_size);
 	void SetCandidatePcds(const std::vector<std::shared_ptr<open3d::geometry::PointCloud>> pcds, const double voxel_size);
 
-	std::vector<RegistrationResult> RANSAC(std::vector<Eigen::Matrix4d>& transforms, double edge_threshold);
+	std::vector<RegistrationResult> RANSAC(std::vector<Eigen::Matrix4d>& transforms, double edge_threshold, bool y_lock = false);
 	RegistrationResult ICP(Eigen::Matrix4d& out_transform, const Eigen::Matrix4d& init_transform, const int pcd_id, const double max_corres_dist, const int max_iter, const bool use_plane = true);
 
 private:

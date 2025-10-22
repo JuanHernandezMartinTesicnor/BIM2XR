@@ -108,6 +108,7 @@ int main(int argc, char* argv[])
     options.add_options()
         ("t,target", "Path to target point cloud", cxxopts::value<std::string>())
         ("c,candidates", "Path to folder containing candidate point clouds", cxxopts::value<std::string>())
+        ("l,lock", "Enable Y rotation lock", cxxopts::value<bool>()->default_value("false"))
         ("m,multistage", "Use multi stage RANSAC (optional)", cxxopts::value<bool>()->default_value("false"))
         ("e,edges", "Use edge extraction (optional)", cxxopts::value<bool>()->default_value("false"))
         ("x,export", "Export results and performance metrics (optional)", cxxopts::value<std::string>()->default_value("none"))
@@ -134,6 +135,7 @@ int main(int argc, char* argv[])
     std::string candidates_path = result["candidates"].as<std::string>();
     bool use_multistage = result["multistage"].as<bool>();
     bool use_edges = result["edges"].as<bool>();
+    bool y_lock = result["lock"].as<bool>();
     std::string export_name = result["export"].as<std::string>();
     bool export_perf = static_cast<bool>(export_name.compare("none"));
 
@@ -185,7 +187,7 @@ int main(int argc, char* argv[])
 
     // Exectute global registration --> RANSAC
     std::vector<Eigen::Matrix4d> ransac_transforms(candidate_pcds.size());
-    std::vector<RegistrationResult> ransac_res = registration.RANSAC(ransac_transforms, 0.9);
+    std::vector<RegistrationResult> ransac_res = registration.RANSAC(ransac_transforms, 0.9, y_lock);
 
     // Create an indices vector to select the best candidates
     std::vector<size_t> candidate_indices = std::vector<size_t>(candidate_pcds.size());
@@ -208,7 +210,7 @@ int main(int argc, char* argv[])
         {
             icp_transform[i] = Eigen::Matrix4d();
             icp_res[i] = registration.ICP(icp_transform[i], ransac_transforms[candidate_indices[i]], 
-                static_cast<int>(candidate_indices[i]), 1.2 * voxel_size, 200);
+                static_cast<int>(candidate_indices[i]), 1.2 * voxel_size, 200, true);
             pb.Update();
         }
     }
@@ -243,14 +245,15 @@ int main(int argc, char* argv[])
         best_id, 1.2 * voxel_size, 200, false);
     icp_test_res[2] = registration.ICP(icp_test_transform, ransac_transforms[best_id],
         best_id, 2.0 * voxel_size, 200, true);
-    icp_test_res[3] = icp_res[best_id];
+    icp_test_res[3] = registration.ICP(icp_test_transform, ransac_transforms[best_id],
+        best_id, 1.2 * voxel_size, 200, true);
 
 
     // Print elapsed time
     std::cout << "Registration took " << duration.count() << "ms\n\n";
 
     // Print ICP transform matrix
-    std::cout << "Final Matrix:\n" << icp_transform[best_id] << "\n";
+    std::cout << "Final Matrix:\n" << best_transform << "\n";
 
     if (export_perf)
     {

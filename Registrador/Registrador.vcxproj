@@ -142,6 +142,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\CustomRANSAC.cpp" />
     <ClCompile Include="src\Registration.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\util.cpp" />
@@ -150,6 +151,8 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\custom-umeyama.h" />
+    <ClInclude Include="src\CustomRANSAC.h" />
     <ClInclude Include="src\Registration.h" />
     <ClInclude Include="src\util.h" />
   </ItemGroup>

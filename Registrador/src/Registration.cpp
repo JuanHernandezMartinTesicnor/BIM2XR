@@ -5,6 +5,7 @@
 #include "open3d/pipelines/registration/Registration.h"
 #include "Eigen/Eigenvalues"
 #include "util.h"
+#include "CustomRANSAC.h"
 
 #include <unordered_set>
 #include <numeric>
@@ -59,7 +60,7 @@ void Registration::SetCandidatePcds(const std::vector<std::shared_ptr<open3d::ge
 	}
 }
 
-std::vector<RegistrationResult> Registration::RANSAC(std::vector<Eigen::Matrix4d>& transforms, double edge_threshold)
+std::vector<RegistrationResult> Registration::RANSAC(std::vector<Eigen::Matrix4d>& transforms, double edge_threshold, bool y_lock)
 {
 	std::vector<RegistrationResult> results(m_candidates.size(), RegistrationResult());
 	std::vector<float> fitness(m_candidates.size(), 0.0f);
@@ -111,13 +112,27 @@ std::vector<RegistrationResult> Registration::RANSAC(std::vector<Eigen::Matrix4d
 			convergenceCriteria.max_iteration_ = max_iter[grid_index];
 
 			std::vector<std::reference_wrapper<const open3d::pipelines::registration::CorrespondenceChecker>> checkers = { distanceCheck, edgeCheck, normalCheck };
+			
+			open3d::pipelines::registration::RegistrationResult res;
 
-			open3d::pipelines::registration::RegistrationResult res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatching(
-				*m_candidates[candidate_index][grid_index].pcd, *m_target[grid_index].pcd,
-				*m_candidates[candidate_index][grid_index].fpfh, *m_target[grid_index].fpfh, true, distanceThreshold,
-				open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
-				checkers,
-				convergenceCriteria);
+			if (y_lock)
+			{
+				res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatchingYLock(
+					*m_candidates[candidate_index][grid_index].pcd, *m_target[grid_index].pcd,
+					*m_candidates[candidate_index][grid_index].fpfh, *m_target[grid_index].fpfh, true, distanceThreshold,
+					open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
+					checkers,
+					convergenceCriteria);
+			}
+			else
+			{
+				res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatching(
+					*m_candidates[candidate_index][grid_index].pcd, *m_target[grid_index].pcd,
+					*m_candidates[candidate_index][grid_index].fpfh, *m_target[grid_index].fpfh, true, distanceThreshold,
+					open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
+					checkers,
+					convergenceCriteria);
+			}
 
 			// Compute fitness result. Use the complete pointclouds.
 			const double maxCorrespondenceDist = std::max(m_candidates[candidate_index].back().voxel_size, m_target.back().voxel_size) * 1.2;
