@@ -3285,6 +3285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3178edfa3a626545a3f926e789a7d98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cameraTransform: {fileID: 807031757}
   roomSelected: -1
   _meshesParent: {fileID: 2005716497}
   _pcdR: {fileID: 1262360182}
@@ -70580,7 +70581,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buttonConfigHelper: {fileID: 1287285183}
   regAlgorithmStateManager: {fileID: 39617863}
-  sampleSizes: 10270000401f000070170000a00f0000d0070000
+  sampleSizes: []
 --- !u!114 &1287285183
 MonoBehaviour:
   m_ObjectHideFlags: 0
