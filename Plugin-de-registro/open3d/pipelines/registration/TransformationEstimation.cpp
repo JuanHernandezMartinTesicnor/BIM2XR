@@ -14,6 +14,9 @@
 #include "open3d/geometry/PointCloud.h"
 #include "open3d/utility/Eigen.h"
 
+// BIM2XR modification
+#include "custom-umeyama.h"
+
 namespace open3d {
 namespace pipelines {
 namespace registration {

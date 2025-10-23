@@ -154,6 +154,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="custom-umeyama.h" />
+    <ClInclude Include="CustomRANSAC.h" />
     <ClInclude Include="log.h" />
     <ClInclude Include="open3d\geometry\BoundingVolume.h" />
     <ClInclude Include="open3d\geometry\Geometry.h" />
@@ -193,6 +195,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CustomRANSAC.cpp" />
     <ClCompile Include="log.cpp" />
     <ClCompile Include="open3d\geometry\BoundingVolume.cpp" />
     <ClCompile Include="open3d\geometry\EstimateNormals.cpp" />

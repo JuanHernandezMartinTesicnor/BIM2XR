@@ -38,6 +38,7 @@
     <ClCompile Include="open3d\geometry\Line3D.cpp" />
     <ClCompile Include="log.cpp" />
     <ClCompile Include="open3d\geometry\TetraMeshFactory.cpp" />
+    <ClCompile Include="CustomRANSAC.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -74,6 +75,8 @@
     <ClInclude Include="open3d\geometry\IntersectionTest.h" />
     <ClInclude Include="open3d\geometry\Line3D.h" />
     <ClInclude Include="log.h" />
+    <ClInclude Include="custom-umeyama.h" />
+    <ClInclude Include="CustomRANSAC.h" />
   </ItemGroup>
   <ItemGroup>
     <Midl Include="PCDRegistration.idl" />

@@ -10,6 +10,7 @@
 #include "Eigen/Eigenvalues"
 
 #include "log.h"
+#include "CustomRANSAC.h"
 
 constexpr size_t HIST_SAMPLES = 2000;
 constexpr size_t HIST_BINS = 32;
@@ -336,6 +337,53 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		}
 
 		LogToFile(L"End RANSAC");
+		return com_array<float>(std::move_iterator(fitness.begin()), std::move_iterator(fitness.end()));
+	}
+
+
+	com_array<float> PCDRegistration::LocalRANSAC(array_view<double> transform, double correspondenceEdgeLenght, array_view<UINT32> execTimes, int roomIndex)
+	{
+		std::vector<float> fitness(m_CandidatePcdList.size(), 0.0f);
+		memset(execTimes.data(), 0, m_CandidatePcdList.size() * m_NumDownsamples - 1 * sizeof(UINT32));
+		
+		// Execute RANSAC for selected candidate poincloud
+		std::chrono::high_resolution_clock::time_point start, end;
+		start = std::chrono::high_resolution_clock::now();
+
+		// To compute the distace checker we need a distance threshold. We can use the average of the estimated spacing from both pcds.
+		// threshold = ((spacing1 + spacing2) * 0.5) * k
+		// k is a constant between 1.0 and 2.0. To improve performance a bit, we can multiply the 0.5 with k. Now its value goes from 0.5 to 1.0
+		double distanceThreshold = (m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].estimatedSpacing + m_TargetPCD[m_NumDownsamples - 1].estimatedSpacing) * 0.75;
+		open3d::pipelines::registration::CorrespondenceCheckerBasedOnEdgeLength edgeCheck = open3d::pipelines::registration::CorrespondenceCheckerBasedOnEdgeLength(correspondenceEdgeLenght);
+		open3d::pipelines::registration::CorrespondenceCheckerBasedOnDistance distanceCheck = open3d::pipelines::registration::CorrespondenceCheckerBasedOnDistance(distanceThreshold);
+
+		open3d::pipelines::registration::RANSACConvergenceCriteria convergenceCriteria = open3d::pipelines::registration::RANSACConvergenceCriteria();
+
+		std::vector<std::reference_wrapper<const open3d::pipelines::registration::CorrespondenceChecker>> checkers = { distanceCheck, edgeCheck };
+		/*
+		open3d::pipelines::registration::RegistrationResult res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatching(
+			m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].pcd, m_TargetPCD[m_NumDownsamples - 1].pcd,
+			*m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].fpfh, *m_TargetPCD[m_NumDownsamples - 1].fpfh, true, distanceThreshold,
+			open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
+			checkers,
+			convergenceCriteria);
+		*/
+		open3d::pipelines::registration::RegistrationResult res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatchingYLock(
+			m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].pcd, m_TargetPCD[m_NumDownsamples - 1].pcd,
+			*m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].fpfh, *m_TargetPCD[m_NumDownsamples - 1].fpfh, true, distanceThreshold,
+			open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
+			checkers,
+			convergenceCriteria);
+
+		// Store fitness result
+		fitness[roomIndex] = res.fitness_ / res.inlier_rmse_;
+
+		// Store resulting transform
+		memcpy(&(transform.front()) + 16 * roomIndex, &(res.transformation_), 16 * sizeof(double));
+
+		end = std::chrono::high_resolution_clock::now();
+		execTimes[roomIndex + (size_t)(m_NumDownsamples - 1) * m_CandidatePcdList.size()] = (UINT32)std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
 		return com_array<float>(std::move_iterator(fitness.begin()), std::move_iterator(fitness.end()));
 	}
 
