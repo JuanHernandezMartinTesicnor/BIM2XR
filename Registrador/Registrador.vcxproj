@@ -145,6 +145,7 @@
     <ClCompile Include="src\CustomRANSAC.cpp" />
     <ClCompile Include="src\Registration.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\RegistrationWrapper.cpp" />
     <ClCompile Include="src\util.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -154,6 +155,7 @@
     <ClInclude Include="src\custom-umeyama.h" />
     <ClInclude Include="src\CustomRANSAC.h" />
     <ClInclude Include="src\Registration.h" />
+    <ClInclude Include="src\RegistrationWrapper.h" />
     <ClInclude Include="src\util.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
