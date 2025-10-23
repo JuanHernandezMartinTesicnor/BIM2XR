@@ -4,7 +4,7 @@ REM Archivo: procesar_glb.bat
 REM === RUTAS FIJAS === CAMBIAR PROYECTNAME
 set "GLB_FOLDER=GLBFiles"
 set "FBX_FOLDER=FBXFiles"
-set "EXE_PATH=..\..\Servidor\ServidorPCJose\bin\Release\ServidorPCJose.exe"
+set "EXE_PATH=..\..\Servidor\bin\Release\net8.0\Servidor.exe"
 set "REGISTRY_POINTS_PATH=RegistryPoints"
 set "ROOM_POINTS_PATH=RoomsData"
 set "QR_PATH=QRData"
