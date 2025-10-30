@@ -353,9 +353,14 @@ public class RegistrationManager
 
         // Execute ICP to improve registration result
         _ICPExecTime = new UInt32[1];
+        UInt32 execTime = 0;
 
 #if ENABLE_WINMD_SUPPORT
-        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 1.2 * (double)_regularGridSize, 200, _ICPExecTime);
+        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 2.0 * (double)_regularGridSize, 100, _ICPExecTime);
+        transformICP.CopyTo(initICP, 0);
+        execTime += _ICPExecTime[0];
+        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 1.2 * (double)_regularGridSize, 100, _ICPExecTime);
+        _ICPExecTime[0] += execTime;
 #endif
     }
 
