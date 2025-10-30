@@ -114,7 +114,7 @@ public class DataReceiver : MonoBehaviour
     private IPEndPoint endPoint;
     private string serverIP;
     public PointCloud pointCloud;
-    //public RegAlgorithmStateManager regAlgorithmStateManager;
+    public RegAlgorithmStateManager regAlgorithmStateManager;
 
     public PhaseMaterials phaseMaterials;
     public List<GameObject> models = new List<GameObject>();
@@ -131,7 +131,7 @@ public class DataReceiver : MonoBehaviour
     public void Start()
     {
         currentRoom = -1;
-        //regAlgorithmStateManager.InitStateManager();
+        regAlgorithmStateManager.InitStateManager();
         StartListening();
     }
 
@@ -221,7 +221,7 @@ public class DataReceiver : MonoBehaviour
 
         pointDataReceiver.serverIP = serverIP;
         pointDataReceiver.serverPort = serverPort;
-        //pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
+        pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
         pointDataReceiver.pointCloud = pointCloud;
 
         qrDataReceiver.serverIP = serverIP;

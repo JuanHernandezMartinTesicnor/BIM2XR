@@ -91,7 +91,7 @@ public class GLBModelReceiver
         }
         catch (System.Exception ex)
         {
-            UnityEngine.Debug.LogError($"Error al recibir el archivo GLB para {phaseName}: {ex.Message}");
+            //UnityEngine.Debug.LogError($"Error al recibir el archivo GLB para {phaseName}: {ex.Message}");
         }
         finally
         {
