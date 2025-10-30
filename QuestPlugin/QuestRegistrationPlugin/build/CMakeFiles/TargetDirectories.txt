@@ -1,0 +1,3 @@
+C:/Users/jhmartin/Desktop/misCosas/BIM2XR/QuestPlugin/QuestRegistrationPlugin/build/CMakeFiles/QuestRegistrationPlugin.dir
+C:/Users/jhmartin/Desktop/misCosas/BIM2XR/QuestPlugin/QuestRegistrationPlugin/build/CMakeFiles/edit_cache.dir
+C:/Users/jhmartin/Desktop/misCosas/BIM2XR/QuestPlugin/QuestRegistrationPlugin/build/CMakeFiles/rebuild_cache.dir
