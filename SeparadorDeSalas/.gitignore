@@ -1,5 +1,24 @@
-# Created by https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode
-# Edit at https://www.toptal.com/developers/gitignore?templates=visualstudio,visualstudiocode
+# Created by https://www.toptal.com/developers/gitignore/api/visualstudio,cmake,visualstudiocode
+# Edit at https://www.toptal.com/developers/gitignore?templates=visualstudio,cmake,visualstudiocode
+
+### CMake ###
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles
+CMakeScripts
+Testing
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+
+### CMake Patch ###
+CMakeUserPresets.json
+
+# External projects
+*-prefix/
 
 ### VisualStudioCode ###
 .vscode/*
@@ -415,7 +434,7 @@ FodyWeavers.xsd
 ### VisualStudio Patch ###
 # Additional files built by Visual Studio
 
-# End of https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode
+# End of https://www.toptal.com/developers/gitignore/api/visualstudio,cmake,visualstudiocode
 
 ### Ignore Dependencies Files ###
 dependencies/*/
