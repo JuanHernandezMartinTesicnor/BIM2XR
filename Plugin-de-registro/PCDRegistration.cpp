@@ -12,10 +12,6 @@
 #include "log.h"
 #include "CustomRANSAC.h"
 
-constexpr size_t HIST_SAMPLES = 2000;
-constexpr size_t HIST_BINS = 32;
-constexpr float HIST_MAX_DIST = 50.0f;
-
 namespace winrt::BIM2XRUnityPlugin::implementation
 {
 	void PCDRegistration::SetBaseSize(double sampleSize)
@@ -81,9 +77,6 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		// Compute FPFH
 		ComputeFPFH(m_TargetPCD[m_NumDownsamples]);
 
-		// Compute structural descriptors
-		ComputeDescriptor(m_TargetPCD[m_NumDownsamples], HIST_SAMPLES, HIST_BINS);
-
 		// Extract edges from target 
 		//ExtractEdges(m_TargetPCD[m_NumDownsamples]);
 
@@ -148,10 +141,6 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		// Compute FPFH
 		LogToFile(L"\tCompute FPFH.");
 		ComputeFPFH(m_CandidatePcdList.back()[m_NumDownsamples]);
-
-		// Compute structural descriptors
-		LogToFile(L"\tCompute structural descriptors.");
-		ComputeDescriptor(m_CandidatePcdList.back()[m_NumDownsamples], HIST_SAMPLES, HIST_BINS);
 
 		// Extract edges
 		//LogToFile(L"\tExtract edges.");
@@ -223,18 +212,6 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		const size_t maxSize = targetSize * 1.5f;
 
 		std::vector<size_t> candidateIndices = std::vector<size_t>();
-		//std::vector<size_t> candidateIndices = std::vector<size_t>(m_CandidatePcdList.size());
-		//std::iota(candidateIndices.begin(), candidateIndices.end(), 0);
-		/*
-		float minScore = 0.0f;
-		for (int i = 0; i < m_CandidatePcdList.size(); i++)
-		{
-			fitness[i] = CompareDescriptors(m_TargetPCD[m_NumDownsamples], m_CandidatePcdList[i][m_NumDownsamples]);
-
-			if (fitness[i] >= minScore) candidateIndices.push_back(static_cast<size_t>(i));
-		}
-		*/
-		LogToFile(L"\tCompare Descriptors Done");
 
 		for (int i = 0; i < m_CandidatePcdList.size(); i++)
 		{
@@ -312,9 +289,6 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 					fitness[candidateIndex] = 0.0f;
 				else
 					fitness[candidateIndex] = static_cast<float>(evalRes.fitness_ / (evalRes.inlier_rmse_ + distance));
-
-				// Invert back the registration result
-				//Eigen::Matrix4d_u trans = res.transformation_.inverse();
 				
 				// Store resulting transform
 				memcpy(&(transform.front()) + 16 * candidateIndex, &(res.transformation_), 16 * sizeof(double));
@@ -331,59 +305,12 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 			LogToFile(L"Sort results");
 
 			// Try again on the best half
-			size_t bestHalf = candidateIndices.size() >> 1;
+			size_t bestHalf = candidateIndices.size() >> 2;
 			candidateIndices.resize(bestHalf > 0 ? bestHalf : 1);
 			LogToFile(L"Resize candidates");
 		}
 
 		LogToFile(L"End RANSAC");
-		return com_array<float>(std::move_iterator(fitness.begin()), std::move_iterator(fitness.end()));
-	}
-
-
-	com_array<float> PCDRegistration::LocalRANSAC(array_view<double> transform, double correspondenceEdgeLenght, array_view<UINT32> execTimes, int roomIndex)
-	{
-		std::vector<float> fitness(m_CandidatePcdList.size(), 0.0f);
-		memset(execTimes.data(), 0, m_CandidatePcdList.size() * m_NumDownsamples - 1 * sizeof(UINT32));
-		
-		// Execute RANSAC for selected candidate poincloud
-		std::chrono::high_resolution_clock::time_point start, end;
-		start = std::chrono::high_resolution_clock::now();
-
-		// To compute the distace checker we need a distance threshold. We can use the average of the estimated spacing from both pcds.
-		// threshold = ((spacing1 + spacing2) * 0.5) * k
-		// k is a constant between 1.0 and 2.0. To improve performance a bit, we can multiply the 0.5 with k. Now its value goes from 0.5 to 1.0
-		double distanceThreshold = (m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].estimatedSpacing + m_TargetPCD[m_NumDownsamples - 1].estimatedSpacing) * 0.75;
-		open3d::pipelines::registration::CorrespondenceCheckerBasedOnEdgeLength edgeCheck = open3d::pipelines::registration::CorrespondenceCheckerBasedOnEdgeLength(correspondenceEdgeLenght);
-		open3d::pipelines::registration::CorrespondenceCheckerBasedOnDistance distanceCheck = open3d::pipelines::registration::CorrespondenceCheckerBasedOnDistance(distanceThreshold);
-
-		open3d::pipelines::registration::RANSACConvergenceCriteria convergenceCriteria = open3d::pipelines::registration::RANSACConvergenceCriteria();
-
-		std::vector<std::reference_wrapper<const open3d::pipelines::registration::CorrespondenceChecker>> checkers = { distanceCheck, edgeCheck };
-		/*
-		open3d::pipelines::registration::RegistrationResult res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatching(
-			m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].pcd, m_TargetPCD[m_NumDownsamples - 1].pcd,
-			*m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].fpfh, *m_TargetPCD[m_NumDownsamples - 1].fpfh, true, distanceThreshold,
-			open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
-			checkers,
-			convergenceCriteria);
-		*/
-		open3d::pipelines::registration::RegistrationResult res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatchingYLock(
-			m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].pcd, m_TargetPCD[m_NumDownsamples - 1].pcd,
-			*m_CandidatePcdList[roomIndex][m_NumDownsamples - 1].fpfh, *m_TargetPCD[m_NumDownsamples - 1].fpfh, true, distanceThreshold,
-			open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
-			checkers,
-			convergenceCriteria);
-
-		// Store fitness result
-		fitness[roomIndex] = res.fitness_ / res.inlier_rmse_;
-
-		// Store resulting transform
-		memcpy(&(transform.front()) + 16 * roomIndex, &(res.transformation_), 16 * sizeof(double));
-
-		end = std::chrono::high_resolution_clock::now();
-		execTimes[roomIndex + (size_t)(m_NumDownsamples - 1) * m_CandidatePcdList.size()] = (UINT32)std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-
 		return com_array<float>(std::move_iterator(fitness.begin()), std::move_iterator(fitness.end()));
 	}
 
@@ -611,9 +538,6 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 			// Only extract edges for the smallest downsample size (more precision)
 			if (i == (m_NumDownsamples - 1))
 				ExtractEdges(pcds[i]);
-
-			// Copy structural descriptor from the original point cloud
-			pcds[i].desc = pcds[m_NumDownsamples].desc;
 		}
 	}
 
@@ -644,108 +568,5 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		double radiusFeature = pcd.estimatedSpacing * 5.0;
 		pcd.fpfh = open3d::pipelines::registration::ComputeFPFHFeature(pcd.pcd,
 			open3d::geometry::KDTreeSearchParamHybrid(radiusFeature, 100));
-	}
-
-	/**
-	  *   \brief Compute structural descriptor of a point cloud.
-	  *
-	  *   \param PCD& pcd: Point cloud reference.
-	  *   \param size_t numSamples: Number of samples to use for inner distances histogram
-	  *   \param size_t histBins: Number if bins in inner distances histogram
-	  *
-	  **/
-	void PCDRegistration::ComputeDescriptor(PCD& pcd, size_t numSamples, size_t histBins)
-	{
-		// -- PCA-aligned Bounding Box --
-		// Store cloud in a (N x 3) matrix
-		Eigen::MatrixXd points(pcd.pcd.points_.size(), 3);
-#pragma omp parallel for
-		for (int i = 0; i < (int)pcd.pcd.points_.size(); i++)
-		{
-			points.row(i) = pcd.pcd.points_[i];
-		}
-
-		// Compute the mean point of the cloud
-		Eigen::Vector3d meanPoint = points.colwise().mean();
-
-		// Center the cloud matrix on the mean point
-		points.rowwise() -= meanPoint.transpose();
-
-		// Compute the covariance matrix of the cloud in the 3 dimensions (x, y, z)
-		// The result is a (3 x 3) matrix
-		Eigen::Matrix3d covariance = (points.transpose() * points) / points.rows();
-
-		// Decompose the covariance matrix into Eigenvectors (axis of the cloud)
-		// Solve the equation: cov * p = a * p
-		// p    : Eigenvectors
-		// a    : Eigenvalues
-		Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> solver(covariance);
-		Eigen::Matrix3d eigenVectors = solver.eigenvectors();
-
-		// Transform points to the computed space
-		Eigen::MatrixXd transPoints = points * eigenVectors;
-
-		// Compute cloud aspect ratio and store it in structural descriptor
-		Eigen::Vector3d minP = transPoints.colwise().minCoeff();
-		Eigen::Vector3d maxP = transPoints.colwise().maxCoeff();
-		Eigen::Vector3d extent = maxP - minP;
-		pcd.desc.aspectRatio = extent / extent.maxCoeff();
-
-
-		// -- Inner Distance Histogram --
-		// Uniform distribution to select random points in cloud
-		std::mt19937 rng(42);
-		std::uniform_int_distribution<size_t> dist(0, pcd.pcd.points_.size() - 1);
-		// Distance vector between random points pairs
-		std::vector<float> distances;
-		distances.reserve(numSamples);
-
-		// Compute the distance between numSamples random pairs
-		for (size_t i = 0; i < numSamples; ++i) {
-			size_t i1 = dist(rng);
-			size_t i2 = dist(rng);
-			if (i1 == i2) continue;
-			float d = static_cast<float>((pcd.pcd.points_[i1] - pcd.pcd.points_[i2]).norm());
-			distances.push_back(d);
-		}
-
-		// Compute bin width
-		float binWidth = HIST_MAX_DIST / histBins;
-		pcd.desc.distanceHistogram.resize(histBins, 0.0f);
-
-#pragma omp parallel for schedule(static)
-		for (int i = 0; i < distances.size(); i++)
-		{
-			size_t bin = std::min(static_cast<size_t>(distances[i] / binWidth), histBins - 1);
-			pcd.desc.distanceHistogram[bin] += 1.0f;
-		}
-
-		// Normalize histogram
-		for (float& v : pcd.desc.distanceHistogram)
-			v /= static_cast<float>(distances.size());
-	}
-
-	/**
-	  *   \brief Compare two structural descriptors from tow point clouds
-	  *
-	  *   \param PCD& pcd1: Point cloud reference.
-	  *   \param PCD& pcd2: Point cloud reference.
-	  *
-	  *   \return The diference between both descriptors in range [0, 1]
-	  *
-	  **/
-	float PCDRegistration::CompareDescriptors(PCD& pcd1, PCD& pcd2)
-	{
-		StructuralDescriptor& A = pcd1.desc;
-		StructuralDescriptor& B = pcd2.desc;
-
-		float aspectDiff = (A.aspectRatio - B.aspectRatio).cwiseAbs().maxCoeff();
-		float histDiff = 0.0f;
-
-		// Both histograms must have the same number of bins
-		for (size_t i = 0; i < A.distanceHistogram.size(); ++i)
-			histDiff += std::abs(A.distanceHistogram[i] - B.distanceHistogram[i]);
-
-		return 1.0f - ((aspectDiff + histDiff) * 0.3333333f);    // Normalize result [0.0f, 1.0f]
 	}
 }

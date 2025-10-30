@@ -13,7 +13,6 @@ using BIM2XRUnityPlugin;
 
 public class RegistrationManager
 {
-    public bool isLocalRegistration = false;
     public int roomSelected = -1;
     // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
     private float _regularGridSize = 0.075f;
@@ -23,7 +22,7 @@ public class RegistrationManager
     private Matrix4x4 _transformMatrix;
     private HashSet<UInt64> _regularGrid;
     private int _candidateCount = 0;
-    private double[] _downsamplingSizes = { 0.4, 0.15 };
+    private double[] _downsamplingSizes = { 0.3, 0.15 };
     private UInt32[] _RANSACExecTimes;
     private UInt32[] _ICPExecTime;
     private UInt32 _RegistrationTime = 0;
@@ -323,14 +322,7 @@ public class RegistrationManager
         _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
 
 #if ENABLE_WINMD_SUPPORT
-        if(isLocalRegistration)
-        {
-            _fitnessRes = pcdRegistration.LocalRANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes, roomSelected);
-        }
-        else
-        {
-            _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
-        }
+        _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
         
 #else
         return Matrix4x4.identity;
