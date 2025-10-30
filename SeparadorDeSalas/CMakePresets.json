@@ -1,0 +1,28 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 20 },
+  "configurePresets": [
+    {
+      "name": "linux-release-ninja",
+      "generator": "Ninja",
+      "binaryDir": "build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/third_party/install"
+      }
+    },
+    {
+      "name": "linux-release-make",
+      "generator": "Unix Makefiles",
+      "binaryDir": "build/release-make",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/third_party/install"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "build-release-ninja", "configurePreset": "linux-release-ninja" },
+    { "name": "build-release-make",  "configurePreset": "linux-release-make"  }
+  ]
+}
