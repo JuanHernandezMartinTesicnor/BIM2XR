@@ -9,6 +9,7 @@ public class SphereInterator : MonoBehaviour
     public bool isLeftHand = true;
     public InteractionButton interactionButton;
     public float zOffset = 0.1f;
+    public bool isInteractionActive = false;
 
     void Update()
     {
@@ -32,6 +33,10 @@ public class SphereInterator : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
+        if (!isInteractionActive)
+        {
+            return;
+        }
         if (other.gameObject == interactionButton.dataReceiver.gameObject)
         {
             return;
