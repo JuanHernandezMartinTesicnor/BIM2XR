@@ -15,29 +15,33 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # === Dependencias ===
 set(THIRD_PARTY_DIR "${CMAKE_SOURCE_DIR}/third_party")
 
-# Eigen (solo headers)
+# Eigen y Tomas Akenine-Möller (solo headers)
 include_directories(${THIRD_PARTY_DIR}/eigen)
-
-# Tomas Akenine-Möller (solo headers)
 include_directories(${THIRD_PARTY_DIR}/tomasakeninemoeller)
 
-# Open3D reducido (como código dentro del proyecto)
+# Open3D reducido (tiene su propio CMakeLists)
 add_subdirectory(${THIRD_PARTY_DIR}/open3d_reduced)
 
 # QHull
-add_subdirectory(${THIRD_PARTY_DIR}/build/qhull)
+# QHull: usar la librería precompilada
+set(QHULL_LIB "${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullstatic_r.a")
+add_library(qhull STATIC IMPORTED)
+set_target_properties(qhull PROPERTIES IMPORTED_LOCATION ${QHULL_LIB})
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src")
 include_directories(${THIRD_PARTY_DIR}/qhull/src/libqhull_r)
 
 # RPLY
-add_subdirectory(${THIRD_PARTY_DIR}/build/rply)
-include_directories(${THIRD_PARTY_DIR}/rply-vs/include)
+if(EXISTS "${THIRD_PARTY_DIR}/rply-vs/build/CMakeLists.txt")
+    add_subdirectory(${THIRD_PARTY_DIR}/rply-vs/build)
+    include_directories(${THIRD_PARTY_DIR}/rply-vs/include)
+endif()
 
 # === Código del plugin ===
-file(GLOB SRC_FILES src/*.cpp src/*.h)
+file(GLOB SRC_FILES *.cpp *.h)
 
 add_library(${PROJECT_NAME} STATIC ${SRC_FILES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE src)
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries(${PROJECT_NAME}
     PRIVATE

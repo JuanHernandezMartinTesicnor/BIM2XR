@@ -3,67 +3,77 @@ setlocal enabledelayedexpansion
 
 REM ===============================
 REM Configuración general
-set "THIRD_PARTY_DIR=%~dp0"
-set "BUILD_DIR=%THIRD_PARTY_DIR%build"
-set "EIGEN_VER=3.4.0"
+set "ROOT_DIR=%~dp0"
+set "DEPS_DIR=%ROOT_DIR%"
 set "QHULL_VER=v8.1-alpha1"
+set "EIGEN_VER=3.4.0"
 
 set "QHULL_URL=https://github.com/qhull/qhull/archive/refs/tags/%QHULL_VER%.zip"
 set "RPLY_URL=https://github.com/RaanGi/rply-vs/archive/refs/heads/main.zip"
 set "EIGEN_URL=https://gitlab.com/libeigen/eigen/-/archive/%EIGEN_VER%/eigen-%EIGEN_VER%.zip"
 
-echo === Creando estructura de carpetas ===
-if not exist "%BUILD_DIR%" mkdir "%BUILD_DIR%"
-cd /d "%THIRD_PARTY_DIR%"
+REM ===============================
+echo === Creando estructura de carpetas...
+if not exist "%DEPS_DIR%\build" mkdir "%DEPS_DIR%\build"
+
+cd /d "%DEPS_DIR%"
 
 REM ===============================
-REM Descargar y extraer dependencias
-
+REM Descargar QHull
 echo === Descargando QHull...
 powershell -Command "Invoke-WebRequest '%QHULL_URL%' -OutFile qhull.zip"
 powershell -Command "tar -xf qhull.zip"
 for /d %%i in (qhull-*) do (
-    echo Moviendo %%i a qhull...
-    if exist qhull rmdir /s /q qhull
-    move "%%i" "qhull"
+    if not exist "%DEPS_DIR%\qhull" move "%%i" "%DEPS_DIR%\qhull"
 )
 del qhull.zip
 
+REM ===============================
+REM Descargar rply
 echo === Descargando rply...
 powershell -Command "Invoke-WebRequest '%RPLY_URL%' -OutFile rply.zip"
 powershell -Command "tar -xf rply.zip"
 for /d %%i in (rply-vs-*) do (
-    echo Moviendo %%i a rply-vs...
-    if exist rply-vs rmdir /s /q rply-vs
-    move "%%i" "rply-vs"
+    if not exist "%DEPS_DIR%\rply-vs" move "%%i" "%DEPS_DIR%\rply-vs"
 )
 del rply.zip
 
+REM ===============================
+REM Descargar Eigen
 echo === Descargando Eigen...
 powershell -Command "Invoke-WebRequest '%EIGEN_URL%' -OutFile eigen.zip"
 powershell -Command "tar -xf eigen.zip"
 for /d %%i in (eigen-*) do (
-    echo Moviendo %%i a eigen...
-    if exist eigen rmdir /s /q eigen
-    move "%%i" "eigen"
+    if not exist "%DEPS_DIR%\eigen" move "%%i" "%DEPS_DIR%\eigen"
 )
 del eigen.zip
 
 REM ===============================
-REM Compilar QHull y rply con CMake + Ninja
+REM Compilar QHull
+echo === Compilando QHull para Android (%ANDROID_ABI%)...
+if not exist "%DEPS_DIR%\qhull\build" mkdir "%DEPS_DIR%\qhull\build"
 
-echo === Compilando QHull...
-cmake -S "%THIRD_PARTY_DIR%/qhull" -B "%BUILD_DIR%/qhull" -G "Ninja" -DCMAKE_BUILD_TYPE=Release
-cmake --build "%BUILD_DIR%/qhull" --parallel
+cmake -S "%DEPS_DIR%\qhull" -B "%DEPS_DIR%\qhull\build" -G "Ninja" ^
+  -DCMAKE_TOOLCHAIN_FILE="%ANDROID_NDK%\build\cmake\android.toolchain.cmake" ^
+  -DANDROID_TOOLCHAIN=clang ^
+  -DANDROID_ABI=arm64-v8a ^
+  -DANDROID_PLATFORM=android-30 ^
+  -DCMAKE_BUILD_TYPE=Release ^
+  -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY ^
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-echo === Compilando rply...
-cmake -S "%THIRD_PARTY_DIR%/rply-vs" -B "%BUILD_DIR%/rply" -G "Ninja" -DCMAKE_BUILD_TYPE=Release
-cmake --build "%BUILD_DIR%/rply" --parallel
+cmake --build "%DEPS_DIR%\qhull\build" --parallel
+
+REM ===============================
+REM Compilar rply (si tiene CMakeLists)
+if exist "%DEPS_DIR%\rply-vs\CMakeLists.txt" (
+    echo === Compilando rply...
+    if not exist "%DEPS_DIR%\rply-vs\build" mkdir "%DEPS_DIR%\rply-vs\build"
+    cmake -S "%DEPS_DIR%\rply-vs" -B "%DEPS_DIR%\rply-vs\build" -G "Ninja" -DCMAKE_BUILD_TYPE=Release
+    cmake --build "%DEPS_DIR%\rply-vs\build" --parallel
+) else (
+    echo [AVISO] rply-vs no tiene CMakeLists.txt, debes compilarlo manualmente o incluirlo como headers.
+)
 
 echo === Dependencias construidas con éxito ===
-echo.
-echo Eigen: %THIRD_PARTY_DIR%eigen
-echo QHull: %BUILD_DIR%\qhull
-echo rply : %BUILD_DIR%\rply
-echo.
 pause
