@@ -1,13 +1,23 @@
-# === Dependencias externas ===
+# === Dependencias externas: Ignorar la carpeta completa ===
+# Al ignorar third_party/, nada dentro de ella se rastrea por defecto.
 third_party/
 
-# Mantener scripts y código fuente propio
+# === Excepciones: Mantener scripts y código fuente propio dentro de third_party ===
+
+# Debemos re-incluir el directorio principal para permitir excepciones anidadas
+!third_party/
+
+# Re-incluir carpetas de código fuente que SÍ deben estar en el repositorio
 !third_party/build_deps.bat
 !third_party/open3d_reduced/
-!third_party/open3d_reduced/CMakeLists.txt
 !third_party/tomasakeninemoeller/
 
-# Ignorar contenido generado dentro de open3d_reduced
+# Re-incluir archivos específicos que necesitamos rastrear dentro de esas carpetas
+!third_party/open3d_reduced/CMakeLists.txt
+
+# === Ignorar contenido generado dentro de las carpetas re-incluidas ===
+# Estas reglas de ignorado se aplican DENTRO de las carpetas que hemos re-incluido arriba.
+
 third_party/open3d_reduced/build/
 third_party/open3d_reduced/CMakeFiles/
 third_party/open3d_reduced/*.a
@@ -18,7 +28,10 @@ third_party/open3d_reduced/*.exe
 third_party/open3d_reduced/*.ninja
 third_party/open3d_reduced/.ninja*
 
-# Ignorar dependencias descargadas y compiladas
+# === Ignorar dependencias descargadas que NO deben estar en el repo ===
+# Estas reglas NO son necesarias si la carpeta principal third_party/ ya está ignorada,
+# pero las dejo por si ajustas la regla principal en el futuro.
+# Puedes borrar las siguientes lineas si usas la regla 'third_party/' al principio.
 third_party/eigen/
 third_party/qhull/
 third_party/rply-vs/
