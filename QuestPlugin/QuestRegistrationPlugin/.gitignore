@@ -1,0 +1,61 @@
+# === Dependencias externas ===
+third_party/
+
+# Mantener scripts y código fuente propio
+!third_party/build_deps.bat
+!third_party/CMakeLists.txt
+!third_party/open3d_reduced/
+!third_party/tomasakeninemoeller/
+
+# Ignorar contenido generado dentro de open3d_reduced
+third_party/open3d_reduced/build/
+third_party/open3d_reduced/CMakeFiles/
+third_party/open3d_reduced/*.a
+third_party/open3d_reduced/*.lib
+third_party/open3d_reduced/*.so
+third_party/open3d_reduced/*.dll
+third_party/open3d_reduced/*.exe
+third_party/open3d_reduced/*.ninja
+third_party/open3d_reduced/.ninja*
+
+# Ignorar dependencias descargadas y compiladas
+third_party/eigen/
+third_party/qhull/
+third_party/rply-vs/
+third_party/build/
+
+# === Archivos de build generales ===
+build/
+build_android/
+CMakeFiles/
+CMakeCache.txt
+*.cmake
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.apk
+*.ninja
+.ninja_deps
+.ninja_log
+
+# === Archivos temporales / IDE ===
+.vs/
+.idea/
+*.sln
+*.user
+*.vcxproj*
+*.obj
+*.log
+*.pdb
+*.ipch
+*.tlog
+*.db
+
+# === Otros ===
+*.tmp
+*.bak
+*.old
+.DS_Store
+Thumbs.db
