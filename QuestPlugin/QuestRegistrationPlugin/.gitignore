@@ -3,8 +3,8 @@ third_party/
 
 # Mantener scripts y código fuente propio
 !third_party/build_deps.bat
-!third_party/CMakeLists.txt
 !third_party/open3d_reduced/
+!third_party/open3d_reduced/CMakeLists.txt
 !third_party/tomasakeninemoeller/
 
 # Ignorar contenido generado dentro de open3d_reduced
