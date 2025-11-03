@@ -11,8 +11,8 @@
 #include <Eigen/Geometry>
 #include <vector>
 
-#include "open3d/geometry/Geometry.h"
-#include "open3d/utility/Eigen.h"
+#include "geometry/Geometry.h"
+#include "utility/Eigen.h"
 
 namespace open3d {
 namespace geometry {

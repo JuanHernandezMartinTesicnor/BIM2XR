@@ -5,18 +5,18 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
 #include <Eigen/Eigenvalues>
 #include <queue>
 #include <tuple>
 
-#include "open3d/geometry/KDTreeFlann.h"
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/geometry/TetraMesh.h"
-#include "open3d/utility/Eigen.h"
-#include "open3d/utility/Logging.h"
-#include "open3d/utility/Parallel.h"
+#include "geometry/KDTreeFlann.h"
+#include "geometry/PointCloud.h"
+#include "geometry/TetraMesh.h"
+#include "utility/Eigen.h"
+#include "utility/Logging.h"
+#include "utility/Parallel.h"
 
 // Log for BIM2XR
 #include "log.h"

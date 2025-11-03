@@ -5,16 +5,16 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/pipelines/registration/Feature.h"
+#include "pipelines/registration/Feature.h"
 
 #include <Eigen/Dense>
 
-#include "open3d/geometry/KDTreeFlann.h"
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/utility/Logging.h"
-#include "open3d/utility/Parallel.h"
+#include "geometry/KDTreeFlann.h"
+#include "geometry/PointCloud.h"
+#include "utility/Logging.h"
+#include "utility/Parallel.h"
 
 // BIM2XR plugin log
 #include "log.h"

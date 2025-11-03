@@ -5,23 +5,23 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/geometry/PointCloud.h"
+#include "geometry/PointCloud.h"
 
 #include <Eigen/Dense>
 #include <algorithm>
 #include <numeric>
 
-#include "open3d/geometry/BoundingVolume.h"
-#include "open3d/geometry/KDTreeFlann.h"
-#include "open3d/geometry/Qhull.h"
-#include "open3d/geometry/TriangleMesh.h"
-#include "open3d/utility/Eigen.h"
-#include "open3d/utility/Logging.h"
-#include "open3d/utility/Parallel.h"
-#include "open3d/utility/ProgressBar.h"
-#include "open3d/utility/Random.h"
+#include "geometry/BoundingVolume.h"
+#include "geometry/KDTreeFlann.h"
+#include "geometry/Qhull.h"
+#include "geometry/TriangleMesh.h"
+#include "utility/Eigen.h"
+#include "utility/Logging.h"
+#include "utility/Parallel.h"
+#include "utility/ProgressBar.h"
+#include "utility/Random.h"
 
 namespace open3d {
 namespace geometry {

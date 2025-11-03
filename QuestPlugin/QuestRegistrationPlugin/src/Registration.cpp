@@ -1,8 +1,8 @@
 #include "Registration.h"
 
-#include "open3d/geometry/KDTreeFlann.h"
-#include "open3d/pipelines/registration/CorrespondenceChecker.h"
-#include "open3d/pipelines/registration/Registration.h"
+#include "geometry/KDTreeFlann.h"
+#include "pipelines/registration/CorrespondenceChecker.h"
+#include "pipelines/registration/Registration.h"
 #include "Eigen/Eigenvalues"
 #include "util.h"
 #include "CustomRANSAC.h"
@@ -106,7 +106,7 @@ std::vector<RegistrationResult> Registration::RANSAC(std::vector<Eigen::Matrix4d
 			double distanceThreshold = std::max(m_candidates[candidate_index][grid_index].voxel_size, m_target[grid_index].voxel_size) * 1.5;
 			open3d::pipelines::registration::CorrespondenceCheckerBasedOnEdgeLength edgeCheck(edge_threshold);
 			open3d::pipelines::registration::CorrespondenceCheckerBasedOnDistance distanceCheck(distanceThreshold);
-			open3d::pipelines::registration::CorrespondenceCheckerBasedOnNormal normalCheck(0.5236);  // ~30º
+			open3d::pipelines::registration::CorrespondenceCheckerBasedOnNormal normalCheck(0.5236);  // ~30ï¿½
 
 			open3d::pipelines::registration::RANSACConvergenceCriteria convergenceCriteria = open3d::pipelines::registration::RANSACConvergenceCriteria();
 			convergenceCriteria.max_iteration_ = max_iter[grid_index];

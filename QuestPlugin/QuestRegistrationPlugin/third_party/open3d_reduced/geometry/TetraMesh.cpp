@@ -5,19 +5,19 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/geometry/TetraMesh.h"
+#include "geometry/TetraMesh.h"
 
 #include <Eigen/Dense>
 #include <array>
 #include <numeric>
 #include <tuple>
 
-#include "open3d/geometry/BoundingVolume.h"
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/geometry/TriangleMesh.h"
-#include "open3d/utility/Logging.h"
+#include "geometry/BoundingVolume.h"
+#include "geometry/PointCloud.h"
+#include "geometry/TriangleMesh.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 namespace geometry {

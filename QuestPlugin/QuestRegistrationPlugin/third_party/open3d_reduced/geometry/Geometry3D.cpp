@@ -5,14 +5,14 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/geometry/Geometry3D.h"
+#include "geometry/Geometry3D.h"
 
 #include <Eigen/Dense>
 #include <numeric>
 
-#include "open3d/utility/Logging.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 namespace geometry {

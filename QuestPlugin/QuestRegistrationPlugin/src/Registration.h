@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Eigen/core"
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/pipelines/registration/Feature.h"
+#include "geometry/PointCloud.h"
+#include "pipelines/registration/Feature.h"
 
 struct RegistrationResult
 {

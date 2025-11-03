@@ -11,8 +11,8 @@
 #include <memory>
 #include <vector>
 
-#include "open3d/geometry/Geometry2D.h"
-#include "open3d/utility/Logging.h"
+#include "geometry/Geometry2D.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 

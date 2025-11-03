@@ -10,7 +10,7 @@
 #include <functional>
 #include <string>
 
-#include "open3d/utility/ProgressBar.h"
+#include "utility/ProgressBar.h"
 
 namespace open3d {
 namespace utility {

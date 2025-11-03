@@ -14,8 +14,8 @@
 #include <unordered_set>
 #include <vector>
 
-#include "open3d/geometry/Geometry3D.h"
-#include "open3d/utility/Helper.h"
+#include "geometry/Geometry3D.h"
+#include "utility/Helper.h"
 
 namespace open3d {
 namespace geometry {

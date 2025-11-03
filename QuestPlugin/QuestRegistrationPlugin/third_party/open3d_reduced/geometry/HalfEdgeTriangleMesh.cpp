@@ -5,15 +5,15 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/geometry/HalfEdgeTriangleMesh.h"
+#include "geometry/HalfEdgeTriangleMesh.h"
 
 #include <numeric>
 
-#include "open3d/geometry/TriangleMesh.h"
-#include "open3d/utility/Helper.h"
-#include "open3d/utility/Logging.h"
+#include "geometry/TriangleMesh.h"
+#include "utility/Helper.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 namespace geometry {

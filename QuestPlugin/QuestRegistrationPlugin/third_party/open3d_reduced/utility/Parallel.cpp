@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/utility/Parallel.h"
+#include "utility/Parallel.h"
 
 #ifdef _OPENMP
 #include <omp.h>
@@ -17,7 +17,7 @@
 #include <string>
 
 //#include "open3d/utility/CPUInfo.h"
-#include "open3d/utility/Logging.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 namespace utility {

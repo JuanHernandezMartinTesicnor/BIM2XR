@@ -12,9 +12,9 @@
 #include <tuple>
 #include <vector>
 
-#include "open3d/geometry/Geometry3D.h"
-#include "open3d/geometry/KDTreeSearchParam.h"
-#include "open3d/utility/Optional.h"
+#include "geometry/Geometry3D.h"
+#include "geometry/KDTreeSearchParam.h"
+#include "utility/Optional.h"
 
 namespace open3d {
 

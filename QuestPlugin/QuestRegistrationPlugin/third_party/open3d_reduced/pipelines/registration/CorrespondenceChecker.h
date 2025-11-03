@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-#include "open3d/pipelines/registration/TransformationEstimation.h"
+#include "pipelines/registration/TransformationEstimation.h"
 
 namespace open3d {
 

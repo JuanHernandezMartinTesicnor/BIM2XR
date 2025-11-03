@@ -5,16 +5,16 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/pipelines/registration/Registration.h"
+#include "pipelines/registration/Registration.h"
 
-#include "open3d/geometry/KDTreeFlann.h"
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/pipelines/registration/Feature.h"
-#include "open3d/utility/Logging.h"
-#include "open3d/utility/Parallel.h"
-#include "open3d/utility/Random.h"
+#include "geometry/KDTreeFlann.h"
+#include "geometry/PointCloud.h"
+#include "pipelines/registration/Feature.h"
+#include "utility/Logging.h"
+#include "utility/Parallel.h"
+#include "utility/Random.h"
 
 // BIM2XR pluging log
 #include "log.h"
@@ -72,10 +72,10 @@ static RegistrationResult GetRegistrationResultAndCorrespondences(
         result.fitness_ = (double)corres_number / (double)source.points_.size();
         result.inlier_rmse_ = std::sqrt(error2 / (double)corres_number);
         /*
-        // === FILTRO DE ROTACIÓN EN X Y Z ===
-        // Extraemos la submatriz 3x3 de rotación
+        // === FILTRO DE ROTACIï¿½N EN X Y Z ===
+        // Extraemos la submatriz 3x3 de rotaciï¿½n
         Eigen::Matrix3d R = transformation.block<3, 3>(0, 0);
-        // Obtenemos ángulos de Euler (intrínsecos XYZ), en radianes
+        // Obtenemos ï¿½ngulos de Euler (intrï¿½nsecos XYZ), en radianes
         Eigen::Vector3d euler = R.eulerAngles(0, 1, 2);
         // Convertimos a grados y normalizamos a [-180,180)
         double rotX = euler[0] * 180.0 / M_PI;

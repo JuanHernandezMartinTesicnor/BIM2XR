@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-#include "open3d/pipelines/registration/RobustKernel.h"
+#include "pipelines/registration/RobustKernel.h"
 
 namespace open3d {
 

@@ -15,9 +15,9 @@
 #include <unordered_set>
 #include <vector>
 
-#include "open3d/geometry/Image.h"
-#include "open3d/geometry/MeshBase.h"
-#include "open3d/utility/Helper.h"
+#include "geometry/Image.h"
+#include "geometry/MeshBase.h"
+#include "utility/Helper.h"
 
 namespace open3d {
 namespace geometry {

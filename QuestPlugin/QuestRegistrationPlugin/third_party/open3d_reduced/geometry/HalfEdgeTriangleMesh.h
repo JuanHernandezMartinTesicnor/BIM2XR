@@ -10,8 +10,8 @@
 #include <Eigen/Core>
 #include <unordered_map>
 
-#include "open3d/geometry/Geometry3D.h"
-#include "open3d/geometry/MeshBase.h"
+#include "geometry/Geometry3D.h"
+#include "geometry/MeshBase.h"
 
 namespace open3d {
 namespace geometry {

@@ -5,11 +5,11 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/utility/Random.h"
+#include "utility/Random.h"
 
-#include "open3d/utility/Logging.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 namespace utility {

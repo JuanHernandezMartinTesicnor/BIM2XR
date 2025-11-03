@@ -5,18 +5,18 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/geometry/Qhull.h"
+#include "geometry/Qhull.h"
 
 #include "libqhullcpp/PointCoordinates.h"
 #include "libqhullcpp/Qhull.h"
 #include "libqhullcpp/QhullFacet.h"
 #include "libqhullcpp/QhullFacetList.h"
 #include "libqhullcpp/QhullVertexSet.h"
-#include "open3d/geometry/TetraMesh.h"
-#include "open3d/geometry/TriangleMesh.h"
-#include "open3d/utility/Logging.h"
+#include "geometry/TetraMesh.h"
+#include "geometry/TriangleMesh.h"
+#include "utility/Logging.h"
 
 // BIM2XR plugin log
 #include "log.h"

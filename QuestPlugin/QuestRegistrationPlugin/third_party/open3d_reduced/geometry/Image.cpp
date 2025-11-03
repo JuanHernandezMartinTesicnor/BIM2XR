@@ -5,11 +5,11 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/geometry/Image.h"
+#include "geometry/Image.h"
 
-#include "open3d/utility/Parallel.h"
+#include "utility/Parallel.h"
 
 namespace {
 /// Isotropic 2D kernels are separable:

@@ -11,9 +11,9 @@
 #include <memory>
 #include <vector>
 
-#include "open3d/geometry/Geometry.h"
-#include "open3d/geometry/KDTreeSearchParam.h"
-#include "open3d/pipelines/registration/Feature.h"
+#include "geometry/Geometry.h"
+#include "geometry/KDTreeSearchParam.h"
+#include "pipelines/registration/Feature.h"
 
 /// @cond
 namespace nanoflann {

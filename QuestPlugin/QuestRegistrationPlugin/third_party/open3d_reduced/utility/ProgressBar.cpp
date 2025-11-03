@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/utility/ProgressBar.h"
+#include "utility/ProgressBar.h"
 
 //#include <fmt/printf.h>
 

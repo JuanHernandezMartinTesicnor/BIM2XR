@@ -10,7 +10,7 @@
 #include <mutex>
 #include <random>
 
-#include "open3d/utility/Logging.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 namespace utility {

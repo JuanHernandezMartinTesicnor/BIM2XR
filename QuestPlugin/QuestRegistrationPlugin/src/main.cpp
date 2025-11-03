@@ -6,9 +6,9 @@
 #include <cxxopts.hpp>
 #include <numeric>
 
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/io/PointCloudIO.h"
-#include "open3d/utility/Logging.h"
+#include "geometry/PointCloud.h"
+#include "io/PointCloudIO.h"
+#include "utility/Logging.h"
 #include "Registration.h"
 #include "util.h"
 

@@ -5,21 +5,21 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
 #ifdef _MSC_VER
 #pragma warning(push)
 #pragma warning(disable : 4267)
 #endif
 
-#include "open3d/geometry/KDTreeFlann.h"
+#include "geometry/KDTreeFlann.h"
 
-#include "open3d/geometry/nanoflann.hpp"
+#include "geometry/nanoflann.hpp"
 
-#include "open3d/geometry/HalfEdgeTriangleMesh.h"
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/geometry/TriangleMesh.h"
-#include "open3d/utility/Logging.h"
+#include "geometry/HalfEdgeTriangleMesh.h"
+#include "geometry/PointCloud.h"
+#include "geometry/TriangleMesh.h"
+#include "utility/Logging.h"
 
 namespace open3d {
 namespace geometry {

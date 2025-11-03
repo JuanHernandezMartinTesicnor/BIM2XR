@@ -16,8 +16,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(THIRD_PARTY_DIR "${CMAKE_SOURCE_DIR}/third_party")
 
 # Eigen y Tomas Akenine-Möller (solo headers)
-include_directories(${THIRD_PARTY_DIR}/eigen)
+set(EIGEN_INCLUDE_DIR "${THIRD_PARTY_DIR}/eigen")
+include_directories(${EIGEN_INCLUDE_DIR})
 include_directories(${THIRD_PARTY_DIR}/tomasakeninemoeller)
+
+# Crear un target Eigen3::Eigen para Open3D
+add_library(Eigen3::Eigen INTERFACE IMPORTED)
+set_target_properties(Eigen3::Eigen PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${EIGEN_INCLUDE_DIR}"
+)
 
 # Open3D reducido (tiene su propio CMakeLists)
 add_subdirectory(${THIRD_PARTY_DIR}/open3d_reduced)
@@ -37,7 +44,10 @@ if(EXISTS "${THIRD_PARTY_DIR}/rply-vs/build/CMakeLists.txt")
 endif()
 
 # === Código del plugin ===
-file(GLOB SRC_FILES *.cpp *.h)
+file(GLOB_RECURSE SRC_FILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
+)
 
 add_library(${PROJECT_NAME} STATIC ${SRC_FILES})
 

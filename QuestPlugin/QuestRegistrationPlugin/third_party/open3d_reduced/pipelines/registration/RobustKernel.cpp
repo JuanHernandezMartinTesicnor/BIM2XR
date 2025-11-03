@@ -9,9 +9,9 @@
 // Copyright (c) 2020 Ignacio Vizzo, Cyrill Stachniss, University of Bonn.
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/pipelines/registration/RobustKernel.h"
+#include "pipelines/registration/RobustKernel.h"
 
 #include <algorithm>
 #include <cmath>

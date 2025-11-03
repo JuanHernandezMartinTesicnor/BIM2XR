@@ -12,9 +12,9 @@
 #include <memory>
 #include <vector>
 
-#include "open3d/geometry/MeshBase.h"
-#include "open3d/utility/Eigen.h"
-#include "open3d/utility/Helper.h"
+#include "geometry/MeshBase.h"
+#include "utility/Eigen.h"
+#include "utility/Helper.h"
 
 namespace open3d {
 namespace geometry {

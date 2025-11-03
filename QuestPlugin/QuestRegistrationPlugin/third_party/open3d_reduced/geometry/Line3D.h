@@ -11,9 +11,9 @@
 #include <Eigen/Geometry>
 #include <limits>
 
-#include "open3d/geometry/BoundingVolume.h"
-#include "open3d/geometry/Geometry.h"
-#include "open3d/utility/Optional.h"
+#include "geometry/BoundingVolume.h"
+#include "geometry/Geometry.h"
+#include "utility/Optional.h"
 
 #pragma once
 

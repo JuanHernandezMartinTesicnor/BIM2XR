@@ -11,7 +11,7 @@
 #include <memory>
 #include <vector>
 
-#include "open3d/geometry/KDTreeSearchParam.h"
+#include "geometry/KDTreeSearchParam.h"
 
 namespace open3d {
 

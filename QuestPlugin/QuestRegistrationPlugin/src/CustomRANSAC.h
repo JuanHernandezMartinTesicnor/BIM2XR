@@ -1,6 +1,6 @@
 
-#include "open3d/pipelines/registration/TransformationEstimation.h"
-#include "open3d/pipelines/registration/Registration.h"
+#include "pipelines/registration/TransformationEstimation.h"
+#include "pipelines/registration/Registration.h"
 
 namespace open3d {
 namespace pipelines {

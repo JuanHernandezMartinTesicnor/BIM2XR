@@ -9,7 +9,7 @@
 
 #include <Eigen/Core>
 
-#include "open3d/geometry/Geometry3D.h"
+#include "geometry/Geometry3D.h"
 
 namespace open3d {
 namespace geometry {

@@ -5,14 +5,14 @@
 // SPDX-License-Identifier: MIT
 // ----------------------------------------------------------------------------
 
-#include "pch.h"
+//#include "pch.h"
 
-#include "open3d/pipelines/registration/TransformationEstimation.h"
+#include "pipelines/registration/TransformationEstimation.h"
 
 #include <Eigen/Geometry>
 
-#include "open3d/geometry/PointCloud.h"
-#include "open3d/utility/Eigen.h"
+#include "geometry/PointCloud.h"
+#include "utility/Eigen.h"
 
 // BIM2XR modification
 #include "custom-umeyama.h"

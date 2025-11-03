@@ -11,10 +11,10 @@
 #include <tuple>
 #include <vector>
 
-#include "open3d/pipelines/registration/CorrespondenceChecker.h"
-#include "open3d/pipelines/registration/TransformationEstimation.h"
-#include "open3d/utility/Eigen.h"
-#include "open3d/utility/Optional.h"
+#include "pipelines/registration/CorrespondenceChecker.h"
+#include "pipelines/registration/TransformationEstimation.h"
+#include "utility/Eigen.h"
+#include "utility/Optional.h"
 
 namespace open3d {
 
