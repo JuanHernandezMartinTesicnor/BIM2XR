@@ -48,12 +48,12 @@ struct Logger::Impl {
                             int highlight_text) const {
         std::ostringstream msg;
 #ifndef _WIN32
-        msg << fmt::sprintf("%c[%d;%dm", 0x1B, highlight_text,
+        //msg << fmt::sprintf("%c[%d;%dm", 0x1B, highlight_text,
                             (int)text_color + 30);
 #endif
         msg << text;
 #ifndef _WIN32
-        msg << fmt::sprintf("%c[0;m", 0x1B);
+        //msg << fmt::sprintf("%c[0;m", 0x1B);
 #endif
         return msg.str();
     }

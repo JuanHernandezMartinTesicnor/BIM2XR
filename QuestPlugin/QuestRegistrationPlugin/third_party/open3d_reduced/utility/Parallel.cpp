@@ -23,16 +23,23 @@ namespace open3d {
 namespace utility {
 
 static std::string GetEnvVar(const std::string& name) {
+#if defined(_MSC_VER)
     char* value = nullptr;
     size_t size = 0;
-    //if (const char* value = std::getenv(name.c_str())) {
     if (_dupenv_s(&value, &size, name.c_str()) == 0 && value != nullptr) {
-        return std::string(value);
-    } else {
-        return "";
+        std::string result(value);
+        free(value);
+        return result;
     }
+    return "";
+#else
+    const char* value = getenv(name.c_str());
+    if (value) {
+        return std::string(value);
+    }
+    return "";
+#endif
 }
-
 int EstimateMaxThreads() {
 #ifdef _OPENMP
     if (!GetEnvVar("OMP_NUM_THREADS").empty() ||

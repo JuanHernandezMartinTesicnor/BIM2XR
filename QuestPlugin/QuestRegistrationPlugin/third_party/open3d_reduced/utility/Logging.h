@@ -13,17 +13,17 @@
 
 // NVCC does not support deprecated attribute on Windows prior to v11.
 #if defined(__CUDACC__) && defined(_MSC_VER) && __CUDACC_VER_MAJOR__ < 11
-#ifndef FMT_DEPRECATED
-#define FMT_DEPRECATED
-#endif
+//#ifndef FMT_DEPRECATED
+//#define FMT_DEPRECATED
+//#endif
 #endif
 
 //#include <fmt/core.h>
 //#include <fmt/printf.h>
 //#include <fmt/ranges.h>
-#if FMT_VERSION >= 100000
-#include <fmt/std.h>
-#endif
+//#if FMT_VERSION >= 100000
+//#include <fmt/std.h>
+//#endif
 
 #define DEFAULT_IO_BUFFER_SIZE 1024
 
