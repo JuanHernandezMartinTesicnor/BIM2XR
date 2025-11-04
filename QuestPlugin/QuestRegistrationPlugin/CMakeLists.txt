@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-# Detect Android build
+# Detectar si se está construyendo para Android
 if(DEFINED ANDROID_ABI)
     message(STATUS "Building for Android (${ANDROID_ABI})")
 else()
@@ -19,6 +19,8 @@ set(THIRD_PARTY_DIR "${CMAKE_SOURCE_DIR}/third_party")
 set(EIGEN_INCLUDE_DIR "${THIRD_PARTY_DIR}/eigen")
 include_directories(${EIGEN_INCLUDE_DIR})
 include_directories(${THIRD_PARTY_DIR}/tomasakeninemoeller)
+include_directories(${THIRD_PARTY_DIR}/tomasakeninemoeller/include)
+include_directories(${THIRD_PARTY_DIR}/cxxopts/include)
 
 # Crear un target Eigen3::Eigen para Open3D
 add_library(Eigen3::Eigen INTERFACE IMPORTED)
@@ -26,18 +28,42 @@ set_target_properties(Eigen3::Eigen PROPERTIES
     INTERFACE_INCLUDE_DIRECTORIES "${EIGEN_INCLUDE_DIR}"
 )
 
-# Open3D reducido (tiene su propio CMakeLists)
+# === Open3D reducido ===
+# (Tiene su propio CMakeLists.txt)
 add_subdirectory(${THIRD_PARTY_DIR}/open3d_reduced)
 
-# QHull
-# QHull: usar la librería precompilada
-set(QHULL_LIB "${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullstatic_r.a")
-add_library(qhull STATIC IMPORTED)
-set_target_properties(qhull PROPERTIES IMPORTED_LOCATION ${QHULL_LIB})
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src")
-include_directories(${THIRD_PARTY_DIR}/qhull/src/libqhull_r)
+# === QHull ===
+# Usar las librerías precompiladas (C y C++)
+set(QHULL_LIB_C   "${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullstatic_r.a")
+set(QHULL_LIB_CPP "${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullcpp.a")
 
-# RPLY
+add_library(qhull STATIC IMPORTED)
+set_target_properties(qhull PROPERTIES IMPORTED_LOCATION ${QHULL_LIB_C})
+
+add_library(qhullcpp STATIC IMPORTED)
+set_target_properties(qhullcpp PROPERTIES IMPORTED_LOCATION ${QHULL_LIB_CPP})
+
+# Incluir cabeceras de QHull
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhull_r
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhullcpp
+)
+
+# Añadir rutas de cabeceras de QHull dentro de Open3D reducido
+target_include_directories(open3d_reduced PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhull_r
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhullcpp
+)
+
+# Enlazar las librerías estáticas
+target_link_libraries(open3d_reduced PRIVATE
+    qhull
+    qhullcpp
+)
+
+# === RPLY ===
 if(EXISTS "${THIRD_PARTY_DIR}/rply-vs/build/CMakeLists.txt")
     add_subdirectory(${THIRD_PARTY_DIR}/rply-vs/build)
     include_directories(${THIRD_PARTY_DIR}/rply-vs/include)
@@ -49,17 +75,18 @@ file(GLOB_RECURSE SRC_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
 )
 
-
-# Excluye explícitamente Eigen, Qhull, etc.
+# Excluir explícitamente todo lo que esté en third_party
 list(FILTER SRC_FILES EXCLUDE REGEX ".*/third_party/.*")
 
 add_library(${PROJECT_NAME} STATIC ${SRC_FILES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
 
-target_link_libraries(${PROJECT_NAME}
-    PRIVATE
-        open3d_reduced
-        qhullstatic_r
-        rply
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    open3d_reduced
+    qhull
+    qhullcpp
+    rply
 )

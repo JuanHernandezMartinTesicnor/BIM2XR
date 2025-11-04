@@ -17,7 +17,7 @@
 #include "utility/Random.h"
 
 // BIM2XR pluging log
-#include "log.h"
+//#include "log.h"
 
 namespace open3d {
 namespace pipelines {
@@ -148,18 +148,18 @@ RegistrationResult RegistrationICP(
          estimation.GetTransformationEstimationType() ==
                  TransformationEstimationType::ColoredICP) &&
         (!target.HasNormals())) {
-        utility::LogError(
-                "TransformationEstimationPointToPlane and "
-                "TransformationEstimationColoredICP "
-                "require pre-computed normal vectors for target PointCloud.");
+        //utility::LogError(
+        //        "TransformationEstimationPointToPlane and "
+        //        "TransformationEstimationColoredICP "
+        //        "require pre-computed normal vectors for target PointCloud.");
     }
     if ((estimation.GetTransformationEstimationType() ==
          TransformationEstimationType::GeneralizedICP) &&
         (!target.HasCovariances() || !source.HasCovariances())) {
-        utility::LogError(
-                "TransformationEstimationForGeneralizedICP require "
-                "pre-computed per point covariances matrices for source and "
-                "target PointCloud.");
+        //utility::LogError(
+        //        "TransformationEstimationForGeneralizedICP require "
+        //        "pre-computed per point covariances matrices for source and "
+        //        "target PointCloud.");
     }
 
     Eigen::Matrix4d transformation = init;
@@ -173,8 +173,8 @@ RegistrationResult RegistrationICP(
     result = GetRegistrationResultAndCorrespondences(
             pcd, target, kdtree, max_correspondence_distance, transformation);
     for (int i = 0; i < criteria.max_iteration_; i++) {
-        utility::LogDebug("ICP Iteration #{:d}: Fitness {:.4f}, RMSE {:.4f}", i,
-                          result.fitness_, result.inlier_rmse_);
+        //utility::LogDebug("ICP Iteration #{:d}: Fitness {:.4f}, RMSE {:.4f}", i,
+        //                  result.fitness_, result.inlier_rmse_);
         Eigen::Matrix4d update = estimation.ComputeTransformation(
                 pcd, target, result.correspondence_set_);
         transformation = update * transformation;

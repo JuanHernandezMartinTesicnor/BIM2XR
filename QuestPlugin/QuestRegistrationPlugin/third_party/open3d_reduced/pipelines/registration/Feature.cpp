@@ -17,7 +17,7 @@
 #include "utility/Parallel.h"
 
 // BIM2XR plugin log
-#include "log.h"
+//#include "log.h"
 
 namespace open3d {
 namespace pipelines {

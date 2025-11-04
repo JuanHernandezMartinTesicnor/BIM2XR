@@ -266,7 +266,7 @@ Open3DReduced_IS_TOP_LEVEL:STATIC=OFF
 Open3DReduced_SOURCE_DIR:STATIC=C:/Users/jhmartin/Desktop/misCosas/BIM2XR/QuestPlugin/QuestRegistrationPlugin/third_party/open3d_reduced
 
 //Dependencies for the target
-open3d_reduced_LIB_DEPENDS:STATIC=general;qhullstatic_r;
+open3d_reduced_LIB_DEPENDS:STATIC=general;qhullstatic_r;general;qhull;general;qhullcpp;
 
 //The directory containing a CMake configuration file for qhull.
 qhull_DIR:PATH=qhull_DIR-NOTFOUND

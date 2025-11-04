@@ -19,7 +19,7 @@
 #include "utility/Parallel.h"
 
 // Log for BIM2XR
-#include "log.h"
+//#include "log.h"
 
 namespace open3d {
 
