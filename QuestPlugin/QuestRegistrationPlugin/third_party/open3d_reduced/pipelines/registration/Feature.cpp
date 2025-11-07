@@ -202,7 +202,7 @@ CorrespondenceSet CorrespondencesFromFeatures(const Feature &source_features,
         return corres_mutual;
     }
 
-    LogToFile(L"\t\t\tToo few correspondences after mutual filter, fall back to original correspondences.");
+    //LogToFile(L"\t\t\tToo few correspondences after mutual filter, fall back to original correspondences.");
 
     utility::LogWarning(
             "Too few correspondences ({:d}) after mutual filter, fall back to "

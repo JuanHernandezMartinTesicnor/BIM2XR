@@ -31,6 +31,12 @@ set_target_properties(Eigen3::Eigen PROPERTIES
 # === Open3D reducido ===
 # (Tiene su propio CMakeLists.txt)
 add_subdirectory(${THIRD_PARTY_DIR}/open3d_reduced)
+# Permitir que open3d_reduced vea los headers locales del proyecto
+target_include_directories(open3d_reduced PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
 
 # === QHull ===
 # Usar las librerías precompiladas (C y C++)
@@ -78,7 +84,8 @@ file(GLOB_RECURSE SRC_FILES
 # Excluir explícitamente todo lo que esté en third_party
 list(FILTER SRC_FILES EXCLUDE REGEX ".*/third_party/.*")
 
-add_library(${PROJECT_NAME} STATIC ${SRC_FILES})
+#add_library(${PROJECT_NAME} STATIC ${SRC_FILES})
+add_library(${PROJECT_NAME} SHARED ${SRC_FILES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
@@ -88,5 +95,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     open3d_reduced
     qhull
     qhullcpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullstatic_r.a
     rply
 )

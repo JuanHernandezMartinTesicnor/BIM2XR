@@ -181,7 +181,8 @@ std::vector<RegistrationResult> Registration::RANSAC(std::vector<Eigen::Matrix4d
 		sortIndices<float>(fitness, candidate_indices);
 
 		// Try again on best 5 results
-		size_t bestHalf = std::min(5ull, candidate_indices.size() >> 1);
+		//size_t bestHalf = std::min(5ull, candidate_indices.size() >> 1);
+		size_t bestHalf = std::min(static_cast<size_t>(5), candidate_indices.size() >> 1);
 		candidate_indices.resize(bestHalf > 0 ? bestHalf : 1);
 	}
 

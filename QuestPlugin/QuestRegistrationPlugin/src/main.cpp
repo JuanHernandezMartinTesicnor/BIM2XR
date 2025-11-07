@@ -7,7 +7,7 @@
 #include <numeric>
 
 #include "geometry/PointCloud.h"
-#include "io/PointCloudIO.h"
+//#include "io/PointCloudIO.h"
 #include "utility/Logging.h"
 #include "Registration.h"
 #include "util.h"
@@ -102,6 +102,7 @@ void ExportResults(const std::string filename, const std::shared_ptr<open3d::geo
 
 int main(int argc, char* argv[]) 
 {
+    /*
     // Parse arguments
     cxxopts::Options options("Registrador", "Registro de nubes de puntos");
 
@@ -265,4 +266,5 @@ int main(int argc, char* argv[])
     }
 
     return 0;
+    */
 }
