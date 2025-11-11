@@ -1,4 +1,5 @@
 using Microsoft.MixedReality.Toolkit;
+using Microsoft.MixedReality.Toolkit.Examples.Demos.EyeTracking;
 using Microsoft.MixedReality.Toolkit.UI;
 using System;
 using System.Collections;
@@ -143,11 +144,29 @@ public class GLBModelReceiver
                 InitialiceFloorColliders(renderer.gameObject);
             }
 
-            Material assignedMaterial = GetMaterialBasedOnName(gameObjectName);
+            Material[] materials = renderer.materials;
 
-            if (assignedMaterial != null)
+            // For game object with multiple materials
+            // Fix for blender archimesh windows
+            if (gameObjectName.Contains("window") && materials.Length > 1)
             {
-                renderer.material = assignedMaterial;
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    if (materials[i].name.Contains("Glass")) materials[i] = phaseMaterials.cristalMat;
+                    else if (materials[i].name.Contains("PVC")) materials[i] = phaseMaterials.sueloPiedraMat;
+                    else if (materials[i].name.Contains("Plastic")) materials[i] = phaseMaterials.mesaMat;
+                }
+
+                renderer.materials = materials;
+            }
+            else
+            {
+                Material assignedMaterial = GetMaterialBasedOnName(gameObjectName);
+
+                if (assignedMaterial != null)
+                {
+                    renderer.material = assignedMaterial;
+                }
             }
         }
     }
@@ -337,6 +356,12 @@ public class GLBModelReceiver
         }
 
         if (gameObjectName.Contains("mesa") || gameObjectName.Contains("escritorio") || gameObjectName.Contains("silla") || gameObjectName.Contains("armario") || gameObjectName.Contains("tv"))
+        {
+            return curPhaseMat.mesaMat;
+        }
+
+        // Fix for blender archimesh shelves
+        if (gameObjectName.Contains("shelve"))
         {
             return curPhaseMat.mesaMat;
         }
