@@ -8,8 +8,10 @@ third_party/
 !third_party/
 
 # Re-incluir carpetas de código fuente que SÍ deben estar en el repositorio
+!third_party/
 !third_party/build_deps.bat
 !third_party/open3d_reduced/
+!third_party/open3d_reduced/CMakeLists.txt
 !third_party/tomasakeninemoeller/
 
 # Re-incluir archivos específicos que necesitamos rastrear dentro de esas carpetas

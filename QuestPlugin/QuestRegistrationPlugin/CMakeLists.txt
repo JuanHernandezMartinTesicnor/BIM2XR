@@ -40,7 +40,6 @@ target_include_directories(open3d_reduced PRIVATE
 # === QHull ===
 set(QHULL_DIR "${THIRD_PARTY_DIR}/qhull")
 
-# Detectar carpeta de build de Qhull (Android o PC)
 if(DEFINED ANDROID_ABI)
     set(QHULL_BUILD_DIR "${QHULL_DIR}/build_android")
 else()
@@ -50,7 +49,6 @@ endif()
 set(QHULL_LIB_C   "${QHULL_BUILD_DIR}/libqhullstatic_r.a")
 set(QHULL_LIB_CPP "${QHULL_BUILD_DIR}/libqhullcpp.a")
 
-# Solo añadir si existen (evita errores de linking en Android)
 if(EXISTS "${QHULL_LIB_C}" AND EXISTS "${QHULL_LIB_CPP}")
     add_library(qhull STATIC IMPORTED)
     set_target_properties(qhull PROPERTIES IMPORTED_LOCATION ${QHULL_LIB_C})
@@ -60,12 +58,21 @@ if(EXISTS "${QHULL_LIB_C}" AND EXISTS "${QHULL_LIB_CPP}")
 
     target_link_libraries(open3d_reduced PRIVATE qhull qhullcpp)
 
-    target_include_directories(open3d_reduced PRIVATE
+    target_include_directories(open3d_reduced PUBLIC
         ${QHULL_DIR}/src
-        ${QHULL_DIR}/src/libqhull_r
         ${QHULL_DIR}/src/libqhullcpp
+        ${QHULL_DIR}/src/libqhull_r
         ${QHULL_BUILD_DIR}
     )
+
+    include_directories(
+        ${QHULL_DIR}/src
+        ${QHULL_DIR}/src/libqhullcpp
+        ${QHULL_DIR}/src/libqhull_r
+    )
+        
+    # --- Forzar a CMake a buscar librerías en la carpeta de QHull ---
+    link_directories(${QHULL_BUILD_DIR})
 
     message(STATUS "🔗 QHull libraries found and linked from ${QHULL_BUILD_DIR}")
 else()
@@ -88,7 +95,6 @@ file(GLOB_RECURSE SRC_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h"
 )
-
 list(FILTER SRC_FILES EXCLUDE REGEX ".*/third_party/.*")
 
 # --- Librería compartida ---
@@ -103,12 +109,10 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     open3d_reduced
 )
 
-# Enlazar QHull solo si existen las libs
 if(TARGET qhull AND TARGET qhullcpp)
     target_link_libraries(${PROJECT_NAME} PRIVATE qhull qhullcpp)
 endif()
 
-# Enlazar RPLY si está disponible
 if(HAS_RPLY)
     target_link_libraries(${PROJECT_NAME} PRIVATE rply)
 endif()
@@ -120,6 +124,15 @@ if(DEFINED ANDROID_ABI)
     # Asegurar compatibilidad con STL del NDK
     set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -static-libstdc++")
 
-    # Incluir sysroot
     include_directories(${CMAKE_SYSROOT}/usr/include)
+
+    # 🔥 Parche: interceptar -lqhullstatic_r inyectado por Open3D
+    add_custom_command(TARGET ${PROJECT_NAME} PRE_LINK
+        COMMAND ${CMAKE_COMMAND} -E echo "🧹 Patching link line: removing -lqhullstatic_r"
+    )
+    target_link_options(${PROJECT_NAME} PRIVATE
+        "-Wl,--exclude-libs,libqhullstatic_r.a"
+        "-Wl,--allow-shlib-undefined"
+        "-Wl,--allow-multiple-definition"
+    )
 endif()
