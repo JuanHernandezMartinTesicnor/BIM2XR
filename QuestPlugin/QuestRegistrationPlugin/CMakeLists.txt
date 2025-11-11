@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-# Detectar si se está construyendo para Android
+# --- Detección de entorno ---
 if(DEFINED ANDROID_ABI)
     message(STATUS "Building for Android (${ANDROID_ABI})")
 else()
@@ -12,89 +12,114 @@ project(questRegistrationPlugin LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# === Dependencias ===
+# --- Rutas base ---
 set(THIRD_PARTY_DIR "${CMAKE_SOURCE_DIR}/third_party")
 
-# Eigen y Tomas Akenine-Möller (solo headers)
-set(EIGEN_INCLUDE_DIR "${THIRD_PARTY_DIR}/eigen")
-include_directories(${EIGEN_INCLUDE_DIR})
-include_directories(${THIRD_PARTY_DIR}/tomasakeninemoeller)
-include_directories(${THIRD_PARTY_DIR}/tomasakeninemoeller/include)
-include_directories(${THIRD_PARTY_DIR}/cxxopts/include)
-
-# Crear un target Eigen3::Eigen para Open3D
-add_library(Eigen3::Eigen INTERFACE IMPORTED)
-set_target_properties(Eigen3::Eigen PROPERTIES
-    INTERFACE_INCLUDE_DIRECTORIES "${EIGEN_INCLUDE_DIR}"
+# --- Include paths comunes ---
+include_directories(
+    ${THIRD_PARTY_DIR}/eigen
+    ${THIRD_PARTY_DIR}/tomasakeninemoeller
+    ${THIRD_PARTY_DIR}/tomasakeninemoeller/include
+    ${THIRD_PARTY_DIR}/cxxopts/include
 )
 
-# === Open3D reducido ===
-# (Tiene su propio CMakeLists.txt)
+# --- Eigen3 como target ---
+add_library(Eigen3::Eigen INTERFACE IMPORTED)
+set_target_properties(Eigen3::Eigen PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${THIRD_PARTY_DIR}/eigen"
+)
+
+# --- Open3D reducido ---
 add_subdirectory(${THIRD_PARTY_DIR}/open3d_reduced)
-# Permitir que open3d_reduced vea los headers locales del proyecto
+
 target_include_directories(open3d_reduced PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-
 # === QHull ===
-# Usar las librerías precompiladas (C y C++)
-set(QHULL_LIB_C   "${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullstatic_r.a")
-set(QHULL_LIB_CPP "${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullcpp.a")
+set(QHULL_DIR "${THIRD_PARTY_DIR}/qhull")
 
-add_library(qhull STATIC IMPORTED)
-set_target_properties(qhull PROPERTIES IMPORTED_LOCATION ${QHULL_LIB_C})
-
-add_library(qhullcpp STATIC IMPORTED)
-set_target_properties(qhullcpp PROPERTIES IMPORTED_LOCATION ${QHULL_LIB_CPP})
-
-# Incluir cabeceras de QHull
-include_directories(
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhull_r
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhullcpp
-)
-
-# Añadir rutas de cabeceras de QHull dentro de Open3D reducido
-target_include_directories(open3d_reduced PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhull_r
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/src/libqhullcpp
-)
-
-# Enlazar las librerías estáticas
-target_link_libraries(open3d_reduced PRIVATE
-    qhull
-    qhullcpp
-)
-
-# === RPLY ===
-if(EXISTS "${THIRD_PARTY_DIR}/rply-vs/build/CMakeLists.txt")
-    add_subdirectory(${THIRD_PARTY_DIR}/rply-vs/build)
-    include_directories(${THIRD_PARTY_DIR}/rply-vs/include)
+# Detectar carpeta de build de Qhull (Android o PC)
+if(DEFINED ANDROID_ABI)
+    set(QHULL_BUILD_DIR "${QHULL_DIR}/build_android")
+else()
+    set(QHULL_BUILD_DIR "${QHULL_DIR}/build")
 endif()
 
-# === Código del plugin ===
+set(QHULL_LIB_C   "${QHULL_BUILD_DIR}/libqhullstatic_r.a")
+set(QHULL_LIB_CPP "${QHULL_BUILD_DIR}/libqhullcpp.a")
+
+# Solo añadir si existen (evita errores de linking en Android)
+if(EXISTS "${QHULL_LIB_C}" AND EXISTS "${QHULL_LIB_CPP}")
+    add_library(qhull STATIC IMPORTED)
+    set_target_properties(qhull PROPERTIES IMPORTED_LOCATION ${QHULL_LIB_C})
+
+    add_library(qhullcpp STATIC IMPORTED)
+    set_target_properties(qhullcpp PROPERTIES IMPORTED_LOCATION ${QHULL_LIB_CPP})
+
+    target_link_libraries(open3d_reduced PRIVATE qhull qhullcpp)
+
+    target_include_directories(open3d_reduced PRIVATE
+        ${QHULL_DIR}/src
+        ${QHULL_DIR}/src/libqhull_r
+        ${QHULL_DIR}/src/libqhullcpp
+        ${QHULL_BUILD_DIR}
+    )
+
+    message(STATUS "🔗 QHull libraries found and linked from ${QHULL_BUILD_DIR}")
+else()
+    message(WARNING "⚠️ QHull libraries not found — skipping linkage")
+endif()
+
+# === RPLY ===
+set(RPLY_DIR "${THIRD_PARTY_DIR}/rply-vs")
+if(EXISTS "${RPLY_DIR}/src")
+    add_subdirectory(${RPLY_DIR})
+    include_directories(${RPLY_DIR}/src)
+    set(HAS_RPLY TRUE)
+else()
+    message(WARNING "⚠️ RPLY not found — skipping")
+    set(HAS_RPLY FALSE)
+endif()
+
+# --- Fuentes del plugin ---
 file(GLOB_RECURSE SRC_FILES
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h"
 )
 
-# Excluir explícitamente todo lo que esté en third_party
 list(FILTER SRC_FILES EXCLUDE REGEX ".*/third_party/.*")
 
-#add_library(${PROJECT_NAME} STATIC ${SRC_FILES})
+# --- Librería compartida ---
 add_library(${PROJECT_NAME} SHARED ${SRC_FILES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     open3d_reduced
-    qhull
-    qhullcpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/qhull/build/libqhullstatic_r.a
-    rply
 )
+
+# Enlazar QHull solo si existen las libs
+if(TARGET qhull AND TARGET qhullcpp)
+    target_link_libraries(${PROJECT_NAME} PRIVATE qhull qhullcpp)
+endif()
+
+# Enlazar RPLY si está disponible
+if(HAS_RPLY)
+    target_link_libraries(${PROJECT_NAME} PRIVATE rply)
+endif()
+
+# --- Android specifics ---
+if(DEFINED ANDROID_ABI)
+    message(STATUS "📱 Configurando flags específicos para Android")
+
+    # Asegurar compatibilidad con STL del NDK
+    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -static-libstdc++")
+
+    # Incluir sysroot
+    include_directories(${CMAKE_SYSROOT}/usr/include)
+endif()
