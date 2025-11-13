@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 public class RegAlgorithmStateManager : MonoBehaviour
 {
+    public Transform cameraTransform;
     [HideInInspector]
     public int roomSelected;
     [SerializeField]
@@ -13,7 +14,7 @@ public class RegAlgorithmStateManager : MonoBehaviour
     private Vector3 _initMeshesPos;
     private Quaternion _initMeshesRot;
     public RegistrationManager _registrationManager;
-    private QuestCloudUpdater _cloudUpdater;
+    private HL2CloudUpdater _cloudUpdater;
     // Use to debug and compare performance
     private ExportResults _exportResults;
 
@@ -25,11 +26,12 @@ public class RegAlgorithmStateManager : MonoBehaviour
     public void InitStateManager()
     {
         roomSelected = -1;
-        _cloudUpdater = GetComponent<QuestCloudUpdater>();
+        _cloudUpdater = new HL2CloudUpdater();
         _registrationManager = new RegistrationManager();
         _exportResults = new ExportResults();
 
         _registrationManager.Init();
+        _cloudUpdater.Init();
 
         // Store inital position and rotation of the candidate meshes
         _initMeshesPos = _meshesParent.transform.position;
@@ -45,9 +47,18 @@ public class RegAlgorithmStateManager : MonoBehaviour
     {
         if (!_isRegistrationStarted) return;
 
+        // Capture point cloud
         Vector3[] newPoints = _cloudUpdater.GetNewPoints();
         if (newPoints.Length == 0) return;
-        Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);
+
+        // Compute camera to point vectors
+        Vector3[] pointToCam = new Vector3[newPoints.Length];
+        for (int i = 0; i < newPoints.Length; i++)
+        {
+            pointToCam[i] = (cameraTransform.position - newPoints[i]).normalized;
+        }
+
+        Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints, ref pointToCam);
         _pcdR.AddPoints(ref cleanPoints);
     }
 
@@ -66,14 +77,24 @@ public class RegAlgorithmStateManager : MonoBehaviour
         _pcdR.AddPoints(ref pcd);
     }
 
-    public void ReceivePoints(double[] points)
+    public void ReceivePoints(double[] points, double[] normals)
     {
-        _registrationManager.SetCandidate(ref points);
-        DrawPCD(ref points);
+        _registrationManager.SetCandidate(ref points, ref normals);
+        //DrawPCD(ref points);
     }
 
-    public async Task StartRegistration()
+    public void ApplyTransform(Matrix4x4 transform)
     {
+        // Apply computed transform to the meshes parent.
+        _meshesParent.transform.position = transform.MultiplyPoint(_initMeshesPos);
+        _meshesParent.transform.rotation = transform.rotation * _initMeshesRot;
+    }
+
+    public async Task StartRegistration(bool isLocal = false)
+    {
+        // Stop recording points
+        _isRegistrationStarted = false;
+
         // Compute transform matrix
         //Debug.Log(_registrationManager.GetCandidateCount());
         _registrationManager.roomSelected = roomSelected;
@@ -85,13 +106,10 @@ public class RegAlgorithmStateManager : MonoBehaviour
         _exportResults.ExportRegistrationResult(ref _registrationManager);
 
         // Apply computed transform to the meshes parent.
-        _meshesParent.transform.position = transformMatrix.MultiplyPoint(_initMeshesPos);
-        _meshesParent.transform.rotation = transformMatrix.rotation * _initMeshesRot;
+        ApplyTransform(transformMatrix);
 
         // Clear target point cloud and point cloud renderer
         _pcdR.Clear();
         _registrationManager.CleanTarget();
-
-        _isRegistrationStarted = false;
     }
 }

@@ -19,6 +19,7 @@ public class Room
 {
     public double[] smashedPoints;
     public double[][] points;
+    public double[] smashedNormals;
     public int numPoints;
 
     public void CalculateNumPoints()

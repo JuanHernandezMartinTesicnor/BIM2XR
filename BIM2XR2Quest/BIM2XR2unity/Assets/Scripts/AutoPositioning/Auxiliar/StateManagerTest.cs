@@ -87,7 +87,8 @@ public class StateManagerTest : MonoBehaviour
 
         if (newPoints.Length == 0) return;
         
-        Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints);
+        // Pass newPoints as dummy for camera normals
+        Vector3[] cleanPoints = _registrationManager.AppendToTarget(ref newPoints, ref newPoints);
 
         if (showCloud)
         {
@@ -107,8 +108,9 @@ public class StateManagerTest : MonoBehaviour
         {
             UpdateButtonText(ref _showCloudText, showCloudEnabledTitle, "Ocultar nube de puntos capturada");
 
-            Vector3[] pcd = _registrationManager.GetTargetPCD();
-            _pointCloud.GetComponent<PointCloudRenderer>().AddPoints(ref pcd);
+            Vector3[] points, normals;
+            _registrationManager.GetTargetPCD(out points, out normals);
+            _pointCloud.GetComponent<PointCloudRenderer>().AddPoints(ref points);
         }
         else
         {
