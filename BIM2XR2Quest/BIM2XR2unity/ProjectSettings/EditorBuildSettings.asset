@@ -5,10 +5,10 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/DepthTest.unity
     guid: f2a2ea316abc98f4faecb9de0ab70437
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/BIM2XR2.unity
     guid: cf5ded1badf06f34484f376c09e56827
   m_configObjects:
