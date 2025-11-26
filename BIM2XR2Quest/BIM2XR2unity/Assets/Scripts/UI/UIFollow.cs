@@ -12,7 +12,7 @@ public class UIFollow : MonoBehaviour
 
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         transform.DOMove(handMenuTransform.position, stiffness);
         transform.LookAt(XrCameraTrasnform);
