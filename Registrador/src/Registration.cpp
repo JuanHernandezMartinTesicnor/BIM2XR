@@ -129,7 +129,7 @@ std::vector<RegistrationResult> Registration::RANSAC(std::vector<Eigen::Matrix4d
 				res = open3d::pipelines::registration::RegistrationRANSACBasedOnFeatureMatchingYLock(
 					*m_candidates[candidate_index][grid_index].pcd, *m_target[grid_index].pcd,
 					*m_candidates[candidate_index][grid_index].fpfh, *m_target[grid_index].fpfh, true, distanceThreshold,
-					open3d::pipelines::registration::TransformationEstimationPointToPoint(false), 3,
+					open3d::pipelines::registration::TransformationEstimationPointToPointYLock(false), 3,
 					checkers,
 					convergenceCriteria);
 			}

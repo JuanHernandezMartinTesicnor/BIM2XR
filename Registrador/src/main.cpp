@@ -145,6 +145,7 @@ int main(int argc, char* argv[])
     std::cout << "- Multistage RANSAC:\t" << (use_multistage ? "True" : "False") << std::endl;
     std::cout << "- Edge extraction:\t" << (use_edges ? "True" : "False") << std::endl;
     std::cout << "- Export results:\t" << (export_perf ? "True" : "False") << std::endl;
+    std::cout << "- Rotation lock:\t" << (y_lock ? "True" : "False") << std::endl;
     std::cout << "\n";
 
 
@@ -189,46 +190,28 @@ int main(int argc, char* argv[])
     std::vector<Eigen::Matrix4d> ransac_transforms(candidate_pcds.size());
     std::vector<RegistrationResult> ransac_res = registration.RANSAC(ransac_transforms, 0.9, y_lock);
 
-    // Create an indices vector to select the best candidates
-    std::vector<size_t> candidate_indices = std::vector<size_t>(candidate_pcds.size());
-    std::iota(candidate_indices.begin(), candidate_indices.end(), 0);
-    const int max_candidates = candidate_pcds.size() < 5 ? static_cast<int>(candidate_pcds.size()) : 5;
-
-    // Order the indices vector by the fitness result of each candidate
-    std::stable_sort(candidate_indices.begin(), candidate_indices.end(),
-        [&ransac_res](size_t i1, size_t i2) {return ransac_res[i1].result > ransac_res[i2].result; });
-
-    // Execute ICP on the best candidates
-    std::vector<RegistrationResult> icp_res(max_candidates);
-    std::vector<Eigen::Matrix4d> icp_transform(max_candidates);
-
-    std::cout << "Running ICP on best " << max_candidates << " candidates\n";
-    {
-        ProgressBar pb(max_candidates);
-#pragma omp parallel for
-        for (int i = 0; i < max_candidates; i++)
-        {
-            icp_transform[i] = Eigen::Matrix4d();
-            icp_res[i] = registration.ICP(icp_transform[i], ransac_transforms[candidate_indices[i]], 
-                static_cast<int>(candidate_indices[i]), 1.2 * voxel_size, 200, true);
-            pb.Update();
-        }
-    }
-
-    // Select best result
+    // Select best RANSAC result
     size_t best_id = 0;
     float best_res = 0.0f;
-    Eigen::Matrix4d& best_transform = icp_transform[0];
 
-    for (size_t i = 0; i < max_candidates; i++)
+    for (size_t i = 0; i < candidate_pcds.size(); i++)
     {
-        if (icp_res[i].result > best_res)
+        if (ransac_res[i].result > best_res)
         {
-            best_res = icp_res[i].result;
-            best_id = candidate_indices[i];
-            best_transform = icp_transform[i];
+            best_res = ransac_res[i].result;
+            best_id = i;
         }
     }
+
+    // Run ICP on best candidate
+    Eigen::Matrix4d icp_init = ransac_transforms[best_id];
+    Eigen::Matrix4d icp_transform;
+    RegistrationResult icp_res;
+    icp_res = registration.ICP(icp_transform, icp_init, best_id, 3.0 * voxel_size, 20, true);
+    icp_init = icp_transform;
+    icp_res = registration.ICP(icp_transform, icp_init, best_id, 2.0 * voxel_size, 40, true);
+    icp_init = icp_transform;
+    icp_res = registration.ICP(icp_transform, icp_init, best_id, 1.2 * voxel_size, 100, true);
 
     // End time measurement
     auto end = std::chrono::high_resolution_clock::now();
@@ -253,7 +236,7 @@ int main(int argc, char* argv[])
     std::cout << "Registration took " << duration.count() << "ms\n\n";
 
     // Print ICP transform matrix
-    std::cout << "Final Matrix:\n" << best_transform << "\n";
+    std::cout << "Final Matrix:\n" << icp_transform << "\n";
 
     if (export_perf)
     {
@@ -261,7 +244,7 @@ int main(int argc, char* argv[])
 
         ss << "./" << export_name;
 
-        ExportResults(ss.str(), target_pcd, candidate_pcds[best_id], best_transform, ransac_res[best_id], icp_test_res, static_cast<uint32_t>(duration.count()));
+        ExportResults(ss.str(), target_pcd, candidate_pcds[best_id], icp_transform, ransac_res[best_id], icp_test_res, static_cast<uint32_t>(duration.count()));
     }
 
     return 0;

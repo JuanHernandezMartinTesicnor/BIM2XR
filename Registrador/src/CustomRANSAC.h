@@ -6,8 +6,10 @@ namespace open3d {
 namespace pipelines {
 namespace registration {
 
-class TransformationEstimationPointToPointYLock : TransformationEstimationPointToPoint {
+class TransformationEstimationPointToPointYLock : public TransformationEstimationPointToPoint {
 public:
+
+    TransformationEstimationPointToPointYLock(bool with_scaling = false) : TransformationEstimationPointToPoint(with_scaling){}
     Eigen::Matrix4d ComputeTransformation(
         const geometry::PointCloud& source,
         const geometry::PointCloud& target,
