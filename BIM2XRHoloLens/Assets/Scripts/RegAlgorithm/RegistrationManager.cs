@@ -362,7 +362,10 @@ public class RegistrationManager
         _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 2.0 * (double)_regularGridSize, 40, _ICPExecTime);
         transformICP.CopyTo(initICP, 0);
         execTime += _ICPExecTime[0];
-        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 1.2 * (double)_regularGridSize, 100, _ICPExecTime);
+        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 1.2 * (double)_regularGridSize, 60, _ICPExecTime);
+        transformICP.CopyTo(initICP, 0);
+        execTime += _ICPExecTime[0];
+        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 0.5 * (double)_regularGridSize, 80, _ICPExecTime);
         _ICPExecTime[0] += execTime;
 #endif
     }
