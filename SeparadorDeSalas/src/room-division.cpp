@@ -247,67 +247,13 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
     }
 
     filteredPCDs.shrink_to_fit();
-    /*
-    // 9. Extract edges 
-    #pragma omp parallel for
-    for (int i = 0; i < filteredPCDs.size(); i++)
-    {
-        const std::vector<Eigen::Vector3f>& points = filteredPCDs[i]->GetPoints();
-        std::vector<double> curvature(points.size());
-
-        Eigen::MatrixXd mat(3, points.size());
-        for (size_t i = 0; i < points.size(); ++i) {
-            mat.col(i) = points[i].cast<double>();
-        }
-
-        open3d::geometry::KDTreeFlann kdtree(mat);
-
-        for (size_t i = 0; i < curvature.size(); ++i)
-        {
-            std::vector<int> indices;
-            std::vector<double> distances;
-            Eigen::Vector3d queryPoint = points[i].cast<double>();
-            kdtree.SearchKNN(queryPoint, 30, indices, distances);
-
-            Eigen::MatrixXd neighbors(3, indices.size());
-            for (size_t j = 0; j < indices.size(); ++j) {
-                neighbors.col(j) = mat.col(indices[j]);
-            }
-
-            Eigen::Vector3d mean = neighbors.rowwise().mean();
-            Eigen::MatrixXd centered = neighbors.colwise() - mean;
-            Eigen::Matrix3d cov = centered * centered.transpose();
-
-            Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> solver(cov);
-            Eigen::Vector3d evals = solver.eigenvalues();
-
-            // Smallest eigen value / sum of eigen values
-            curvature[i] = evals(0) / evals.sum();
-        }
-
-        std::shared_ptr<Geometry::PCD> edgePcd = std::make_shared<Geometry::PCD>();
-        for (size_t i = 0; i < points.size(); ++i) {
-            if (curvature[i] > 0.075)
-            {
-                edgePcd->AddPoint(points[i]);
-            }
-        }
-
-        filteredPCDs[i] = edgePcd;
-    }
-    */
-    // 10. Reduce cloud density
+    
+    // 9. Reduce cloud density
     const size_t maxPoints = 5000;
     #pragma omp parallel for
     for (int i = 0; i < filteredPCDs.size(); i++)
     {
         filteredPCDs[i]->DownSample(0.075f);
-        /*
-        if (filteredPCDs[i]->GetPoints().size() > maxPoints)
-        {
-            filteredPCDs[i]->ReducePoints(maxPoints);
-        }
-        */
     }
 
     return filteredPCDs;
