@@ -74,9 +74,7 @@ void Geometry::PCDOpen3D::Export(std::string& filename)
 	const double radiusNormal = 0.075 * 2.5;
 	const int maxNN = 50;
 	o3dPcd.EstimateNormals(open3d::geometry::KDTreeSearchParamHybrid(radiusNormal, maxNN));
-	//o3dPcd.OrientNormalsConsistentTangentPlane((size_t)maxNN);
 
-	// Orient computed normals with ground truth normals
 #pragma omp parallel for
 	for (int i = 0; i < GetNormals().size(); i++)
 	{
@@ -85,9 +83,13 @@ void Geometry::PCDOpen3D::Export(std::string& filename)
 		normal[1] = (double)GetNormals()[i][1];
 		normal[2] = (double)GetNormals()[i][2];
 
+		// Orient computed normals with ground truth normals
 		double dotProd = normal.dot(o3dPcd.normals_[i]);
-
 		if (dotProd < 0.0)	o3dPcd.normals_[i] *= -1.0;
+
+		// Also orient normals with UP vector
+		dotProd = UP_VECTOR.dot(o3dPcd.normals_[i]);
+		if (dotProd < -0.5)	o3dPcd.normals_[i] *= -1.0;	// Use -0.5 to avoid non-parallel normals (walls)
 	}
 #endif
 

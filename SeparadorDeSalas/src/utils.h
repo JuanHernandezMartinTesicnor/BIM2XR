@@ -6,9 +6,9 @@
 #include "Eigen/Core"
 #include "glm/glm.hpp"
 
-#define UP_VECTOR Eigen::Vector3f(0.0f, 1.0f, 0.0f)
-#define FORWARD_VECTOR Eigen::Vector3f(0.0f, 0.0f, -1.0f)
-#define PARALLEL_TOLERANCE 0.98f
+#define UP_VECTOR Eigen::Vector3d(0.0, 1.0, 0.0)
+#define FORWARD_VECTOR Eigen::Vector3d(0.0, 0.0, -1.0)
+#define PARALLEL_TOLERANCE 0.98
 #define PI 3.14159265359
 #define PI_F 3.14159265359f
 

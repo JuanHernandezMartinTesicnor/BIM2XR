@@ -30,6 +30,15 @@ void Registration::SetTargetPcd(const std::shared_ptr<open3d::geometry::PointClo
 	target.pcd = pcd;
 	target.voxel_size = voxel_size;
 
+	// Align normals with UP vector
+	const Eigen::Vector3d UP_VECTOR(0.0, 1.0, 0.0);
+#pragma omp parallel for
+	for (int i = 0; i < target.pcd->points_.size(); i++)
+	{
+		double dotProd = UP_VECTOR.dot(target.pcd->normals_[i]);
+		if (dotProd < -0.5)	target.pcd->normals_[i] *= -1.0;
+	}
+
 	ComputeFPFH(target);
 
 	m_target.back() = target;

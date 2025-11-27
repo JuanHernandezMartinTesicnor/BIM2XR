@@ -65,13 +65,18 @@ namespace winrt::BIM2XRUnityPlugin::implementation
 		// Estimate normals and compute FPFH
 		ComputeNormals(m_TargetPCD[m_NumDownsamples]);
 
-		// Orient computed normals with camera normals from Unity
+		const Eigen::Vector3d UP_VECTOR(0.0, 1.0, 0.0);
+
 		#pragma omp parallel for
 		for (int i = 0; i < static_cast<int>(arraySize); i++)
 		{
+			// Orient computed normals with camera normals from Unity
 			double dotProd = camNormals[i].dot(m_TargetPCD[m_NumDownsamples].pcd.normals_[i]);
-
 			if (dotProd < 0.0)	m_TargetPCD[m_NumDownsamples].pcd.normals_[i] *= -1.0;
+
+			// Orient normals with UP vector
+			dotProd = UP_VECTOR.dot(m_TargetPCD[m_NumDownsamples].pcd.normals_[i]);
+			if (dotProd < -0.5)	m_TargetPCD[m_NumDownsamples].pcd.normals_[i] *= -1.0;	// Use -0.5 to avoid non-parallel normals (walls)
 		}
 
 		// Compute FPFH
