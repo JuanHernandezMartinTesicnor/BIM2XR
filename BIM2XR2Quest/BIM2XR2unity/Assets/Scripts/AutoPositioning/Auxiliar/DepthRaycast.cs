@@ -6,6 +6,7 @@ using Meta.XR;
 
 public class DepthRaycast : MonoBehaviour
 {
+    public PointCloudRenderer cloud;
     public Transform rayOrigin;
     public float rayLength = 10f;
     public EnvironmentRaycastManager raycastManager;
@@ -33,7 +34,7 @@ public class DepthRaycast : MonoBehaviour
         if (isScanning)
         {
             VisualizeRaycast();
-            //ScanPoints();
+            ScanPoints();
         }
     }
 
@@ -63,6 +64,13 @@ public class DepthRaycast : MonoBehaviour
             {
                 hitPoints.Add(hit.point);
             }
+        }
+
+        if (hitPoints.Count > 30)
+        {
+            Vector3[] arr = hitPoints.ToArray();
+            cloud.AddPoints(ref arr);
+            hitPoints.Clear();
         }
     }
 

@@ -3639,6 +3639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be5ef23759e7d2a4687be8a4005d35b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cloud: {fileID: 357610368}
   rayOrigin: {fileID: 879876731}
   rayLength: 10
   raycastManager: {fileID: 908304249}
@@ -4999,6 +5000,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1021886827}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &357610366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 357610367}
+  - component: {fileID: 357610368}
+  m_Layer: 0
+  m_Name: Cloud
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &357610367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357610366}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &357610368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357610366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed2217f059499384baed71bfe39048c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mat: {fileID: 2100000, guid: b1ce4795fd6eeb442a27d3a256e5be7c, type: 2}
 --- !u!1 &359163247
 GameObject:
   m_ObjectHideFlags: 0
@@ -28839,6 +28885,8 @@ SceneRoots:
   - {fileID: 454367382}
   - {fileID: 2075410668}
   - {fileID: 882262679}
+  - {fileID: 908304251}
+  - {fileID: 1490565994}
   - {fileID: 806415238}
   - {fileID: 1389076616}
   - {fileID: 1036709578}
@@ -28847,5 +28895,4 @@ SceneRoots:
   - {fileID: 1030467214}
   - {fileID: 1480191519}
   - {fileID: 264104792}
-  - {fileID: 908304251}
-  - {fileID: 1490565994}
+  - {fileID: 357610367}
