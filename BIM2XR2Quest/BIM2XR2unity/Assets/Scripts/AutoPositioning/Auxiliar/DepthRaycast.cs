@@ -123,8 +123,8 @@ public class DepthRaycast : MonoBehaviour
 
     private bool CastEnviromentRaycast(Ray ray, out EnvironmentRaycastHit envHit)
     {
-
-        if (Physics.Raycast(ray, out var physicsHit))
+        int mask = ~LayerMask.GetMask("3Dmodels");
+        if (Physics.Raycast(ray, out var physicsHit, mask))
         {
             envHit = new EnvironmentRaycastHit
             {
