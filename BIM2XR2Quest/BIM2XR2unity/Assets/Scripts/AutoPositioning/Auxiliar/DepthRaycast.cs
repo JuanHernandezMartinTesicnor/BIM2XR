@@ -6,6 +6,7 @@ using Meta.XR;
 
 public class DepthRaycast : MonoBehaviour
 {
+    public RegistrationManager registrationManager;
     public PointCloudRenderer cloud;
     public Transform rayOrigin;
     public float rayLength = 10f;
@@ -16,16 +17,32 @@ public class DepthRaycast : MonoBehaviour
     public int raysPerFrame = 10;
     public float maxRotationVariation = 20f;
     public List<Vector3> hitPoints = new List<Vector3>();
-    public bool isScanning;
+    public List<Vector3> hitNormals = new List<Vector3>();
+    public bool isScanning = false;
 
     private EnvironmentRaycastHitStatus currentEnvHitStatus;
     private GameObject sphereInstance;
 
-    public void Start()
+    public IEnumerator Start()
     {
+        enabled = false;
         sphereInstance = Instantiate(sphereGam);
+
+        // Esperar a que el visor esté presente y trackeando
+        while (!OVRPlugin.userPresent || !OVRManager.isHmdPresent)
+            yield return null;
+
+        // Espera un frame extra (muy importante en Quest)
+        yield return null;
+
+        enabled = true;
+        registrationManager.Init();
+        
         sphereInstance.SetActive(false);
+
         isScanning = false;
+
+        Debug.Log("DepthRaycast: READY");
     }
 
 
@@ -42,12 +59,19 @@ public class DepthRaycast : MonoBehaviour
     {
         isScanning = inScanning;
         sphereInstance.SetActive(inScanning);
+        cloud.gameObject.SetActive(inScanning);
+
+        if (!inScanning)
+        {
+            ResetPoints();
+        }
     }
 
 
     public void ResetPoints()
     {
         hitPoints.Clear();
+        hitNormals.Clear();
     }
 
 
@@ -63,14 +87,18 @@ public class DepthRaycast : MonoBehaviour
             if (CastEnviromentRaycast(ray, out var hit))
             {
                 hitPoints.Add(hit.point);
+                hitNormals.Add(hit.normal);
             }
         }
 
         if (hitPoints.Count > 30)
         {
             Vector3[] arr = hitPoints.ToArray();
-            cloud.AddPoints(ref arr);
+            Vector3[] nArr = hitNormals.ToArray();
+            Vector3[] arrFiltered = registrationManager.AppendToTarget(ref arr, ref nArr);
+            cloud.AddPoints(ref arrFiltered);
             hitPoints.Clear();
+            hitNormals.Clear();
         }
     }
 
@@ -95,7 +123,7 @@ public class DepthRaycast : MonoBehaviour
 
     private bool CastEnviromentRaycast(Ray ray, out EnvironmentRaycastHit envHit)
     {
-        
+
         if (Physics.Raycast(ray, out var physicsHit))
         {
             envHit = new EnvironmentRaycastHit
@@ -107,7 +135,7 @@ public class DepthRaycast : MonoBehaviour
             };
             return true;
         }
-        
+
         bool envHitResult = raycastManager.Raycast(ray, out envHit);
         currentEnvHitStatus = envHit.status;
         return envHitResult;

@@ -41,7 +41,7 @@ public class RegistrationManager : MonoBehaviour
         _regularGrid = new HashSet<UInt64>();
 
         // create plugin registration instance
-        _handle = PluginWrapper.CreateRegistration(_downsamplingSizes, _downsamplingSizes.Length, false);
+        //_handle = PluginWrapper.CreateRegistration(_downsamplingSizes, _downsamplingSizes.Length, false);
     }
 
     public void Dispose()

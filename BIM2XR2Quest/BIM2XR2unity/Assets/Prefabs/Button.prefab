@@ -1481,7 +1481,7 @@ MonoBehaviour:
   renderIntervalFrameOffset: 0
   expensive: 0
   layer: 5
-  opacity: 2
+  opacity: 1
   shape: 0
   curveRadius: 1
   overlapMask: 0
