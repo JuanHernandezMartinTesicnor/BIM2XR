@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class PluginWrapper
 {
-    const string LIB_NAME = "questRegistrationPlugin";
+    const string LIB_NAME = "libquestRegistrationPlugin";
 
     [DllImport(LIB_NAME)]
     public static extern IntPtr CreateRegistration([In] double[] downsample_sizes, int downsample_count, bool extract_edges);

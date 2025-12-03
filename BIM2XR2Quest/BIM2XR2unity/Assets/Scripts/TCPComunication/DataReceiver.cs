@@ -114,7 +114,7 @@ public class DataReceiver : MonoBehaviour
     private IPEndPoint endPoint;
     private string serverIP;
     public PointCloud pointCloud;
-    //public RegAlgorithmStateManager regAlgorithmStateManager;
+    public RegistrationManager regManager;
 
     public PhaseMaterials phaseMaterials;
     public List<GameObject> models = new List<GameObject>();
@@ -130,6 +130,9 @@ public class DataReceiver : MonoBehaviour
 
     public void Start()
     {
+        #if UNITY_ANDROID && !UNITY_EDITOR
+            regManager.Init();
+        #endif
         currentRoom = -1;
         //regAlgorithmStateManager.InitStateManager();
         StartListening();

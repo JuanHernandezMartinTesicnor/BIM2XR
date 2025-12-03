@@ -9709,6 +9709,7 @@ MonoBehaviour:
   manualRoomSelector: {fileID: 1920381787}
   pointCloud:
     rooms: []
+  regManager: {fileID: 1030467213}
   phaseMaterials:
     materialList: []
     muroMat: {fileID: 2100000, guid: 01deb8b0526a5e441b8b7e3e26be516a, type: 2}
@@ -14177,6 +14178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030467214}
   - component: {fileID: 1030467213}
+  - component: {fileID: 1030467215}
   m_Layer: 0
   m_Name: Registration
   m_TagString: Untagged
@@ -14212,6 +14214,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1847989464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1030467215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030467212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47c410cb0661fb34a942c8270a51c2b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  registrationManager: {fileID: 0}
+  datatransform: {fileID: 0}
+  dataParentTransform: {fileID: 0}
 --- !u!1 &1033424072
 GameObject:
   m_ObjectHideFlags: 0
