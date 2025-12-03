@@ -176,6 +176,10 @@ public class QRSequenceController : MonoBehaviour
         }
         calibrationInProgress = false;
 
+        // Mark the a room has been chosed
+        // TODO: We should also mark what room was chosed
+        RoomChosed.Chosed = true;
+
         // The system remains idle (isScanning is already false) waiting for a new click
         Log("Ready for new sequence.");
     }

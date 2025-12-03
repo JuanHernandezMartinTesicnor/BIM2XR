@@ -25,8 +25,19 @@ public class ButtonsManager : MonoBehaviour
     public bool deactivateOnAwake = true;
     public bool horizontalMoment = true;
 
+    // FIXME: Fix rapido. Habría que hacerlo bien para que no sea tan sucio
     [HideInInspector]
-    public bool roomChoosed;
+    public bool roomChoosed
+    {
+        get
+        {
+            return RoomChosed.Chosed;
+        }
+        set
+        {
+            RoomChosed.Chosed = value;
+        }
+    }
 
     public void Awake()
     {
