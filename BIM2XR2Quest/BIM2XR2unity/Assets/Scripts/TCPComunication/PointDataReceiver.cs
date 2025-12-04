@@ -11,7 +11,7 @@ public class PointDataReceiver
     public string serverIP;
     public int serverPort;
     public PointCloud pointCloud;
-    //public RegAlgorithmStateManager regAlgorithmStateManager;
+    public RegistrationManager regManager;
 
     public IEnumerator ReceivePointsData()
     {
@@ -62,7 +62,7 @@ public class PointDataReceiver
         {
             foreach (Room room in pointCloud.rooms)
             {
-                //regAlgorithmStateManager.ReceivePoints(room.smashedPoints);
+                regManager.SetCandidate(ref room.smashedPoints, ref room.smashedNormals);
             }
         });
     }
@@ -110,6 +110,7 @@ public class PointDataReceiver
 
         room.CalculateNumPoints();
         room.CalculateSmashedPoints();
+        room.MockNormals();
         return room;
     }
 }

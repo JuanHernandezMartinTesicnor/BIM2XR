@@ -18,6 +18,7 @@ using System;
 public class Room
 {
     public double[] smashedPoints;
+    public double[] smashedNormals;
     public double[][] points;
     public int numPoints;
 
@@ -34,6 +35,17 @@ public class Room
             smashedPoints[i * 3] = points[i][0];
             smashedPoints[i * 3 + 1] = points[i][1];
             smashedPoints[i * 3 + 2] = -points[i][2];   // Invert Z coordinate. It seems to be needed.
+        }
+    }
+
+    public void MockNormals()
+    {
+        smashedNormals = new double[numPoints * 3];
+        for (int i = 0; i < numPoints; i++)
+        {
+            smashedNormals[i * 3] = 0;
+            smashedNormals[i * 3 + 1] = 0;
+            smashedNormals[i * 3 + 2] = 0;   // Invert Z coordinate. It seems to be needed.
         }
     }
 }
@@ -224,7 +236,7 @@ public class DataReceiver : MonoBehaviour
 
         pointDataReceiver.serverIP = serverIP;
         pointDataReceiver.serverPort = serverPort;
-        //pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
+        pointDataReceiver.regManager = regManager;
         pointDataReceiver.pointCloud = pointCloud;
 
         qrDataReceiver.serverIP = serverIP;
