@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using Meta.XR.Samples;
 using Meta.XR;
+using Meta.XR.EnvironmentDepth;
+using Unity.XR.Oculus;
 
 public class DepthRaycast : MonoBehaviour
 {
