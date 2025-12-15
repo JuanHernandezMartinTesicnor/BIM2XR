@@ -132,11 +132,12 @@ public class DataReceiver : MonoBehaviour
     {
         currentRoom = -1;
         regAlgorithmStateManager.InitStateManager();
-        StartListening();
+        //StartListeningMDNS();
     }
 
-    async void StartListening()
+    public async void StartListeningMDNS()
     {
+        serverText.gameObject.SetActive(true);
         /*
         udpClient = new UdpClient(8889);
         udpClient.EnableBroadcast = true;
