@@ -19,6 +19,32 @@ class Program
 
     static void Main(string[] args)
     {
+        // cuando no hay argumentos, significa que se está ejecutando en modo servidor online
+        if (args.Length == 0)
+        {
+            RunOnlineServer();
+        }
+        else
+        {
+            RunLocalServer(args);
+        }
+
+        //wait for user input
+        Console.ReadLine();
+        return;
+    }
+
+    public static void RunOnlineServer()
+    {
+        Console.WriteLine(" Server version ");
+        
+        // Implementación del servidor online si es necesario
+    }
+
+
+    public static void RunLocalServer(string[] args)
+    {
+        // Rutas de los archivos de entrada
         fbxPath = Path.GetFullPath(args[0]);
         registryPointsPath = Path.GetFullPath(args[1]);
         QRDataPath = Path.GetFullPath(args[2]);
@@ -66,7 +92,6 @@ class Program
         Console.WriteLine($"Generación de nube de puntos completada con estado: ({status})");
         return process.ExitCode;
     }
-
     
 
     public static string GetFavGLBPathFromQRData()
