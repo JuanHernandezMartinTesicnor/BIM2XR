@@ -7,6 +7,7 @@ using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
+using Servidor;
 
 class Program
 {
@@ -30,15 +31,14 @@ class Program
         }
 
         //wait for user input
-        Console.ReadLine();
+        //Console.ReadLine();
         return;
     }
 
     public static void RunOnlineServer()
     {
-        Console.WriteLine(" Server version ");
-        
-        // Implementación del servidor online si es necesario
+        Console.WriteLine("BIM2XR ONLINE SERVER STARTED");
+        ServerConection.StartHandshakeServer();
     }
 
 
