@@ -31,13 +31,14 @@ class Program
         }
 
         //wait for user input
-        //Console.ReadLine();
+        Console.ReadLine();
         return;
     }
 
     public static void RunOnlineServer()
     {
-        Console.WriteLine("BIM2XR ONLINE SERVER STARTED");
+        Console.WriteLine("BIM2XR ONLINE SERVER STARTING");
+        Console.ReadLine();
         ServerConection.StartHandshakeServer();
     }
 

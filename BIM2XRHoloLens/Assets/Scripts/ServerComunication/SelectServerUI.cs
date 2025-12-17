@@ -11,4 +11,10 @@ public class SelectServerUI : MonoBehaviour
         dataReceiver.StartListeningMDNS();
         this.gameObject.SetActive(false);
     }
+
+    public void StartOnlineServer()
+    {
+        dataReceiver.StartListeningOnline();
+        this.gameObject.SetActive(false);
+    }
 }

@@ -4,10 +4,18 @@ using System.Collections;
 
 public class ServerHandshake : MonoBehaviour
 {
-    public string serverUrl = "vps-4ba6a91e.vps.ovh.net";
+    public string OnlineURL = "vps-4ba6a91e.vps.ovh.net";
+    public string LocalTestURL = "http://192.168.10.228";
+
+    public bool isTestLocal = false;
+    
     public IEnumerator Handshake()
     {
-        string url = $"{serverUrl}/handshake";
+        if (isTestLocal)
+        {
+            OnlineURL = LocalTestURL;
+        }
+        string url = $"{OnlineURL}/handshake";
 
         using (UnityWebRequest request = UnityWebRequest.Get(url))
         {

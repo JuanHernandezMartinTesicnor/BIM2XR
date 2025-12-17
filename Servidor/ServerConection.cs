@@ -16,10 +16,12 @@ namespace Servidor
             HttpListener listener = new HttpListener();
 
             // Escucha en TODOS los interfaces
-            listener.Prefixes.Add("http://*:8080/");
-
+            listener.Prefixes.Add("http://+:8080/");
             listener.Start();
+
+            Console.WriteLine("BIM2XR ONLINE SERVER STARTED");
             Console.WriteLine("Handshake server listening on port 8080");
+            Console.ReadLine();
 
             while (true)
             {
@@ -50,13 +52,15 @@ namespace Servidor
                 context.Response.StatusCode = 200;
 
                 context.Response.OutputStream.Write(buffer, 0, buffer.Length);
-                context.Response.OutputStream.Close();
-
                 Console.WriteLine("Handshake request served");
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Handshake error: " + ex.Message);
+            }
+            finally
+            {
+                context.Response.OutputStream.Close();
             }
         }
     }

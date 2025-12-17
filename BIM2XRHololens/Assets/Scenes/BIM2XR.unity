@@ -109719,7 +109719,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13903989ffbeb1f4fab0ef7aaecb7f79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serverUrl: vps-4ba6a91e.vps.ovh.net
+  OnlineURL: vps-4ba6a91e.vps.ovh.net
+  LocalTestURL: http://192.168.10.228
+  isTestLocal: 1
 --- !u!1 &2006998607
 GameObject:
   m_ObjectHideFlags: 0
@@ -111055,6 +111057,34 @@ PrefabInstance:
     - target: {fileID: 925097500840610885, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
       propertyPath: m_text
       value: Online
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 973605172}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartOnlineServer
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SelectServerUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
       propertyPath: m_RootOrder
