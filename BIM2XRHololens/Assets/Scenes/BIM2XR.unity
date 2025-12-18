@@ -109719,9 +109719,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13903989ffbeb1f4fab0ef7aaecb7f79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnlineURL: vps-4ba6a91e.vps.ovh.net
+  OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
   LocalTestURL: http://192.168.10.228:8080
-  isTestLocal: 1
+  isTestLocal: 0
 --- !u!1 &2006998607
 GameObject:
   m_ObjectHideFlags: 0
