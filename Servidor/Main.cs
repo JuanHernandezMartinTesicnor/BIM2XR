@@ -38,7 +38,6 @@ class Program
     public static void RunOnlineServer()
     {
         Console.WriteLine("BIM2XR ONLINE SERVER STARTING");
-        Console.ReadLine();
         ServerConection.StartHandshakeServer();
     }
 

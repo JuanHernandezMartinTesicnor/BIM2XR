@@ -109720,7 +109720,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OnlineURL: vps-4ba6a91e.vps.ovh.net
-  LocalTestURL: http://192.168.10.228
+  LocalTestURL: http://192.168.10.228:8080
   isTestLocal: 1
 --- !u!1 &2006998607
 GameObject:

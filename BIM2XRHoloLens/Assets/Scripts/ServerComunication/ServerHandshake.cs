@@ -5,12 +5,13 @@ using System.Collections;
 public class ServerHandshake : MonoBehaviour
 {
     public string OnlineURL = "vps-4ba6a91e.vps.ovh.net";
-    public string LocalTestURL = "http://192.168.10.228";
+    public string LocalTestURL = "http://192.168.10.228:8080";
 
     public bool isTestLocal = false;
     
     public IEnumerator Handshake()
     {
+        Debug.Log("Starting handshake with server...");
         if (isTestLocal)
         {
             OnlineURL = LocalTestURL;

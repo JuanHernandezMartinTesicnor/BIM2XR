@@ -19,9 +19,7 @@ namespace Servidor
             listener.Prefixes.Add("http://+:8080/");
             listener.Start();
 
-            Console.WriteLine("BIM2XR ONLINE SERVER STARTED");
             Console.WriteLine("Handshake server listening on port 8080");
-            Console.ReadLine();
 
             while (true)
             {
