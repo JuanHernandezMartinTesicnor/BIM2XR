@@ -6,6 +6,7 @@ Este repositorio se compone de los siguientes proyectos:
 
 - [Aplicación de Unity para Hololens 2](BIM2XRHoloLens/).
 - [Separador de salas](SeparadorDeSalas).
+- [Servidor](Servidor).
 
 
 Las carpetas y documentos que forman el proyecto son:
