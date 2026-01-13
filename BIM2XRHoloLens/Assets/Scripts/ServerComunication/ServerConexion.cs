@@ -1,0 +1,58 @@
+using UnityEngine;
+using UnityEngine.Networking;
+using System.Collections;
+using System;
+
+public enum ServerRequestType
+{
+    handShake,
+    getProjectsList,
+}
+
+public class ServerConexion : MonoBehaviour
+{
+    public string OnlineURL = "http://vps-4ba6a91e.vps.ovh.net:8080";
+    public string LocalTestURL = "http://192.168.10.228:8080";
+
+    public bool isTestLocal = false;
+
+    public String textResponse = "";
+
+    public IEnumerator RequestFromServer(ServerRequestType requestType)
+    {
+        string requestTypeText = getRequestString(requestType);
+        Debug.Log("Starting " + requestTypeText + " with server...");
+        if (isTestLocal)
+        {
+            OnlineURL = LocalTestURL;
+        }
+        string url = $"{OnlineURL}" + requestTypeText;
+
+        using (UnityWebRequest request = UnityWebRequest.Get(url))
+        {
+            yield return request.SendWebRequest();
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(requestTypeText + " failed: " + request.error);
+                yield break;
+            }
+
+            Debug.Log(requestTypeText + " response: " + request.downloadHandler.text);
+            textResponse = request.downloadHandler.text;
+        }
+    }
+
+    public string getRequestString(ServerRequestType requestType)
+    {
+        switch (requestType)
+        {
+            case ServerRequestType.handShake:
+                return "/handshake";
+            case ServerRequestType.getProjectsList:
+                return "/listProyects";
+            default:
+                return "";
+        }
+    }
+}

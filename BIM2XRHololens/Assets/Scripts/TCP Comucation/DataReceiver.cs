@@ -98,7 +98,7 @@ public class PhaseMaterials
 
 public class DataReceiver : MonoBehaviour
 {
-    private ServerHandshake serverHandshake;
+    private ServerConexion serverHandshake;
     [HideInInspector]
     public int currentRoom;
 
@@ -131,7 +131,7 @@ public class DataReceiver : MonoBehaviour
 
     public void Start()
     {
-        serverHandshake = gameObject.GetComponent<ServerHandshake>();
+        serverHandshake = gameObject.GetComponent<ServerConexion>();
         currentRoom = -1;
         regAlgorithmStateManager.InitStateManager();
         //StartListeningMDNS();
@@ -139,7 +139,7 @@ public class DataReceiver : MonoBehaviour
 
     public async void StartListeningOnline()
     {
-        StartCoroutine(serverHandshake.RequestFromServer("/listProyects"));
+        StartCoroutine(serverHandshake.RequestFromServer(ServerRequestType.getProjectsList));
     }
 
     public async void StartListeningMDNS()

@@ -80,7 +80,7 @@ namespace Servidor
                 for (int i = 0; i < proyects.Count; i++)
                 {
                     string proyectName = System.IO.Path.GetFileName(proyects[i]);
-                    jsonBuilder.AppendFormat("{{ \"name\": \"{0}\", \"path\": \"{1}\" }}", proyectName, proyects[i].Replace("\\", "/"));
+                    jsonBuilder.AppendFormat("\""+proyectName+ "\"");
                     if (i < proyects.Count - 1)
                     {
                         jsonBuilder.Append(", ");
