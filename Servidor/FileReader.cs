@@ -32,6 +32,27 @@ internal class FileReader
         return filesInFolder;
     }
 
+    public static List<string> GetAllSubfoldersInFolder(string folder)
+    {
+        List<string> subfoldersInFolder = new List<string>();
+        if (Directory.Exists(folder))
+        {
+            string[] subfolders = Directory.GetDirectories(folder, "*", SearchOption.TopDirectoryOnly);
+            foreach (string subfolder in subfolders)
+            {
+                string newFolderPath = subfolder.Replace(folder, "").TrimStart(Path.DirectorySeparatorChar);
+                newFolderPath = Path.Combine(folder, newFolderPath);
+                subfoldersInFolder.Add(newFolderPath);
+            }
+        }
+        else
+        {
+            Console.WriteLine("The folder does not exist.");
+            Console.WriteLine(folder);
+        }
+        return subfoldersInFolder;
+    }
+
     public static string ReadAsciiLine(BinaryReader reader)
     {
         List<byte> bytes = new List<byte>();

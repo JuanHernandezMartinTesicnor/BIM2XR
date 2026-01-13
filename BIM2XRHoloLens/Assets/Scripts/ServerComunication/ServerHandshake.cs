@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Networking;
 using System.Collections;
+using System;
 
 public class ServerHandshake : MonoBehaviour
 {
@@ -8,15 +9,17 @@ public class ServerHandshake : MonoBehaviour
     public string LocalTestURL = "http://192.168.10.228:8080";
 
     public bool isTestLocal = false;
+
+    public String textResponse = "";
     
-    public IEnumerator Handshake()
+    public IEnumerator RequestFromServer( string requestType )
     {
-        Debug.Log("Starting handshake with server...");
+        Debug.Log("Starting " + requestType + " with server...");
         if (isTestLocal)
         {
             OnlineURL = LocalTestURL;
         }
-        string url = $"{OnlineURL}/handshake";
+        string url = $"{OnlineURL}" + requestType;
 
         using (UnityWebRequest request = UnityWebRequest.Get(url))
         {
@@ -24,11 +27,12 @@ public class ServerHandshake : MonoBehaviour
 
             if (request.result != UnityWebRequest.Result.Success)
             {
-                Debug.LogError("Handshake failed: " + request.error);
+                Debug.LogError(requestType + " failed: " + request.error);
                 yield break;
             }
 
-            Debug.Log("Handshake response: " + request.downloadHandler.text);
+            Debug.Log( requestType + " response: " + request.downloadHandler.text);
+            textResponse = request.downloadHandler.text;
         }
     }
 }
