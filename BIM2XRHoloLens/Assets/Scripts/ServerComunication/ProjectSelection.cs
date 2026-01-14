@@ -9,14 +9,27 @@ public class ProjectSelection : MonoBehaviour
     public List<string> projectNames;
     public List<ButtonConfigHelper> buttonConfigHelpers;
 
-    public void LoadProjectNames( string jsonText )
+    public void LoadProjectNames(string jsonText)
     {
-        projectNames = new List<string>( jsonText.Split(',') );
+        projectNames = new List<string>(jsonText.Split(','));
+
+        for (int i = 0; i < projectNames.Count; i++)
+        {
+            if (i == 0)
+            {
+                projectNames[i] = projectNames[i].Split('"')[3];
+            }
+            else
+            {
+                projectNames[i] = projectNames[i].Split('"')[1];
+            }
+        }
+
         SetProjetNames(0);
     }
 
 
-    public void SetProjetNames( int pageIndex )
+    public void SetProjetNames(int pageIndex)
     {
         int projectsPerPage = projectButtons.Count;
         for (int i = 0; i < projectButtons.Count; i++)
