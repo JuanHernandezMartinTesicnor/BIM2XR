@@ -139,7 +139,7 @@ public class DataReceiver : MonoBehaviour
 
     public async void StartListeningOnline()
     {
-        StartCoroutine(onlineServer.startProjectSelection());
+        StartCoroutine(onlineServer.StartProjectSelection());
     }
 
     public async void StartListeningMDNS()

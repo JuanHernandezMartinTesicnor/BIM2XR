@@ -9,6 +9,9 @@ public class ProjectSelection : MonoBehaviour
     public List<string> projectNames;
     public List<ButtonConfigHelper> buttonConfigHelpers;
 
+    [HideInInspector]
+    public ServerConexion serverConexion;
+
     private int currentPage = 0;
 
     public void LoadProjectNames(string jsonText)
@@ -75,5 +78,17 @@ public class ProjectSelection : MonoBehaviour
         }
         
         SetProjetNames();
+    }
+
+    public void SelectProject(int buttonIndex)
+    {
+        int projectIndex = buttonIndex + currentPage * projectButtons.Count;
+        if (projectIndex < projectNames.Count)
+        {
+            string selectedProject = projectNames[projectIndex];
+            Debug.Log("Selected Project: " + selectedProject);
+            serverConexion.projectName = selectedProject;
+            serverConexion.StartCoroutine( serverConexion.RequestFromServer(ServerRequestType.loadProject));
+        }
     }
 }

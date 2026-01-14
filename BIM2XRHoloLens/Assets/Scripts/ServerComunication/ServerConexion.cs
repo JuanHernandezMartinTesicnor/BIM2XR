@@ -7,6 +7,7 @@ public enum ServerRequestType
 {
     handShake,
     getProjectsList,
+    loadProject
 }
 
 public class ServerConexion : MonoBehaviour
@@ -19,6 +20,9 @@ public class ServerConexion : MonoBehaviour
     public ProjectSelection projectSelection;
 
     private String textResponse = "";
+
+    [HideInInspector]
+    public string projectName = "";
 
     public IEnumerator RequestFromServer(ServerRequestType requestType)
     {
@@ -51,21 +55,22 @@ public class ServerConexion : MonoBehaviour
             case ServerRequestType.handShake:
                 return "/handshake";
             case ServerRequestType.getProjectsList:
-                return "/listProyects";
+                return "/listProjects";
+            case ServerRequestType.loadProject:
+                return "/loadProject?proyectName=" + Uri.EscapeDataString(projectName);
             default:
                 return "";
         }
     }
 
-    public IEnumerator startProjectSelection()
+    public IEnumerator StartProjectSelection()
     {
         yield return StartCoroutine(
             RequestFromServer(ServerRequestType.getProjectsList)
         );
-
+        projectSelection.serverConexion = this;
         Debug.Log("Respuesta final: " + textResponse);
         projectSelection.gameObject.SetActive(true);
         projectSelection.LoadProjectNames( textResponse );
-
     }
 }

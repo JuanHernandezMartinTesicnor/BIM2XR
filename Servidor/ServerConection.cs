@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Net;
 using System.Threading;
 using System.Runtime.InteropServices;
+using System.IO;
 
 namespace Servidor
 {
@@ -44,7 +45,7 @@ namespace Servidor
                     return;
                 }
 
-                string jsonResponse = ProccesRequest(context.Request.Url.AbsolutePath);
+                string jsonResponse = ProccesRequest(context.Request);
                 byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
 
                 context.Response.ContentType = "application/json";
@@ -52,7 +53,7 @@ namespace Servidor
                 context.Response.StatusCode = 200;
 
                 context.Response.OutputStream.Write(buffer, 0, buffer.Length);
-                Console.WriteLine("Handshake request served");
+                Console.WriteLine("BIM2XR server responded to" + context.Request);
             }
             catch (Exception ex)
             {
@@ -64,7 +65,7 @@ namespace Servidor
             }
         }
 
-        static private string ListProyects()
+        static private string ListProjects()
         {
             string pathToRevitdata = revitDataDirectoryLinux;
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -76,7 +77,7 @@ namespace Servidor
             if (proyects.Count > 0)
             {
                 StringBuilder jsonBuilder = new StringBuilder();
-                jsonBuilder.Append("{ \"proyects\": [");
+                jsonBuilder.Append("{ \"projects\": [");
                 for (int i = 0; i < proyects.Count; i++)
                 {
                     string proyectName = System.IO.Path.GetFileName(proyects[i]);
@@ -92,19 +93,27 @@ namespace Servidor
             return "{ \"status\": \"vacio\"}";
         }
 
-        private static string ProccesRequest(string requestType)
+        private static string ProccesRequest(HttpListenerRequest request)
         {
-            if (requestType == "/handshake")
+            string path = request.Url.AbsolutePath;
+
+            if (path == "/handshake")
             {
                 return "{ \"status\": \"ok\", \"server\": \"BIM2XR\", \"version\": \"1.0\" }";
             }
 
-            if (requestType == "/listProyects")
+            if (path == "/listProjects")
             {
-                return ListProyects();
+                return ListProjects();
             }
 
-            return "";
+            if (path == "/loadProject")
+            {
+                //return LoadProyect(request);
+                return "{ \"status\": \"ok\", \"message\": \"peticion de proyecto recibida\" }";
+            }
+
+            return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
         }
 
         private static bool CheckForRequest( string requestType )
@@ -114,7 +123,12 @@ namespace Servidor
                 return true;
             }
 
-            if (requestType == "/listProyects")
+            if (requestType == "/listProjects")
+            {
+                return true;
+            }
+
+            if (requestType == "/loadProject")
             {
                 return true;
             }
