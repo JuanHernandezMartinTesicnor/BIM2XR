@@ -16,7 +16,9 @@ public class ServerConexion : MonoBehaviour
 
     public bool isTestLocal = false;
 
-    public String textResponse = "";
+    public ProjectSelection projectSelection;
+
+    private String textResponse = "";
 
     public IEnumerator RequestFromServer(ServerRequestType requestType)
     {
@@ -38,7 +40,6 @@ public class ServerConexion : MonoBehaviour
                 yield break;
             }
 
-            Debug.Log(requestTypeText + " response: " + request.downloadHandler.text);
             textResponse = request.downloadHandler.text;
         }
     }
@@ -54,5 +55,17 @@ public class ServerConexion : MonoBehaviour
             default:
                 return "";
         }
+    }
+
+    public IEnumerator startProjectSelection()
+    {
+        yield return StartCoroutine(
+            RequestFromServer(ServerRequestType.getProjectsList)
+        );
+
+        Debug.Log("Respuesta final: " + textResponse);
+        projectSelection.gameObject.SetActive(true);
+        projectSelection.LoadProjectNames( textResponse );
+
     }
 }
