@@ -9,6 +9,8 @@ public class ProjectSelection : MonoBehaviour
     public List<string> projectNames;
     public List<ButtonConfigHelper> buttonConfigHelpers;
 
+    private int currentPage = 0;
+
     public void LoadProjectNames(string jsonText)
     {
         projectNames = new List<string>(jsonText.Split(','));
@@ -25,16 +27,17 @@ public class ProjectSelection : MonoBehaviour
             }
         }
 
-        SetProjetNames(0);
+        currentPage = 0;
+        SetProjetNames();
     }
 
 
-    public void SetProjetNames(int pageIndex)
+    public void SetProjetNames()
     {
         int projectsPerPage = projectButtons.Count;
         for (int i = 0; i < projectButtons.Count; i++)
         {
-            int projectIndex = i + pageIndex * projectsPerPage;
+            int projectIndex = i + currentPage * projectsPerPage;
             if (projectIndex < projectNames.Count)
             {
                 buttonConfigHelpers[i].MainLabelText = projectNames[projectIndex];
@@ -45,5 +48,32 @@ public class ProjectSelection : MonoBehaviour
                 projectButtons[i].SetActive(false);
             }
         }
+    }
+
+    public void NextPage()
+    {
+        if( (currentPage + 1) * projectButtons.Count < projectNames.Count )
+        {
+            currentPage++;
+        }
+        else
+        {
+            currentPage = 0;
+        }
+        SetProjetNames();
+    }
+
+    public void PreviousPage()
+    {
+        if( currentPage == 0 )
+        {
+            currentPage = Mathf.CeilToInt((float)projectNames.Count / projectButtons.Count) - 1;
+        }
+        else
+        {
+            currentPage--;
+        }
+        
+        SetProjetNames();
     }
 }
