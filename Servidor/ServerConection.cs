@@ -81,7 +81,7 @@ namespace Servidor
                 for (int i = 0; i < proyects.Count; i++)
                 {
                     string proyectName = System.IO.Path.GetFileName(proyects[i]);
-                    jsonBuilder.AppendFormat("\""+proyectName+ "\"");
+                    jsonBuilder.AppendFormat("\"" + proyectName + "\"");
                     if (i < proyects.Count - 1)
                     {
                         jsonBuilder.Append(", ");
@@ -109,16 +109,15 @@ namespace Servidor
 
             if (path == "/loadProject")
             {
-                //return LoadProyect(request);
-                return "{ \"status\": \"ok\", \"message\": \"peticion de proyecto recibida\" }";
+                return LoadProyect(request);
             }
 
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
         }
 
-        private static bool CheckForRequest( string requestType )
+        private static bool CheckForRequest(string requestType)
         {
-            if(requestType == "/handshake")
+            if (requestType == "/handshake")
             {
                 return true;
             }
@@ -135,5 +134,31 @@ namespace Servidor
 
             return false;
         }
+
+        private static string LoadProyect(HttpListenerRequest request)
+        {
+            string proyectName = request.QueryString["proyectName"];
+
+            if (string.IsNullOrEmpty(proyectName))
+            {
+                return "{ \"status\": \"error\", \"message\": \"proyectName missing\" }";
+            }
+
+            string basePath = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                basePath = revitDataDirectoryWindows;
+            }
+
+            string fullPath = System.IO.Path.Combine(basePath, proyectName);
+
+            return "{ " +
+                   "\"status\": \"ok\", " +
+                   "\"proyect\": \"" + proyectName + "\", " +
+                   "\"path\": \"" + fullPath.Replace("\\", "/") + "\"" +
+                   " }";
+        }
     }
+
+
 }

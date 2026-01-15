@@ -20,9 +20,7 @@ public class ServerConexion : MonoBehaviour
     public ProjectSelection projectSelection;
 
     private String textResponse = "";
-
-    [HideInInspector]
-    public string projectName = "";
+    private string projectName = "";
 
     public IEnumerator RequestFromServer(ServerRequestType requestType)
     {
@@ -72,5 +70,14 @@ public class ServerConexion : MonoBehaviour
         Debug.Log("Respuesta final: " + textResponse);
         projectSelection.gameObject.SetActive(true);
         projectSelection.LoadProjectNames( textResponse );
+    }
+
+    public IEnumerator LoadProjectFromServer(string projectName)
+    {
+        this.projectName = projectName;
+        yield return StartCoroutine(
+            RequestFromServer(ServerRequestType.loadProject)
+        );
+        Debug.Log("Project loaded: " + textResponse);
     }
 }
