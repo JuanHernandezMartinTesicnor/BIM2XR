@@ -87,7 +87,7 @@ public class ProjectSelection : MonoBehaviour
         {
             string selectedProject = projectNames[projectIndex];
             Debug.Log("Selected Project: " + selectedProject);
-            serverConexion.StartCoroutine( serverConexion.LoadProjectFromServer(selectedProject));
+            serverConexion.StartProjectLoad(selectedProject);
         }
     }
 }

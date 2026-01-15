@@ -13,6 +13,15 @@ public class PointDataReceiver
     public PointCloud pointCloud;
     public RegAlgorithmStateManager regAlgorithmStateManager;
 
+    public ServerConexion serverConexion;
+
+    public IEnumerator ReceivePointsDataFromServer()
+    {
+        
+        yield return null;
+    }
+
+
     public IEnumerator ReceivePointsData()
     {
         TcpClient client = null;

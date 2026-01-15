@@ -13,6 +13,8 @@ public class QRDataReceiver
     public string serverIP;
     public int serverPort;
 
+    public ServerConexion serverConexion;
+
     public IEnumerator ReceiveQRData()
     {
         TcpClient client = null;
@@ -53,6 +55,13 @@ public class QRDataReceiver
             if (stream != null) stream.Close();
             if (client != null) client.Close();
         }
+
+        yield return null;
+    }
+
+    public IEnumerator ReceiveQRDataFromServer()
+    {
+        
 
         yield return null;
     }

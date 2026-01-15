@@ -21,6 +21,15 @@ public class GLBModelReceiver
 
     private int numberOfModels = 0;
 
+    public ServerConexion serverConexion;
+
+    public IEnumerator ReceiveModelsFromServer()
+    {
+        
+        yield return null;
+    }
+
+
     public IEnumerator ReceiveModels()
     {
         yield return ReceiveNumberOfModels();

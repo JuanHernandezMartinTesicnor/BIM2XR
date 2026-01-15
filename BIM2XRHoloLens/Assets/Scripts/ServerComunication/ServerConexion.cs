@@ -19,6 +19,9 @@ public class ServerConexion : MonoBehaviour
 
     public ProjectSelection projectSelection;
 
+    [HideInInspector]
+    public DataReceiver dataReceiver;
+
     private String textResponse = "";
     private string projectName = "";
 
@@ -72,12 +75,9 @@ public class ServerConexion : MonoBehaviour
         projectSelection.LoadProjectNames( textResponse );
     }
 
-    public IEnumerator LoadProjectFromServer(string projectName)
+    public void StartProjectLoad(string projectName)
     {
         this.projectName = projectName;
-        yield return StartCoroutine(
-            RequestFromServer(ServerRequestType.loadProject)
-        );
-        Debug.Log("Project loaded: " + textResponse);
+        StartCoroutine(dataReceiver.ReceiveDataFromServer());
     }
 }

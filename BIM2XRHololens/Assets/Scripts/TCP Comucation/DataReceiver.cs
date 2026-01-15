@@ -129,6 +129,8 @@ public class DataReceiver : MonoBehaviour
     //[HideInInspector]
     public RoomCenterReceiver roomCenterReceiver = new RoomCenterReceiver();
 
+    public ServerConexion serverConexion;
+
     public void Start()
     {
         onlineServer = gameObject.GetComponent<ServerConexion>();
@@ -139,6 +141,7 @@ public class DataReceiver : MonoBehaviour
 
     public async void StartListeningOnline()
     {
+        onlineServer.dataReceiver = this;
         StartCoroutine(onlineServer.StartProjectSelection());
     }
 
@@ -155,7 +158,7 @@ public class DataReceiver : MonoBehaviour
 
         await mdnsReceiver.ListenForService("BIM2XR._server._udp.local");
         serverIP = mdnsReceiver.GetServiceIP();
-        StartCoroutine(ReceiveData());
+        StartCoroutine(ReceiveDataLocal());
     }
 
     private IEnumerator ListenForBroadcast()
@@ -175,7 +178,7 @@ public class DataReceiver : MonoBehaviour
                     {
                         serverIP = endPoint.Address.ToString();
                         UnityEngine.Debug.Log($"IP del servidor obtenida: {serverIP}");
-                        StartCoroutine(ReceiveData());
+                        StartCoroutine(ReceiveDataLocal());
                     }
                 }
             }
@@ -188,19 +191,36 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    private IEnumerator ReceiveData()
+    public IEnumerator ReceiveDataFromServer()
+    {
+        InitReceivers();
+        phaseMaterials.InitMaterialList();
+        Debug.Log("Receiving qr data from server...");
+        yield return qrDataReceiver.ReceiveQRDataFromServer();
+        Debug.Log("Receiving glb data from server...");
+        yield return glbModelReceiver.ReceiveModelsFromServer();
+        Debug.Log("Receiving point data from server...");
+        //models = glbModelReceiver.PhaseParents;
+        yield return pointDataReceiver.ReceivePointsDataFromServer();
+        Debug.Log("Receiving room data from server...");
+        yield return roomCenterReceiver.ReceiveRoomCentersFromServer();
+        //SetUpScene();
+    }
+
+    private IEnumerator ReceiveDataLocal()
     {
         InitReceivers();
         phaseMaterials.InitMaterialList();
         yield return qrDataReceiver.ReceiveQRData();
-
         yield return glbModelReceiver.ReceiveModels();
         models = glbModelReceiver.PhaseParents;
-
         yield return pointDataReceiver.ReceivePointsData();
-
         yield return roomCenterReceiver.ReceiveRoomCenters(serverIP, serverPort);
+        SetUpScene();
+    }
 
+    public void SetUpScene()
+    {
         layerButtons.CreateLayerButtons(GetChildGameObjects(glbModelReceiver.PhaseParents[glbModelReceiver.PhaseParents.Count - 1]));
         phaseButtons.CreatePhaseButtons(glbModelReceiver.PhaseParents);
         phaseButtons.ChooseLayer(glbModelReceiver.PhaseParents[glbModelReceiver.PhaseParents.Count - 1]);
@@ -218,14 +238,17 @@ public class DataReceiver : MonoBehaviour
         glbModelReceiver.serverPort = serverPort;
         glbModelReceiver.phaseMaterials = phaseMaterials;
         glbModelReceiver.parent = gameObject;
+        glbModelReceiver.serverConexion = onlineServer;
 
         pointDataReceiver.serverIP = serverIP;
         pointDataReceiver.serverPort = serverPort;
         pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
         pointDataReceiver.pointCloud = pointCloud;
+        pointDataReceiver.serverConexion = onlineServer;
 
         qrDataReceiver.serverIP = serverIP;
         qrDataReceiver.serverPort = serverPort;
+        qrDataReceiver.serverConexion = onlineServer;
     }
 
     public List<GameObject> HideModels()

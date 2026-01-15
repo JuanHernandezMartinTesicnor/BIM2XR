@@ -13,6 +13,13 @@ public class RoomCenterReceiver
     public List<Vector3> roomCenters = new List<Vector3>();
     public bool thereAreRoomCenters = false;
 
+
+    public IEnumerator ReceiveRoomCentersFromServer()
+    {
+        yield return null;
+    }
+
+
     public IEnumerator ReceiveRoomCenters(string serverIP, int serverPort)
     {
         try
