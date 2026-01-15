@@ -103506,6 +103506,7 @@ MonoBehaviour:
   - {fileID: 1608678544}
   - {fileID: 1407547771}
   - {fileID: 951315005}
+  serverConexion: {fileID: 0}
 --- !u!1 &1855901557
 GameObject:
   m_ObjectHideFlags: 0
@@ -110496,7 +110497,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
-  LocalTestURL: http://192.168.10.228:8080
+  LocalTestURL: http://localhost:8080
   isTestLocal: 1
   projectSelection: {fileID: 1855623609}
 --- !u!1 &2006998607
