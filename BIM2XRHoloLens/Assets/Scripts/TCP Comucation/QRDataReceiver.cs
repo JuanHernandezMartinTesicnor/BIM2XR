@@ -5,6 +5,7 @@ using System.IO;
 using System.Net.Sockets;
 using UnityEngine;
 using System.Globalization;
+using UnityEngine.Networking;
 
 public class QRDataReceiver
 {
@@ -61,8 +62,31 @@ public class QRDataReceiver
 
     public IEnumerator ReceiveQRDataFromServer()
     {
-        
+        yield return serverConexion.RequestFromServer(ServerRequestType.getQRData);
+        string json = serverConexion.textResponse;
 
-        yield return null;
+        QRPosition.x = GetFloat(json, "\"px\"");
+        QRPosition.y = GetFloat(json, "\"py\"");
+        QRPosition.z = GetFloat(json, "\"pz\"");
+
+        QRRotation.x = GetFloat(json, "\"rx\"");
+        QRRotation.y = GetFloat(json, "\"ry\"");
+        QRRotation.z = GetFloat(json, "\"rz\"");
+
+        Debug.Log($"Received QR Data from server - Position: {QRPosition}, Rotation: {QRRotation}");
+    }
+
+    private float GetFloat(string json, string key)
+    {
+        int index = json.IndexOf(key);
+        if (index == -1)
+            throw new Exception("Key not found: " + key);
+
+        index = json.IndexOf(':', index) + 1;
+        int end = json.IndexOfAny(new char[] { ',', '}' }, index);
+
+        string value = json.Substring(index, end - index).Trim();
+
+        return float.Parse(value, CultureInfo.InvariantCulture);
     }
 }

@@ -53,7 +53,7 @@ namespace Servidor
                 context.Response.StatusCode = 200;
 
                 context.Response.OutputStream.Write(buffer, 0, buffer.Length);
-                Console.WriteLine("BIM2XR server responded to" + context.Request);
+                Console.WriteLine("BIM2XR server responded to" + context.Request.Url.AbsolutePath);
             }
             catch (Exception ex)
             {
@@ -98,39 +98,84 @@ namespace Servidor
             string path = request.Url.AbsolutePath;
 
             if (path == "/handshake")
-            {
                 return "{ \"status\": \"ok\", \"server\": \"BIM2XR\", \"version\": \"1.0\" }";
-            }
 
             if (path == "/listProjects")
-            {
                 return ListProjects();
-            }
 
             if (path == "/loadProject")
-            {
                 return LoadProyect(request);
-            }
+
+            if (path == "/getQRData")
+                return GetQRData(request);
 
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
+        }
+
+        private static string GetQRData(HttpListenerRequest request)
+        {
+            string proyectName = request.QueryString["proyectName"];
+
+            if (string.IsNullOrEmpty(proyectName))
+            {
+                return "{ \"status\": \"error\", \"message\": \"Missing proyectName\" }";
+            }
+
+            string basePath = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                basePath = revitDataDirectoryWindows;
+            }
+
+            string qrFilePath = Path.Combine(basePath, proyectName, "QRData", "QRData.txt");
+
+            if (!File.Exists(qrFilePath))
+            {
+                return "{ \"status\": \"error\", \"message\": \"QR file not found\" }";
+            }
+
+            try
+            {
+                string[] lines = File.ReadAllLines(qrFilePath);
+
+                if (lines.Length < 6)
+                {
+                    return "{ \"status\": \"error\", \"message\": \"Invalid QR file format\" }";
+                }
+
+                string json =
+                    "{ " +
+                    "\"px\": " + lines[0].Trim().Replace(",", ".") + ", " +
+                    "\"py\": " + lines[1].Trim().Replace(",", ".") + ", " +
+                    "\"pz\": " + lines[2].Trim().Replace(",", ".") + ", " +
+                    "\"rx\": " + lines[3].Trim().Replace(",", ".") + ", " +
+                    "\"ry\": " + lines[4].Trim().Replace(",", ".") + ", " +
+                    "\"rz\": " + lines[5].Trim().Replace(",", ".") +
+                    " }";
+
+                Console.WriteLine("QR data sent for project: " + proyectName);
+                return json;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("QR error: " + ex.Message);
+                return "{ \"status\": \"error\", \"message\": \"QR processing failed\" }";
+            }
         }
 
         private static bool CheckForRequest(string requestType)
         {
             if (requestType == "/handshake")
-            {
                 return true;
-            }
 
             if (requestType == "/listProjects")
-            {
                 return true;
-            }
 
             if (requestType == "/loadProject")
-            {
                 return true;
-            }
+
+            if (requestType == "/getQRData")
+                return true;
 
             return false;
         }

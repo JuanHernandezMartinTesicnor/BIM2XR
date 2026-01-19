@@ -7,7 +7,9 @@ public enum ServerRequestType
 {
     handShake,
     getProjectsList,
-    loadProject
+    loadProject,
+    getQRData,
+    getGLBList
 }
 
 public class ServerConexion : MonoBehaviour
@@ -22,8 +24,10 @@ public class ServerConexion : MonoBehaviour
     [HideInInspector]
     public DataReceiver dataReceiver;
 
-    private String textResponse = "";
-    private string projectName = "";
+    [HideInInspector]
+    public String textResponse = "";
+    [HideInInspector]
+    public string projectName = "";
 
     public IEnumerator RequestFromServer(ServerRequestType requestType)
     {
@@ -59,6 +63,8 @@ public class ServerConexion : MonoBehaviour
                 return "/listProjects";
             case ServerRequestType.loadProject:
                 return "/loadProject?proyectName=" + Uri.EscapeDataString(projectName);
+            case ServerRequestType.getQRData:
+                return "/getQRData?proyectName=" + Uri.EscapeDataString(projectName);
             default:
                 return "";
         }
