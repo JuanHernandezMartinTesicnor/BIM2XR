@@ -45,19 +45,79 @@ namespace Servidor
                     return;
                 }
 
-                string jsonResponse = ProccesRequest(context.Request);
-                byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                if (context.Request.Url.AbsolutePath == "/getGLBFile")
+                {
+                    string projectName = context.Request.QueryString["projectName"];
+                    string modelName = context.Request.QueryString["fileName"];
 
-                context.Response.ContentType = "application/json";
-                context.Response.ContentLength64 = buffer.Length;
-                context.Response.StatusCode = 200;
+                    string basePath = revitDataDirectoryLinux;
+                    if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                    {
+                        basePath = revitDataDirectoryWindows;
+                    }
 
-                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                    string filePath = Path.Combine(basePath, projectName, "GLBFiles", modelName);
+                    Console.WriteLine("Requested GLB file path: " + filePath);
+                    SendGLBFileHttp(context, filePath);
+                }
+                else
+                {
+                    string jsonResponse = ProccesRequest(context.Request);
+                    byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                    context.Response.ContentType = "application/json";
+                    context.Response.ContentLength64 = buffer.Length;
+                    context.Response.StatusCode = 200;
+                    context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                }
+                
                 Console.WriteLine("BIM2XR server responded to" + context.Request.Url.AbsolutePath);
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Handshake error: " + ex.Message);
+            }
+            finally
+            {
+                context.Response.OutputStream.Close();
+            }
+        }
+
+        public static void SendGLBFileHttp(HttpListenerContext context, string filePath)
+        {
+            try
+            {
+                if (!File.Exists(filePath))
+                {
+                    context.Response.StatusCode = 404;
+                    context.Response.Close();
+                    return;
+                }
+
+                // Leer el archivo GLB en bytes
+                byte[] fileData = File.ReadAllBytes(filePath);
+
+                if (fileData.Length == 0)
+                {
+                    Console.WriteLine($"El archivo GLB ({Path.GetFileName(filePath)}) está vacío.");
+                    context.Response.StatusCode = 204; // No Content
+                    context.Response.Close();
+                    return;
+                }
+
+                // Enviar bytes al cliente (igual que stream.Write en TCP)
+                context.Response.ContentType = "model/gltf-binary";
+                context.Response.ContentLength64 = fileData.Length;
+                context.Response.StatusCode = 200;
+
+                context.Response.OutputStream.Write(fileData, 0, fileData.Length);
+                context.Response.OutputStream.Flush();
+
+                Console.WriteLine($"GLB enviado por HTTP: {Path.GetFileName(filePath)}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error al enviar GLB por HTTP: " + ex.Message);
+                context.Response.StatusCode = 500;
             }
             finally
             {
@@ -73,16 +133,16 @@ namespace Servidor
                 pathToRevitdata = revitDataDirectoryWindows;
             }
 
-            List<string> proyects = FileReader.GetAllSubfoldersInFolder(pathToRevitdata);
-            if (proyects.Count > 0)
+            List<string> projects = FileReader.GetAllSubfoldersInFolder(pathToRevitdata);
+            if (projects.Count > 0)
             {
                 StringBuilder jsonBuilder = new StringBuilder();
                 jsonBuilder.Append("{ \"projects\": [");
-                for (int i = 0; i < proyects.Count; i++)
+                for (int i = 0; i < projects.Count; i++)
                 {
-                    string proyectName = System.IO.Path.GetFileName(proyects[i]);
-                    jsonBuilder.AppendFormat("\"" + proyectName + "\"");
-                    if (i < proyects.Count - 1)
+                    string projectName = System.IO.Path.GetFileName(projects[i]);
+                    jsonBuilder.AppendFormat("\"" + projectName + "\"");
+                    if (i < projects.Count - 1)
                     {
                         jsonBuilder.Append(", ");
                     }
@@ -104,7 +164,7 @@ namespace Servidor
                 return ListProjects();
 
             if (path == "/loadProject")
-                return LoadProyect(request);
+                return LoadProject(request);
 
             if (path == "/getQRData")
                 return GetQRData(request);
@@ -117,11 +177,11 @@ namespace Servidor
 
         private static string GetGLBList(HttpListenerRequest request)
         {
-            string proyectName = request.QueryString["proyectName"];
+            string projectName = request.QueryString["projectName"];
 
-            if (string.IsNullOrEmpty(proyectName))
+            if (string.IsNullOrEmpty(projectName))
             {
-                return "{ \"status\": \"error\", \"message\": \"Missing proyectName\" }";
+                return "{ \"status\": \"error\", \"message\": \"Missing projectName\" }";
             }
 
             string basePath = revitDataDirectoryLinux;
@@ -130,7 +190,7 @@ namespace Servidor
                 basePath = revitDataDirectoryWindows;
             }
 
-            string glbFolderPath = Path.Combine(basePath, proyectName, "GLBFiles");
+            string glbFolderPath = Path.Combine(basePath, projectName, "GLBFiles");
             if (string.IsNullOrEmpty(glbFolderPath))
             {
                 return "{ \"status\": \"error\", \"message\": \"GLB folder not found\" }";
@@ -158,11 +218,11 @@ namespace Servidor
 
         private static string GetQRData(HttpListenerRequest request)
         {
-            string proyectName = request.QueryString["proyectName"];
+            string projectName = request.QueryString["projectName"];
 
-            if (string.IsNullOrEmpty(proyectName))
+            if (string.IsNullOrEmpty(projectName))
             {
-                return "{ \"status\": \"error\", \"message\": \"Missing proyectName\" }";
+                return "{ \"status\": \"error\", \"message\": \"Missing projectName\" }";
             }
 
             string basePath = revitDataDirectoryLinux;
@@ -171,7 +231,7 @@ namespace Servidor
                 basePath = revitDataDirectoryWindows;
             }
 
-            string qrFilePath = Path.Combine(basePath, proyectName, "QRData", "QRData.txt");
+            string qrFilePath = Path.Combine(basePath, projectName, "QRData", "QRData.txt");
 
             if (!File.Exists(qrFilePath))
             {
@@ -197,7 +257,7 @@ namespace Servidor
                     "\"rz\": " + lines[5].Trim().Replace(",", ".") +
                     " }";
 
-                Console.WriteLine("QR data sent for project: " + proyectName);
+                Console.WriteLine("QR data sent for project: " + projectName);
                 return json;
             }
             catch (Exception ex)
@@ -230,13 +290,13 @@ namespace Servidor
             return false;
         }
 
-        private static string LoadProyect(HttpListenerRequest request)
+        private static string LoadProject(HttpListenerRequest request)
         {
-            string proyectName = request.QueryString["proyectName"];
+            string projectName = request.QueryString["projectName"];
 
-            if (string.IsNullOrEmpty(proyectName))
+            if (string.IsNullOrEmpty(projectName))
             {
-                return "{ \"status\": \"error\", \"message\": \"proyectName missing\" }";
+                return "{ \"status\": \"error\", \"message\": \"projectName missing\" }";
             }
 
             string basePath = revitDataDirectoryLinux;
@@ -245,11 +305,11 @@ namespace Servidor
                 basePath = revitDataDirectoryWindows;
             }
 
-            string fullPath = System.IO.Path.Combine(basePath, proyectName);
+            string fullPath = System.IO.Path.Combine(basePath, projectName);
 
             return "{ " +
                    "\"status\": \"ok\", " +
-                   "\"proyect\": \"" + proyectName + "\", " +
+                   "\"project\": \"" + projectName + "\", " +
                    "\"path\": \"" + fullPath.Replace("\\", "/") + "\"" +
                    " }";
         }

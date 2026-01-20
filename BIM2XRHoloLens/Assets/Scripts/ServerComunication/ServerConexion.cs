@@ -30,7 +30,7 @@ public class ServerConexion : MonoBehaviour
     [HideInInspector]
     public string projectName = "";
     [HideInInspector]
-    public string glbFile = "";
+    public string glbFileName = "";
     [HideInInspector]
     public byte[] binaryResponse;
 
@@ -74,13 +74,13 @@ public class ServerConexion : MonoBehaviour
             case ServerRequestType.getProjectsList:
                 return "/listProjects";
             case ServerRequestType.loadProject:
-                return "/loadProject?proyectName=" + Uri.EscapeDataString(projectName);
+                return "/loadProject?projectName=" + Uri.EscapeDataString(projectName);
             case ServerRequestType.getQRData:
-                return "/getQRData?proyectName=" + Uri.EscapeDataString(projectName);
+                return "/getQRData?projectName=" + Uri.EscapeDataString(projectName);
             case ServerRequestType.getGLBList:
-                return "/getGLBList?proyectName=" + Uri.EscapeDataString(projectName);
+                return "/getGLBList?projectName=" + Uri.EscapeDataString(projectName);
             case ServerRequestType.getGLBFile:
-                return "/getGLBFile?proyectName=" + Uri.EscapeDataString(projectName) + "&fileName=" + Uri.EscapeDataString(glbFile);
+                return "/getGLBFile?projectName=" + Uri.EscapeDataString(projectName) + "&fileName=" + Uri.EscapeDataString(glbFileName);
             default:
                 return "";
         }

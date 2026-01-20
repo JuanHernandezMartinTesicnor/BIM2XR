@@ -35,21 +35,20 @@ public class GLBModelReceiver
         string json = serverConexion.textResponse;
         Debug.Log("GLB List JSON: " + json);
         GLBListResponse modelList = JsonUtility.FromJson<GLBListResponse>(json);
+        numberOfModels = modelList.models.Length;
 
-        /*
         for (int modelIndex = 0; modelIndex < numberOfModels; modelIndex++)
         {
-            serverConexion.glbFile = modelList.models[modelIndex];
+            serverConexion.glbFileName = modelList.models[modelIndex];
+            Debug.Log("Requesting GLB File: " + serverConexion.glbFileName);
             yield return serverConexion.RequestFromServer(ServerRequestType.getGLBFile);
             byte[] fileData = serverConexion.binaryResponse;
             yield return ProcessGLBModel(fileData, modelIndex);
-            yield return ReadNameOfModel(models[modelIndex]);
+            models[modelIndex].name = modelList.models[modelIndex];
         }
 
         BuildContructivePhases();
-
         //SetModelsVisibility();
-        */
         yield return null;
     }
 
@@ -64,7 +63,6 @@ public class GLBModelReceiver
         }
 
         BuildContructivePhases();
-
         //SetModelsVisibility();
         yield return null;
     }
