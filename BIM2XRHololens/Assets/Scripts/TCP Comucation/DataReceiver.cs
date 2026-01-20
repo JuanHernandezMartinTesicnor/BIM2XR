@@ -198,7 +198,7 @@ public class DataReceiver : MonoBehaviour
         Debug.Log("Receiving qr data from server...");
         yield return qrDataReceiver.ReceiveQRDataFromServer();
         Debug.Log("Receiving glb data from server...");
-        //yield return glbModelReceiver.ReceiveModelsFromServer();
+        yield return glbModelReceiver.ReceiveModelsFromServer();
         Debug.Log("Receiving point data from server...");
         //models = glbModelReceiver.PhaseParents;
         yield return pointDataReceiver.ReceivePointsDataFromServer();

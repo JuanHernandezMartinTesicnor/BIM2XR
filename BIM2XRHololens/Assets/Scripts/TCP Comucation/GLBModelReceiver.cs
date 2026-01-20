@@ -9,6 +9,12 @@ using System.Net.Sockets;
 using UniGLTF;
 using UnityEngine;
 
+[Serializable]
+public class GLBListResponse
+{
+    public string[] models;
+}
+
 public class GLBModelReceiver
 {
     public List<GameObject> PhaseParents = new List<GameObject>();
@@ -25,7 +31,25 @@ public class GLBModelReceiver
 
     public IEnumerator ReceiveModelsFromServer()
     {
-        
+        yield return serverConexion.RequestFromServer(ServerRequestType.getGLBList);
+        string json = serverConexion.textResponse;
+        Debug.Log("GLB List JSON: " + json);
+        GLBListResponse modelList = JsonUtility.FromJson<GLBListResponse>(json);
+
+        /*
+        for (int modelIndex = 0; modelIndex < numberOfModels; modelIndex++)
+        {
+            serverConexion.glbFile = modelList.models[modelIndex];
+            yield return serverConexion.RequestFromServer(ServerRequestType.getGLBFile);
+            byte[] fileData = serverConexion.binaryResponse;
+            yield return ProcessGLBModel(fileData, modelIndex);
+            yield return ReadNameOfModel(models[modelIndex]);
+        }
+
+        BuildContructivePhases();
+
+        //SetModelsVisibility();
+        */
         yield return null;
     }
 
@@ -280,7 +304,7 @@ public class GLBModelReceiver
                 }
             }
 
-            if( !phaseExists)
+            if (!phaseExists)
             {
                 GameObject newPhase = new GameObject(phaseName);
                 newPhase.transform.SetParent(parent.transform);
@@ -291,7 +315,7 @@ public class GLBModelReceiver
         }
     }
 
-    private string GetPhaseName( string modelName)
+    private string GetPhaseName(string modelName)
     {
         if (modelName.Contains("_Arq"))
         {
@@ -343,7 +367,7 @@ public class GLBModelReceiver
             return "Mobiliario";
         }
 
-        return "Desconocido";   
+        return "Desconocido";
     }
 
     public Material GetMaterialBasedOnName(string gameObjectName, PhaseMaterials curPhaseMat = null)

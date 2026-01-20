@@ -109,7 +109,51 @@ namespace Servidor
             if (path == "/getQRData")
                 return GetQRData(request);
 
+            if (path == "/getGLBList")
+                return GetGLBList(request);
+
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
+        }
+
+        private static string GetGLBList(HttpListenerRequest request)
+        {
+            string proyectName = request.QueryString["proyectName"];
+
+            if (string.IsNullOrEmpty(proyectName))
+            {
+                return "{ \"status\": \"error\", \"message\": \"Missing proyectName\" }";
+            }
+
+            string basePath = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                basePath = revitDataDirectoryWindows;
+            }
+
+            string glbFolderPath = Path.Combine(basePath, proyectName, "GLBFiles");
+            if (string.IsNullOrEmpty(glbFolderPath))
+            {
+                return "{ \"status\": \"error\", \"message\": \"GLB folder not found\" }";
+            }
+
+            List<string> glbFiles = FileReader.GetAllFilesInFolder(glbFolderPath);
+
+            StringBuilder json = new StringBuilder();
+            json.Append("{ \"models\": [");
+
+            for (int i = 0; i < glbFiles.Count; i++)
+            {
+                glbFiles[i] = Path.GetFileName(glbFiles[i]);
+                Console.WriteLine(glbFiles[i]);
+                json.Append("\"").Append(glbFiles[i]).Append("\"");
+                if (i < glbFiles.Count - 1)
+                    json.Append(",");
+            }
+
+            json.Append("] }");
+
+
+            return json.ToString();
         }
 
         private static string GetQRData(HttpListenerRequest request)
@@ -175,6 +219,12 @@ namespace Servidor
                 return true;
 
             if (requestType == "/getQRData")
+                return true;
+
+            if (requestType == "/getGLBList")
+                return true;
+
+            if (requestType == "/getGLBFile")
                 return true;
 
             return false;

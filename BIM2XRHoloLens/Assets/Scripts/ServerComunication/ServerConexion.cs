@@ -9,7 +9,8 @@ public enum ServerRequestType
     getProjectsList,
     loadProject,
     getQRData,
-    getGLBList
+    getGLBList,
+    getGLBFile
 }
 
 public class ServerConexion : MonoBehaviour
@@ -28,6 +29,10 @@ public class ServerConexion : MonoBehaviour
     public String textResponse = "";
     [HideInInspector]
     public string projectName = "";
+    [HideInInspector]
+    public string glbFile = "";
+    [HideInInspector]
+    public byte[] binaryResponse;
 
     public IEnumerator RequestFromServer(ServerRequestType requestType)
     {
@@ -49,7 +54,14 @@ public class ServerConexion : MonoBehaviour
                 yield break;
             }
 
-            textResponse = request.downloadHandler.text;
+            if (requestType == ServerRequestType.getGLBFile)
+            {
+                binaryResponse = request.downloadHandler.data;
+            }
+            else
+            {
+                textResponse = request.downloadHandler.text;
+            }
         }
     }
 
@@ -65,6 +77,10 @@ public class ServerConexion : MonoBehaviour
                 return "/loadProject?proyectName=" + Uri.EscapeDataString(projectName);
             case ServerRequestType.getQRData:
                 return "/getQRData?proyectName=" + Uri.EscapeDataString(projectName);
+            case ServerRequestType.getGLBList:
+                return "/getGLBList?proyectName=" + Uri.EscapeDataString(projectName);
+            case ServerRequestType.getGLBFile:
+                return "/getGLBFile?proyectName=" + Uri.EscapeDataString(projectName) + "&fileName=" + Uri.EscapeDataString(glbFile);
             default:
                 return "";
         }
@@ -78,7 +94,7 @@ public class ServerConexion : MonoBehaviour
         projectSelection.serverConexion = this;
         Debug.Log("Respuesta final: " + textResponse);
         projectSelection.gameObject.SetActive(true);
-        projectSelection.LoadProjectNames( textResponse );
+        projectSelection.LoadProjectNames(textResponse);
     }
 
     public void StartProjectLoad(string projectName)
