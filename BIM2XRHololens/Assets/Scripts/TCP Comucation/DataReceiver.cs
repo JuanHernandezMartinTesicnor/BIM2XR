@@ -191,7 +191,7 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    public IEnumerator ReceiveDataFromServer()
+    public IEnumerator ReceiveDataFromServer()  
     {
         InitReceivers();
         phaseMaterials.InitMaterialList();
@@ -199,8 +199,8 @@ public class DataReceiver : MonoBehaviour
         yield return qrDataReceiver.ReceiveQRDataFromServer();
         Debug.Log("Receiving glb data from server...");
         yield return glbModelReceiver.ReceiveModelsFromServer();
+        models = glbModelReceiver.PhaseParents;
         Debug.Log("Receiving point data from server...");
-        //models = glbModelReceiver.PhaseParents;
         yield return pointDataReceiver.ReceivePointsDataFromServer();
         Debug.Log("Receiving room data from server...");
         yield return roomCenterReceiver.ReceiveRoomCentersFromServer();

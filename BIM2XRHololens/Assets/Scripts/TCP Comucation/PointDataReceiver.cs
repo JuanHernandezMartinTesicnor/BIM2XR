@@ -6,6 +6,12 @@ using System.Net.Sockets;
 using System.Threading.Tasks;
 using UnityEngine;
 
+[Serializable]
+public class PointFileListResponse
+{
+    public string[] files;
+}
+
 public class PointDataReceiver
 {
     public string serverIP;
@@ -17,7 +23,21 @@ public class PointDataReceiver
 
     public IEnumerator ReceivePointsDataFromServer()
     {
-        
+        yield return serverConexion.RequestFromServer(ServerRequestType.getPointFileList);
+        string json = serverConexion.textResponse;
+        Debug.Log("Point file list JSON: " + json);
+        PointFileListResponse pointFileList = JsonUtility.FromJson<PointFileListResponse>(json);
+        //for (int i = 0; i < pointFileList.files.Length; i++)
+        //{
+        //    Debug.Log("Requesting point file: " + pointFileList.files[i]);
+            /*
+            serverConexion.glbFileName = pointFileList.files[i];
+            Debug.Log("Requesting point file: " + serverConexion.glbFileName);
+            yield return serverConexion.RequestFromServer(ServerRequestType.getPointFile);
+            Debug.Log("Receiving points data for file: " + serverConexion.glbFileName);
+            yield return ReceivePointsData();
+            */
+        //}
         yield return null;
     }
 
@@ -40,7 +60,7 @@ public class PointDataReceiver
             client?.Close();
             client = new TcpClient(serverIP, serverPort);
             stream = client.GetStream();
-            
+
             for (int i = 0; i < numRooms; i++)
             {
                 Room room = new Room();
@@ -126,7 +146,7 @@ public class PointDataReceiver
             totalRead += bytesRead;
         }
 
-        room.smashedNormals = new double[numPoints *  numDimensions];
+        room.smashedNormals = new double[numPoints * numDimensions];
         for (int i = 0; i < room.smashedNormals.Length; i++)
         {
             room.smashedNormals[i] = BitConverter.ToDouble(fileData, i * sizeof(double));

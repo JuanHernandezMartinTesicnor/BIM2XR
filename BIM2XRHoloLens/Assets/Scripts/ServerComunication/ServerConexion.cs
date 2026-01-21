@@ -10,7 +10,9 @@ public enum ServerRequestType
     loadProject,
     getQRData,
     getGLBList,
-    getGLBFile
+    getGLBFile,
+    getPointFileList,
+    getPointFile
 }
 
 public class ServerConexion : MonoBehaviour
@@ -81,6 +83,10 @@ public class ServerConexion : MonoBehaviour
                 return "/getGLBList?projectName=" + Uri.EscapeDataString(projectName);
             case ServerRequestType.getGLBFile:
                 return "/getGLBFile?projectName=" + Uri.EscapeDataString(projectName) + "&fileName=" + Uri.EscapeDataString(glbFileName);
+            case ServerRequestType.getPointFileList:
+                return "/getPointFileList?projectName=" + Uri.EscapeDataString(projectName);
+            case ServerRequestType.getPointFile:
+                return "/getPointFile?projectName=" + Uri.EscapeDataString(projectName) + "&fileName=" + Uri.EscapeDataString(glbFileName);
             default:
                 return "";
         }

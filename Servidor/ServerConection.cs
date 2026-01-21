@@ -172,7 +172,53 @@ namespace Servidor
             if (path == "/getGLBList")
                 return GetGLBList(request);
 
+            if (path == "/getPointFileList")
+                return GetPointFileList(request);
+
+            Console.WriteLine("request deconocida");
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
+        }
+
+        private static string GetPointFileList(HttpListenerRequest request)
+        {
+            Console.WriteLine("request de lista de archivos de puntos");
+            string projectName = request.QueryString["projectName"];
+
+            if (string.IsNullOrEmpty(projectName))
+            {
+                return "{ \"status\": \"error\", \"message\": \"Missing projectName\" }";
+            }
+
+            string basePath = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                basePath = revitDataDirectoryWindows;
+            }
+
+            string registryFolderPath = Path.Combine(basePath, projectName, "RegistryPoints");
+            if (string.IsNullOrEmpty(registryFolderPath))
+            {
+                return "{ \"status\": \"error\", \"message\": \"Registry folder not found\" }";
+            }
+
+            List<string> pointFileNames = FileReader.GetAllFilesInFolder(registryFolderPath);
+
+            StringBuilder json = new StringBuilder();
+            json.Append("{ \"pointFiles\": [");
+
+            for (int i = 0; i < pointFileNames.Count; i++)
+            {
+                pointFileNames[i] = Path.GetFileName(pointFileNames[i]);
+                Console.WriteLine(pointFileNames[i]);
+                json.Append("\"").Append(pointFileNames[i]).Append("\"");
+                if (i < pointFileNames.Count - 1)
+                    json.Append(",");
+            }
+
+            json.Append("] }");
+
+
+            return json.ToString();
         }
 
         private static string GetGLBList(HttpListenerRequest request)
@@ -285,6 +331,9 @@ namespace Servidor
                 return true;
 
             if (requestType == "/getGLBFile")
+                return true;
+
+            if (requestType == "/getPointFileList")
                 return true;
 
             return false;
