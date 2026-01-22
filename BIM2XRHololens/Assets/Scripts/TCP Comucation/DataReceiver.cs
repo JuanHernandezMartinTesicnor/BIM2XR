@@ -195,9 +195,7 @@ public class DataReceiver : MonoBehaviour
     {
         InitReceivers();
         phaseMaterials.InitMaterialList();
-        Debug.Log("Receiving qr data from server...");
         yield return qrDataReceiver.ReceiveQRDataFromServer();
-        Debug.Log("Receiving glb data from server...");
         yield return glbModelReceiver.ReceiveModelsFromServer();
         models = glbModelReceiver.PhaseParents;
         Debug.Log("Receiving point data from server...");

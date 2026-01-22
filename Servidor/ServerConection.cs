@@ -25,7 +25,7 @@ namespace Servidor
             listener.Prefixes.Add("http://+:8080/");
             listener.Start();
 
-            Console.WriteLine("Handshake server listening on port 8080");
+            Console.WriteLine("server listening" );
 
             while (true)
             {
@@ -57,8 +57,8 @@ namespace Servidor
                     }
 
                     string filePath = Path.Combine(basePath, projectName, "GLBFiles", modelName);
-                    Console.WriteLine("Requested GLB file path: " + filePath);
                     SendGLBFileHttp(context, filePath);
+                    return;
                 }
                 else
                 {
@@ -84,45 +84,30 @@ namespace Servidor
 
         public static void SendGLBFileHttp(HttpListenerContext context, string filePath)
         {
-            try
+            string projectName = context.Request.QueryString["projectName"];
+            string fileName = context.Request.QueryString["fileName"];
+
+            string basePath = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+                ? revitDataDirectoryWindows
+                : revitDataDirectoryLinux;
+
+            string glbPath = Path.Combine(basePath, projectName, "GLBFiles", fileName);
+
+            if (!File.Exists(glbPath))
             {
-                if (!File.Exists(filePath))
-                {
-                    context.Response.StatusCode = 404;
-                    context.Response.Close();
-                    return;
-                }
-
-                // Leer el archivo GLB en bytes
-                byte[] fileData = File.ReadAllBytes(filePath);
-
-                if (fileData.Length == 0)
-                {
-                    Console.WriteLine($"El archivo GLB ({Path.GetFileName(filePath)}) está vacío.");
-                    context.Response.StatusCode = 204; // No Content
-                    context.Response.Close();
-                    return;
-                }
-
-                // Enviar bytes al cliente (igual que stream.Write en TCP)
-                context.Response.ContentType = "model/gltf-binary";
-                context.Response.ContentLength64 = fileData.Length;
-                context.Response.StatusCode = 200;
-
-                context.Response.OutputStream.Write(fileData, 0, fileData.Length);
-                context.Response.OutputStream.Flush();
-
-                Console.WriteLine($"GLB enviado por HTTP: {Path.GetFileName(filePath)}");
+                context.Response.StatusCode = 404;
+                context.Response.Close();
+                return;
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error al enviar GLB por HTTP: " + ex.Message);
-                context.Response.StatusCode = 500;
-            }
-            finally
-            {
-                context.Response.OutputStream.Close();
-            }
+
+            byte[] fileData = File.ReadAllBytes(glbPath);
+
+            context.Response.ContentType = "model/gltf-binary";
+            context.Response.ContentLength64 = fileData.Length;
+
+            context.Response.OutputStream.Write(fileData, 0, fileData.Length);
+            context.Response.OutputStream.Flush();
+            context.Response.OutputStream.Close();
         }
 
         static private string ListProjects()
@@ -181,7 +166,6 @@ namespace Servidor
 
         private static string GetPointFileList(HttpListenerRequest request)
         {
-            Console.WriteLine("request de lista de archivos de puntos");
             string projectName = request.QueryString["projectName"];
 
             if (string.IsNullOrEmpty(projectName))
@@ -303,7 +287,6 @@ namespace Servidor
                     "\"rz\": " + lines[5].Trim().Replace(",", ".") +
                     " }";
 
-                Console.WriteLine("QR data sent for project: " + projectName);
                 return json;
             }
             catch (Exception ex)
