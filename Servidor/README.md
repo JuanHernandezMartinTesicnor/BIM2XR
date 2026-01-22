@@ -8,7 +8,7 @@ Mediante visual studio.
 
 Linux:
 Ir a la carpeta del proyecto y ejecutar:
-    dotnet publish -c Release -r win-x64
+    dotnet publish -c Release -r linux-x64
 
 ## Uso
 windows:
