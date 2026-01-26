@@ -110504,7 +110504,7 @@ MonoBehaviour:
   dataReceiver: {fileID: 0}
   textResponse: 
   projectName: 
-  glbFile: 
+  glbFileName: 
   binaryResponse: 
 --- !u!1 &2006998607
 GameObject:

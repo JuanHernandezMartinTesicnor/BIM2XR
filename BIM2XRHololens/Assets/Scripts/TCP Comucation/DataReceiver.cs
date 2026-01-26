@@ -19,6 +19,7 @@ public class Room
 {
     public double[] smashedPoints;
     public double[][] points;
+    public double[][] normals;
     public double[] smashedNormals;
     public int numPoints;
 
@@ -35,6 +36,17 @@ public class Room
             smashedPoints[i * 3] = points[i][0];
             smashedPoints[i * 3 + 1] = points[i][1];
             smashedPoints[i * 3 + 2] = -points[i][2];   // Invert Z coordinate. It seems to be needed.
+        }
+    }
+
+    public void CalculateSmashedNormals()
+    {
+        smashedNormals = new double[numPoints * 3];
+        for (int i = 0; i < numPoints; i++)
+        {
+            smashedNormals[i * 3] = normals[i][0];
+            smashedNormals[i * 3 + 1] = normals[i][1];
+            smashedNormals[i * 3 + 2] = -normals[i][2];   // Invert Z coordinate. It seems to be needed.
         }
     }
 }

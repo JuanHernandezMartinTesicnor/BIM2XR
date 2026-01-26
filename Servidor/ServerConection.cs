@@ -25,7 +25,7 @@ namespace Servidor
             listener.Prefixes.Add("http://+:8080/");
             listener.Start();
 
-            Console.WriteLine("server listening" );
+            Console.WriteLine("server listening");
 
             while (true)
             {
@@ -36,41 +36,37 @@ namespace Servidor
 
         static void HandleRequest(HttpListenerContext context)
         {
+            string requestType = context.Request.Url.AbsolutePath;
+
             try
             {
-                if (context.Request.HttpMethod != "GET" || !CheckForRequest(context.Request.Url.AbsolutePath))
+                if (context.Request.HttpMethod != "GET" || !CheckForRequest(requestType))
                 {
                     context.Response.StatusCode = 404;
                     context.Response.Close();
                     return;
                 }
 
-                if (context.Request.Url.AbsolutePath == "/getGLBFile")
+                if (requestType == "/getGLBFile")
                 {
-                    string projectName = context.Request.QueryString["projectName"];
-                    string modelName = context.Request.QueryString["fileName"];
-
-                    string basePath = revitDataDirectoryLinux;
-                    if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-                    {
-                        basePath = revitDataDirectoryWindows;
-                    }
-
-                    string filePath = Path.Combine(basePath, projectName, "GLBFiles", modelName);
-                    SendGLBFileHttp(context, filePath);
+                    ProccesGlbRequest(context);
                     return;
                 }
-                else
+
+                if (requestType == "/getPointFile")
                 {
-                    string jsonResponse = ProccesRequest(context.Request);
-                    byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
-                    context.Response.ContentType = "application/json";
-                    context.Response.ContentLength64 = buffer.Length;
-                    context.Response.StatusCode = 200;
-                    context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                    ProccesPointRequest(context);
+                    return;
                 }
-                
-                Console.WriteLine("BIM2XR server responded to" + context.Request.Url.AbsolutePath);
+
+                string jsonResponse = ProccesRequest(context.Request);
+                byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                context.Response.ContentType = "application/json";
+                context.Response.ContentLength64 = buffer.Length;
+                context.Response.StatusCode = 200;
+                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+
+                Console.WriteLine("BIM2XR server responded to" + requestType);
             }
             catch (Exception ex)
             {
@@ -80,6 +76,44 @@ namespace Servidor
             {
                 context.Response.OutputStream.Close();
             }
+        }
+
+        private static void ProccesPointRequest(HttpListenerContext context)
+        {
+            string projectName = context.Request.QueryString["projectName"];
+            string modelName = context.Request.QueryString["fileName"];
+
+            string basePath = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                basePath = revitDataDirectoryWindows;
+            }
+
+            string filePath = Path.Combine(basePath, projectName, "RegistryPoints", modelName);
+            byte[] bytes = BuildPointBinaryFromPLY(filePath);
+            context.Response.ContentType = "application/octet-stream";
+            context.Response.ContentLength64 = bytes.Length;
+            context.Response.OutputStream.Write(bytes, 0, bytes.Length);
+            context.Response.OutputStream.Flush();
+            context.Response.OutputStream.Close();
+
+            return;
+        }
+
+        private static void ProccesGlbRequest(HttpListenerContext context)
+        {
+            string projectName = context.Request.QueryString["projectName"];
+            string modelName = context.Request.QueryString["fileName"];
+
+            string basePath = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                basePath = revitDataDirectoryWindows;
+            }
+
+            string filePath = Path.Combine(basePath, projectName, "GLBFiles", modelName);
+            SendGLBFileHttp(context, filePath);
+            return;
         }
 
         public static void SendGLBFileHttp(HttpListenerContext context, string filePath)
@@ -319,6 +353,9 @@ namespace Servidor
             if (requestType == "/getPointFileList")
                 return true;
 
+            if (requestType == "/getPointFile")
+                return true;
+
             return false;
         }
 
@@ -345,6 +382,43 @@ namespace Servidor
                    "\"path\": \"" + fullPath.Replace("\\", "/") + "\"" +
                    " }";
         }
+
+
+        public static byte[] BuildPointBinaryFromPLY(string plyFilePath)
+        {
+            var points = new List<List<double>>();
+            var normals = new List<List<double>>();
+            FileReader.ReadBinaryPlyFile(plyFilePath, points, normals);
+
+            int numPoints = points.Count;
+            int numDimensions = 3;
+
+            using MemoryStream ms = new MemoryStream();
+            using BinaryWriter bw = new BinaryWriter(ms);
+
+            // Header
+            bw.Write(numPoints);
+            bw.Write(numDimensions);
+
+            // Points
+            for (int i = 0; i < numPoints; i++)
+            {
+                bw.Write(points[i][0]);
+                bw.Write(points[i][1]);
+                bw.Write(points[i][2]);
+            }
+
+            // Normals
+            for (int i = 0; i < numPoints; i++)
+            {
+                bw.Write(normals[i][0]);
+                bw.Write(normals[i][1]);
+                bw.Write(normals[i][2]);
+            }
+
+            return ms.ToArray();
+        }
+
     }
 
 

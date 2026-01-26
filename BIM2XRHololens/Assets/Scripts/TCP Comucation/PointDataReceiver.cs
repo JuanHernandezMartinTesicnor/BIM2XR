@@ -9,7 +9,7 @@ using UnityEngine;
 [Serializable]
 public class PointFileListResponse
 {
-    public string[] files;
+    public string[] pointFiles;
 }
 
 public class PointDataReceiver
@@ -27,17 +27,15 @@ public class PointDataReceiver
         string json = serverConexion.textResponse;
         Debug.Log("Point file list JSON: " + json);
         PointFileListResponse pointFileList = JsonUtility.FromJson<PointFileListResponse>(json);
-        //for (int i = 0; i < pointFileList.files.Length; i++)
-        //{
-        //    Debug.Log("Requesting point file: " + pointFileList.files[i]);
-            /*
-            serverConexion.glbFileName = pointFileList.files[i];
-            Debug.Log("Requesting point file: " + serverConexion.glbFileName);
+        int numberOfPintFiles = pointFileList.pointFiles.Length;
+
+        for (int i = 0; i < numberOfPintFiles; i++)
+        {
+            serverConexion.glbFileName = pointFileList.pointFiles[i];
             yield return serverConexion.RequestFromServer(ServerRequestType.getPointFile);
-            Debug.Log("Receiving points data for file: " + serverConexion.glbFileName);
-            yield return ReceivePointsData();
-            */
-        //}
+            pointCloud.rooms.Add(ReadRoomPointsOnline());
+        }
+
         yield return null;
     }
 
@@ -63,8 +61,7 @@ public class PointDataReceiver
 
             for (int i = 0; i < numRooms; i++)
             {
-                Room room = new Room();
-                pointCloud.rooms.Add(ReadRoomPoints(stream, room));
+                pointCloud.rooms.Add(ReadRoomPointsLocal(stream));
             }
         }
         catch (System.Exception ex)
@@ -102,8 +99,59 @@ public class PointDataReceiver
         return BitConverter.ToInt32(sizeBuffer, 0);
     }
 
-    private Room ReadRoomPoints(NetworkStream stream, Room room)
+
+    private Room ReadRoomPointsOnline()
     {
+        Room room = new Room();
+        byte[] data = serverConexion.binaryResponse;
+        int offset = 0;
+
+        // numPoints
+        int numPoints = BitConverter.ToInt32(data, offset);
+        offset += sizeof(int);
+
+        // numDimensions
+        int numDimensions = BitConverter.ToInt32(data, offset);
+        offset += sizeof(int);
+
+        int totalValues = numPoints * numDimensions;
+
+        Debug.Log($"Reading room with {numPoints} points and {numDimensions} dimensions.");
+
+        // Points
+        room.points = new double[numPoints][];
+        for (int i = 0; i < numPoints; i++)
+        {
+            room.points[i] = new double[numDimensions];
+            for (int j = 0; j < numDimensions; j++)
+            {
+                room.points[i][j] = BitConverter.ToDouble(data, offset);
+                offset += sizeof(double);
+            }
+        }
+
+        // Normals
+        room.normals = new double[numPoints][];
+        for (int i = 0; i < numPoints; i++)
+        {
+            room.normals[i] = new double[numDimensions];
+            for (int j = 0; j < numDimensions; j++)
+            {
+                room.normals[i][j] = BitConverter.ToDouble(data, offset);
+                offset += sizeof(double);
+            }
+        }
+
+        room.CalculateNumPoints();
+        room.CalculateSmashedPoints();
+        room.CalculateSmashedNormals();
+
+        return room;
+    }
+
+    private Room ReadRoomPointsLocal(NetworkStream stream)
+    {
+        Room room = new Room();
         // Leer las dimensiones del array primero (suponiendo que son 2 enteros: filas y columnas)
         byte[] sizeBuffer = new byte[8]; // 2 int32 = 12 bytes
         stream.Read(sizeBuffer, 0, sizeBuffer.Length);

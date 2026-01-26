@@ -56,7 +56,7 @@ public class ServerConexion : MonoBehaviour
                 yield break;
             }
 
-            if (requestType == ServerRequestType.getGLBFile)
+            if (requestType == ServerRequestType.getGLBFile || requestType == ServerRequestType.getPointFile)
             {
                 binaryResponse = request.downloadHandler.data;
             }
