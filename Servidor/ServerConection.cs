@@ -130,7 +130,6 @@ namespace Servidor
             if (!File.Exists(glbPath))
             {
                 context.Response.StatusCode = 404;
-                context.Response.Close();
                 return;
             }
 
@@ -141,7 +140,6 @@ namespace Servidor
 
             context.Response.OutputStream.Write(fileData, 0, fileData.Length);
             context.Response.OutputStream.Flush();
-            context.Response.OutputStream.Close();
         }
 
         static private string ListProjects()
