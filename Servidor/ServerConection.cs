@@ -194,8 +194,55 @@ namespace Servidor
             if (path == "/getPointFileList")
                 return GetPointFileList(request);
 
+            if (path == "/getRoomCenters")
+                return GetRoomCenters(request);
+
             Console.WriteLine("request deconocida");
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
+        }
+
+        private static string GetRoomCenters(HttpListenerRequest request)
+        {
+            string projectName = request.QueryString["projectName"];
+            string basePath = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                basePath = revitDataDirectoryWindows;
+            }
+
+            string registryFolderPath = Path.Combine(basePath, projectName, "RoomsData");
+
+
+            List<string> pointFiles = FileReader.GetAllFilesInFolder(registryFolderPath);
+
+
+            StringBuilder json = new StringBuilder();
+            json.Append("{ \"pointFiles\": [");
+
+            for (int pointFileIndex = 0; pointFileIndex < pointFiles.Count; pointFileIndex++)
+            {
+                Console.WriteLine("puntos leidos del PLY: " + pointFiles[pointFileIndex]);
+                List<List<double>> allPoints = new List<List<double>>();
+                List<List<double>> allNormals =new List<List<double>>();
+                FileReader.ReadBinaryPlyFile(pointFiles[pointFileIndex], allPoints, allNormals);
+                List<double> currRoomCenter = HololensConection.GetRoomCenter(allPoints);
+                json.Append("{ \"fileName\": \"")
+                    .Append(Path.GetFileName(pointFiles[pointFileIndex]))
+                    .Append("\", \"center\": { \"px\": ")
+                    .Append(currRoomCenter[0].ToString().Replace(",", "."))
+                    .Append(", \"py\": ")
+                    .Append(currRoomCenter[1].ToString().Replace(",", "."))
+                    .Append(", \"pz\": ")
+                    .Append(currRoomCenter[2].ToString().Replace(",", "."))
+                    .Append(" } }");
+
+                if (pointFileIndex < pointFiles.Count - 1)
+                    json.Append(", ");
+            }
+
+            json.Append("] }");
+
+            return json.ToString();
         }
 
         private static string GetPointFileList(HttpListenerRequest request)
@@ -228,7 +275,7 @@ namespace Servidor
             {
                 pointFileNames[i] = Path.GetFileName(pointFileNames[i]);
                 Console.WriteLine(pointFileNames[i]);
-                json.Append("\"").Append(pointFileNames[i]).Append("\"");
+                json.Append("\"").Append(pointFileNames[i]).Append("\""); 
                 if (i < pointFileNames.Count - 1)
                     json.Append(",");
             }
@@ -355,6 +402,9 @@ namespace Servidor
 
             if (requestType == "/getPointFile")
                 return true;
+            
+            if (requestType == "/getRoomCenters")
+                return true;
 
             return false;
         }
@@ -420,6 +470,8 @@ namespace Servidor
         }
 
     }
+
+    
 
 
 }

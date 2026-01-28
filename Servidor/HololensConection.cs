@@ -310,7 +310,7 @@ internal class HololensConection
     }
 
 
-    private static List<double> GetRoomCenter(List<List<double>> points)
+    public static List<double> GetRoomCenter(List<List<double>> points)
     {
         List<double> roomCenter = new List<double>();
 

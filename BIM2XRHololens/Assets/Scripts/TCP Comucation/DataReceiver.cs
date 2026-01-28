@@ -214,7 +214,8 @@ public class DataReceiver : MonoBehaviour
         yield return pointDataReceiver.ReceivePointsDataFromServer();
         Debug.Log("Receiving room data from server...");
         yield return roomCenterReceiver.ReceiveRoomCentersFromServer();
-        //SetUpScene();
+        serverConexion.projectSelection.gameObject.SetActive(false);
+        SetUpScene();
     }
 
     private IEnumerator ReceiveDataLocal()
@@ -259,6 +260,7 @@ public class DataReceiver : MonoBehaviour
         qrDataReceiver.serverIP = serverIP;
         qrDataReceiver.serverPort = serverPort;
         qrDataReceiver.serverConexion = onlineServer;
+        roomCenterReceiver.serverConexion = onlineServer;
     }
 
     public List<GameObject> HideModels()

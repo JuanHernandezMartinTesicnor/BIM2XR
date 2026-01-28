@@ -12,7 +12,8 @@ public enum ServerRequestType
     getGLBList,
     getGLBFile,
     getPointFileList,
-    getPointFile
+    getPointFile,
+    getRoomCenters
 }
 
 public class ServerConexion : MonoBehaviour
@@ -87,6 +88,8 @@ public class ServerConexion : MonoBehaviour
                 return "/getPointFileList?projectName=" + Uri.EscapeDataString(projectName);
             case ServerRequestType.getPointFile:
                 return "/getPointFile?projectName=" + Uri.EscapeDataString(projectName) + "&fileName=" + Uri.EscapeDataString(glbFileName);
+            case ServerRequestType.getRoomCenters:
+                return "/getRoomCenters?projectName=" + Uri.EscapeDataString(projectName);
             default:
                 return "";
         }
