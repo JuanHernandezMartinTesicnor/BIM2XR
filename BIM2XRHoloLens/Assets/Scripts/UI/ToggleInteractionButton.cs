@@ -7,9 +7,11 @@ public class ToggleInteractionButton : MonoBehaviour
 {
     public SphereInterator leftInteractor;
     public SphereInterator rightInteractor;
+    public GameObject toggleIndicator;
 
     private ButtonConfigHelper _buttonConfigHelper;
     private bool _isInteractionActive = false;
+    
 
     // Start is called before the first frame update
     void Start()
@@ -24,8 +26,15 @@ public class ToggleInteractionButton : MonoBehaviour
         rightInteractor.isInteractionActive= _isInteractionActive;
 
         if (_isInteractionActive)
+        {
             _buttonConfigHelper.MainLabelText = "Desactivar Interaccion";
+            toggleIndicator.SetActive(true);
+        }
         else
+        {
             _buttonConfigHelper.MainLabelText = "Activar Interaccion";
+            toggleIndicator.SetActive(false);
+        }
+            
     }
 }
