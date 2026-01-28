@@ -240,7 +240,7 @@ std::vector<std::shared_ptr<Geometry::PCD>> RoomDivision(Geometry::Mesh& mesh, f
         }
 
         #pragma omp critical
-        if (bb.GetXLength() >= 1.0f && bb.GetYLength() >= 1.0f && bb.GetZLength() >= 2.0f)
+        if (bb.GetXLength() >= 1.0f && bb.GetYLength() >= 2.0f && bb.GetZLength() >= 1.0f)
         {
             filteredPCDs.push_back(pcds[i]);
         }
