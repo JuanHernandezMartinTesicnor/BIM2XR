@@ -95,7 +95,6 @@ namespace Servidor
             context.Response.ContentLength64 = bytes.Length;
             context.Response.OutputStream.Write(bytes, 0, bytes.Length);
             context.Response.OutputStream.Flush();
-            context.Response.OutputStream.Close();
 
             return;
         }
