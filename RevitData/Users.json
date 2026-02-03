@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "passwordHash": "4342", 
+      "projects": ["*"]
+    },
+    {
+      "username": "abaigar",
+      "passwordHash": "7684",
+      "projects": [
+        "PisoAbaigar1",
+        "Piso1_Ayer"
+      ]
+    },
+    {
+      "username": "i2con",
+      "passwordHash": "5543",
+      "projects": [
+        "Oficina_Completa",
+        "Oficina_Completa2"
+      ]
+    }
+  ]
+}
