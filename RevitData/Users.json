@@ -2,21 +2,21 @@
   "users": [
     {
       "username": "admin",
-      "passwordHash": "4342", 
-      "projects": ["*"]
+      "password": "4342", 
+      "projetsWithAcces": ["*"]
     },
     {
       "username": "abaigar",
-      "passwordHash": "7684",
-      "projects": [
+      "password": "7684",
+      "projetsWithAcces": [
         "PisoAbaigar1",
         "Piso1_Ayer"
       ]
     },
     {
       "username": "i2con",
-      "passwordHash": "5543",
-      "projects": [
+      "password": "5543",
+      "projetsWithAcces": [
         "Oficina_Completa",
         "Oficina_Completa2"
       ]

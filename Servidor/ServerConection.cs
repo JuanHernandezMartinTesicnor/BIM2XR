@@ -8,6 +8,7 @@ using System.Net;
 using System.Threading;
 using System.Runtime.InteropServices;
 using System.IO;
+using System.Diagnostics;
 
 namespace Servidor
 {
@@ -26,6 +27,16 @@ namespace Servidor
             listener.Start();
 
             Console.WriteLine("server listening");
+
+            string pathToUserData = revitDataDirectoryLinux;
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                pathToUserData = revitDataDirectoryWindows;
+            }
+            pathToUserData = Path.Combine(pathToUserData, "Users.json");
+            Console.WriteLine("User data path: " + pathToUserData);
+            UserManager.ReadUsersFromJson(pathToUserData);
+            UserManager.ShowUsers();
 
             while (true)
             {
@@ -194,8 +205,21 @@ namespace Servidor
             if (path == "/getRoomCenters")
                 return GetRoomCenters(request);
 
+            if (path == "/login")
+                return LogRequest(request);
+
             Console.WriteLine("request deconocida");
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
+        }
+
+        private static String LogRequest(HttpListenerRequest request)
+        {
+
+            string username = request.QueryString["username"];
+            string password = request.QueryString["password"];
+
+
+            return "{ \"status\": \"ok\", \"message\": \"registered as\" }";
         }
 
         private static string GetRoomCenters(HttpListenerRequest request)
@@ -401,6 +425,9 @@ namespace Servidor
                 return true;
             
             if (requestType == "/getRoomCenters")
+                return true;
+
+            if (requestType == "/login")
                 return true;
 
             return false;
