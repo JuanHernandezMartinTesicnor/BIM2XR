@@ -110596,7 +110596,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
   LocalTestURL: http://localhost:8080
-  isTestLocal: 0
+  isTestLocal: 1
   projectSelection: {fileID: 1855623609}
   dataReceiver: {fileID: 0}
   textResponse: 

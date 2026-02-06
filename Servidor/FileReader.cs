@@ -107,5 +107,15 @@ internal class FileReader
             }
         }
     }
+
+    public static List<String> ChangePathToNames(List<String> paths)
+    {
+        List<String> names = new List<String>();
+        foreach (String path in paths)
+        {
+            names.Add(Path.GetFileName(path));
+        }
+        return names;
+    }
 }
 

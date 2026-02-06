@@ -34,9 +34,9 @@ namespace Servidor
                 pathToUserData = revitDataDirectoryWindows;
             }
             pathToUserData = Path.Combine(pathToUserData, "Users.json");
-            Console.WriteLine("User data path: " + pathToUserData);
+            //Console.WriteLine("User data path: " + pathToUserData);
             UserManager.ReadUsersFromJson(pathToUserData);
-            UserManager.ShowUsers();
+            //UserManager.ShowUsers();
 
             while (true)
             {
@@ -81,7 +81,7 @@ namespace Servidor
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Handshake error: " + ex.Message);
+                Console.WriteLine("Request error: " + ex.Message);
             }
             finally
             {
@@ -161,14 +161,17 @@ namespace Servidor
             }
 
             List<string> projects = FileReader.GetAllSubfoldersInFolder(pathToRevitdata);
+            projects = FileReader.ChangePathToNames(projects);
+            projects = UserManager.FilterProjectList(projects);
+
             if (projects.Count > 0)
             {
                 StringBuilder jsonBuilder = new StringBuilder();
                 jsonBuilder.Append("{ \"projects\": [");
+                
                 for (int i = 0; i < projects.Count; i++)
                 {
-                    string projectName = System.IO.Path.GetFileName(projects[i]);
-                    jsonBuilder.AppendFormat("\"" + projectName + "\"");
+                    jsonBuilder.AppendFormat("\"" + projects[i] + "\"");
                     if (i < projects.Count - 1)
                     {
                         jsonBuilder.Append(", ");
@@ -214,12 +217,19 @@ namespace Servidor
 
         private static String LogRequest(HttpListenerRequest request)
         {
-
             string username = request.QueryString["username"];
             string password = request.QueryString["password"];
 
+            Console.WriteLine("Login attempt: " + username + " " + password);
 
-            return "{ \"status\": \"ok\", \"message\": \"registered as\" }";
+            if ( UserManager.IsValidUser(username, password) )
+            {
+                UserManager.Log(username, password);
+                return "{ \"status\": \"ok\", \"message\": \"Login successful\" }";
+            }
+
+
+            return "{ \"status\": \"error\", \"message\": \"Invalid username or password\" }";
         }
 
         private static string GetRoomCenters(HttpListenerRequest request)

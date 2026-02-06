@@ -13,7 +13,8 @@ public enum ServerRequestType
     getGLBFile,
     getPointFileList,
     getPointFile,
-    getRoomCenters
+    getRoomCenters,
+    login
 }
 
 public class ServerConexion : MonoBehaviour
@@ -24,6 +25,9 @@ public class ServerConexion : MonoBehaviour
     public bool isTestLocal = false;
 
     public ProjectSelection projectSelection;
+
+    public string testUserName = "abaigar";
+    public string testPassword = "7684";
 
     [HideInInspector]
     public DataReceiver dataReceiver;
@@ -36,6 +40,12 @@ public class ServerConexion : MonoBehaviour
     public string glbFileName = "";
     [HideInInspector]
     public byte[] binaryResponse;
+    [HideInInspector]
+    string username = "";
+    [HideInInspector]
+    string password = "";
+    [HideInInspector]
+    bool isLoggedIn = false;
 
     public IEnumerator RequestFromServer(ServerRequestType requestType)
     {
@@ -90,6 +100,8 @@ public class ServerConexion : MonoBehaviour
                 return "/getPointFile?projectName=" + Uri.EscapeDataString(projectName) + "&fileName=" + Uri.EscapeDataString(glbFileName);
             case ServerRequestType.getRoomCenters:
                 return "/getRoomCenters?projectName=" + Uri.EscapeDataString(projectName);
+            case ServerRequestType.login:
+                return "/login?username=" + Uri.EscapeDataString(username) + "&password=" + Uri.EscapeDataString(password);
             default:
                 return "";
         }
@@ -97,6 +109,11 @@ public class ServerConexion : MonoBehaviour
 
     public IEnumerator StartProjectSelection()
     {
+        username = testUserName;
+        password = testPassword;
+        yield return StartCoroutine(RequestFromServer(ServerRequestType.login));
+        Debug.Log("Login response: " + textResponse);
+        isLoggedIn = textResponse == "success";
         yield return StartCoroutine(
             RequestFromServer(ServerRequestType.getProjectsList)
         );
