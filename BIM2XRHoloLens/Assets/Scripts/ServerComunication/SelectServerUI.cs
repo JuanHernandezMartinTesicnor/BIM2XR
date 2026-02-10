@@ -5,6 +5,7 @@ using UnityEngine;
 public class SelectServerUI : MonoBehaviour
 {
     public DataReceiver dataReceiver;
+    public GameObject loginUI;
 
     public void StartLocalServer()
     {
@@ -14,7 +15,7 @@ public class SelectServerUI : MonoBehaviour
 
     public void StartOnlineServer()
     {
-        dataReceiver.StartListeningOnline();
+        loginUI.SetActive(true);
         this.gameObject.SetActive(false);
     }
 }

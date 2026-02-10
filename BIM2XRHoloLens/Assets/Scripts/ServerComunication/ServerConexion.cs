@@ -41,9 +41,9 @@ public class ServerConexion : MonoBehaviour
     [HideInInspector]
     public byte[] binaryResponse;
     [HideInInspector]
-    string username = "";
+    public string username = "";
     [HideInInspector]
-    string password = "";
+    public string password = "";
     [HideInInspector]
     bool isLoggedIn = false;
 
@@ -109,11 +109,11 @@ public class ServerConexion : MonoBehaviour
 
     public IEnumerator StartProjectSelection()
     {
-        username = testUserName;
-        password = testPassword;
-        yield return StartCoroutine(RequestFromServer(ServerRequestType.login));
-        Debug.Log("Login response: " + textResponse);
-        isLoggedIn = textResponse == "success";
+        //username = testUserName;
+        //password = testPassword;
+        //yield return StartCoroutine(RequestFromServer(ServerRequestType.login));
+        //Debug.Log("Login response: " + textResponse);
+        //isLoggedIn = textResponse == "success";
         yield return StartCoroutine(
             RequestFromServer(ServerRequestType.getProjectsList)
         );
