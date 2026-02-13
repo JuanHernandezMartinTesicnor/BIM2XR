@@ -53831,6 +53831,123 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 959021722}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &960119523
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1855623608}
+    m_Modifications:
+    - target: {fileID: 925097500840610885, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_text
+      value: cerrar sesion
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 960119526}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LogOut
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LogOutScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352625, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_RootOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352635, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: m_Name
+      value: LogOutButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 925097502426352636, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+      propertyPath: iconQuadTexture
+      value: 
+      objectReference: {fileID: 2800000, guid: 8d0274d8bc6a17844a08b493920d9491, type: 3}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+--- !u!4 &960119524 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 925097502426352634, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+  m_PrefabInstance: {fileID: 960119523}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &960119525 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 925097502426352635, guid: 720c408d8febb12459cf162fc8e82738, type: 3}
+  m_PrefabInstance: {fileID: 960119523}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &960119526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960119525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8842bc1f3291c0d4382a55282f2dbd9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  logInUI: {fileID: 1821822271}
+  selectProjectUI: {fileID: 1855623607}
 --- !u!1 &960832743
 GameObject:
   m_ObjectHideFlags: 0
@@ -101469,6 +101586,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5814365984718135134, guid: ef9e7bf9debe55142999c2657df1d631, type: 3}
+      propertyPath: isTest
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814365984718135134, guid: ef9e7bf9debe55142999c2657df1d631, type: 3}
       propertyPath: dataReceiver
       value: 
       objectReference: {fileID: 2005716500}
@@ -103720,6 +103841,7 @@ Transform:
   - {fileID: 556691725}
   - {fileID: 988659912}
   - {fileID: 942342763}
+  - {fileID: 960119524}
   m_Father: {fileID: 998404125}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -110739,7 +110861,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
   LocalTestURL: http://localhost:8080
-  isTestLocal: 0
+  isTestLocal: 1
   projectSelection: {fileID: 1855623609}
   testUserName: admin
   testPassword: 4342
