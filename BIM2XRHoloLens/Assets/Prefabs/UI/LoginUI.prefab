@@ -1058,9 +1058,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: WriteMessage, Assembly-CSharp
-        m_MethodName: OnNoteClicked
+      - m_Target: {fileID: 5814365984718135134}
+        m_TargetAssemblyTypeName: LogInText, Assembly-CSharp
+        m_MethodName: WriteUser
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3779,6 +3779,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7046730954938600123}
   - component: {fileID: 5814365984718135134}
+  - component: {fileID: 6115113104085656407}
   m_Layer: 0
   m_Name: LoginUI
   m_TagString: Untagged
@@ -3815,13 +3816,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22f9bcb1d4e1a4b4ca41948d182ef067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  test: 0
+  dataReceiver: {fileID: 0}
+  test: 1
   tewstUserName: admin
   testPassword: 4342
   userName: 
   password: 
   userNameText: {fileID: 7046730953898425197}
   passwordText: {fileID: 1779524683446661918}
+  serverConexion: {fileID: 0}
+--- !u!114 &6115113104085656407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7046730954938600122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd7587e3eacaf31439947b67a41e58a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  disableUIInteractionWhenTyping: 0
+  onShowKeyboard:
+    m_PersistentCalls:
+      m_Calls: []
+  onCommitText:
+    m_PersistentCalls:
+      m_Calls: []
+  onHideKeyboard:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7046730954939711998
 GameObject:
   m_ObjectHideFlags: 0
@@ -4847,9 +4872,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: WriteMessage, Assembly-CSharp
-        m_MethodName: OnNoteClicked
+      - m_Target: {fileID: 5814365984718135134}
+        m_TargetAssemblyTypeName: LogInText, Assembly-CSharp
+        m_MethodName: WritePassword
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

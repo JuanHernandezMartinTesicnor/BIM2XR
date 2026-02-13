@@ -101466,7 +101466,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5814365984718135134, guid: ef9e7bf9debe55142999c2657df1d631, type: 3}
       propertyPath: test
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5814365984718135134, guid: ef9e7bf9debe55142999c2657df1d631, type: 3}
       propertyPath: dataReceiver
@@ -110739,7 +110739,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
   LocalTestURL: http://localhost:8080
-  isTestLocal: 1
+  isTestLocal: 0
   projectSelection: {fileID: 1855623609}
   testUserName: admin
   testPassword: 4342

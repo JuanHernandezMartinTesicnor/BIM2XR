@@ -1,14 +1,14 @@
 using System;
+using Microsoft.MixedReality.Toolkit.Experimental.UI;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 public class LogInText : MonoBehaviour
 {
     public DataReceiver dataReceiver;
-    public bool test = false;
+    public bool isTest = false;
     public String tewstUserName;
     public String testPassword;
     public String userName;
@@ -17,9 +17,17 @@ public class LogInText : MonoBehaviour
     public TextMeshPro passwordText;
     public ServerConexion serverConexion;
 
+    private MixedRealityKeyboard mixedRealityKeyboard;
+    private bool isUserNameSelected = false;
+    private bool isPasswordSelected = false;
+    private bool firstUserWriting = true;
+    private bool firstPasswordWriting = true;
+
+
     public void Start()
     {
-        if (test)
+        mixedRealityKeyboard = GetComponent<MixedRealityKeyboard>();
+        if (isTest)
         {
             userName = tewstUserName;
             password = testPassword;
@@ -31,6 +39,30 @@ public class LogInText : MonoBehaviour
     public void LoginFromButton()
     {
         StartCoroutine(LogIn());
+    }
+
+    public void WriteUser()
+    {
+        isUserNameSelected = true;
+        isPasswordSelected = false;
+        if (firstUserWriting && !isTest)
+        {
+            userNameText.text = "";
+            firstUserWriting = false;
+        }
+        mixedRealityKeyboard.ShowKeyboard(userNameText.text);
+    }
+
+    public void WritePassword()
+    {
+        isUserNameSelected = false;
+        isPasswordSelected = true;
+        if (firstPasswordWriting && !isTest)
+        {
+            passwordText.text = "";
+            firstPasswordWriting = false;
+        }
+        mixedRealityKeyboard.ShowKeyboard(passwordText.text);
     }
 
     public IEnumerator LogIn()
@@ -53,5 +85,18 @@ public class LogInText : MonoBehaviour
             passwordText.text = "";
         }
 
+    }
+
+    void Update()
+    {
+        string keyboardText = mixedRealityKeyboard.Text;
+        if (isUserNameSelected)
+        {
+            userNameText.text = keyboardText;
+        }
+        else if (isPasswordSelected)
+        {
+            passwordText.text = keyboardText;
+        }
     }
 }
