@@ -12,6 +12,23 @@ public class Maquete : MonoBehaviour
     private GameObject maqueteGameOBject;
     private List<GameObject> roomCenters;
 
+    public void DeleteMaquete()
+    {
+        if (maqueteGameOBject != null)
+        {
+            Destroy(maqueteGameOBject);
+        }
+
+        if (roomCenters != null)
+        {
+            foreach (GameObject roomCenter in roomCenters)
+            {
+                Destroy(roomCenter);
+            }
+            roomCenters.Clear();
+        }
+    }
+
     public void CreateMaquete(GameObject model, List<GameObject> inRoomCenters)
     {
         maqueteGameOBject = Instantiate(model, model.transform.position, Quaternion.identity);

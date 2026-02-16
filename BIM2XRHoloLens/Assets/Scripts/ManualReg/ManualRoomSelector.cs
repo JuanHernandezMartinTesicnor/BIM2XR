@@ -23,6 +23,11 @@ public class ManualRoomSelector : MonoBehaviour
         changeRoomButtons.CreateMaquete();
     }
 
+    public void DeleteMaquete()
+    {
+        changeRoomButtons.DeleteMaquete();
+    }
+
     public void ToggleRoomSelectorButtons()
     {
         if (isFirstTime)
@@ -52,6 +57,17 @@ public class ManualRoomSelector : MonoBehaviour
                 changeRoomButtons.UpdateRoomName();
             }
         }
+    }
+
+    public void DeleteRoomCenters()
+    {
+        isRoomCentersCreated = false;
+        isFirstTime = true;
+        foreach (GameObject roomCenter in roomCenters)
+        {
+            Destroy(roomCenter);
+        }
+        roomCenters.Clear();
     }
 
     public void CreateRoomCenters()

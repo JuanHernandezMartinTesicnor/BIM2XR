@@ -29,6 +29,14 @@ public class GLBModelReceiver
 
     public ServerConexion serverConexion;
 
+    public void Reset()
+    {
+        models.Clear();
+        PhaseParents.Clear();
+        floorColliders.Clear();
+        numberOfModels = 0;
+    }
+
     public IEnumerator ReceiveModelsFromServer()
     {
         yield return serverConexion.RequestFromServer(ServerRequestType.getGLBList);

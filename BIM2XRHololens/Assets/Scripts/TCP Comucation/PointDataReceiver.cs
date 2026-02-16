@@ -21,6 +21,11 @@ public class PointDataReceiver
 
     public ServerConexion serverConexion;
 
+    public void Reset()
+    {
+        pointCloud = new PointCloud();
+    }
+
     public IEnumerator ReceivePointsDataFromServer()
     {
         yield return serverConexion.RequestFromServer(ServerRequestType.getPointFileList);

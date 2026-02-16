@@ -77,4 +77,9 @@ public class ChangeRoomButtons : MonoBehaviour
     {
         maquete.CreateMaquete(dataReceiver.gameObject, roomCenters);
     }
+
+    public void DeleteMaquete()
+    {
+        maquete.DeleteMaquete();
+    }
 }

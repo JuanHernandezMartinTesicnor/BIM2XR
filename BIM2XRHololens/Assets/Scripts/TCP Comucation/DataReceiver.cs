@@ -110,6 +110,7 @@ public class PhaseMaterials
 
 public class DataReceiver : MonoBehaviour
 {
+    public ProjectSelection projectSelection;
     private ServerConexion onlineServer;
     [HideInInspector]
     public int currentRoom;
@@ -241,6 +242,22 @@ public class DataReceiver : MonoBehaviour
         glbModelReceiver.SetModelsVisibility();
         glbModelReceiver.DisableFloorColliders();
         interactionButton.ToogleInteraction();
+    }
+
+    public void ResetScene()
+    {
+        currentRoom = -1;
+        regAlgorithmStateManager.InitStateManager();
+        manualRoomSelector.DeleteRoomCenters();
+        manualRoomSelector.DeleteMaquete();
+        roomCenterReceiver.ResetRoomCenters();
+        pointDataReceiver.Reset();
+        foreach (GameObject model in models)
+        {
+            Destroy(model);
+        }
+        glbModelReceiver.Reset();
+        //projectSelection.BackToProjectSelection();
     }
 
     public void InitReceivers()

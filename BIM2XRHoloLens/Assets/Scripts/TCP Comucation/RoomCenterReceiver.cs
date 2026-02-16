@@ -40,6 +40,11 @@ public class RoomCenterReceiver
 
     public ServerConexion serverConexion;
 
+    public void ResetRoomCenters()
+    {
+        roomCenters.Clear();
+        thereAreRoomCenters = false;
+    }
 
     public IEnumerator ReceiveRoomCentersFromServer()
     {

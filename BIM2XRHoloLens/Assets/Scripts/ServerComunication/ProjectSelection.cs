@@ -90,4 +90,9 @@ public class ProjectSelection : MonoBehaviour
             serverConexion.StartProjectLoad(selectedProject);
         }
     }
+
+    public void BackToProjectSelection()
+    {
+        gameObject.SetActive(true);
+    }
 }
