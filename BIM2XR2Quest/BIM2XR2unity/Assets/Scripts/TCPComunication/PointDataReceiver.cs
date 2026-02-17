@@ -11,7 +11,7 @@ public class PointDataReceiver
     public string serverIP;
     public int serverPort;
     public PointCloud pointCloud;
-    public RegAlgorithmStateManager regAlgorithmStateManager;
+    public RegistrationManager regManager;
 
     public IEnumerator ReceivePointsData()
     {
@@ -62,7 +62,7 @@ public class PointDataReceiver
         {
             foreach (Room room in pointCloud.rooms)
             {
-                regAlgorithmStateManager.ReceivePoints(room.smashedPoints, room.smashedNormals);
+                regManager.SetCandidate(ref room.smashedPoints, ref room.smashedNormals);
             }
         });
     }
@@ -88,7 +88,6 @@ public class PointDataReceiver
 
         byte[] fileData = new byte[totalBytes];
 
-        // Read points
         int totalRead = 0;
         while (totalRead < totalBytes)
         {
@@ -109,23 +108,9 @@ public class PointDataReceiver
             }
         }
 
-        // Read normals
-        totalRead = 0;
-        while (totalRead < totalBytes)
-        {
-            int bytesRead = stream.Read(fileData, totalRead, totalBytes - totalRead);
-            if (bytesRead <= 0) throw new System.Exception("Conexión cerrada prematuramente.");
-            totalRead += bytesRead;
-        }
-
-        room.smashedNormals = new double[numPoints *  numDimensions];
-        for (int i = 0; i < room.smashedNormals.Length; i++)
-        {
-            room.smashedNormals[i] = BitConverter.ToDouble(fileData, i * sizeof(double));
-        }
-
         room.CalculateNumPoints();
         room.CalculateSmashedPoints();
+        room.MockNormals();
         return room;
     }
 }

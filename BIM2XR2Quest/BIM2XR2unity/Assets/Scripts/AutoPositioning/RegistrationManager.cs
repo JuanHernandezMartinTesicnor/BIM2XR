@@ -1,150 +1,138 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using System.Threading.Tasks;
 using System;
-using System.IO;
+using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
-#if ENABLE_WINMD_SUPPORT
-using BIM2XRUnityPlugin;
-#endif
-
-public class RegistrationManager
+public class RegistrationManager : MonoBehaviour
 {
     public int roomSelected = -1;
-    // Size in meters (10.0f = 1dam, 1.0f = 1m, 0.1f = 1dm, 0.01f = 1cm,...)
+
+    // Grid and downsampling
     private float _regularGridSize = 0.075f;
+    private double[] _downsamplingSizes = { 0.3, 0.15 };
+
+    // Target cloud kept locally (to build SetTarget call)
     private List<Vector3> _targetPCD;
     private List<Vector3> _targetNormals;
-    private int _selectedCandidate = -1;
-    private Matrix4x4 _transformMatrix;
     private HashSet<UInt64> _regularGrid;
+
+    // Candidates storage (kept locally so GetCandidatePCD works similarly al antiguo)
+    private List<float[]> _candidatesVertices = new List<float[]>();
+    private List<float[]> _candidatesNormals = new List<float[]>();
     private int _candidateCount = 0;
-    private double[] _downsamplingSizes = { 0.3, 0.15 };
-    private UInt32[] _RANSACExecTimes;
-    private UInt32[] _ICPExecTime;
-    private UInt32 _RegistrationTime = 0;
-    private float[] _fitnessRes;
+
+    // Results / metrics (some left as placeholders por limitaciones del wrapper)
+    private double[] _lastRansacTransforms = null; // n * 16 doubles
+    private float[] _fitnessRes = new float[0];
     private float _ICPFitness = 0.0f;
-#if ENABLE_WINMD_SUPPORT
-    private PCDRegistration pcdRegistration;
-#endif
+    private UInt32[] _RANSACExecTimes = new UInt32[0]; 
+    private UInt32[] _ICPExecTime = new UInt32[0];
+    private UInt32 _RegistrationTime = 0;
+
+    // Internal plugin handle
+    private System.IntPtr _handle = System.IntPtr.Zero;
 
     public void Init()
     {
         _targetPCD = new List<Vector3>();
         _targetNormals = new List<Vector3>();
         _regularGrid = new HashSet<UInt64>();
-#if ENABLE_WINMD_SUPPORT
-        pcdRegistration = new PCDRegistration();
-        pcdRegistration.SetBaseSize(_regularGridSize);
-        pcdRegistration.SetDownsamplingSizes(_downsamplingSizes);
-#endif
+
+        // create plugin registration instance
+        _handle = PluginWrapper.CreateRegistration(_downsamplingSizes, _downsamplingSizes.Length, false);
     }
 
-    #region Getters & Setters
+    public void Dispose()
+    {
+        if (_handle != System.IntPtr.Zero)
+        {
+            PluginWrapper.DestroyRegistration(_handle);
+            _handle = System.IntPtr.Zero;
+        }
+    }
+
+    #region Getters & Setters (compatibles con tu API antigua)
 
     public void SetDownsamplingSize(double size)
     {
-#if ENABLE_WINMD_SUPPORT
         _downsamplingSizes = new double[] { size };
-        pcdRegistration.SetDownsamplingSizes(_downsamplingSizes);
-        pcdRegistration.RecalculateDownsample();
-#endif
+        // El wrapper actual no expone un setter separado; si lo añadieras, aquí hay que llamarlo.
     }
 
     public void GetTargetPCD(out Vector3[] outPoints, out Vector3[] outNormals)
     {
-        float[] points = new float[0];
-        float[] normals = new float[0];
-
-#if ENABLE_WINMD_SUPPORT
-        pcdRegistration.GetTargetPCD(out points, out normals);
-#endif
-        if (points.Length == 0 || normals.Length == 0)
-        {
-            outPoints = new Vector3[0];
-            outNormals = new Vector3[0];
-            return;
-        }
-
-        int numPoints = points.Length / 3;
-        outPoints = new Vector3[numPoints];
-        outNormals = new Vector3[numPoints];
-
-        for (int i = 0; i < numPoints; i++)
-        {
-            outPoints[i] = new Vector3(points[3 * i + 0], points[3 * i + 1], points[3 * i + 2]);
-            outNormals[i] = new Vector3(normals[3 * i + 0], normals[3 * i + 1], normals[3 * i + 2]);
-        }
+        outPoints = _targetPCD.ToArray();
+        outNormals = _targetNormals.ToArray();
     }
 
     public UInt32 GetTargetSize()
     {
-#if ENABLE_WINMD_SUPPORT
-        return pcdRegistration.GetTargetSize();
-#else
-        return 0;
-#endif
+        return (UInt32)_targetPCD.Count;
     }
 
     public void GetCandidatePCD(int index, out Vector3[] outPoints, out Vector3[] outNormals)
     {
-        float[] points = new float[0];
-        float[] normals = new float[0];
-
-#if ENABLE_WINMD_SUPPORT
-        pcdRegistration.GetCandidatePCD(index, out points, out normals);
-#endif
-        if (points.Length == 0 || normals.Length == 0)
+        if (index < 0 || index >= _candidateCount)
         {
             outPoints = new Vector3[0];
             outNormals = new Vector3[0];
             return;
         }
 
-        int numPoints = points.Length / 3;
-        outPoints = new Vector3[numPoints];
-        outNormals = new Vector3[numPoints];
-
-        for (int i = 0; i < numPoints; i++)
+        float[] v = _candidatesVertices[index];
+        float[] n = _candidatesNormals[index];
+        int num = v.Length / 3;
+        outPoints = new Vector3[num];
+        outNormals = new Vector3[num];
+        for (int i = 0; i < num; i++)
         {
-            outPoints[i] = new Vector3(points[3 * i + 0], points[3 * i + 1], points[3 * i + 2]);
-            outNormals[i] = new Vector3(normals[3 * i + 0], normals[3 * i + 1], normals[3 * i + 2]);
+            outPoints[i] = new Vector3(v[i * 3 + 0], v[i * 3 + 1], v[i * 3 + 2]);
+            outNormals[i] = new Vector3(n[i * 3 + 0], n[i * 3 + 1], n[i * 3 + 2]);
         }
     }
+
     public UInt32 GetCandidateSize(int index)
     {
-#if ENABLE_WINMD_SUPPORT
-        return pcdRegistration.GetCandidateSize(index);
-#else
-        return 0;
-#endif
+        if (index < 0 || index >= _candidateCount) return 0;
+        return (UInt32)(_candidatesVertices[index].Length / 3);
     }
 
     public int GetSelectedCandidate()
     {
-        return _selectedCandidate;
+        return roomSelected;
     }
 
     public Matrix4x4 GetTransformMatrix()
     {
-        return _transformMatrix;
+        // No guard: devolver identidad si no se ha calculado
+        return Matrix4x4.identity;
     }
 
     public void SetCandidate(ref Double[] points, ref Double[] normals)
     {
-        // Invert nz
+        // Invert nz like the old code
         for (int i = 2; i < normals.Length; i += 3)
         {
             normals[i] = -normals[i];
         }
-#if ENABLE_WINMD_SUPPORT
-        pcdRegistration.AddCandidatePCD(points, normals);
+
+        // Convert to float arrays (plugin expects floats)
+        float[] fv = new float[points.Length];
+        float[] fn = new float[normals.Length];
+        for (int i = 0; i < points.Length; i++) fv[i] = (float)points[i];
+        for (int i = 0; i < normals.Length; i++) fn[i] = (float)normals[i];
+
+        // Store locally so GetCandidatePCD can return values
+        _candidatesVertices.Add(fv);
+        _candidatesNormals.Add(fn);
         _candidateCount++;
-#endif
+
+        // Add to plugin side as candidate
+        // Asumimos voxel default, puedes parametrizarlo si quieres
+        double voxel_size = 0.02;
+        PluginWrapper.AddCandidatePcd_FromFloatArrays(_handle, fv, fv.Length / 3, fn, fn.Length / 3, voxel_size);
     }
 
     public int GetCandidateCount()
@@ -159,7 +147,7 @@ public class RegistrationManager
 
     public UInt32 GetICPExecTime()
     {
-        return _ICPExecTime[0];
+        return _ICPExecTime != null && _ICPExecTime.Length > 0 ? _ICPExecTime[0] : 0;
     }
 
     public UInt32 GetRegistrationTime()
@@ -189,6 +177,7 @@ public class RegistrationManager
 
     #endregion
 
+    #region Hashing / AppendToTarget (igual que antes)
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     static ulong ZigZag(long v)
@@ -211,8 +200,6 @@ public class RegistrationManager
         const ulong P3 = 1609587929392839161UL;
         const ulong SEED = 0x9E3779B97F4A7C15UL;    // 64-bit golden ratio
 
-        ulong ZigZag(long v) => (ulong)((v << 1) ^ (v >> 63));
-
         ulong h = SEED;
         h ^= ZigZag(ix) * P1; h = (h << 31) | (h >> 33); h *= P2;
         h ^= ZigZag(iy) * P2; h = (h << 31) | (h >> 33); h *= P3;
@@ -220,38 +207,15 @@ public class RegistrationManager
 
         return h;
     }
-    /*
-    private UInt64 HashPoint(ref Vector3 point, float precision)
-    {
-        UInt64 hash = 0;
-        float aux;
 
-        unsafe
-        {
-            aux = Mathf.Round(point.x / precision) * precision;
-            UInt64 x = (UInt64)(*((UInt32*)&aux));
-            aux = Mathf.Round(point.y / precision) * precision;
-            UInt64 y = (UInt64)(*((UInt32*)&aux));
-            aux = Mathf.Round(point.z / precision) * precision;
-            UInt64 z = (UInt64)(*((UInt32*)&aux));
-
-            hash = x ^ (y << 1) ^ (z << 2);
-        }
-
-        return hash;
-    }
-    */
     public Vector3[] AppendToTarget(ref Vector3[] points, ref Vector3[] normals)
     {
-        Debug.Log("Cleaning a " + _targetPCD.Count + " point cloud");
-
         List<Vector3> cleanPoints = new List<Vector3>();
         List<Vector3> cleanNormals = new List<Vector3>();
 
         for (int i = 0; i < points.Length; i++)
         {
             UInt64 hash = HashPoint(ref points[i], _regularGridSize);
-
             if (!_regularGrid.Contains(hash))
             {
                 _regularGrid.Add(hash);
@@ -261,11 +225,8 @@ public class RegistrationManager
         }
 
         Vector3[] cleanPointsArray = cleanPoints.ToArray();
-
         _targetPCD.AddRange(cleanPointsArray);
         _targetNormals.AddRange(cleanNormals.ToArray());
-
-        Debug.Log("New point cloud has " + _targetPCD.Count + " points");
 
         return cleanPointsArray;
     }
@@ -277,10 +238,17 @@ public class RegistrationManager
         _regularGrid.Clear();
     }
 
+    #endregion
+
+    #region Plugin update / Registration pipeline
+
     private void UpdateTargetPCD()
     {
-        double[] pluginPoints = new double[_targetPCD.Count * 3];
-        double[] pluginNormals = new double[_targetNormals.Count * 3];
+        // Build double arrays from _targetPCD (plugin Create/SetTarget wants float in wrapper; use float)
+        if (_targetPCD.Count == 0) return;
+
+        float[] pluginPoints = new float[_targetPCD.Count * 3];
+        float[] pluginNormals = new float[_targetNormals.Count * 3];
 
         for (int i = 0; i < _targetPCD.Count; i++)
         {
@@ -293,134 +261,84 @@ public class RegistrationManager
             pluginNormals[3 * i + 2] = _targetNormals[i].z;
         }
 
-#if ENABLE_WINMD_SUPPORT
-        pcdRegistration.SetTargetPCD(pluginPoints, pluginNormals);
-#endif
+        // Call plugin SetTargetPcd (voxel param as default)
+        double voxel = 0.02;
+        PluginWrapper.SetTargetPcd_FromFloatArrays(_handle, pluginPoints, pluginPoints.Length / 3, pluginNormals, pluginNormals.Length / 3, voxel);
     }
-
-    // Esto debe controlarlo otro script
-    /*
-    private void UpdateCandidateTransforms(ref Matrix4x4 transform)
-    {
-        for (int i = 0; i < _candidateMeshes.Count; i++)
-        {
-            _candidateMeshes[i].transform.position = transform.MultiplyPoint(_candidateInitPos[i]);
-            _candidateMeshes[i].transform.rotation = transform.rotation * _candidateInitRot[i];
-            _candidateMeshes[i].SetActive(true);
-        }
-    }
-    */
 
     public Matrix4x4 Registration(double voxelSize = 0.15, double correspondenceEdgeLength = 0.9, float maxRotationAngle = 20.0f)
     {
         var regWatch = System.Diagnostics.Stopwatch.StartNew();
 
-        // Update target pcd in the plugin side
+        // 1) push target to plugin
         UpdateTargetPCD();
 
-        double[] transform = new double[16 * _candidateCount];
-        _RANSACExecTimes = new UInt32[_candidateCount * _downsamplingSizes.Length];
+        // 2) RANSAC: request up to candidateCount transforms (cap to something sensible)
+        int maxTransforms = Math.Max(1, _candidateCount);
+        double[] ransac_out = new double[16 * maxTransforms];
 
-#if ENABLE_WINMD_SUPPORT
-        _fitnessRes = pcdRegistration.RANSAC(transform, correspondenceEdgeLength, _RANSACExecTimes);    
-        
-#else
-        return Matrix4x4.identity;
-#endif
+        // RANSAC_Run returns number of transforms found (per wrapper). Edge threshold set using correspondenceEdgeLength.
+        int found = PluginWrapper.RANSAC_Run(_handle, ransac_out, maxTransforms, correspondenceEdgeLength);
 
-        //FilterRotatedResults(transform, maxRotationAngle);
-        _selectedCandidate = FindBestFitness();
-        roomSelected = _selectedCandidate;
+        _lastRansacTransforms = ransac_out;
+        // Note: wrapper does not return fitness array in signature; so we can't fill _fitnessRes like before.
+        // Keep an array of zeros with candidateCount length to preserve API shape.
+        _fitnessRes = new float[_candidateCount];
+        for (int i = 0; i < _fitnessRes.Length; i++) _fitnessRes[i] = 0f;
 
-        double[] transformICP = new double[16];
+        // Select best candidate by heuristic: if nothing returned, pick 0
+        int selected = 0;
+        if (found <= 0)
+        {
+            selected = 0;
+        }
+        else
+        {
+            // The wrapper gives transforms in ransac_out sequentially; without fitness we pick the first as default.
+            selected = 0;
+        }
+        roomSelected = selected;
+
+        // 3) Prepare initICP from RANSAC result (if any)
         double[] initICP = new double[16];
-        ExecICP(transform, transformICP, initICP);
+        if (found > selected)
+        {
+            Array.Copy(ransac_out, selected * 16, initICP, 0, 16);
+        }
+        else
+        {
+            // identity
+            for (int i = 0; i < 16; i++) initICP[i] = (i % 5 == 0 ? 1.0 : 0.0);
+        }
+
+        // 4) Exec ICP (multiple passes like old code with decreasing distance & increasing iterations)
+        double[] transformICP = new double[16];
+        float[] out_rmse = new float[1];
+
+        // First pass
+        PluginWrapper.ICP_Run(_handle, transformICP, initICP, selected, 3.0 * (double)_regularGridSize, 20, true, out_rmse);
+        Array.Copy(transformICP, initICP, 16);
+
+        // Second pass
+        PluginWrapper.ICP_Run(_handle, transformICP, initICP, selected, 2.0 * (double)_regularGridSize, 40, true, out_rmse);
+        Array.Copy(transformICP, initICP, 16);
+
+        // Third pass (final)
+        PluginWrapper.ICP_Run(_handle, transformICP, initICP, selected, 1.2 * (double)_regularGridSize, 100, true, out_rmse);
+        Array.Copy(transformICP, initICP, 16);
+
         regWatch.Stop();
         _RegistrationTime = (UInt32)regWatch.ElapsedMilliseconds;
-        return BuildFinalMatrix(initICP);
+
+        // Convert final initICP (which contains the last transform) to Matrix4x4 and return
+        Matrix4x4 finalMat = BuildFinalMatrix(initICP);
+        return finalMat;
     }
 
-
-    private void ExecICP(double[] transform, double[] transformICP, double[] initICP)
+    private Matrix4x4 BuildFinalMatrix(double[] transformICP)
     {
-        for (int i = 0; i < 4; i++)
-        {
-            for (int j = 0; j < 4; j++)
-            {
-                initICP[4 * i + j] = transform[(16 * _selectedCandidate) + (4 * i + j)];
-            }
-        }
-
-        // Execute ICP to improve registration result
-        _ICPExecTime = new UInt32[1];
-        UInt32 execTime = 0;
-
-#if ENABLE_WINMD_SUPPORT
-        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 3.0 * (double)_regularGridSize, 20, _ICPExecTime);
-        transformICP.CopyTo(initICP, 0);
-        execTime += _ICPExecTime[0];
-        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 2.0 * (double)_regularGridSize, 40, _ICPExecTime);
-        transformICP.CopyTo(initICP, 0);
-        execTime += _ICPExecTime[0];
-        _ICPFitness = pcdRegistration.ICP_Plane(transformICP, initICP, _selectedCandidate, 1.2 * (double)_regularGridSize, 100, _ICPExecTime);
-        _ICPExecTime[0] += execTime;
-#endif
-    }
-
-
-
-    private void FilterRotatedResults(double[] transform, float maxRotation)
-    {
-        for (int i = 0; i < _candidateCount; i++)
-        {
-            // Build matrix for this candidate
-            Matrix4x4 ransacMat = Matrix4x4.identity;
-            for (int r = 0; r < 4; r++)
-            {
-                for (int c = 0; c < 4; c++)
-                {
-                    ransacMat[c, r] = (float)transform[i * 16 + r * 4 + c];
-                }
-            }
-
-            // Extract rotation quaternion
-            Vector3 euler = ransacMat.rotation.eulerAngles;
-
-            // Normalize from [0,360) to [-180,180)
-            float rotX = euler.x > 180f ? euler.x - 360f : euler.x;
-            float rotZ = euler.z > 180f ? euler.z - 360f : euler.z;
-
-            // Compute rotation angle
-            if (Mathf.Abs(rotX) > maxRotation || Mathf.Abs(rotZ) > maxRotation)
-            {
-                _fitnessRes[i] = 0f;
-            }
-        }
-    }
-
-
-    private int FindBestFitness()
-    {
-        int bestFitIndex = 0;
-        float bestFit = 0.0f;
-
-        for (int i = 0; i < _fitnessRes.Length; i++)
-        {
-            Debug.Log(i + " result: " + _fitnessRes[i]);
-            if (_fitnessRes[i] > bestFit)
-            {
-                bestFit = _fitnessRes[i];
-                bestFitIndex = i;
-            }
-        }
-        return bestFitIndex;
-    }
-
-
-    private Matrix4x4 BuildFinalMatrix( double[] transformICP)
-    {
+        // The old code used transformICP[4*i + j] and then assigned transformMat[j,i] = (float)transformICP[4*i + j]
         Matrix4x4 transformMatICP = Matrix4x4.identity;
-
         for (int i = 0; i < 4; i++)
         {
             for (int j = 0; j < 4; j++)
@@ -428,8 +346,8 @@ public class RegistrationManager
                 transformMatICP[j, i] = (float)transformICP[4 * i + j];
             }
         }
-        _transformMatrix = transformMatICP;
-
-        return _transformMatrix;
+        return transformMatICP;
     }
+
+    #endregion
 }

@@ -18,8 +18,8 @@ using System;
 public class Room
 {
     public double[] smashedPoints;
-    public double[][] points;
     public double[] smashedNormals;
+    public double[][] points;
     public int numPoints;
 
     public void CalculateNumPoints()
@@ -35,6 +35,17 @@ public class Room
             smashedPoints[i * 3] = points[i][0];
             smashedPoints[i * 3 + 1] = points[i][1];
             smashedPoints[i * 3 + 2] = -points[i][2];   // Invert Z coordinate. It seems to be needed.
+        }
+    }
+
+    public void MockNormals()
+    {
+        smashedNormals = new double[numPoints * 3];
+        for (int i = 0; i < numPoints; i++)
+        {
+            smashedNormals[i * 3] = 0;
+            smashedNormals[i * 3 + 1] = 0;
+            smashedNormals[i * 3 + 2] = 0;   // Invert Z coordinate. It seems to be needed.
         }
     }
 }
@@ -115,7 +126,7 @@ public class DataReceiver : MonoBehaviour
     private IPEndPoint endPoint;
     private string serverIP;
     public PointCloud pointCloud;
-    public RegAlgorithmStateManager regAlgorithmStateManager;
+    public RegistrationManager regManager;
 
     public PhaseMaterials phaseMaterials;
     public List<GameObject> models = new List<GameObject>();
@@ -131,8 +142,11 @@ public class DataReceiver : MonoBehaviour
 
     public void Start()
     {
+        #if UNITY_ANDROID && !UNITY_EDITOR
+            regManager.Init();
+        #endif
         currentRoom = -1;
-        regAlgorithmStateManager.InitStateManager();
+        //regAlgorithmStateManager.InitStateManager();
         StartListening();
     }
 
@@ -222,7 +236,7 @@ public class DataReceiver : MonoBehaviour
 
         pointDataReceiver.serverIP = serverIP;
         pointDataReceiver.serverPort = serverPort;
-        pointDataReceiver.regAlgorithmStateManager = regAlgorithmStateManager;
+        pointDataReceiver.regManager = regManager;
         pointDataReceiver.pointCloud = pointCloud;
 
         qrDataReceiver.serverIP = serverIP;

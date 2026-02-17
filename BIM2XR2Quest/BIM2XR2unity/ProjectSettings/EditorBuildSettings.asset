@@ -5,15 +5,12 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/BIM2XR2.unity
-    guid: cf5ded1badf06f34484f376c09e56827
-  - enabled: 0
-    path: Assets/Scenes/DepthRaycastScene.unity
-    guid: 6c6c2fa28c9154944ba84fe25d823c84
   - enabled: 0
     path: Assets/Scenes/DepthTest.unity
     guid: f2a2ea316abc98f4faecb9de0ab70437
+  - enabled: 1
+    path: Assets/Scenes/BIM2XR2.unity
+    guid: cf5ded1badf06f34484f376c09e56827
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: d33eb15ba11db2146813fc73fe5525d9, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 4b0f8ecc45cb62640baf7411ccc4a2f5, type: 2}
