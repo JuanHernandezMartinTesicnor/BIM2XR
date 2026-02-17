@@ -4,7 +4,7 @@ using UnityEngine;
 using Meta.XR.Samples;
 using Meta.XR;
 
-public class DepthRaycast : MonoBehaviour
+public class DepthRaycastBIM : MonoBehaviour
 {
     public Transform rayOrigin;
     public float rayLength = 10f;
