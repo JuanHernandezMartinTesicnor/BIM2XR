@@ -10,15 +10,15 @@ public class PointDataReceiver
 {
     public string serverIP;
     public int serverPort;
-    public PointCloud pointCloud;
-    public RegistrationManager regManager;
+    //public PointCloud pointCloud;
+    //public RegistrationManager regManager;
 
     public IEnumerator ReceivePointsData()
     {
         TcpClient client = null;
         NetworkStream stream = null;
         MemoryStream ms = null;
-        pointCloud.rooms = new List<Room>();
+        //pointCloud.rooms = new List<Room>();
 
         try
         {
@@ -36,7 +36,7 @@ public class PointDataReceiver
             for (int i = 0; i < numRooms; i++)
             {
                 Room room = new Room();
-                pointCloud.rooms.Add(ReadRoomPoints(stream, room));
+                //pointCloud.rooms.Add(ReadRoomPoints(stream, room));
             }
         }
         catch (System.Exception ex)
@@ -60,10 +60,10 @@ public class PointDataReceiver
     {
         await Task.Run(() =>
         {
-            foreach (Room room in pointCloud.rooms)
-            {
-                regManager.SetCandidate(ref room.smashedPoints, ref room.smashedNormals);
-            }
+            //foreach (Room room in pointCloud.rooms)
+            //{
+                //regManager.SetCandidate(ref room.smashedPoints, ref room.smashedNormals);
+            //}
         });
     }
 

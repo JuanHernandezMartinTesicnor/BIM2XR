@@ -142,9 +142,9 @@ public class DataReceiver : MonoBehaviour
 
     public void Start()
     {
-        #if UNITY_ANDROID && !UNITY_EDITOR
-            regManager.Init();
-        #endif
+        //#if UNITY_ANDROID && !UNITY_EDITOR
+        //    regManager.Init();
+        //#endif
         currentRoom = -1;
         //regAlgorithmStateManager.InitStateManager();
         StartListening();
@@ -236,8 +236,8 @@ public class DataReceiver : MonoBehaviour
 
         pointDataReceiver.serverIP = serverIP;
         pointDataReceiver.serverPort = serverPort;
-        pointDataReceiver.regManager = regManager;
-        pointDataReceiver.pointCloud = pointCloud;
+        //pointDataReceiver.regManager = regManager;
+        //pointDataReceiver.pointCloud = pointCloud;
 
         qrDataReceiver.serverIP = serverIP;
         qrDataReceiver.serverPort = serverPort;
