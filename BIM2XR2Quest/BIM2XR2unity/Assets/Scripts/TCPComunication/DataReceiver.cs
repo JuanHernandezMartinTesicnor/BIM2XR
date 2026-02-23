@@ -110,6 +110,8 @@ public class PhaseMaterials
 
 public class DataReceiver : MonoBehaviour
 {
+    public ProjectSelection projectSelection;
+    private ServerConexion onlineServer;
     [HideInInspector]
     public int currentRoom;
 
@@ -147,10 +149,10 @@ public class DataReceiver : MonoBehaviour
         //#endif
         currentRoom = -1;
         //regAlgorithmStateManager.InitStateManager();
-        StartListening();
+        //StartListening();
     }
 
-    async void StartListening()
+    public async void StartListeningMDNS()
     {
         /*
         udpClient = new UdpClient(8889);
@@ -162,7 +164,13 @@ public class DataReceiver : MonoBehaviour
 
         await mdnsReceiver.ListenForService("BIM2XR._server._udp.local");
         serverIP = mdnsReceiver.GetServiceIP();
-        StartCoroutine(ReceiveData());
+        StartCoroutine(ReceiveDataLocal());
+    }
+
+    public async void StartListeningOnline()
+    {
+        onlineServer.dataReceiver = this;
+        StartCoroutine(onlineServer.StartProjectSelection());
     }
 
     private IEnumerator ListenForBroadcast()
@@ -182,7 +190,7 @@ public class DataReceiver : MonoBehaviour
                     {
                         serverIP = endPoint.Address.ToString();
                         UnityEngine.Debug.Log($"IP del servidor obtenida: {serverIP}");
-                        StartCoroutine(ReceiveData());
+                        StartCoroutine(ReceiveDataLocal());
                     }
                 }
             }
@@ -195,19 +203,35 @@ public class DataReceiver : MonoBehaviour
         }
     }
 
-    private IEnumerator ReceiveData()
+    public IEnumerator ReceiveDataOnline()  
     {
         InitReceivers();
         phaseMaterials.InitMaterialList();
-        yield return qrDataReceiver.ReceiveQRData();
-
-        yield return glbModelReceiver.ReceiveModels();
+        yield return qrDataReceiver.ReceiveQRDataFromServer();
+        yield return glbModelReceiver.ReceiveModelsOnline();
         models = glbModelReceiver.PhaseParents;
+        //Debug.Log("Receiving point data from server...");
+        //yield return pointDataReceiver.ReceivePointsDataFromServer();
+        Debug.Log("Receiving room data from server...");
+        yield return roomCenterReceiver.ReceiveRoomCentersOnline();
+        onlineServer.projectSelection.gameObject.SetActive(false);
+        SetUpScene();
+    }
 
+    private IEnumerator ReceiveDataLocal()
+    {
+        InitReceivers();
+        phaseMaterials.InitMaterialList();
+        yield return qrDataReceiver.ReceiveQRDataLocal();
+        yield return glbModelReceiver.ReceiveModelsLocal();
+        models = glbModelReceiver.PhaseParents;
         yield return pointDataReceiver.ReceivePointsData();
+        yield return roomCenterReceiver.ReceiveRoomCentersLocal(serverIP, serverPort);
+        SetUpScene();
+    }
 
-        yield return roomCenterReceiver.ReceiveRoomCenters(serverIP, serverPort);
-
+    public void SetUpScene()
+    {
         layerButtons.CreateLayerButtons(GetChildGameObjects(glbModelReceiver.PhaseParents[glbModelReceiver.PhaseParents.Count - 1]));
         phaseButtons.CreatePhaseButtons(glbModelReceiver.PhaseParents);
         serverText.DataReceived();
@@ -225,6 +249,7 @@ public class DataReceiver : MonoBehaviour
                 child.gameObject.layer = LayerMask.NameToLayer("3Dmodels");
             }
         }
+        //interactionButton.ToogleInteraction();
     }
 
     public void InitReceivers()
@@ -233,6 +258,7 @@ public class DataReceiver : MonoBehaviour
         glbModelReceiver.serverPort = serverPort;
         glbModelReceiver.phaseMaterials = phaseMaterials;
         glbModelReceiver.parent = gameObject;
+        glbModelReceiver.serverConexion = onlineServer;
 
         pointDataReceiver.serverIP = serverIP;
         pointDataReceiver.serverPort = serverPort;
@@ -241,6 +267,7 @@ public class DataReceiver : MonoBehaviour
 
         qrDataReceiver.serverIP = serverIP;
         qrDataReceiver.serverPort = serverPort;
+        qrDataReceiver.serverConexion = onlineServer;
     }
 
     public List<GameObject> HideModels()

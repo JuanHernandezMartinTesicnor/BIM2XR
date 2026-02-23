@@ -142,8 +142,6 @@ public class DataReceiver : MonoBehaviour
     //[HideInInspector]
     public RoomCenterReceiver roomCenterReceiver = new RoomCenterReceiver();
 
-    public ServerConexion serverConexion;
-
     public void Start()
     {
         onlineServer = gameObject.GetComponent<ServerConexion>();
@@ -215,7 +213,7 @@ public class DataReceiver : MonoBehaviour
         yield return pointDataReceiver.ReceivePointsDataFromServer();
         Debug.Log("Receiving room data from server...");
         yield return roomCenterReceiver.ReceiveRoomCentersFromServer();
-        serverConexion.projectSelection.gameObject.SetActive(false);
+        onlineServer.projectSelection.gameObject.SetActive(false);
         SetUpScene();
     }
 

@@ -6,6 +6,12 @@ using System.Net.Sockets;
 using UniGLTF;
 using UnityEngine;
 
+[Serializable]
+public class GLBListResponse
+{
+    public string[] models;
+}
+
 public class GLBModelReceiver
 {
     public List<GameObject> PhaseParents = new List<GameObject>();
@@ -17,8 +23,40 @@ public class GLBModelReceiver
     public GameObject parent;
 
     private int numberOfModels = 0;
+    public ServerConexion serverConexion;
 
-    public IEnumerator ReceiveModels()
+    public void Reset()
+    {
+        models.Clear();
+        PhaseParents.Clear();
+        floorColliders.Clear();
+        numberOfModels = 0;
+    }
+
+    public IEnumerator ReceiveModelsOnline()
+    {
+        yield return serverConexion.RequestFromServer(ServerRequestType.getGLBList);
+        string json = serverConexion.textResponse;
+        Debug.Log("GLB List JSON: " + json);
+        GLBListResponse modelList = JsonUtility.FromJson<GLBListResponse>(json);
+        numberOfModels = modelList.models.Length;
+
+        for (int modelIndex = 0; modelIndex < numberOfModels; modelIndex++)
+        {
+            serverConexion.glbFileName = modelList.models[modelIndex];
+            Debug.Log("Requesting GLB File: " + serverConexion.glbFileName);
+            yield return serverConexion.RequestFromServer(ServerRequestType.getGLBFile);
+            byte[] fileData = serverConexion.binaryResponse;
+            yield return ProcessGLBModel(fileData, modelIndex);
+            models[modelIndex].name = modelList.models[modelIndex];
+        }
+
+        BuildContructivePhases();
+        //SetModelsVisibility();
+        yield return null;
+    }
+
+    public IEnumerator ReceiveModelsLocal()
     {
         yield return ReceiveNumberOfModels();
         for (int i = 0; i < numberOfModels; i++)

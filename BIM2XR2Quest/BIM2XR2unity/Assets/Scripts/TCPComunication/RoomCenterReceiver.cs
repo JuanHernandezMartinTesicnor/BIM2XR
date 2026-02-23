@@ -7,13 +7,72 @@ using System.Net.Sockets;
 using UnityEngine;
 using System.Globalization;
 
+[Serializable]
+public class RoomCentersResponse
+{
+    public RoomCenterEntry[] pointFiles;
+}
+
+[Serializable]
+public class RoomCenterEntry
+{
+    public string fileName;
+    public Vector3DTO center;
+}
+
+[Serializable]
+public class Vector3DTO
+{
+    public float px;
+    public float py;
+    public float pz;
+
+    public Vector3 ToVector3()
+    {
+        return new Vector3(px, py, pz);
+    }
+}
+
 
 public class RoomCenterReceiver
 {
     public List<Vector3> roomCenters = new List<Vector3>();
     public bool thereAreRoomCenters = false;
 
-    public IEnumerator ReceiveRoomCenters(string serverIP, int serverPort)
+    public ServerConexion serverConexion;
+
+    public void ResetRoomCenters()
+    {
+        roomCenters.Clear();
+        thereAreRoomCenters = false;
+    }
+
+    public IEnumerator ReceiveRoomCentersOnline()
+    {
+        thereAreRoomCenters = true;
+
+        yield return serverConexion.RequestFromServer(ServerRequestType.getRoomCenters);
+        string json = serverConexion.textResponse;
+        Debug.Log("Room centers JSON: " + json);
+        RoomCentersResponse response = JsonUtility.FromJson<RoomCentersResponse>(json);
+        roomCenters.Clear();
+        if (response != null && response.pointFiles != null)
+        {
+            foreach (var entry in response.pointFiles)
+            {
+                roomCenters.Add(entry.center.ToVector3());
+            }
+        }
+        else
+        {
+            Debug.LogWarning("No room centers received from server");
+            thereAreRoomCenters = false;
+        }
+
+        yield return null;
+    }
+
+    public IEnumerator ReceiveRoomCentersLocal(string serverIP, int serverPort)
     {
         try
         {
