@@ -9190,6 +9190,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
   m_PrefabInstance: {fileID: 527974942}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &527974945 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4371355101525493238, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+  m_PrefabInstance: {fileID: 527974942}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527974944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6e29a47ad6819e428bb980ea5256575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &537853300 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2507163340346641116, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
@@ -10614,6 +10625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projectSelection: {fileID: 1947050633}
+  onlineServer: {fileID: 613506149}
   currentRoom: 0
   qrCodeDetection: {fileID: 1649678750}
   layerButtons: {fileID: 1208361610}
@@ -20869,11 +20881,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dataReceiver: {fileID: 613506148}
   isTest: 1
-  testUserName: 
-  testPassword: 
-  userNameInput: {fileID: 0}
-  passwordInput: {fileID: 0}
-  serverConexion: {fileID: 0}
+  testUserName: admin
+  testPassword: 4342
+  userNameInput: {fileID: 684379828}
+  passwordInput: {fileID: 3680130821977610856}
+  serverConexion: {fileID: 613506149}
 --- !u!1 &1425919376
 GameObject:
   m_ObjectHideFlags: 0
@@ -21404,6 +21416,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
   m_PrefabInstance: {fileID: 1431630154}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1431630158 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4371355101525493238, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+  m_PrefabInstance: {fileID: 1431630154}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431630156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6e29a47ad6819e428bb980ea5256575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1436455662
 GameObject:
   m_ObjectHideFlags: 0
@@ -22979,6 +23002,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
   m_PrefabInstance: {fileID: 1567454094}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1567454098 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4371355101525493238, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+  m_PrefabInstance: {fileID: 1567454094}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1567454096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6e29a47ad6819e428bb980ea5256575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1574997114
 GameObject:
   m_ObjectHideFlags: 0
@@ -23465,6 +23499,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
   m_PrefabInstance: {fileID: 1595529860}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1595529864 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4371355101525493238, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+  m_PrefabInstance: {fileID: 1595529860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595529862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6e29a47ad6819e428bb980ea5256575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1603113356
 GameObject:
   m_ObjectHideFlags: 0
@@ -28769,6 +28814,11 @@ MonoBehaviour:
   - {fileID: 1431630156}
   - {fileID: 527974944}
   projectNames: []
+  buttonElements:
+  - {fileID: 1567454098}
+  - {fileID: 1595529864}
+  - {fileID: 1431630158}
+  - {fileID: 527974945}
   serverConexion: {fileID: 0}
 --- !u!1 &1961321769
 GameObject:

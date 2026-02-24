@@ -111,7 +111,7 @@ public class PhaseMaterials
 public class DataReceiver : MonoBehaviour
 {
     public ProjectSelection projectSelection;
-    private ServerConexion onlineServer;
+    public ServerConexion onlineServer;
     [HideInInspector]
     public int currentRoom;
 

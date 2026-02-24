@@ -9,8 +9,10 @@ public class LogInText : MonoBehaviour
     public string testUserName;
     public string testPassword;
 
-    public TMP_InputField userNameInput;
-    public TMP_InputField passwordInput;
+    //public TMP_InputField userNameInput;
+    //public TMP_InputField passwordInput;
+    public TextMeshPro userNameInput;
+    public TextMeshPro passwordInput;
 
     public ServerConexion serverConexion;
 
@@ -18,6 +20,8 @@ public class LogInText : MonoBehaviour
     {
         if (isTest)
         {
+            //userNameInput.text = testUserName;
+            //passwordInput.text = testPassword;
             userNameInput.text = testUserName;
             passwordInput.text = testPassword;
         }
@@ -43,6 +47,7 @@ public class LogInText : MonoBehaviour
         if (response.Contains("Login successful"))
         {
             Debug.Log("Login successful");
+            dataReceiver.StartListeningOnline();
             gameObject.SetActive(false);
         }
         else

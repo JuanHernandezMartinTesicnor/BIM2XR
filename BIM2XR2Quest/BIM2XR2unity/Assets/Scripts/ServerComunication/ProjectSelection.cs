@@ -7,22 +7,12 @@ public class ProjectSelection : MonoBehaviour
 {
     public List<GameObject> projectButtons;
     public List<string> projectNames;
-    private List<ButtonElements> buttonElements;
+    public List<ButtonElements> buttonElements;
 
     [HideInInspector]
     public ServerConexion serverConexion;
 
     private int currentPage = 0;
-
-
-    public void Start()
-    {
-        buttonElements = new List<ButtonElements>();
-        foreach (GameObject button in projectButtons)
-        {
-            buttonElements.Add(button.GetComponent<ButtonElements>());
-        }
-    }
 
     public void LoadProjectNames(string jsonText)
     {
