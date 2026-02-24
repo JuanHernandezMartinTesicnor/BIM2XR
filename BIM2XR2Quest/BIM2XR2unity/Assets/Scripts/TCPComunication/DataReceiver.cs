@@ -162,6 +162,7 @@ public class DataReceiver : MonoBehaviour
         StartCoroutine(ListenForBroadcast());
         */
 
+        serverText.gameObject.SetActive(true);
         await mdnsReceiver.ListenForService("BIM2XR._server._udp.local");
         serverIP = mdnsReceiver.GetServiceIP();
         StartCoroutine(ReceiveDataLocal());
@@ -250,6 +251,22 @@ public class DataReceiver : MonoBehaviour
             }
         }
         //interactionButton.ToogleInteraction();
+    }
+
+    public void ResetScene()
+    {
+        currentRoom = -1;
+        //regAlgorithmStateManager.InitStateManager();
+        manualRoomSelector.DeleteRoomCenters();
+        manualRoomSelector.DeleteMaquete();
+        roomCenterReceiver.ResetRoomCenters();
+        //pointDataReceiver.Reset();
+        foreach (GameObject model in models)
+        {
+            Destroy(model);
+        }
+        glbModelReceiver.Reset();
+        //projectSelection.BackToProjectSelection();
     }
 
     public void InitReceivers()

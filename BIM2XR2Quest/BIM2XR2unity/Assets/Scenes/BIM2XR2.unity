@@ -1548,6 +1548,34 @@ PrefabInstance:
       propertyPath: m_text
       value: Cerrar proyecto
       objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 97108417}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseProject
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CloseProjectScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_Name
       value: ClosProjectButton
@@ -1559,9 +1587,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 97108417}
-    - targetCorrespondingSourceObject: {fileID: 3452787371016926285, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
 --- !u!4 &97108415 stripped
 Transform:
@@ -5778,9 +5803,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 372669319}
-    - targetCorrespondingSourceObject: {fileID: 3452787371016926285, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 2507163340346641116, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 566910047}
@@ -9653,9 +9675,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 554952203}
-    - targetCorrespondingSourceObject: {fileID: 3452787371016926285, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 2507163340346641116, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 392292245}

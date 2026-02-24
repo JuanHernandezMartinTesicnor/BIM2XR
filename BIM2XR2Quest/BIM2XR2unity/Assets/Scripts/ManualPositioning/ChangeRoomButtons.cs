@@ -18,6 +18,12 @@ public class ChangeRoomButtons : MonoBehaviour
     public DataReceiver dataReceiver;
     [HideInInspector]
     public ButtonsManager buttonsManager;
+    
+
+    public void DeleteMaquete()
+    {
+        maquete.DeleteMaquete();
+    }
 
 
 

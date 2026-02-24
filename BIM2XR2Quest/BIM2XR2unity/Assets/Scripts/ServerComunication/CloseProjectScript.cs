@@ -14,7 +14,7 @@ public class CloseProjectScript : MonoBehaviour
 
     public void CloseProject()
     {
-        //dataReceiver.ResetScene();
+        dataReceiver.ResetScene();
 
         if(isOnline)
         {

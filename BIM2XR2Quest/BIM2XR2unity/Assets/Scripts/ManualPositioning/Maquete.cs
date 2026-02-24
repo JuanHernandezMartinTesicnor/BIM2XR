@@ -13,6 +13,8 @@ public class Maquete : MonoBehaviour
 
     public void CreateMaquete(GameObject model, List<GameObject> inRoomCenters)
     {
+
+        
         model.SetActive(false);
         maqueteGameOBject = Instantiate(model, model.transform.position, Quaternion.identity);
         model.SetActive(true);
@@ -34,6 +36,24 @@ public class Maquete : MonoBehaviour
 
         maqueteGameOBject.SetActive(true);
     }
+
+    public void DeleteMaquete()
+    {
+        if (maqueteGameOBject != null)
+        {
+            Destroy(maqueteGameOBject);
+        }
+
+        if (roomCenters != null)
+        {
+            foreach (GameObject roomCenter in roomCenters)
+            {
+                Destroy(roomCenter);
+            }
+            roomCenters.Clear();
+        }
+    }
+
 
     public void ChangeMaqueteMaterial()
     {

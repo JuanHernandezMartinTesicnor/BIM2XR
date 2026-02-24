@@ -18,6 +18,22 @@ public class ManualRoomSelector : MonoBehaviour
     private bool isFirstTime = true;
     private bool isRoomCentersCreated = false;
 
+    public void DeleteMaquete()
+    {
+        changeRoomButtons.DeleteMaquete();
+    }
+
+    public void DeleteRoomCenters()
+    {
+        isRoomCentersCreated = false;
+        isFirstTime = true;
+        foreach (GameObject roomCenter in roomCenters)
+        {
+            Destroy(roomCenter);
+        }
+        roomCenters.Clear();
+    }
+
     public void InitMaquete()
     {
         changeRoomButtons.CreateMaquete();
