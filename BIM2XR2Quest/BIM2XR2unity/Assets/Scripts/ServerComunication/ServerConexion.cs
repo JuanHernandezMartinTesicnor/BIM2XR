@@ -126,6 +126,6 @@ public class ServerConexion : MonoBehaviour
     public void StartProjectLoad(string projectName)
     {
         this.projectName = projectName;
-        //StartCoroutine(dataReceiver.ReceiveDataFromServer());
+        StartCoroutine(dataReceiver.ReceiveDataOnline());
     }
 }

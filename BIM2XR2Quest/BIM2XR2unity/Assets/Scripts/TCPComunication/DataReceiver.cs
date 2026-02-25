@@ -282,6 +282,8 @@ public class DataReceiver : MonoBehaviour
         //pointDataReceiver.regManager = regManager;
         //pointDataReceiver.pointCloud = pointCloud;
 
+        roomCenterReceiver.serverConexion = onlineServer;
+
         qrDataReceiver.serverIP = serverIP;
         qrDataReceiver.serverPort = serverPort;
         qrDataReceiver.serverConexion = onlineServer;
