@@ -10669,7 +10669,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
   LocalTestURL: http://localhost:8080
-  isTestLocal: 1
+  isTestLocal: 0
   projectSelection: {fileID: 1947050633}
   testUserName: abaigar
   testPassword: 7684
@@ -16533,7 +16533,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1126676257
 RectTransform:
   m_ObjectHideFlags: 0
