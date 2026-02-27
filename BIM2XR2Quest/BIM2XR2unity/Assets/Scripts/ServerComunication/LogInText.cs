@@ -16,6 +16,27 @@ public class LogInText : MonoBehaviour
 
     public ServerConexion serverConexion;
 
+    private TouchScreenKeyboard keyboard;
+
+    private bool isUserName = true;
+
+    void Update()
+    {
+        if (keyboard != null)
+        {
+            if (isUserName)
+                userNameInput.text = keyboard.text;
+            else
+                passwordInput.text = keyboard.text;
+
+            if (keyboard.status == TouchScreenKeyboard.Status.Done ||
+                keyboard.status == TouchScreenKeyboard.Status.Canceled)
+            {
+                keyboard = null; // liberar referencia
+            }
+        }
+    }
+
     void Start()
     {
         if (isTest)
@@ -52,9 +73,39 @@ public class LogInText : MonoBehaviour
         }
         else
         {
-            userNameInput.text = "";
-            passwordInput.text = "";
+            userNameInput.text = "usuario";
+            passwordInput.text = "comtraseña";
             Debug.Log("Login failed");
         }
+    }
+
+    public void ChangeUserName()
+    {
+        userNameInput.text = "";
+        isUserName = true;
+        keyboard = TouchScreenKeyboard.Open
+        (
+            userNameInput.text,               // texto inicial
+            TouchScreenKeyboardType.Default,
+            false,   // autocorrect
+            false,   // multiline
+            false,   // secure (password)
+            false    // alert
+        );
+    }
+
+    public void ChangePassword()
+    {
+        passwordInput.text = "";
+        isUserName = false;
+        keyboard = TouchScreenKeyboard.Open
+        (
+            userNameInput.text,               // texto inicial
+            TouchScreenKeyboardType.Default,
+            false,   // autocorrect
+            false,   // multiline
+            false,   // secure (password)
+            false    // alert
+        );
     }
 }
