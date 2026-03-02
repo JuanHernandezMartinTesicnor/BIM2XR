@@ -50,7 +50,7 @@ public class PointDataReceiver
             ms?.Close();
         }
 
-        _ = UploadRooms();
+        //_ = UploadRooms();
 
         yield return null;
     }

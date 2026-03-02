@@ -1,7 +1,7 @@
 A corto plazo:
--(Hecho) Poner más distancia a la UI de objeto (al clicar las opciones de la UI vuelves a pulsar el elemento) diría unos 7cm respecto del objeto.
-- Hacer la lógica para obtener el modelo del servidor en la nube (aunque solo haya uno precargado).
-- Bug de far interaction (parábola roja en el dedo).
+OK		-(Hecho) Poner más distancia a la UI de objeto (al clicar las opciones de la UI vuelves a pulsar el elemento) diría unos 7cm respecto del objeto.
+OK		- Hacer la lógica para obtener el modelo del servidor en la nube (aunque solo haya uno precargado).
+Problema de sdk - Bug de far interaction (parábola roja en el dedo).
 - Hacer la UI de objeto manejable o con far touch (cuando cambias el suelo es muy incómodo agacharte todo el rato para probar varios materiales).
 - Al inicio a veces hay un bug en el que se pone el edificio transparente porque colisionas con algún elemento accidentalmente antes de que se posicione con las herramientas de posicionar. (Igual se puede solucionar importándolo pero oculto).
 - Pensar solución para un ajuste de 2-5 cm (botones/gesto con las dos manos pero con movimientos cortos).
@@ -20,18 +20,18 @@ A corto plazo:
 
 
 A corto plazo en Quest:
-- Quitar la restricción de espacio de juego.
-- Meter la función "Auto" en Quest.
-- Hacer más opacos los hologramas. (Un poco solo).
+OK		- Quitar la restricción de espacio de juego.
+WIP		- Meter la función "Auto" en Quest.
+OK		- Hacer más opacos los hologramas. (Un poco solo).
 - Abrir el menú con un gesto (mano hacia arriba/hacia abajo) y que no esté todo el rato en la mano izquierda.
 - Bug al mantener pulsado un botón.
 
 
 
 A medio plazo:
-- Hacer la lógica para que de el servidor te muestre todos los edificios disponibles, es decir, disponer de una interfaz más.
-- Hacer la lógica para entrar al servidor con un usuario/contraseña.
-- Medir en 3 dimensiones + calcular área.
+OK		- Hacer la lógica para que de el servidor te muestre todos los edificios disponibles, es decir, disponer de una interfaz más.
+OK		- Hacer la lógica para entrar al servidor con un usuario/contraseña.
+- Medir en 3 dimensiones + calcular área.gbbv
 - Poder visualizar planos o archivos relevantes para consulta.
 
 
