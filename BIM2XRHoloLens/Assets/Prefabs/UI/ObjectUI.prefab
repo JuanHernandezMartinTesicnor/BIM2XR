@@ -40752,7 +40752,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8331471798930483357}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.06, y: 0, z: 0}
+  m_LocalPosition: {x: -0.03, y: 0, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_Children:
   - {fileID: 8331471799334964711}
@@ -67838,7 +67838,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8331471799934109163
 Transform:
   m_ObjectHideFlags: 0
@@ -77034,7 +77034,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8331471800253494054}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.12, y: 0, z: 0}
+  m_LocalPosition: {x: -0.09, y: 0, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_Children:
   - {fileID: 8331471800932872425}
@@ -78018,7 +78018,7 @@ MonoBehaviour:
   openKeyboard: {fileID: 603205850}
   interactorUI: {fileID: 56580557}
   yOffset: 0.05
-  zOffset: 0.2
+  zOffset: 0.35
   LsphereGameObject: {fileID: 0}
   RsphereGameObject: {fileID: 0}
   dataReceiver: {fileID: 0}
@@ -78047,9 +78047,8 @@ MonoBehaviour:
   - {fileID: 8331471800253494054}
   - {fileID: 8331471798930483357}
   - {fileID: 8331471800937197591}
-  - {fileID: 8331471799934109162}
   - {fileID: 8331471800419747308}
-  toBeDeactivatedUntilRoomChoosed: 0000000000
+  toBeDeactivatedUntilRoomChoosed: 00000000
   zOffset: 0.02
   yOffset: 0
   xRotation: 0
@@ -78058,7 +78057,6 @@ MonoBehaviour:
   parentButtonsManager: {fileID: 0}
   deactivateOnAwake: 0
   horizontalMoment: 0
-  roomChoosed: 0
 --- !u!1 &8331471800286608871
 GameObject:
   m_ObjectHideFlags: 0
@@ -80376,7 +80374,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8331471800419747308}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.12, y: 0, z: 0}
+  m_LocalPosition: {x: 0.09, y: 0, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_Children:
   - {fileID: 8331471799707323334}
@@ -93866,7 +93864,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8331471800937197591}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.03, y: 0, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_Children:
   - {fileID: 8331471799423684206}
