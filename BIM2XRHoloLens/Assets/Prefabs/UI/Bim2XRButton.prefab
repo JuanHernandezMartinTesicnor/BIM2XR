@@ -1674,6 +1674,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 925097500929626238}
   indicatorRenderer: {fileID: 925097501177249972}
+  buttonIcon: {fileID: 925097500922174867}
 --- !u!1 &925097502453601441
 GameObject:
   m_ObjectHideFlags: 0

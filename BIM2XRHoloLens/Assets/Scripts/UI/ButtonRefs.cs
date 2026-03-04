@@ -6,4 +6,5 @@ public class ButtonRefs : MonoBehaviour
 {
     public Renderer backPlateRenderer;
     public Renderer indicatorRenderer;
+    public GameObject buttonIcon;
 }

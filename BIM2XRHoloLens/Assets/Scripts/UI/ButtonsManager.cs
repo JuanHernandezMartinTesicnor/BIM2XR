@@ -25,7 +25,9 @@ public class ButtonsManager : MonoBehaviour
     public bool deactivateOnAwake = true;
     public bool horizontalMoment = true;
 
-    // FIXME: Fix rapido. Habría que hacerlo bien para que no sea tan sucio
+    private string buttonText = "";
+
+    // FIXME: Fix rapido. Habrï¿½a que hacerlo bien para que no sea tan sucio
     [HideInInspector]
     public bool roomChoosed
     {
@@ -92,6 +94,8 @@ public class ButtonsManager : MonoBehaviour
             SlideButtons(chosenButton);
         }
 
+        buttonText = chosenButton.GetComponent<ReferenceToBackPlate>().buttonText.text;
+        chosenButton.GetComponent<ReferenceToBackPlate>().buttonText.text = "Volver";
 
         foreach (GameObject btn in buttons)
         {
@@ -106,15 +110,21 @@ public class ButtonsManager : MonoBehaviour
                     continue;
                 }
                 btn.GetComponent<BoxCollider>().enabled = false;
-                StartCoroutine(ReEnableChosenButtonColider(btn));
+                ReEnableChosenButtonColider(btn);
             }
         }
     }
 
-    private IEnumerator ReEnableChosenButtonColider(GameObject chosenButton)
+    private void ReEnableChosenButtonColider(GameObject chosenButton)
     {
-        yield return new WaitForSeconds(animTime);
-        chosenButton.GetComponent<BoxCollider>().enabled = true;
+
+        //yield return new WaitForSeconds(animTime);
+        //chosenButton.GetComponent<BoxCollider>().enabled = true;
+        //do it with dotweee oncomplete
+        chosenButton.transform.DOLocalMove(chosenButton.transform.localPosition, animTime).SetEase(Ease.OutBack).OnComplete(() =>
+        {
+            chosenButton.GetComponent<BoxCollider>().enabled = true;
+        });
     }
 
     private IEnumerator DeactivateButtonParent()
@@ -130,17 +140,19 @@ public class ButtonsManager : MonoBehaviour
             SlideButtons(chosenButton, false);
         }
 
-
+        chosenButton.GetComponent<ReferenceToBackPlate>().buttonText.text = buttonText;
+        
         foreach (GameObject btn in buttons)
         {
             btn.GetComponent<BoxCollider>().enabled = false;
 
             if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
             {
+                btn.gameObject.SetActive(true);
                 continue;
             }
 
-            StartCoroutine(ReEnableChosenButtonColider(btn));
+            ReEnableChosenButtonColider(btn);
             if (btn != chosenButton)
             {
 
@@ -207,13 +219,22 @@ public class ButtonsManager : MonoBehaviour
 
     public void HiglightButton(GameObject btn, bool highlight = true)
     {
+        
+        if (highlight)
+        {
+            btn.gameObject.SetActive(true);
+        }
+
         Vector3 btnPos = btn.transform.localPosition;
         btn.GetComponent<BoxCollider>().enabled = highlight;
         int toHiglithAsInt = highlight ? 0 : 1;
         btnPos.y = buttonOriginalYPos - yOffset * toHiglithAsInt;
         btnPos.z = zOffset * toHiglithAsInt;
         btn.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
-        btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
+        btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack).OnComplete(() =>
+        {
+            btn.SetActive(highlight);
+        });
 
         Renderer backPlateRenderer = btn.GetComponent<ReferenceToBackPlate>()?.backPlateRenderer;
         if (backPlateRenderer != null)
