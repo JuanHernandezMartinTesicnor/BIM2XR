@@ -220,6 +220,7 @@ public class DataReceiver : MonoBehaviour
     private IEnumerator ReceiveDataLocal()
     {
         InitReceivers();
+        serverText.ChangeText("descargando datos...");
         phaseMaterials.InitMaterialList();
         yield return qrDataReceiver.ReceiveQRData();
         yield return glbModelReceiver.ReceiveModels();

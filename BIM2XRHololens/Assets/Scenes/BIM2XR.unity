@@ -53983,6 +53983,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buttonsManager: {fileID: 1578531229}
   hideUIButton: {fileID: 1560809473}
+  text: {fileID: 0}
 --- !u!114 &936127408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77725,6 +77726,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buttonsManager: {fileID: 1578531229}
   hideUIButton: {fileID: 1560809473}
+  text: {fileID: 1659312298}
 --- !u!114 &1354236995
 MonoBehaviour:
   m_ObjectHideFlags: 0
