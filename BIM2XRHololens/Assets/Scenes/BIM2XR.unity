@@ -457,6 +457,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1075924621}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &6957082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1801,6 +1802,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1257344171}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &13413923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6731,7 +6733,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ajuste
+  m_text: Ajuste manual
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6a84f857bec7e7345843ae29404c57ce, type: 2}
   m_sharedMaterial: {fileID: 21202819797275496, guid: 6a84f857bec7e7345843ae29404c57ce, type: 2}
@@ -7477,6 +7479,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1835601496}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &123696518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8385,6 +8388,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 670428730}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &132976931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11958,6 +11962,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1023887582}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &201721648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14576,6 +14581,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 2047230054}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &245756783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21521,6 +21527,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 797937578}
   buttonText: {fileID: 972953786}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1 &377890692
 GameObject:
   m_ObjectHideFlags: 0
@@ -21611,6 +21618,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 152092152}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &379703528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22745,6 +22753,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 362149209}
   buttonText: {fileID: 196499985}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &391851240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23475,6 +23484,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 931643036}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &396948452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33650,6 +33660,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1479660517}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &624924874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37213,6 +37224,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 260638787}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1001 &681243547
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40055,8 +40067,8 @@ GameObject:
   - component: {fileID: 729490639}
   - component: {fileID: 729490638}
   - component: {fileID: 729490637}
-  - component: {fileID: 729490636}
   - component: {fileID: 729490644}
+  - component: {fileID: 729490645}
   m_Layer: 0
   m_Name: FineAdjustButton
   m_TagString: Untagged
@@ -40082,25 +40094,10 @@ Transform:
   - {fileID: 1666773447}
   - {fileID: 59436915}
   - {fileID: 371105347}
+  - {fileID: 1497855458}
   m_Father: {fileID: 1408042311}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &729490636
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 729490634}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a53b44c3f1a937f4b92dd18b5ded6656, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonsManager: {fileID: 799477651}
-  subButtons:
-  - {fileID: 371105346}
-  - {fileID: 59436914}
 --- !u!114 &729490637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40279,9 +40276,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 729490636}
-        m_TargetAssemblyTypeName: MainMenuButton, Assembly-CSharp
-        m_MethodName: MenuButtonPressed
+      - m_Target: {fileID: 729490645}
+        m_TargetAssemblyTypeName: HandAdjustButon, Assembly-CSharp
+        m_MethodName: HandAdjustButtonPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -40598,6 +40595,22 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1435816172}
   buttonText: {fileID: 100420677}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
+--- !u!114 &729490645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729490634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2998aff82b40d434c87853137d91aa8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grabCollider: {fileID: 2005716498}
+  scaningIndicator: {fileID: 1497855457}
+  isPositioning: 0
 --- !u!1 &730285594
 GameObject:
   m_ObjectHideFlags: 0
@@ -42810,6 +42823,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1822887395}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1 &759188738
 GameObject:
   m_ObjectHideFlags: 0
@@ -43833,6 +43847,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1881182216}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &774599515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45573,6 +45588,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1652157071}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &796357409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47127,6 +47143,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1843177882}
   buttonText: {fileID: 1219907714}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1 &800376954
 GameObject:
   m_ObjectHideFlags: 0
@@ -48415,6 +48432,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 450032890}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &825715912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49187,6 +49205,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1855901561}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &836183699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50083,6 +50102,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 780159533}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &837820155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59673,6 +59693,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1815802218}
   buttonText: {fileID: 770119486}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1 &1018185610
 GameObject:
   m_ObjectHideFlags: 0
@@ -62887,6 +62908,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1117019775}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1061400433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64620,6 +64642,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 328612935}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1088586724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70181,6 +70204,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1068241314}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1217971764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73073,6 +73097,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 566006875}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1263451285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75604,6 +75629,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1745493434}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1300517477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82245,6 +82271,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 831622896}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1416890384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83160,6 +83187,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 529122416}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1433233103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84622,6 +84650,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 848334343}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1455721684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86969,7 +86998,6 @@ GameObject:
   - component: {fileID: 1491114651}
   - component: {fileID: 1491114650}
   - component: {fileID: 1491114649}
-  - component: {fileID: 1491114648}
   - component: {fileID: 1491114656}
   m_Layer: 0
   m_Name: QRPositioning
@@ -86998,18 +87026,6 @@ Transform:
   m_Father: {fileID: 1408042311}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1491114648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1491114646}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2972300839c6e684f81eab6677ba40db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1491114649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87507,6 +87523,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 2134189853}
   buttonText: {fileID: 913297597}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1 &1491384480
 GameObject:
   m_ObjectHideFlags: 0
@@ -87799,6 +87816,101 @@ Transform:
   m_Father: {fileID: 9648903}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1497855457
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1497855458}
+  - component: {fileID: 1497855461}
+  - component: {fileID: 1497855460}
+  - component: {fileID: 1497855459}
+  m_Layer: 0
+  m_Name: ScanningIndicator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1497855458
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497855457}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0225, z: 0.008000016}
+  m_LocalScale: {x: 0.024999999, y: 0.01, z: 0.0019999999}
+  m_Children: []
+  m_Father: {fileID: 729490635}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1497855459
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497855457}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1497855460
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497855457}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 80a7e91ef6fec8b4795ebb47f80d76cb, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1497855461
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497855457}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1501107200
 GameObject:
   m_ObjectHideFlags: 0
@@ -88251,6 +88363,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1333430408}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1517582146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95808,6 +95921,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 2114400403}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1646897383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98489,6 +98603,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 475267495}
   buttonText: {fileID: 139892644}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1 &1667479731
 GameObject:
   m_ObjectHideFlags: 0
@@ -98723,6 +98838,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 403456010}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1668587443
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107905,6 +108021,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 507088335}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &1870361998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112772,6 +112889,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1411841853}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!1 &1959728627
 GameObject:
   m_ObjectHideFlags: 0
@@ -118557,6 +118675,7 @@ MonoBehaviour:
   backPlateRenderer: {fileID: 1091342346}
   buttonText: {fileID: 0}
   iconMeshRenderer: {fileID: 0}
+  toggleObject: {fileID: 0}
 --- !u!114 &2114527376
 MonoBehaviour:
   m_ObjectHideFlags: 0
