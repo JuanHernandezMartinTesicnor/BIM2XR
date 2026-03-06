@@ -13,7 +13,7 @@ OK		- Pasar la función de crear notas a la UI del usuario en vez de la de objet
 OK		- Botón de volver en las interfaces.
 OK		- Que desaparezcan el resto de botones que no se utilicen (simplificar UI).
 OK		- Mensaje de importando modelos (además del que ya hay de conectando con el servidor) para que se entienda qué está pasando.
-- Quitar la función de girar el modelo con la cabeza.
+OK		- Quitar la función de girar el modelo con la cabeza.
 - Que el generador de salas (.bat) borre los FBX.
 - Corrutina en Unity-server (para que Unity no se quede colgado).
 
