@@ -37222,7 +37222,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 260638787}
-  buttonText: {fileID: 0}
+  buttonText: {fileID: 2120889307}
   iconMeshRenderer: {fileID: 0}
   toggleObject: {fileID: 0}
 --- !u!1001 &681243547
@@ -42821,7 +42821,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1822887395}
-  buttonText: {fileID: 0}
+  buttonText: {fileID: 1825601685}
   iconMeshRenderer: {fileID: 0}
   toggleObject: {fileID: 0}
 --- !u!1 &759188738
@@ -64640,7 +64640,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 328612935}
-  buttonText: {fileID: 0}
+  buttonText: {fileID: 1502043218}
   iconMeshRenderer: {fileID: 0}
   toggleObject: {fileID: 0}
 --- !u!114 &1088586724
@@ -82269,7 +82269,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 831622896}
-  buttonText: {fileID: 0}
+  buttonText: {fileID: 1938680308}
   iconMeshRenderer: {fileID: 0}
   toggleObject: {fileID: 0}
 --- !u!114 &1416890384
@@ -82323,7 +82323,7 @@ MonoBehaviour:
   iconSprite: {fileID: 21300000, guid: 20f25674b9512834f88938d45ed495d7, type: 3}
   iconQuadRenderer: {fileID: 916171973}
   iconQuadTextureNameID: _MainTex
-  iconQuadTexture: {fileID: 2800000, guid: b7ebc1af93ceaba48aed1e572edc6a58, type: 3}
+  iconQuadTexture: {fileID: 2800000, guid: 937867e9be7912d4a903cd401ee0a959, type: 3}
   defaultButtonQuadMaterial: {fileID: 2100000, guid: fa419ab56051229449e3b813df8f295f, type: 2}
   iconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
   defaultIconSet: {fileID: 11400000, guid: 8b386ef895f7c924f8c4b03d1d3ed683, type: 2}
@@ -88361,7 +88361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1333430408}
-  buttonText: {fileID: 0}
+  buttonText: {fileID: 1920673635}
   iconMeshRenderer: {fileID: 0}
   toggleObject: {fileID: 0}
 --- !u!114 &1517582146
@@ -98062,12 +98062,13 @@ MonoBehaviour:
   inactiveButtonMaterial: {fileID: 2100000, guid: 2e78876361389344c9d037a0ba277662, type: 2}
   buttonsParent: {fileID: 36790567}
   buttons:
+  - {fileID: 1416890381}
   - {fileID: 680378280}
   - {fileID: 754504164}
   - {fileID: 1947676012}
   - {fileID: 1517582143}
   - {fileID: 1088586720}
-  toBeDeactivatedUntilRoomChoosed: 0000000000
+  toBeDeactivatedUntilRoomChoosed: 000000000000
   zOffset: 0.01
   yOffset: 0.02
   xRotation: 25
@@ -112888,7 +112889,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backPlateRenderer: {fileID: 1411841853}
-  buttonText: {fileID: 0}
+  buttonText: {fileID: 222334430}
   iconMeshRenderer: {fileID: 0}
   toggleObject: {fileID: 0}
 --- !u!1 &1959728627
@@ -114372,7 +114373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
   LocalTestURL: http://localhost:8080
-  isTestLocal: 1
+  isTestLocal: 0
   projectSelection: {fileID: 1855623609}
   testUserName: admin
   testPassword: 4342

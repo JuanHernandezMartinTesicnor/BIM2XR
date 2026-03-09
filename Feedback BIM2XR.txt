@@ -4,9 +4,10 @@ OK		- Hacer la lógica para obtener el modelo del servidor en la nube (aunque so
 OK		- Al inicio a veces hay un bug en el que se pone el edificio transparente porque colisionas con algún elemento accidentalmente antes de que se posicione con las herramientas de posicionar. (Igual se puede solucionar importándolo pero oculto).
 OK		- Al "medir", si colisionas con objetos salta su UI.
 OK		- Modificar el servidor para pasar GLB con puertas de la vista closer to reality y que se ponga en el mini mapa.
+Problema de sdk - Bug de far interaction (parábola roja en el dedo).
 - Hacer la UI de objeto manejable o con far touch (cuando cambias el suelo es muy incómodo agacharte todo el rato para probar varios materiales).
 - Pensar solución para un ajuste de 2-5 cm (botones/gesto con las dos manos pero con movimientos cortos).
-Problema de sdk - Bug de far interaction (parábola roja en el dedo).
+
 
 	Menos importantes:
 OK		- Pasar la función de crear notas a la UI del usuario en vez de la de objeto.
