@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
 using System;
+using System.Linq;
 
 /// <summary>
 /// Clase GLBReceiver que recibe modelos GLB y datos de posición y rotación desde un servidor a través de UDP y TCP,
@@ -46,7 +47,7 @@ public class Room
         {
             smashedNormals[i * 3] = normals[i][0];
             smashedNormals[i * 3 + 1] = normals[i][1];
-            smashedNormals[i * 3 + 2] = normals[i][2];   // Invert Z coordinate. It seems to be needed.
+            smashedNormals[i * 3 + 2] = -normals[i][2];   // Invert Z coordinate. It seems to be needed.
         }
     }
 }
@@ -241,6 +242,14 @@ public class DataReceiver : MonoBehaviour
         glbModelReceiver.SetModelsVisibility();
         glbModelReceiver.DisableFloorColliders();
         interactionButton.ToogleInteraction();
+
+        //debug Rooms
+        //foreach (Room room in pointCloud.rooms)
+        //{
+        //    Debug.Log($"Room with {room.smashedPoints.Length/3} points and {room.smashedNormals.Length/3} normals.");
+        //    Debug.Log($"First point: ({room.points[0][0]}, {room.points[0][1]}, {room.points[0][2]})");
+        //    Debug.Log($"First normal: ({room.smashedNormals[0]}, {room.smashedNormals[1]}, {room.smashedNormals[2]})");
+        //}
     }
 
     public void ResetScene()

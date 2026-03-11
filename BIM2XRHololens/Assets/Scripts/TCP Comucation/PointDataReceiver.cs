@@ -33,6 +33,7 @@ public class PointDataReceiver
         Debug.Log("Point file list JSON: " + json);
         PointFileListResponse pointFileList = JsonUtility.FromJson<PointFileListResponse>(json);
         int numberOfPintFiles = pointFileList.pointFiles.Length;
+        pointCloud.rooms = new List<Room>();
 
         for (int i = 0; i < numberOfPintFiles; i++)
         {
@@ -41,6 +42,7 @@ public class PointDataReceiver
             pointCloud.rooms.Add(ReadRoomPointsOnline());
         }
 
+        _ = UploadRooms();
         yield return null;
     }
 
