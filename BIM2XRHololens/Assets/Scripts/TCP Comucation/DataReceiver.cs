@@ -47,7 +47,7 @@ public class Room
         {
             smashedNormals[i * 3] = normals[i][0];
             smashedNormals[i * 3 + 1] = normals[i][1];
-            smashedNormals[i * 3 + 2] = -normals[i][2];   // Invert Z coordinate. It seems to be needed.
+            smashedNormals[i * 3 + 2] = normals[i][2];   // Invert Z coordinate. It seems to be needed.
         }
     }
 }
