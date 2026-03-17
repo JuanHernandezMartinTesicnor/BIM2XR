@@ -9399,6 +9399,34 @@ PrefabInstance:
       propertyPath: m_text
       value: "Cerrar Sesi\xF3n"
       objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 549386545}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LogOut
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LogOutScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_Name
       value: LogOutButton
@@ -9406,13 +9434,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 549386545}
   m_SourcePrefab: {fileID: 100100000, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
 --- !u!4 &549386543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1898222898778122430, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
   m_PrefabInstance: {fileID: 549386542}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &549386544 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+  m_PrefabInstance: {fileID: 549386542}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &549386545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549386544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8842bc1f3291c0d4382a55282f2dbd9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  logInUI: {fileID: 1413884255}
+  selectProjectUI: {fileID: 1947050631}
 --- !u!1 &550909571
 GameObject:
   m_ObjectHideFlags: 0
