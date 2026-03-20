@@ -26,6 +26,8 @@ public class ButtonsManager : MonoBehaviour
     [HideInInspector]
     public bool roomChoosed;
 
+    private string buttonText = "";
+
     public void Awake()
     {
         roomChoosed = false;
@@ -79,6 +81,9 @@ public class ButtonsManager : MonoBehaviour
     {
         SlideButtons(chosenButton);
 
+        buttonText = chosenButton.GetComponent<ButtonElements>().buttonText.text;
+        chosenButton.GetComponent<ButtonElements>().buttonText.text = "Volver";
+
         foreach (GameObject btn in buttons)
         {
             if (btn != chosenButton)
@@ -92,15 +97,17 @@ public class ButtonsManager : MonoBehaviour
                     continue;
                 }
                 btn.GetComponent<PokeInteractable>().enabled = false;
-                StartCoroutine(ReEnableChosenButtonColider(btn));
+                ReEnableChosenButtonColider(btn);
             }
         }
     }
 
-    private IEnumerator ReEnableChosenButtonColider(GameObject chosenButton)
+    private void ReEnableChosenButtonColider(GameObject chosenButton)
     {
-        yield return new WaitForSeconds(animTime*2);
-        chosenButton.GetComponent<PokeInteractable>().enabled = true;
+        chosenButton.transform.DOLocalMove(chosenButton.transform.localPosition, animTime*2).SetEase(Ease.OutBack).OnComplete(() =>
+        {
+            chosenButton.GetComponent<PokeInteractable>().enabled = true;
+        });
     }
 
     private IEnumerator DeactivateButtonParent()
@@ -113,6 +120,8 @@ public class ButtonsManager : MonoBehaviour
     {
         SlideButtons(chosenButton, false);
 
+        chosenButton.GetComponent<ButtonElements>().buttonText.text = buttonText;
+
         foreach (GameObject btn in buttons)
         {
             btn.GetComponent<PokeInteractable>().enabled = false;
@@ -122,7 +131,7 @@ public class ButtonsManager : MonoBehaviour
                 continue;
             }
 
-            StartCoroutine(ReEnableChosenButtonColider(btn));
+            ReEnableChosenButtonColider(btn);
             if (btn != chosenButton)
             {
 
