@@ -11,7 +11,7 @@ public class ButtonsManager : MonoBehaviour
     public GameObject buttonsParent;
     public List<GameObject> buttons;
     public List<bool> toBeDeactivatedUntilRoomChoosed;
-    public float zOffset = 0.05f;
+    private float zOffset = 0.00f;
     public float yOffset = 0.02f;
     public float xRotation = 10.0f;
     public float animTime = 0.1f;
@@ -144,7 +144,7 @@ public class ButtonsManager : MonoBehaviour
     {
         foreach (GameObject btn in buttons)
         {
-            btn.gameObject.SetActive(true);
+            //btn.gameObject.SetActive(true);
             bool toHighlight = true;
             if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
             {
@@ -158,7 +158,7 @@ public class ButtonsManager : MonoBehaviour
     {
         foreach (GameObject btn in buttons)
         {
-            btn.gameObject.SetActive(true);
+            //btn.gameObject.SetActive(true);
             if (toBeDeactivatedUntilRoomChoosed[buttons.IndexOf(btn)] && !roomChoosed)
             {
                 continue;
@@ -199,19 +199,7 @@ public class ButtonsManager : MonoBehaviour
 
     public void HiglightButton(GameObject btn, bool highlight = true)
     {
-        Vector3 btnPos = btn.transform.localPosition;
         btn.GetComponent<PokeInteractable>().enabled = highlight;
-        int toHiglithAsInt = highlight ? 0 : 1;
-        btnPos.y = buttonOriginalYPos - yOffset * toHiglithAsInt;
-        btnPos.z = zOffset * toHiglithAsInt;
-        btn.transform.DOLocalRotate(new Vector3(-xRotation * toHiglithAsInt, 0, 0), animTime).SetEase(Ease.OutBack);
-        btn.transform.DOLocalMove(btnPos, animTime).SetEase(Ease.OutBack);
-
-
-        
-        ButtonElements buttonsElem = btn.GetComponent<ButtonElements>();
-        Image butonImage = buttonsElem.BackplateImage;
-        butonImage.color = highlight ? buttonsElem.activeColor : buttonsElem.inactiveColor;
-
+        btn.SetActive(highlight);
     }
 }
