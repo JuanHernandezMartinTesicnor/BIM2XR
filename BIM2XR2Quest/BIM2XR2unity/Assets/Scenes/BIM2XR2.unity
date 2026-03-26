@@ -2075,7 +2075,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3175398588593886871, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_text
-      value: Open/Close
+      value: Abrir/Cerrar
       objectReference: {fileID: 0}
     - target: {fileID: 3252600798848488683, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_Layer
@@ -3533,7 +3533,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3175398588593886871, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_text
-      value: Local Server
+      value: Servidor local
       objectReference: {fileID: 0}
     - target: {fileID: 7749445949143363231, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.size
@@ -17799,7 +17799,7 @@ MonoBehaviour:
   buttonOffset: 0.12
   buttonHeight: 0.06
   toggleMode: 1
-  playSounds: {fileID: 0}
+  playSounds: {fileID: 1888036364}
 --- !u!1 &1211226596 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
@@ -23011,7 +23011,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3175398588593886871, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_text
-      value: 'Online Server
+      value: 'Servidor online
 
 '
       objectReference: {fileID: 0}
