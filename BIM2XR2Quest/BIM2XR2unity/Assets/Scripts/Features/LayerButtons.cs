@@ -12,6 +12,7 @@ public class LayerButtons : MonoBehaviour
     public float buttonOffset = 0.04f;
     public float buttonHeight = 0.04f;
     public bool toggleMode = false;
+    public PlaySounds playSounds;
 
 
     public void CreateLayerButtons(List<GameObject> iModels)
@@ -64,6 +65,9 @@ public class LayerButtons : MonoBehaviour
 
         // Cambiar el texto del boton
         layerButton.GetComponent<ButtonElements>().buttonText.text = model.name;
+
+        // aniadir el evento al interactable de sonido al boton
+        layerButton.GetComponent<ButtonElements>().buttonEvents.WhenSelect.AddListener(playSounds.PlayButtonPressSound);
 
         // Anadir el boton a la lista de botones
         layerButtons.Add(layerButton);

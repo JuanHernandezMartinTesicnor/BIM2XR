@@ -13,6 +13,8 @@ public class PhaseButtons : MonoBehaviour
     public float buttonOffset = 0.04f;
     public float buttonHeight = 0.04f;
 
+    public PlaySounds playSounds;
+
 
     public void CreatePhaseButtons(List<GameObject> iModels)
     {
@@ -73,6 +75,9 @@ public class PhaseButtons : MonoBehaviour
         // Anadir el boton a la lista de botones
         layerButton1.model.SetActive(false);
         layerButton1.toggledIndicator.SetActive(false);
+
+        // Aniadir el evento al interactable de sonido al boton
+        phaseButton.GetComponent<ButtonElements>().buttonEvents.WhenSelect.AddListener(playSounds.PlayButtonPressSound);
 
         phaseButtons.Add(phaseButton);
 
