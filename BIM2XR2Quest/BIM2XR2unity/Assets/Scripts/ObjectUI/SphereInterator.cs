@@ -10,6 +10,8 @@ public class SphereInterator : MonoBehaviour
 
     private Rigidbody rb;
 
+    public bool isInteractionActive = false;
+
     public void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -22,6 +24,10 @@ public class SphereInterator : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
+        if (!isInteractionActive)
+        {
+            return;
+        }
         if( other.gameObject.layer != LayerMask.NameToLayer(interactableLayer))
         {
             return;

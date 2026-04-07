@@ -27,7 +27,7 @@ public class InteractionButton : MonoBehaviour
     public DataReceiver dataReceiver;
 
     public GameObject objectTextGameObject;
-    public TextMeshPro objectText;
+    public TextMeshProUGUI objectText;
 
     private bool isAnyObjectInteracted = false;
     public GameObject objectInteracted;
