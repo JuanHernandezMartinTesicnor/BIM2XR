@@ -216,9 +216,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   openMaterial: {fileID: 8616610498215534858}
-  openMaterialGroup: {fileID: 0}
-  moveObjectButton: {fileID: 0}
-  interactorUI: {fileID: 0}
+  openMaterialGroup: {fileID: 8049949695223905918}
+  moveObjectButton: {fileID: 4161398327437987531}
+  interactorUI: {fileID: 8404920843817927479}
   yOffset: 0.05
   zOffset: 0.35
   LsphereGameObject: {fileID: 0}
@@ -243,7 +243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deactivateOnStart: 1
-  buttonsParent: {fileID: 0}
+  buttonsParent: {fileID: 3054896939787857692}
   buttons:
   - {fileID: 6084013343313454997}
   - {fileID: 957253692712244395}
@@ -1041,14 +1041,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8481420800362597612}
+      addedObject: {fileID: 8049949695223905918}
   m_SourcePrefab: {fileID: 100100000, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
 --- !u!1 &957253692712244395 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
   m_PrefabInstance: {fileID: 8070983020281212165}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8481420800362597612
+--- !u!114 &8049949695223905918
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1057,15 +1057,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 957253692712244395}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7d437af20af39f43af75e2d25506def, type: 3}
+  m_Script: {fileID: 11500000, guid: f50d6058dac84004bb784a053e31eb48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultMaterial: {fileID: 0}
-  materials: []
-  materialButtons: []
-  groups:
-    groupList: []
-  interactionButton: {fileID: 0}
+  materialList: {fileID: 0}
+  isVisible: 0
 --- !u!4 &7662368856844567995 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1898222898778122430, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}

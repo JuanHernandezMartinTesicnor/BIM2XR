@@ -76,6 +76,7 @@ public class InteractionButton : MonoBehaviour
 
     public void InteractWithObject(GameObject obj, Vector3 contactPoint)
     {
+        Debug.Log("Interacting with object: " + obj.name);
         openMaterial.materialList.SetActive(false);
         openMaterial.isVisible = false;
         openMaterialGroup.materialList.SetActive(false);
