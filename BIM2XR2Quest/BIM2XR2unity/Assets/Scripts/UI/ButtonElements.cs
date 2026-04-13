@@ -8,10 +8,10 @@ using UnityEngine.UI;
 public class ButtonElements : MonoBehaviour
 {
     public Image BackplateImage;
-    public TextMeshPro buttonText;
+    public TextMeshProUGUI buttonText;
     public GameObject togleIndicator;
     public Color activeColor;
     public Color inactiveColor;
     public InteractableUnityEventWrapper buttonEvents;
-    public Renderer iconRenderer;
+    public Image iconRenderer;
 }

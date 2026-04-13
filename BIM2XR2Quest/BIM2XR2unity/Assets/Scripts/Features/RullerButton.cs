@@ -7,10 +7,17 @@ public class RullerButton : MonoBehaviour
 {
     public Transform rullerPosition;
     public GameObject rullerGameObject;
+    private ButtonElements buttonElements;
+
+    private void Awake()
+    {
+        buttonElements = GetComponent<ButtonElements>();
+    }
 
     public void ToggleRuller()
     {
         rullerGameObject.SetActive(!rullerGameObject.activeSelf);
+        buttonElements.togleIndicator.SetActive(!buttonElements.togleIndicator.activeSelf);
         if (rullerGameObject.activeSelf)
         {
             rullerGameObject.transform.position = Vector3.up;
