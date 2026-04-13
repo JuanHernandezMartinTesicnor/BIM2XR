@@ -26,7 +26,7 @@ public class PrefabInstanciator : MonoBehaviour
 
         if (backgroundMaterial != null)
         {
-            buttElems.BackplateImage.material = backgroundMaterial;
+            //buttElems.BackplateImage.material = backgroundMaterial;
         }
     }
 
