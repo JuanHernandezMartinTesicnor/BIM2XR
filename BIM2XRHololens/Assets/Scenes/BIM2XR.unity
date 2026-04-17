@@ -19272,6 +19272,10 @@ PrefabInstance:
       propertyPath: rightSphere
       value: 
       objectReference: {fileID: 1274917586}
+    - target: {fileID: 256191149436169418, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8331471800284109786, guid: 7f6d877e6b513794a923fb9e70b0f712, type: 3}
       propertyPath: m_Name
       value: ObjectUI

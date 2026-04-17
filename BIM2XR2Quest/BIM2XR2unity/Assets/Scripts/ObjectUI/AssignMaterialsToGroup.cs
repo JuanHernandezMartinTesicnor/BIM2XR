@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Oculus.Interaction;
 using TMPro;
 using UnityEngine;
 
@@ -48,6 +49,9 @@ public class AssignMaterialsToGroup : MonoBehaviour
             matIndex++;
             //Interactable interactable = matButton.GetComponent<Interactable>();
             //interactable.OnClick.AddListener(() => OnButtonClicked(matButton));
+            //hay que hacerlo para quest
+            InteractableUnityEventWrapper interactableWrapper = matButton.GetComponent<InteractableUnityEventWrapper>();
+            interactableWrapper.WhenSelect.AddListener(() => OnButtonClicked(matButton));
             RestoreButton(matButton);
         }
     }
@@ -62,6 +66,9 @@ public class AssignMaterialsToGroup : MonoBehaviour
         firstButtonfig.buttonText.text = matsOfObject.originalMaterial.name;
         //Interactable firstButtoninteractable = firstButton.GetComponent<Interactable>();
         //firstButtoninteractable.OnClick.AddListener(() => OnButtonClicked(firstButton));
+        //hay que hacerlo para quest
+        InteractableUnityEventWrapper firstButtoninteractableWrapper = firstButton.GetComponent<InteractableUnityEventWrapper>();
+        firstButtoninteractableWrapper.WhenSelect.AddListener(() => OnButtonClicked(firstButton));
     }
 
     public void OnButtonClicked(GameObject button)
