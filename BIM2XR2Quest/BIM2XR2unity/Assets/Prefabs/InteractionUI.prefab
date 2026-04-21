@@ -756,6 +756,14 @@ PrefabInstance:
       propertyPath: m_text
       value: Mover
       objectReference: {fileID: 0}
+    - target: {fileID: 4131355479878452547, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4131355479878452547, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.04
+      objectReference: {fileID: 0}
     - target: {fileID: 7103201863630237999, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_text
       value: Mover
@@ -788,37 +796,65 @@ PrefabInstance:
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 7751548634311564897, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 2
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 2488855060519608744}
+      objectReference: {fileID: 4161398327437987531}
+    - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 4161398327437987531}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ToggleHighlightButton
+      value: ToogleeMoveObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ToogleeMoveObject
       objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ButtonsManager, Assembly-CSharp
+      value: MoveObjectButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MoveObjectButton, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
-      objectReference: {fileID: 8183102964694599116}
+      objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+      propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 9027814422950279598, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: m_Name
@@ -854,6 +890,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa0c77760f2778f458e61415e0427180, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InteractableObject: {fileID: 0}
 --- !u!1001 &1136427949460029633
 PrefabInstance:
   m_ObjectHideFlags: 0

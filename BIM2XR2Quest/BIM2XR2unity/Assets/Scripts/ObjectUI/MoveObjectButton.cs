@@ -4,53 +4,35 @@ using UnityEngine;
 
 public class MoveObjectButton : MonoBehaviour
 {
-    /*
-    public InteractionButton interactionButton;
-    private bool isMoving = false;
-    public GameObject leftSphere;
-    public GameObject rightSphere;
+    public GameObject InteractableObject;
+    private ButtonElements buttonElements;
+    private MovablePart movablePart;
 
-    public void ToggleMoveObject()
+    private void Start()
     {
-        ObjectManipulator objectMover = interactionButton.objectInteracted.GetComponent<ObjectManipulator>();
-        if (objectMover == null)
-        {
-            interactionButton.objectInteracted.AddComponent<ObjectManipulator>();
-            objectMover = interactionButton.objectInteracted.GetComponent<ObjectManipulator>();
-        }
-
-        if (!isMoving)
-        {
-            objectMover.enabled = true;
-            isMoving = true;
-            leftSphere.SetActive(false);
-            rightSphere.SetActive(false);
-        }
-        else
-        {
-            objectMover.enabled = false;
-            isMoving = false;
-            leftSphere.SetActive(true);
-            rightSphere.SetActive(true);
-        }
+        buttonElements = GetComponent<ButtonElements>();
+        movablePart = InteractableObject.GetComponent<MovablePart>();
     }
-    */
 
     public void DisableMovement()
     {
-        /*
-        if (interactionButton.objectInteracted == null) { return; }
-        ObjectManipulator objectMover = interactionButton.objectInteracted.GetComponent<ObjectManipulator>();
-        if (objectMover != null)
+        if(InteractableObject.activeSelf)
         {
-            objectMover.enabled = false;
-
+            movablePart.RestoreParent();
         }
 
-        isMoving = false;
-        leftSphere.SetActive(true);
-        rightSphere.SetActive(true);
-        */
+        InteractableObject.SetActive(false);
+        buttonElements.togleIndicator.SetActive(false);
     }
-    
+
+    public void ToogleeMoveObject()
+    {
+        if(InteractableObject.activeSelf)
+        {
+            movablePart.RestoreParent();
+        }
+
+        InteractableObject.SetActive(!InteractableObject.activeSelf);
+        buttonElements.togleIndicator.SetActive(InteractableObject.activeSelf);
+    }
 }
