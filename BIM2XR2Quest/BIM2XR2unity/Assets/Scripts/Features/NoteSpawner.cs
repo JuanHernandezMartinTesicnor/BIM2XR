@@ -8,12 +8,21 @@ public class NoteSpawner : MonoBehaviour
     private TouchScreenKeyboard keyboard;
     private NoteScript activeNote;
 
-    public void SpawnNote()
+    public void SpawnNewNote()
     {
         Vector3 noteSpawnPoint = transform.position + transform.forward * 0.1f;
         GameObject note = Instantiate(notePrefab, noteSpawnPoint, transform.rotation);
         note.transform.eulerAngles = new Vector3(0, transform.eulerAngles.y, 0);
         note.GetComponent<NoteScript>().spawner = this;
+    }
+
+    public void SpwanNote( string date, string noteText, Vector3 position, Vector3 rotation)
+    {
+        GameObject note = Instantiate(notePrefab, position, Quaternion.Euler(rotation));
+        NoteScript noteScript = note.GetComponent<NoteScript>();
+        noteScript.spawner = this;
+        noteScript.titleText.text = date;
+        noteScript.SetText(noteText);
     }
 
     void Update()

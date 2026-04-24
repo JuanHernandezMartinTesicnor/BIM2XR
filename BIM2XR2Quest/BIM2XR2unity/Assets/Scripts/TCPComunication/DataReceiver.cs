@@ -116,6 +116,7 @@ public class DataReceiver : MonoBehaviour
     public int currentRoom;
 
     public QrCodeDetection qrCodeDetection;
+    public NoteSpawner noteSpawner;
     public LayerButtons layerButtons;
     public PhaseButtons phaseButtons;
     public int serverPort = 8888;
@@ -137,6 +138,8 @@ public class DataReceiver : MonoBehaviour
     public GLBModelReceiver glbModelReceiver = new GLBModelReceiver();
     [HideInInspector]
     public QRDataReceiver qrDataReceiver = new QRDataReceiver();
+    [HideInInspector]
+    public NoteReceiver noteReceiver = new NoteReceiver();
     private PointDataReceiver pointDataReceiver = new PointDataReceiver();
     private MdnsReceiver mdnsReceiver = new MdnsReceiver();
     //[HideInInspector]
@@ -210,6 +213,7 @@ public class DataReceiver : MonoBehaviour
         phaseMaterials.InitMaterialList();
         yield return qrDataReceiver.ReceiveQRDataFromServer();
         yield return glbModelReceiver.ReceiveModelsOnline();
+        yield return noteReceiver.ReceiveNoteDataFromServer();
         models = glbModelReceiver.PhaseParents;
         //Debug.Log("Receiving point data from server...");
         //yield return pointDataReceiver.ReceivePointsDataFromServer();
@@ -287,6 +291,11 @@ public class DataReceiver : MonoBehaviour
         qrDataReceiver.serverIP = serverIP;
         qrDataReceiver.serverPort = serverPort;
         qrDataReceiver.serverConexion = onlineServer;
+
+        noteReceiver.serverIP = serverIP;
+        noteReceiver.serverPort = serverPort;
+        noteReceiver.serverConexion = onlineServer;
+        noteReceiver.noteSpawner = noteSpawner;
     }
 
     public List<GameObject> HideModels()

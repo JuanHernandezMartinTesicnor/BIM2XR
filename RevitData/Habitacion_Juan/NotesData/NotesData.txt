@@ -1,0 +1,2 @@
+2026-04-24|0,1.5,2|0,0,0|Nota de prueba básica
+2026-04-24|2,0.5,1|0,90,0|Revisar este elemento BIM

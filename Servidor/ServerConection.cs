@@ -118,6 +118,9 @@ namespace Servidor
             if (path == "/login")
                 return LogRequest.Run(request);
 
+            if (path == "/getNotes")
+                return GetNotesRequest.Run(request);
+
             Console.WriteLine("request deconocida");
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
         }
@@ -152,6 +155,9 @@ namespace Servidor
                 return true;
 
             if (requestType == "/login")
+                return true;
+
+            if (requestType == "/getNotes")
                 return true;
 
             return false;

@@ -11230,6 +11230,7 @@ MonoBehaviour:
   onlineServer: {fileID: 613506149}
   currentRoom: 0
   qrCodeDetection: {fileID: 1649678750}
+  noteSpawner: {fileID: 2009877038}
   layerButtons: {fileID: 1208361610}
   phaseButtons: {fileID: 1917574680}
   serverPort: 8888
@@ -11271,7 +11272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnlineURL: http://vps-4ba6a91e.vps.ovh.net:8080
   LocalTestURL: http://localhost:8080
-  isTestLocal: 0
+  isTestLocal: 1
   projectSelection: {fileID: 1947050633}
   testUserName: abaigar
   testPassword: 7684
@@ -30473,7 +30474,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: SpawnNote
+      value: SpawnNewNote
       objectReference: {fileID: 0}
     - target: {fileID: 7892185395165582746, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
