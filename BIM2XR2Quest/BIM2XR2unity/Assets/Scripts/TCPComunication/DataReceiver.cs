@@ -358,4 +358,9 @@ public class DataReceiver : MonoBehaviour
         return children;
     }
 
+    public void StartSendingNotesToServer(List<NoteData> notes)
+    {
+        StartCoroutine(noteReceiver.SendNotesToServer(notes));
+    }
+
 }

@@ -5,8 +5,11 @@ using UnityEngine;
 public class NoteSpawner : MonoBehaviour
 {
     public GameObject notePrefab;
+    public DataReceiver dataReceiver;
     private TouchScreenKeyboard keyboard;
     private NoteScript activeNote;
+    [HideInInspector]
+    public List<NoteScript> allNotes = new List<NoteScript>();
 
     public void SpawnNewNote()
     {
@@ -14,6 +17,7 @@ public class NoteSpawner : MonoBehaviour
         GameObject note = Instantiate(notePrefab, noteSpawnPoint, transform.rotation);
         note.transform.eulerAngles = new Vector3(0, transform.eulerAngles.y, 0);
         note.GetComponent<NoteScript>().spawner = this;
+        allNotes.Add(note.GetComponent<NoteScript>());
     }
 
     public void SpwanNote( string date, string noteText, Vector3 position, Vector3 rotation)
@@ -23,6 +27,8 @@ public class NoteSpawner : MonoBehaviour
         noteScript.spawner = this;
         noteScript.titleText.text = date;
         noteScript.SetText(noteText);
+        allNotes.Add(noteScript);
+        SaveNotes();
     }
 
     void Update()
@@ -72,5 +78,16 @@ public class NoteSpawner : MonoBehaviour
         }
 
         activeNote = null;
+        SaveNotes();
+    }
+
+    public void SaveNotes()
+    {
+        List<NoteData> notesData = new List<NoteData>();
+        foreach (var note in allNotes)
+        {
+            notesData.Add(note.GetNoteData());
+        }
+        dataReceiver.StartSendingNotesToServer(notesData);
     }
 }

@@ -4751,7 +4751,7 @@ MonoBehaviour:
   dataReceiver: {fileID: 613506148}
   regAlgorythm: {fileID: 1631513262}
   maxRegistrationDuration: 60
-  scanningIndicator: {fileID: 0}
+  scanningIndicator: {fileID: 671041443}
   scanningColor: {r: 1, g: 0, b: 0, a: 1}
   registrationColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   isScanning: 0
@@ -11507,6 +11507,11 @@ Transform:
   - {fileID: 82864545}
   m_Father: {fileID: 602935493}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &671041443 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7751548634311564897, guid: 220136d40c826ba4fb24cf5a277e8bab, type: 3}
+  m_PrefabInstance: {fileID: 272627149}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &672753209
 GameObject:
   m_ObjectHideFlags: 0
@@ -30539,6 +30544,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   notePrefab: {fileID: 2884355706202393068, guid: fc30de705c57b604abb372e1f27db859, type: 3}
+  dataReceiver: {fileID: 613506148}
+  allNotes: []
 --- !u!1 &2017149497
 GameObject:
   m_ObjectHideFlags: 0

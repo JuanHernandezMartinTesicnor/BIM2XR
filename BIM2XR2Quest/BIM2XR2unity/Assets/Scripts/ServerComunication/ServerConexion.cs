@@ -15,7 +15,8 @@ public enum ServerRequestType
     getPointFile,
     getRoomCenters,
     login,
-    getNotes
+    getNotes,
+    setNotes
 }
 
 public class ServerConexion : MonoBehaviour
@@ -105,6 +106,8 @@ public class ServerConexion : MonoBehaviour
                 return "/login?username=" + Uri.EscapeDataString(username) + "&password=" + Uri.EscapeDataString(password);
             case ServerRequestType.getNotes:
                 return "/getNotes?projectName=" + Uri.EscapeDataString(projectName);
+            case ServerRequestType.setNotes:
+                return "/setNotes?projectName=" + Uri.EscapeDataString(projectName) + "&notesData=" + Uri.EscapeDataString(textResponse);
             default:
                 return "";
         }

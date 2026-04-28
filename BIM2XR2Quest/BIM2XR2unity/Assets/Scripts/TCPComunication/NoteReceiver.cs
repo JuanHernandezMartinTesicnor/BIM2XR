@@ -78,5 +78,15 @@ public class NoteReceiver
 
         return new Vector3(x, y, z);
     }
+
+    public IEnumerator SendNotesToServer(List<NoteData> notes)
+    {
+        NotesWrapper wrapper = new NotesWrapper { notes = notes };
+        string json = JsonUtility.ToJson(wrapper);
+        serverConexion.textResponse = json; // Reutilizamos textResponse para enviar los datos
+        yield return serverConexion.RequestFromServer(ServerRequestType.setNotes);
+        Debug.Log("Notas enviadas al servidor: " + json);
+        Debug.Log("Respuesta del servidor: " + serverConexion.textResponse);
+    }
 }
 

@@ -121,6 +121,9 @@ namespace Servidor
             if (path == "/getNotes")
                 return GetNotesRequest.Run(request);
 
+            if (path == "/setNotes")
+                return SetNotesRequest.Run(request);
+
             Console.WriteLine("request deconocida");
             return "{ \"status\": \"error\", \"message\": \"Unknown request\" }";
         }
@@ -158,6 +161,9 @@ namespace Servidor
                 return true;
 
             if (requestType == "/getNotes")
+                return true;
+
+            if (requestType == "/setNotes")
                 return true;
 
             return false;
