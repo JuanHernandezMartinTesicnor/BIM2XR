@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Servidor.ServerRequests
@@ -25,38 +26,42 @@ namespace Servidor.ServerRequests
                 basePath = ServerConection.revitDataDirectoryWindows;
             }
 
-            string notesFolderPath = Path.Combine(basePath, projectName, "NotesData", "NotesData.txt");
-
-            if (!File.Exists(notesFolderPath))
-            {
-                //if no folder exist, create it, create also the NotesData.txt empty
-                Directory.CreateDirectory(Path.Combine(basePath, projectName, "NotesData"));
-                File.Create(notesFolderPath).Close();
-            }
+            string notesDir = Path.Combine(basePath, projectName, "NotesData");
+            string notesFilePath = Path.Combine(notesDir, "NotesData.json");
 
             try
             {
-                Console.WriteLine("Received notes: " + request.QueryString["notesData"]);
-                return "success: " + request.QueryString["notesData"];
+                // Asegurar carpeta
+                Directory.CreateDirectory(notesDir);
+
+                // Leer JSON desde query
+                string json = request.QueryString["notesData"];
+
+                Console.WriteLine("RAW JSON RECEIVED:");
+                Console.WriteLine(json);
+
+                if (string.IsNullOrEmpty(json))
+                {
+                    return "{ \"status\": \"error\", \"message\": \"No notes received\" }";
+                }
+
+                try
+                {
+                    JsonDocument.Parse(json);
+                }
+                catch
+                {
+                    return "{ \"status\": \"error\", \"message\": \"Invalid JSON\" }";
+                }
+
+                File.WriteAllText(notesFilePath, json);
+                return "{ \"status\": \"success\", \"message\": \"Notes saved\" }";
             }
             catch (Exception ex)
             {
-
-                return "error: " + ex.Message;
+                Console.WriteLine("ERROR SetNotes: " + ex.Message);
+                return "{ \"status\": \"error\", \"message\": \"Failed to save notes\" }";
             }
-        }
-
-        private string getNoteLine(string jsonNote)
-        {
-            //convert into the format "date|position|rotation|noteText"
-            //get date from the "\"date\": \"" + date + "\", " +
-            string date = jsonNote.Split('"')[3];
-            string position = jsonNote.Split('"')[7];
-            string rotation = jsonNote.Split('"')[11];
-            string noteText = jsonNote.Split('"')[15];
-
-            string noteLine = date + "|" + position + "|" + rotation + "|" + noteText;
-            return noteLine;
         }
     }
 }

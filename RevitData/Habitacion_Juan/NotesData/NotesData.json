@@ -1,0 +1,16 @@
+{
+    "notes": [
+        {
+            "date": "28/04/2026",
+            "position": "0,1.5,2",
+            "rotation": "0,0,0",
+            "noteText": "Nota de prueba básica"
+        },
+        {
+            "date": "29/04/2026",
+            "position": "2,0.5,1",
+            "rotation": "0,90,0",
+            "noteText": "Revisar este elemento BIM"
+        }
+    ]
+}

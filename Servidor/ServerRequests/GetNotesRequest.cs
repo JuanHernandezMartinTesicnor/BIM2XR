@@ -4,10 +4,24 @@ using System.Linq;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Servidor.ServerRequests
 {
+    public class NoteData
+    {
+        public string date { get; set; }
+        public string position { get; set; }
+        public string rotation { get; set; }
+        public string noteText { get; set; }
+    }
+
+    public class NotesWrapper
+    {
+        public List<NoteData> notes { get; set; }
+    }
+
     internal class GetNotesRequest
     {
         public static string Run(HttpListenerRequest request)
@@ -25,38 +39,37 @@ namespace Servidor.ServerRequests
                 basePath = ServerConection.revitDataDirectoryWindows;
             }
 
-            string notesFolderPath = Path.Combine(basePath, projectName, "NotesData", "NotesData.txt");
-
-            if (!File.Exists(notesFolderPath))
-            {
-                //if no folder exist, create it, create also the NotesData.txt empty
-                Directory.CreateDirectory(Path.Combine(basePath, projectName, "NotesData"));
-                File.Create(notesFolderPath).Close();
-                return "{ \"status\": \"success\", \"message\": \"Notes folder created\" }";
-            }
+            string notesDir = Path.Combine(basePath, projectName, "NotesData");
+            string notesFilePath = Path.Combine(notesDir, "NotesData.json");
 
             try
             {
-                string[] lines = File.ReadAllLines(notesFolderPath);
 
-                if(lines.Length == 0)
+                // Crear carpeta si no existe
+                Directory.CreateDirectory(notesDir);
+
+                // Si no existe archivo → crear JSON vacío válido
+                if (!File.Exists(notesFilePath))
                 {
-                    return "{ \"status\": \"success\", \"message\": \"No notes found\" }";
+                    var emptyWrapper = new NotesWrapper { notes = new List<NoteData>() };
+                    string emptyJson = JsonSerializer.Serialize(emptyWrapper, new JsonSerializerOptions
+                    {
+                        WriteIndented = true
+                    });
+
+                    File.WriteAllText(notesFilePath, emptyJson);
+                    return emptyJson;
                 }
 
-                string json = "{ \"notes\": [";
 
-                foreach (string line in lines)
+                // Leer y devolver directamente
+                string json = File.ReadAllText(notesFilePath);
+
+                if (string.IsNullOrWhiteSpace(json))
                 {
-                    json += GetJsonNote(line) + ",";
+                    // fallback por seguridad
+                    return "{ \"notes\": [] }";
                 }
-
-                if (lines.Length > 0)
-                {
-                    json = json.TrimEnd(','); // Remove the last comma
-                }
-
-                json += "] }";
 
                 return json;
             }
